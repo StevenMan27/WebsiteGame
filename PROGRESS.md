@@ -3,11 +3,11 @@
 ## Live Status Header
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#20 TUNTAS! Masuk Gelombang B)
-- **Total Game Selesai:** `20/70`
-- **File Terakhir Di-Push:** `src/games/speed-typing-terminal/index.tsx` (`#21`)
-- **Status Build & Security Audit:** Menunggu verifikasi `npm run typecheck && npm run build` + audit penuh Gelombang A
+- **Total Game Selesai:** `21/70`
+- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (`#21 speed-typing-terminal`)
+- **Status Build & Security Audit:** `#21` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Registrasi `#21` ke `gamesRegistry.ts` + verifikasi build.
+- **TUGAS PERSIS BERIKUTNYA:** `#22 aim-trainer-micro` meta.ts (menunggu instruksi user; sementara hanya #21 yang dikerjakan).
 
 ---
 
@@ -75,7 +75,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ### Gelombang B: #21 s.d. #50 (`docs/specs/phase-b-21-50.md`)
 
-- [ ] **#21 `speed-typing-terminal`** — Speed Typing Terminal | `meta[M]` `banner[M]` `data[M]` `index[M]` `qa&build[M]`
+- [x] **#21 `speed-typing-terminal`** — Speed Typing Terminal | `meta[M]` `banner[M]` `data[M]` `index[M]` `qa&build[M]`
 - [ ] **#22 `aim-trainer-micro`** — Aim Trainer Micro | `meta[M]` `banner[M]` `logic[M]` `ui[M]` `index[M]` `qa&build[M]`
 - [ ] **#23 `sliding-2048-plus`** — 2048 Tactical 4x4 & 5x5 | `meta[M]` `banner[M]` `logic[M]` `index[M]` `qa&build[M]`
 - [ ] **#24 `minesweeper-tactical`** — Minesweeper Tactical | `meta[M]` `banner[M]` `engine[H]` `index[M]` `qa&build[M]`
