@@ -27,6 +27,8 @@ import { meta as mathMeta } from '../games/mental-math-blitz/meta';
 import mathBanner from '../games/mental-math-blitz/banner.svg';
 import { meta as radarMeta } from '../games/peripheral-vision-radar/meta';
 import radarBanner from '../games/peripheral-vision-radar/banner.svg';
+import { meta as lightsOutMeta } from '../games/lights-out-grid/meta';
+import lightsOutBanner from '../games/lights-out-grid/banner.svg';
 
 // Each completed game (#01..#70) is appended here with a lazy component import.
 export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
@@ -99,6 +101,11 @@ export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
     meta: radarMeta,
     bannerUrl: radarBanner,
     load: () => import('../games/peripheral-vision-radar/index'),
+  },
+  {
+    meta: lightsOutMeta,
+    bannerUrl: lightsOutBanner,
+    load: () => import('../games/lights-out-grid/index'),
   },
 ];
 

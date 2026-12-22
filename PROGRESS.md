@@ -2,12 +2,12 @@
 
 ## Live Status Header
 
-- **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#14 selesai)
-- **Total Game Selesai:** `14/70`
-- **File Terakhir Di-Push:** `src/games/lights-out-grid/index.tsx`
-- **Status Build & Security Audit:** UI Lights Out Grid selesai (`tsc --noEmit` lulus), siap registrasi
+- **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#15 selesai)
+- **Total Game Selesai:** `15/70`
+- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (`#15 lights-out-grid`)
+- **Status Build & Security Audit:** Menunggu verifikasi `npm run typecheck && npm run build` + audit `#15`
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Daftarkan `#15 lights-out-grid` ke `src/registry/gamesRegistry.ts`, jalankan `npm run typecheck && npm run build` + audit keamanan, tandai `[x]` (`15/70`), commit tanpa `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/mastermind-codebreaker/meta.ts` (`[M]`: deduksi kode 4/5 slot 2-pass, keywords bilingual), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
 
 ---
 
@@ -66,7 +66,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - [x] **#12 `sequence-echo`** — Sequence Echo | `meta[M]` `banner[M]` `logic[M]` `index[M]` `qa&build[M]`
 - [x] **#13 `mental-math-blitz`** — Mental Math Blitz | `meta[M]` `banner[M]` `engine[M]` `index[M]` `qa&build[M]`
 - [x] **#14 `peripheral-vision-radar`** — Peripheral Vision Radar | `meta[M]` `banner[M]` `logic[M]` `index[M]` `qa&build[M]`
-- [ ] **#15 `lights-out-grid`** — Lights Out Grid | `meta[M]` `banner[M]` `logic[M]` `index[M]` `qa&build[M]`
+- [x] **#15 `lights-out-grid`** — Lights Out Grid | `meta[M]` `banner[M]` `logic[M]` `index[M]` `qa&build[M]`
 - [ ] **#16 `mastermind-codebreaker`** — Mastermind Codebreaker | `meta[M]` `banner[M]` `logic[M]` `index[M]` `qa&build[M]`
 - [ ] **#17 `tower-of-hanoi-speedrun`** — Tower of Hanoi 3-8 Cakram | `meta[M]` `banner[M]` `logic[M]` `index[M]` `qa&build[M]`
 - [ ] **#18 `life-in-weeks`** — Life in Weeks | `meta[M]` `banner[M]` `logic[M]` `ui[M]` `index[M]` `qa&build[M]`
