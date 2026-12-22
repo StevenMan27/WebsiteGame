@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 0 — Dokumentasi Pondasi (Sedang Berjalan)
 - **Total Game Selesai:** `0/70`
-- **File Terakhir Di-Push:** `SECURITY.md`
+- **File Terakhir Di-Push:** `AGENT_ROUTING.md`
 - **Status Build & Security Audit:** Belum dimulai (menunggu Fase 1)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `AGENT_ROUTING.md` -> update `PROGRESS.md` -> commit `[skip ci]` & push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `RULES.md` -> update `PROGRESS.md` -> commit `[skip ci]` & push.
 
 ---
 
@@ -15,7 +15,7 @@
 
 - [x] `ARCHITECTURE.md`
 - [x] `SECURITY.md`
-- [ ] `AGENT_ROUTING.md`
+- [x] `AGENT_ROUTING.md`
 - [ ] `RULES.md`
 - [ ] `MOTION_SYSTEM.md`
 - [ ] `GIT_WORKFLOW.md`
@@ -136,5 +136,6 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
-1. `2026-12-22` — Menambahkan `SECURITY.md` (threat model, zero XSS, hardened Base64 save, anti-ReDoS, CSP).
-2. `2026-12-22` — Menambahkan `ARCHITECTURE.md` dan menginisialisasi `PROGRESS.md` untuk Fase 0.
+1. `2026-12-22` — Menambahkan `AGENT_ROUTING.md` (5 sub-agen per file, matriks effort M/H/XH, prioritas baca 1-4, aturan 2x gagal oper).
+2. `2026-12-22` — Menambahkan `SECURITY.md` (threat model, zero XSS, hardened Base64 save, anti-ReDoS, CSP).
+3. `2026-12-22` — Menambahkan `ARCHITECTURE.md` dan menginisialisasi `PROGRESS.md` untuk Fase 0.
