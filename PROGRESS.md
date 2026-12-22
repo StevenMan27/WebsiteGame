@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#14 selesai)
 - **Total Game Selesai:** `14/70`
-- **File Terakhir Di-Push:** `src/games/lights-out-grid/banner.svg`
-- **Status Build & Security Audit:** `banner.svg` Lights Out Grid bersih (`< 12 KB`, bebas script/foreignObject)
+- **File Terakhir Di-Push:** `src/games/lights-out-grid/logic.ts`
+- **Status Build & Security Audit:** Logika reverse-XOR & Hint 100% akurat selesai (`tsc --noEmit` lulus)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/lights-out-grid/logic.ts` (`[M]`: generator reverse-XOR + `solutionSet` Hint 100% valid), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/lights-out-grid/index.tsx` (`[M]`: ukuran 3x3-6x6, Hint valid, langkah vs optimal, wave menang), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
 
 ---
 
