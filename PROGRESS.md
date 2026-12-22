@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#05 selesai)
 - **Total Game Selesai:** `5/70`
-- **File Terakhir Di-Push:** `src/games/earth-speed/logic.ts`
-- **Status Build & Security Audit:** Logika 8 lintasan kecepatan kosmik selesai (`tsc --noEmit` lulus)
+- **File Terakhir Di-Push:** `src/games/earth-speed/SpeedLaneCanvas.tsx`
+- **Status Build & Security Audit:** SpeedLaneCanvas 60 FPS selesai (`tsc --noEmit` lulus)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/earth-speed/SpeedLaneCanvas.tsx` (`[M]`: visualisasi speed-streak 60 FPS berskala logaritmik), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/earth-speed/index.tsx` (`[M]`: timer sesi `performance.now()`, auto-pause tab hidden, 8 lintasan live, Pause/Resume/Reset), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
 
 ---
 
