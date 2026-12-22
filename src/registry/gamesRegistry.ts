@@ -73,6 +73,8 @@ import { meta as landerMeta } from '../games/zero-g-lander/meta';
 import landerBanner from '../games/zero-g-lander/banner.svg';
 import { meta as laserMeta } from '../games/laser-mirror-labyrinth/meta';
 import laserBanner from '../games/laser-mirror-labyrinth/banner.svg';
+import { meta as nonoMeta } from '../games/nonogram-matrix/meta';
+import nonoBanner from '../games/nonogram-matrix/banner.svg';
 
 // Each completed game (#01..#70) is appended here with a lazy component import.
 export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
@@ -260,6 +262,11 @@ export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
     meta: laserMeta,
     bannerUrl: laserBanner,
     load: () => import('../games/laser-mirror-labyrinth/index'),
+  },
+  {
+    meta: nonoMeta,
+    bannerUrl: nonoBanner,
+    load: () => import('../games/nonogram-matrix/index'),
   },
 ];
 

@@ -3,11 +3,11 @@
 ## Live Status Header
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#20 TUNTAS! Masuk Gelombang B)
-- **Total Game Selesai:** `37/70`
-- **File Terakhir Di-Push:** `src/games/nonogram-matrix/index.tsx` (`#38`)
-- **Status Build & Security Audit:** `#37` lulus typecheck + build + audit (20/20 level verified)
+- **Total Game Selesai:** `38/70`
+- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (`#38 nonogram-matrix`)
+- **Status Build & Security Audit:** `#38` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Registrasi `#38` ke `gamesRegistry.ts` + verifikasi build.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/circuit-flow-connect/meta.ts` (`#39`).
 
 ---
 
@@ -92,7 +92,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - [x] **#35 `gravity-slingshot`** — Gravity Slingshot 15 Level | `meta[M]` `banner[M]` `data[M]` `engine[H]` `index[M]` `qa&build[M]`
 - [x] **#36 `zero-g-lander`** — Zero-G Asteroid Lander 10 Level | `meta[M]` `banner[M]` `data[M]` `engine[H]` `index[M]` `qa&build[M]`
 - [x] **#37 `laser-mirror-labyrinth`** — Laser Mirror Labyrinth 20 Level | `meta[M]` `banner[M]` `data[H]` `engine[H]` `index[M]` `qa&build[M]`
-- [ ] **#38 `nonogram-matrix`** — Nonogram Matrix 25 Puzzle | `meta[M]` `banner[M]` `data[M]` `engine[H]` `index[M]` `qa&build[M]`
+- [x] **#38 `nonogram-matrix`** — Nonogram Matrix 25 Puzzle | `meta[M]` `banner[M]` `data[M]` `engine[H]` `index[M]` `qa&build[M]`
 - [ ] **#39 `circuit-flow-connect`** — Circuit Flow Connect 30 Level | `meta[M]` `banner[M]` `data[H]` `engine[H]` `index[M]` `qa&build[M]`
 - [ ] **#40 `sokoban-warehouse`** — Sokoban Warehouse 25 Level | `meta[M]` `banner[M]` `data[H]` `logic[M]` `index[M]` `qa&build[M]`
 - [ ] **#41 `hex-territory-capture`** — Hex Territory Capture | `meta[M]` `banner[M]` `engine[H]` `ui[M]` `index[M]` `qa&build[M]`
