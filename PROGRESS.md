@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#13 selesai)
 - **Total Game Selesai:** `13/70`
-- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (`#13 mental-math-blitz`)
-- **Status Build & Security Audit:** Menunggu verifikasi `npm run typecheck && npm run build` + audit `#13`
+- **File Terakhir Di-Push:** `src/games/peripheral-vision-radar/meta.ts`
+- **Status Build & Security Audit:** `meta.ts` Peripheral Vision Radar siap (`tsc --noEmit` lulus)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/peripheral-vision-radar/meta.ts` (`[M]`: 15 ronde radar 8 arah, keywords bilingual), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/peripheral-vision-radar/banner.svg` (`[M]`: radar dengan `+` tengah dan bintang berkedip di tepi, `< 12 KB`), commit `[skip ci]`, dan push.
 
 ---
 
