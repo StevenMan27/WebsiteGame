@@ -35,6 +35,8 @@ import { meta as hanoiMeta } from '../games/tower-of-hanoi-speedrun/meta';
 import hanoiBanner from '../games/tower-of-hanoi-speedrun/banner.svg';
 import { meta as weeksMeta } from '../games/life-in-weeks/meta';
 import weeksBanner from '../games/life-in-weeks/banner.svg';
+import { meta as printMoneyMeta } from '../games/printing-money/meta';
+import printMoneyBanner from '../games/printing-money/banner.svg';
 
 // Each completed game (#01..#70) is appended here with a lazy component import.
 export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
@@ -127,6 +129,11 @@ export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
     meta: weeksMeta,
     bannerUrl: weeksBanner,
     load: () => import('../games/life-in-weeks/index'),
+  },
+  {
+    meta: printMoneyMeta,
+    bannerUrl: printMoneyBanner,
+    load: () => import('../games/printing-money/index'),
   },
 ];
 
