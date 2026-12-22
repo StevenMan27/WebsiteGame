@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Gelombang B (#21-#50) TUNTAS! Masuk Gelombang C (#51-#60)
 - **Total Game Selesai:** `55/70`
-- **File Terakhir Di-Push:** `src/games/sudoku-smart-grid/banner.svg` (`#56`)
+- **File Terakhir Di-Push:** `src/games/sudoku-smart-grid/generator.ts` (`#56`)
 - **Status Build & Security Audit:** `#55` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/sudoku-smart-grid/generator.ts` (`#56`).
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/sudoku-smart-grid/logic.ts` (`#56`).
 
 ---
 
