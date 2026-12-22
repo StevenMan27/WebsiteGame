@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#20 TUNTAS! Masuk Gelombang B)
 - **Total Game Selesai:** `38/70`
-- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (`#38 nonogram-matrix`)
+- **File Terakhir Di-Push:** `src/games/circuit-flow-connect/meta.ts` (`#39`)
 - **Status Build & Security Audit:** `#38` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/circuit-flow-connect/meta.ts` (`#39`).
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/circuit-flow-connect/banner.svg` (`#39`).
 
 ---
 
