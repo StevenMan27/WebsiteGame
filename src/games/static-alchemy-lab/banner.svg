@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" width="400" height="225">
+  <style>
+    .floatL {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: floatDrop 3s ease-in-out infinite;
+    }
+    .floatR {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: floatFlame 2.6s ease-in-out infinite;
+    }
+    .gem {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: gemPulse 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .bubble {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: rise 2.4s ease-in infinite;
+    }
+    .bubble2 { animation-delay: 0.9s; }
+    @keyframes floatDrop {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(8px, 6px); }
+    }
+    @keyframes floatFlame {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-8px, 5px) scale(1.06); }
+    }
+    @keyframes gemPulse {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-6px) scale(1.07); }
+    }
+    @keyframes rise {
+      0% { transform: translateY(8px); opacity: 0; }
+      35% { opacity: 0.95; }
+      100% { transform: translateY(-28px); opacity: 0; }
+    }
+  </style>
+  <rect width="400" height="225" fill="#F8FAFC"/>
+  <circle cx="200" cy="126" r="78" fill="#DBEAFE" opacity="0.55"/>
+  <!-- Connecting arcs -->
+  <path d="M98 76 Q142 64 176 92" fill="none" stroke="#2563EB" stroke-width="3" stroke-dasharray="6 6"/>
+  <path d="M302 76 Q258 64 224 92" fill="none" stroke="#EA580C" stroke-width="3" stroke-dasharray="6 6"/>
+  <!-- Water drop (left) -->
+  <g class="floatL">
+    <rect x="48" y="48" width="52" height="52" rx="12" fill="#0F172A"/>
+    <rect x="43" y="43" width="52" height="52" rx="12" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
+    <path d="M69 53 C61 65 56 71 56 77 A13 13 0 0 0 82 77 C82 71 77 65 69 53 Z" fill="#2563EB" stroke="#0F172A" stroke-width="2.5"/>
+    <circle cx="64" cy="76" r="3" fill="#93C5FD"/>
+  </g>
+  <!-- Fire flame (right) -->
+  <g class="floatR">
+    <rect x="308" y="48" width="52" height="52" rx="12" fill="#0F172A"/>
+    <rect x="303" y="43" width="52" height="52" rx="12" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
+    <path d="M329 52 C338 62 342 70 342 77 A13 13 0 0 1 316 77 C316 69 322 65 324 60 C325 65 328 65 329 52 Z" fill="#F97316" stroke="#0F172A" stroke-width="2.5"/>
+    <path d="M329 68 C333 72 334 76 334 79 A5 5 0 0 1 324 79 C324 75 326 72 329 68 Z" fill="#FDE047"/>
+  </g>
+  <!-- Flask shadow & body -->
+  <path d="M188 94 L220 94 L220 124 L256 184 A12 12 0 0 1 246 202 L162 202 A12 12 0 0 1 152 184 L188 124 Z" fill="#0F172A"/>
+  <path d="M184 88 L216 88 L216 120 L252 180 A12 12 0 0 1 242 198 L158 198 A12 12 0 0 1 148 180 L184 120 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="3.5"/>
+  <!-- Liquid inside flask -->
+  <path d="M167 154 L233 154 L249 180 A9 9 0 0 1 241 194 L159 194 A9 9 0 0 1 151 180 Z" fill="#3B82F6"/>
+  <path d="M167 154 Q186 146 200 154 T233 154 L233 162 L167 162 Z" fill="#60A5FA"/>
+  <!-- Flask rim -->
+  <rect x="176" y="82" width="48" height="10" rx="5" fill="#E2E8F0" stroke="#0F172A" stroke-width="3"/>
+  <!-- Bubbles -->
+  <circle class="bubble" cx="192" cy="140" r="5" fill="#93C5FD" stroke="#0F172A" stroke-width="2"/>
+  <circle class="bubble bubble2" cx="212" cy="142" r="4" fill="#FDE047" stroke="#0F172A" stroke-width="2"/>
+  <!-- Golden crystal emerging -->
+  <g class="gem">
+    <polygon points="200,22 222,48 200,74 178,48" fill="#FACC15" stroke="#0F172A" stroke-width="3"/>
+    <polygon points="200,22 211,48 200,74 189,48" fill="#FEF08A" opacity="0.7"/>
+    <circle cx="170" cy="30" r="4" fill="#2563EB"/>
+    <circle cx="232" cy="28" r="3.5" fill="#F97316"/>
+  </g>
+  <!-- Count badge -->
+  <rect x="28" y="160" width="84" height="28" rx="6" fill="#2563EB" stroke="#0F172A" stroke-width="2.5"/>
+  <text x="70" y="179" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">150+ ITEM</text>
+  <rect x="288" y="160" width="84" height="28" rx="6" fill="#FDE047" stroke="#0F172A" stroke-width="2.5"/>
+  <text x="330" y="179" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="800" fill="#0F172A" text-anchor="middle">OFFLINE</text>
+</svg>

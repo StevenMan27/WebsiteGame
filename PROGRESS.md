@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Gelombang B (#21-#50) TUNTAS! Masuk Gelombang C (#51-#60)
 - **Total Game Selesai:** `56/70`
-- **File Terakhir Di-Push:** `src/games/static-alchemy-lab/meta.ts` (`#57`)
+- **File Terakhir Di-Push:** `src/games/static-alchemy-lab/banner.svg` (`#57`)
 - **Status Build & Security Audit:** `#56` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/static-alchemy-lab/banner.svg` (`#57`).
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/static-alchemy-lab/data.ts` (`#57`).
 
 ---
 
