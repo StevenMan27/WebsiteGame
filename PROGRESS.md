@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 1 (Scaffolding, Shared Engine, Hub & Shell)
 - **Total Game Selesai:** `0/70`
-- **File Terakhir Di-Push:** `src/engine/useStorage.ts`
-- **Status Build & Security Audit:** Tiga modul security & persistence selesai (`tsc --noEmit` lulus)
+- **File Terakhir Di-Push:** `src/engine/fuzzySearch.ts`
+- **Status Build & Security Audit:** Fuzzy search anti-typo & highlight segments selesai (`tsc --noEmit` lulus)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/engine/fuzzySearch.ts` (`[H]`: multi-layer scoring, Damerau-Levenshtein anti-typo, ordered subsequence & acronym, highlight segments, `didYouMean`, fallback 4 game terdekat), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/engine/mathUtils.ts` (`[M]`: `clamp`, `lerp`, `inverseLerp`, `remap`, `seededRandom`, formatter angka/Rupiah/USD/ilmiah/jarak kosmik/durasi), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
 
 ---
 
@@ -37,7 +37,7 @@
 - [ ] Core styles & tokens (`src/vite-env.d.ts` [x], `src/index.css` [x], `src/main.tsx`)
 - [x] Registry contracts (`src/registry/types.ts`, `src/registry/gamesRegistry.ts`)
 - [x] Shared engine: security & persistence (`src/engine/security.ts`, `src/engine/saveManager.ts`, `src/engine/useStorage.ts`)
-- [ ] Shared engine — search & math (`src/engine/fuzzySearch.ts`, `src/engine/mathUtils.ts`, `src/engine/exportCanvasPng.ts`)
+- [ ] Shared engine: search & math (`src/engine/fuzzySearch.ts` [x], `src/engine/mathUtils.ts`, `src/engine/exportCanvasPng.ts`)
 - [ ] Shared engine — loop, canvas, pointer (`src/engine/useGameLoop.ts`, `src/engine/useCanvas.ts`, `src/engine/usePointer.ts`)
 - [ ] Shared engine — motion, juice, particles, audio (`src/engine/motionPresets.ts`, `src/engine/juice.ts`, `src/engine/particles.ts`, `src/engine/useSound.ts`)
 - [ ] App shell components (`FuzzySearchBar.tsx`, `GameCard.tsx`, `CategoryFilterBar.tsx`, `GameShell.tsx`, `ImmersiveShell.tsx`, `SaveSlotModal.tsx`, `InstructionModal.tsx`)
@@ -136,6 +136,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
+- `2026-12-22` — Menambahkan `src/engine/fuzzySearch.ts` (multi-layer scoring, Damerau-Levenshtein anti-typo, subsequence, acronym, highlight JSX aman).
 - `2026-12-22` — Menambahkan `src/engine/useStorage.ts` (prefix `pg70_`, fallback memori, `readBestScore`/`updateBestScore`, `useStorageState`).
 - `2026-12-22` — Menambahkan `src/engine/saveManager.ts` (encode/decode Base64 UTF-8 aman, cap 64 KB, cek checksum & validator).
 - `2026-12-22` — Menambahkan `src/engine/security.ts` (sanitasi teks, `safeJsonParse` anti-prototype-pollution, `clampFinite`, canonical JSON, dual FNV-1a checksum).
@@ -150,4 +151,3 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - `2026-12-22` — Menambahkan `tsconfig.json` (strict, noUnusedLocals, noUnusedParameters, noUncheckedIndexedAccess, noImplicitReturns, noFallthroughCasesInSwitch).
 - `2026-12-22` — Menambahkan `package-lock.json` hasil `npm install` (48 paket).
 - `2026-12-22` — Menambahkan `package.json` (React 19, Router 7, Framer Motion 15, Vite 8, Tailwind CSS 4, TypeScript 7 strict).
-- `2026-12-22` — Menambahkan `.gitignore` (mengecualikan `node_modules/`, `dist/`, `.env*`, cache, dan file lokal sementara).
