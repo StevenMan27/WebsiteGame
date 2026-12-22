@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#20 TUNTAS! Masuk Gelombang B)
 - **Total Game Selesai:** `34/70`
-- **File Terakhir Di-Push:** `src/games/gravity-slingshot/physics.ts` (`#35`)
+- **File Terakhir Di-Push:** `src/games/gravity-slingshot/index.tsx` (`#35`)
 - **Status Build & Security Audit:** `#34` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/gravity-slingshot/index.tsx` (`#35`).
+- **TUGAS PERSIS BERIKUTNYA:** Registrasi `#35` ke `gamesRegistry.ts` + verifikasi build.
 
 ---
 
