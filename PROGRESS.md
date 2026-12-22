@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#05 selesai)
 - **Total Game Selesai:** `5/70`
-- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (registrasi `#05 paper-fold-to-moon`)
-- **Status Build & Security Audit:** LULUS (`typecheck` 0 error, `build` 624ms, `paper-fold-to-moon` 5.47 kB gzip, `AUDIT_CLEAN`)
+- **File Terakhir Di-Push:** `src/games/earth-speed/meta.ts`
+- **Status Build & Security Audit:** `#01-#05` selesai & lulus; sedang membangun `#06 earth-speed`
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Mulai `#06 earth-speed` (`docs/specs/phase-a-01-20.md`): buat `src/games/earth-speed/meta.ts` (`[M]`), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/earth-speed/banner.svg` (`[M]`: bola bumi biru melesat meninggalkan garis kecepatan), validasi `< 12 KB`, commit `[skip ci]`, dan push.
 
 ---
 
