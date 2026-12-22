@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#20 TUNTAS! Masuk Gelombang B)
 - **Total Game Selesai:** `36/70`
-- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (`#36 zero-g-lander`)
+- **File Terakhir Di-Push:** `src/games/laser-mirror-labyrinth/meta.ts` (`#37`)
 - **Status Build & Security Audit:** `#36` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/laser-mirror-labyrinth/meta.ts` (`#37`).
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/laser-mirror-labyrinth/banner.svg` (`#37`).
 
 ---
 
