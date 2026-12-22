@@ -3,11 +3,11 @@
 ## Live Status Header
 
 - **Fase Aktif:** Fase 2 — Gelombang C (#51-#60) TUNTAS! Masuk Gelombang D (#61-#70 Marathon)
-- **Total Game Selesai:** `62/70`
-- **File Terakhir Di-Push:** `src/games/micro-civilization-era/index.tsx` (`#63`)
-- **Status Build & Security Audit:** `#62` lulus typecheck + build + audit
+- **Total Game Selesai:** `63/70`
+- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (`#63 micro-civilization-era` terdaftar)
+- **Status Build & Security Audit:** `#63` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Daftarkan `#63 micro-civilization-era` di `src/registry/gamesRegistry.ts` + QA & build gate.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/bastion-tower-defense/meta.ts` (`#64`).
 
 ---
 
@@ -123,7 +123,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 - [x] **#61 `orbital-factory-idle`** — Orbital Factory & Dyson Swarm Tycoon | `meta[M]` `banner[M]` `data[H]` `engine[XH]` `ui[H]` `index[H]` `qa&build[M]`
 - [x] **#62 `abyssal-rogue-crawler`** — Abyssal Dungeon 50-Floor Roguelike RPG | `meta[M]` `banner[M]` `data[H]` `engine[XH]` `ui[H]` `index[H]` `qa&build[M]`
-- [ ] **#63 `micro-civilization-era`** — Micro Civilization: Stone to Stars | `meta[M]` `banner[M]` `data[H]` `engine[XH]` `ui[H]` `index[H]` `qa&build[M]`
+- [x] **#63 `micro-civilization-era`** — Micro Civilization: Stone to Stars | `meta[M]` `banner[M]` `data[H]` `engine[XH]` `ui[H]` `index[H]` `qa&build[M]`
 - [ ] **#64 `bastion-tower-defense`** — Bastion TD 50 Waves + Endless | `meta[M]` `banner[M]` `data[M]` `engine[XH]` `ui[H]` `index[H]` `qa&build[M]`
 - [ ] **#65 `arcane-deckbuilder-spire`** — Arcane Spire 3-Act Deckbuilder | `meta[M]` `banner[M]` `data[H]` `engine[XH]` `ui[H]` `index[H]` `qa&build[M]`
 - [ ] **#66 `galactic-merchant-odyssey`** — Galactic Merchant Space Trading & Fleet | `meta[M]` `banner[M]` `data[M]` `engine[XH]` `ui[H]` `index[H]` `qa&build[M]`
@@ -136,6 +136,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
+- `2026-12-23` — Mendaftarkan `#63 micro-civilization-era` di `src/registry/gamesRegistry.ts` (typecheck + build + audit lulus).
 - `2026-12-23` — Menambahkan `src/games/micro-civilization-era/index.tsx` (SaveSlotBridge Base64, tempo Pause/1x/2x/5x, ekspedisi, Kapal Koloni).
 - `2026-12-23` — Menambahkan `src/games/micro-civilization-era/TechTreeModal.tsx` (Pohon Teknologi 8 Era, 45 riset).
 - `2026-12-23` — Menambahkan `src/games/micro-civilization-era/MapGridCanvas.tsx` (grid 14×14 berbioma, preview adjacency kuning).
@@ -150,4 +151,3 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - `2026-12-23` — Menambahkan `src/games/abyssal-rogue-crawler/DungeonCanvas.tsx` (Fog-of-War, torch glow, hit-flash, floating damage).
 - `2026-12-23` — Menambahkan `src/games/abyssal-rogue-crawler/combat.ts` (stats RPG, turn-based AI, crit, skill cooldown, save validator).
 - `2026-12-23` — Menambahkan `src/games/abyssal-rogue-crawler/dungeonGen.ts` (BSP 24×18, Fog-of-War, BFS path verifier, Boss Lantai 10–50).
-- `2026-12-23` — Menambahkan `src/games/abyssal-rogue-crawler/data.ts` (3 kelas, 25 musuh, 5 Boss, 42 loot, 18 skill, 5 meta-upgrade).
