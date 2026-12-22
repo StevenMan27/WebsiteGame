@@ -3,11 +3,11 @@
 ## Live Status Header
 
 - **Fase Aktif:** Fase 2 — Gelombang B (#21-#50) TUNTAS! Masuk Gelombang C (#51-#60)
-- **Total Game Selesai:** `57/70`
-- **File Terakhir Di-Push:** `src/games/im-not-a-robot/index.tsx` (`#58`)
-- **Status Build & Security Audit:** `#57` lulus typecheck + build + audit
+- **Total Game Selesai:** `58/70`
+- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (`#58 im-not-a-robot` terdaftar)
+- **Status Build & Security Audit:** `#58` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Daftarkan `#58 im-not-a-robot` di `src/registry/gamesRegistry.ts` + QA & build gate.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/the-password-game/meta.ts` (`#59`).
 
 ---
 
@@ -115,7 +115,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - [x] **#55 `lofi-beat-sequencer`** — Lo-Fi Beat Sequencer | `meta[M]` `banner[M]` `data[M]` `engine[XH]` `index[H]` `qa&build[M]`
 - [x] **#56 `sudoku-smart-grid`** — Sudoku Smart Grid | `meta[M]` `banner[M]` `engine[XH]` `logic[H]` `index[H]` `qa&build[M]`
 - [x] **#57 `static-alchemy-lab`** — Static Alchemy Lab 150+ Elemen | `meta[M]` `banner[M]` `data[XH]` `engine[XH]` `ui[M]` `index[H]` `qa&build[M]`
-- [ ] **#58 `im-not-a-robot`** — Escape the CAPTCHA 15 Tahap | `meta[M]` `banner[M]` `logic[M]` `ui[H]` `index[H]` `qa&build[M]`
+- [x] **#58 `im-not-a-robot`** — Escape the CAPTCHA 15 Tahap | `meta[M]` `banner[M]` `logic[M]` `ui[H]` `index[H]` `qa&build[M]`
 - [ ] **#59 `the-password-game`** — The Password Game 20 Aturan | `meta[M]` `banner[M]` `data[M]` `engine[XH]` `ui[M]` `index[H]` `qa&build[M]`
 - [ ] **#60 `size-of-space`** — The Size of Space (Flagship #1 di Hub) | `meta[M]` `banner[M]` `data[H]` `engine[XH]` `ui[XH]` `index[H]` `qa&build[M]`
 
@@ -136,6 +136,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
+- `2026-12-22` — Mendaftarkan `#58 im-not-a-robot` di `src/registry/gamesRegistry.ts` (typecheck + build + audit lulus).
 - `2026-12-22` — Menambahkan `src/games/im-not-a-robot/index.tsx` (orkestrasi kotak CAPTCHA, 15 tahap berurutan, sertifikat PNG & rekor waktu).
 - `2026-12-22` — Menambahkan `src/games/im-not-a-robot/stages/Stages11To15.tsx` (Tahap 11–15: slider 67, bandul, kata terbalik, 25 wajah, blind hold).
 - `2026-12-22` — Menambahkan `src/games/im-not-a-robot/stages/Stages06To10.tsx` (Tahap 6–10: putar hewan, Tic-Tac-Toe, tahan lingkaran, warna beda, hitung segitiga).
@@ -150,4 +151,3 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - `2026-12-22` — Menambahkan `src/games/static-alchemy-lab/logic.ts` (lookup O(1), hint pintar, BFS `validateReachability`, validator save state).
 - `2026-12-22` — Menambahkan `src/games/static-alchemy-lab/data.ts` (162 elemen unik dalam 8 kategori & 329 kunci resep kanonik, 100% BFS reachable).
 - `2026-12-22` — Menambahkan `src/engine/fuzzySearch.ts` (multi-layer scoring, Damerau-Levenshtein anti-typo, subsequence, acronym, highlight JSX aman).
-- `2026-12-22` — Menambahkan `src/engine/useStorage.ts` (prefix `pg70_`, fallback memori, `readBestScore`/`updateBestScore`, `useStorageState`).
