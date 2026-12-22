@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#13 selesai)
 - **Total Game Selesai:** `13/70`
-- **File Terakhir Di-Push:** `src/games/peripheral-vision-radar/banner.svg`
-- **Status Build & Security Audit:** `banner.svg` Peripheral Vision Radar bersih (`< 12 KB`, bebas script/foreignObject)
+- **File Terakhir Di-Push:** `src/games/peripheral-vision-radar/logic.ts`
+- **Status Build & Security Audit:** Logika radar 8 arah, 4 simbol, dan heatmap selesai (`tsc --noEmit` lulus)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/peripheral-vision-radar/logic.ts` (`[M]`: 8 arah kompas, 4 simbol geometris, 15 ronde, heatmap), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/peripheral-vision-radar/index.tsx` (`[M]`: radar responsif, kilatan 220ms, cleanup timeout, heatmap 8 arah), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
 
 ---
 
