@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#20 TUNTAS! Masuk Gelombang B)
 - **Total Game Selesai:** `26/70`
-- **File Terakhir Di-Push:** `src/games/spend-one-trillion/meta.ts` (`#27`)
+- **File Terakhir Di-Push:** `src/games/spend-one-trillion/banner.svg` (`#27`)
 - **Status Build & Security Audit:** `#26` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/spend-one-trillion/banner.svg` (`#27`).
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/spend-one-trillion/data.ts` (`#27`).
 
 ---
 

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" role="img" aria-label="Spend Rp 1 Triliun">
+  <style>
+    .rcp{animation:slide 2.8s ease-in-out infinite alternate}
+    .coin{transform-box:fill-box;transform-origin:center;animation:bob 2s ease-in-out infinite}
+    @keyframes slide{from{transform:translateY(10px)}to{transform:translateY(-8px)}}
+    @keyframes bob{50%{transform:translateY(-6px)}}
+    @media (prefers-reduced-motion:reduce){.rcp,.coin{animation:none}}
+  </style>
+  <rect width="400" height="225" fill="#F8FAFC"/>
+  <path d="M0 45H400M0 90H400M0 135H400M0 180H400M80 0V225M160 0V225M240 0V225M320 0V225" stroke="#E2E8F0" stroke-width="1"/>
+  <g class="rcp">
+    <path d="M138 30H262V150L250 142L238 150L226 142L214 150L202 142L190 150L178 142L166 150L154 142L138 150Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
+    <text x="200" y="54" text-anchor="middle" font-family="monospace" font-size="11" font-weight="800" fill="#0F172A">STRUK BELANJA</text>
+    <line x1="154" y1="64" x2="246" y2="64" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4 3"/>
+    <line x1="154" y1="80" x2="220" y2="80" stroke="#0F172A" stroke-width="2.5"/>
+    <line x1="154" y1="96" x2="236" y2="96" stroke="#475569" stroke-width="2"/>
+    <line x1="154" y1="112" x2="210" y2="112" stroke="#475569" stroke-width="2"/>
+    <rect x="154" y="122" width="92" height="14" fill="#2563EB"/>
+    <text x="200" y="133" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="#FFFFFF">TOTAL: Rp 1T</text>
+  </g>
+  <g stroke="#0F172A" stroke-width="3">
+    <rect x="78" y="160" width="244" height="24" fill="#16A34A"/>
+    <rect x="88" y="146" width="224" height="22" fill="#22C55E"/>
+    <rect x="98" y="134" width="204" height="18" fill="#4ADE80"/>
+    <text x="200" y="177" text-anchor="middle" font-family="monospace" font-size="12" font-weight="800" fill="#FFFFFF" stroke="none">Rp 1.000.000.000.000</text>
+  </g>
+  <circle class="coin" cx="316" cy="70" r="14" fill="#FBBF24" stroke="#0F172A" stroke-width="3"/>
+  <text class="coin" x="316" y="75" text-anchor="middle" font-family="monospace" font-size="12" font-weight="800" fill="#0F172A">$</text>
+</svg>
