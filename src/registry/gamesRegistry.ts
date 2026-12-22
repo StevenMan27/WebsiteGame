@@ -105,6 +105,8 @@ import { meta as sandMeta } from '../games/kinetic-sand-sandbox/meta';
 import sandBanner from '../games/kinetic-sand-sandbox/banner.svg';
 import { meta as driftMeta } from '../games/micro-drift-circuit/meta';
 import driftBanner from '../games/micro-drift-circuit/banner.svg';
+import { meta as rhythmMeta } from '../games/rhythm-pulse-tapper/meta';
+import rhythmBanner from '../games/rhythm-pulse-tapper/banner.svg';
 
 // Each completed game (#01..#70) is appended here with a lazy component import.
 export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
@@ -372,6 +374,11 @@ export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
     meta: driftMeta,
     bannerUrl: driftBanner,
     load: () => import('../games/micro-drift-circuit/index'),
+  },
+  {
+    meta: rhythmMeta,
+    bannerUrl: rhythmBanner,
+    load: () => import('../games/rhythm-pulse-tapper/index'),
   },
 ];
 
