@@ -137,6 +137,8 @@ import { meta as netRunnerMeta } from '../games/netrunner-cyber-campaign/meta';
 import netRunnerBanner from '../games/netrunner-cyber-campaign/banner.svg';
 import { meta as synthMonMeta } from '../games/synthmon-league/meta';
 import synthMonBanner from '../games/synthmon-league/banner.svg';
+import { meta as kingdomMeta } from '../games/kingdom-chronicles-rpg/meta';
+import kingdomBanner from '../games/kingdom-chronicles-rpg/banner.svg';
 
 // Each completed game (#01..#70) is appended here with a lazy component import.
 export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
@@ -484,6 +486,11 @@ export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
     meta: synthMonMeta,
     bannerUrl: synthMonBanner,
     load: () => import('../games/synthmon-league/index'),
+  },
+  {
+    meta: kingdomMeta,
+    bannerUrl: kingdomBanner,
+    load: () => import('../games/kingdom-chronicles-rpg/index'),
   },
 ];
 
