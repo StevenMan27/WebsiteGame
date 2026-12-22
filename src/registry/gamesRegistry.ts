@@ -103,6 +103,8 @@ import { meta as pendulumMeta } from '../games/double-pendulum-chaos/meta';
 import pendulumBanner from '../games/double-pendulum-chaos/banner.svg';
 import { meta as sandMeta } from '../games/kinetic-sand-sandbox/meta';
 import sandBanner from '../games/kinetic-sand-sandbox/banner.svg';
+import { meta as driftMeta } from '../games/micro-drift-circuit/meta';
+import driftBanner from '../games/micro-drift-circuit/banner.svg';
 
 // Each completed game (#01..#70) is appended here with a lazy component import.
 export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
@@ -365,6 +367,11 @@ export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
     meta: sandMeta,
     bannerUrl: sandBanner,
     load: () => import('../games/kinetic-sand-sandbox/index'),
+  },
+  {
+    meta: driftMeta,
+    bannerUrl: driftBanner,
+    load: () => import('../games/micro-drift-circuit/index'),
   },
 ];
 
