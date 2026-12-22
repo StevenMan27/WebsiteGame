@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#05 selesai)
 - **Total Game Selesai:** `5/70`
-- **File Terakhir Di-Push:** `src/games/earth-speed/meta.ts`
-- **Status Build & Security Audit:** `#01-#05` selesai & lulus; sedang membangun `#06 earth-speed`
+- **File Terakhir Di-Push:** `src/games/earth-speed/banner.svg`
+- **Status Build & Security Audit:** Banner SVG #06 valid & `< 12 KB`
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/earth-speed/banner.svg` (`[M]`: bola bumi biru melesat meninggalkan garis kecepatan), validasi `< 12 KB`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/earth-speed/logic.ts` (`[M]`: 8 lintasan kecepatan kosmik + skala logaritmik + perbandingan keliling Bumi/jarak Bulan), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
 
 ---
 
