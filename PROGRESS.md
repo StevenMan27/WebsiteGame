@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#06 selesai)
 - **Total Game Selesai:** `6/70`
-- **File Terakhir Di-Push:** `src/games/where-does-the-day-go/DonutChartSvg.tsx`
-- **Status Build & Security Audit:** DonutChartSvg 24 jam selesai (`tsc --noEmit` lulus)
+- **File Terakhir Di-Push:** `src/games/where-does-the-day-go/index.tsx`
+- **Status Build & Security Audit:** UI `#07 where-does-the-day-go` selesai (`tsc --noEmit` lulus); siap registrasi & build
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/where-does-the-day-go/index.tsx` (`[M]`: 3 preset, 8 slider, Auto-Seimbangkan 24 Jam, proyeksi 80 tahun), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Daftarkan `#07 where-does-the-day-go` di `src/registry/gamesRegistry.ts`, jalankan `npm run typecheck && npm run build` + audit keamanan, tandai `[x]` di `PROGRESS.md`, commit TANPA `[skip ci]`, dan push.
 
 ---
 
