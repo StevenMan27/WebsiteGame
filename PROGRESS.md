@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#14 selesai)
 - **Total Game Selesai:** `14/70`
-- **File Terakhir Di-Push:** `src/games/lights-out-grid/logic.ts`
-- **Status Build & Security Audit:** Logika reverse-XOR & Hint 100% akurat selesai (`tsc --noEmit` lulus)
+- **File Terakhir Di-Push:** `src/games/lights-out-grid/index.tsx`
+- **Status Build & Security Audit:** UI Lights Out Grid selesai (`tsc --noEmit` lulus), siap registrasi
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/lights-out-grid/index.tsx` (`[M]`: ukuran 3x3-6x6, Hint valid, langkah vs optimal, wave menang), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Daftarkan `#15 lights-out-grid` ke `src/registry/gamesRegistry.ts`, jalankan `npm run typecheck && npm run build` + audit keamanan, tandai `[x]` (`15/70`), commit tanpa `[skip ci]`, dan push.
 
 ---
 
