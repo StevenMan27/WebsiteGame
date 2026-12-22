@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#20 TUNTAS! Masuk Gelombang B)
 - **Total Game Selesai:** `21/70`
-- **File Terakhir Di-Push:** `src/games/aim-trainer-micro/AimCanvas.tsx` (`#22`)
+- **File Terakhir Di-Push:** `src/games/aim-trainer-micro/index.tsx` (`#22`)
 - **Status Build & Security Audit:** `#21` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/aim-trainer-micro/index.tsx` (`#22`, hanya game ini).
+- **TUGAS PERSIS BERIKUTNYA:** Registrasi `#22` ke `gamesRegistry.ts` + verifikasi build.
 
 ---
 
