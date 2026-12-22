@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Gelombang C (#51-#60) TUNTAS! Masuk Gelombang D (#61-#70 Marathon)
 - **Total Game Selesai:** `64/70`
-- **File Terakhir Di-Push:** `src/games/arcane-deckbuilder-spire/SpireBattleView.tsx` (`#65`)
+- **File Terakhir Di-Push:** `src/games/arcane-deckbuilder-spire/index.tsx` (`#65`)
 - **Status Build & Security Audit:** `#64` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/arcane-deckbuilder-spire/index.tsx` (`#65`).
+- **TUGAS PERSIS BERIKUTNYA:** Daftarkan `#65 arcane-deckbuilder-spire` di `src/registry/gamesRegistry.ts` + QA & build gate.
 
 ---
 
@@ -136,6 +136,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
+- `2026-12-23` — Menambahkan `src/games/arcane-deckbuilder-spire/index.tsx` (SaveSlotBridge Base64, 3 Act, Toko/Campfire/Compendium).
 - `2026-12-23` — Menambahkan `src/games/arcane-deckbuilder-spire/SpireBattleView.tsx` (HUD niat musuh, status, tangan kartu spring).
 - `2026-12-23` — Menambahkan `src/games/arcane-deckbuilder-spire/battleEngine.ts` (status, Exhaust/Ethereal, reshuffle, save validator).
 - `2026-12-23` — Menambahkan `src/games/arcane-deckbuilder-spire/mapGen.ts` (peta cabang 3 Act × 15 = 45 node).
@@ -147,7 +148,6 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - `2026-12-23` — Mendaftarkan `#64 bastion-tower-defense` di `src/registry/gamesRegistry.ts` (typecheck + build + audit lulus).
 - `2026-12-23` — Menambahkan `src/games/bastion-tower-defense/index.tsx` (SaveSlotBridge Base64, 2-tap, Meteor/Overclock, auto-wave).
 - `2026-12-23` — Menambahkan `src/games/bastion-tower-defense/TdCanvas.tsx` (preview 2-tap, petir Tesla zig-zag, partikel, ResizeObserver).
-- `2026-12-23` — Menambahkan `src/games/bastion-tower-defense/tdEngine.ts` (targeting 4 prioritas, rantai petir Tesla, AoE, partikel cap 150, save validator).
 - `2026-12-23` — Menambahkan `src/games/micro-civilization-era/data.ts` (8 Era, 8 resource, 28 bangunan, 5 Wonder, 45 tech, 25 event).
 - `2026-12-23` — Menambahkan `src/games/abyssal-rogue-crawler/index.tsx` (SaveSlotBridge Base64, 50 lantai + Abyss+ Endless, keyboard & D-Pad).
 - `2026-12-23` — Menambahkan `src/games/abyssal-rogue-crawler/DungeonHudPanel.tsx` (skill 1–4, Potion, D-Pad mobile, log tempur).
