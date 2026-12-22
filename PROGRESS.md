@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#20 TUNTAS! Masuk Gelombang B)
 - **Total Game Selesai:** `33/70`
-- **File Terakhir Di-Push:** `src/games/brick-breaker-overdrive/meta.ts` (`#34`)
+- **File Terakhir Di-Push:** `src/games/brick-breaker-overdrive/banner.svg` (`#34`)
 - **Status Build & Security Audit:** `#33` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/brick-breaker-overdrive/banner.svg` (`#34`).
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/brick-breaker-overdrive/stages.ts` (`#34`).
 
 ---
 
