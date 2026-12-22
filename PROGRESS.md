@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Gelombang C (#51-#60) TUNTAS! Masuk Gelombang D (#61-#70 Marathon)
 - **Total Game Selesai:** `65/70`
-- **File Terakhir Di-Push:** `src/games/galactic-merchant-odyssey/StarMapCanvas.tsx` (`#66`)
+- **File Terakhir Di-Push:** `src/games/galactic-merchant-odyssey/index.tsx` (`#66`)
 - **Status Build & Security Audit:** `#65` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/galactic-merchant-odyssey/index.tsx` (`#66`).
+- **TUGAS PERSIS BERIKUTNYA:** Daftarkan `#66 galactic-merchant-odyssey` di `src/registry/gamesRegistry.ts` + QA & build gate.
 
 ---
 
@@ -136,6 +136,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
+- `2026-12-23` — Menambahkan `src/games/galactic-merchant-odyssey/index.tsx` (SaveSlotBridge Base64, pasar, duel bajak laut, derek darurat, Stasiun 5 tahap).
 - `2026-12-23` — Menambahkan `src/games/galactic-merchant-odyssey/StarMapCanvas.tsx` (peta SVG 20 sistem bintang interaktif).
 - `2026-12-23` — Menambahkan `src/games/galactic-merchant-odyssey/combat.ts` (duel bajak laut & derek darurat anti-softlock).
 - `2026-12-23` — Menambahkan `src/games/galactic-merchant-odyssey/economy.ts` (15 komoditas, supply-demand, kontrak, save validator).
@@ -144,7 +145,6 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - `2026-12-23` — Menambahkan `src/games/galactic-merchant-odyssey/banner.svg` (2.3 KB, rasi bintang rute perdagangan & kapal kargo).
 - `2026-12-23` — Menambahkan `src/games/galactic-merchant-odyssey/meta.ts` (metadata Marathon space trading).
 - `2026-12-23` — Mendaftarkan `#65 arcane-deckbuilder-spire` di `src/registry/gamesRegistry.ts` (typecheck + build + audit lulus).
-- `2026-12-23` — Menambahkan `src/games/arcane-deckbuilder-spire/index.tsx` (SaveSlotBridge Base64, 3 Act, Toko/Campfire/Compendium).
 - `2026-12-23` — Menambahkan `src/games/arcane-deckbuilder-spire/meta.ts` (metadata Marathon 3-Act deckbuilder).
 - `2026-12-23` — Mendaftarkan `#64 bastion-tower-defense` di `src/registry/gamesRegistry.ts` (typecheck + build + audit lulus).
 - `2026-12-23` — Menambahkan `src/games/bastion-tower-defense/index.tsx` (SaveSlotBridge Base64, 2-tap, Meteor/Overclock, auto-wave).
