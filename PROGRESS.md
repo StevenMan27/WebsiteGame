@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 1 (Scaffolding, Shared Engine, Hub & Shell)
 - **Total Game Selesai:** `0/70`
-- **File Terakhir Di-Push:** `package-lock.json`
-- **Status Build & Security Audit:** 48 paket terpasang (`npm install` selesai); audit dijalankan di akhir Fase 1
+- **File Terakhir Di-Push:** `tsconfig.json`
+- **Status Build & Security Audit:** 48 paket terpasang; TypeScript strict dikonfigurasi
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `tsconfig.json` (TypeScript strict mode lengkap sesuai `RULES.md`), commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `vite.config.ts` (`base: './'`, plugin React & Tailwind v4, chunk splitting optimal), commit `[skip ci]`, dan push.
 
 ---
 
@@ -32,7 +32,7 @@
 
 ## Fase 1 — Scaffolding, Shared Engine, Hub & Shell
 
-- [ ] Project setup (`.gitignore` [x], `package.json` [x], `tsconfig.json`, `vite.config.ts`, `index.html`)
+- [ ] Project setup (`.gitignore` [x], `package.json` [x], `tsconfig.json` [x], `vite.config.ts`, `index.html`)
 - [ ] Dual-hosting & security config (`public/staticwebapp.config.json`, `public/favicon.svg`)
 - [ ] Core styles & tokens (`src/index.css`, `src/main.tsx`)
 - [ ] Registry contracts (`src/registry/types.ts`, `src/registry/gamesRegistry.ts`)
@@ -136,6 +136,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
+- `2026-12-22` — Menambahkan `tsconfig.json` (strict, noUnusedLocals, noUnusedParameters, noUncheckedIndexedAccess, noImplicitReturns, noFallthroughCasesInSwitch).
 1. `2026-12-22` — Menambahkan `package-lock.json` hasil `npm install` (48 paket).
 2. `2026-12-22` — Menambahkan `package.json` (React 19, Router 7, Framer Motion 15, Vite 8, Tailwind CSS 4, TypeScript 7 strict).
 2. `2026-12-22` — Menambahkan `.gitignore` (mengecualikan `node_modules/`, `dist/`, `.env*`, cache, dan file lokal sementara).
@@ -150,4 +151,3 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 9. `2026-12-22` — Menambahkan `MOTION_SYSTEM.md` (spring presets, damp(), Zero-GC pools, harmonic audio, banner.svg).
 10. `2026-12-22` — Menambahkan `RULES.md` (TypeScript strict, `< 300` baris/file, Anti-AI-Slop, QA 70 game, cleanup memory leak).
 11. `2026-12-22` — Menambahkan `AGENT_ROUTING.md` (5 sub-agen per file, matriks effort M/H/XH, prioritas baca 1-4, aturan 2x gagal oper).
-12. `2026-12-22` — Menambahkan `SECURITY.md` (threat model, zero XSS, hardened Base64 save, anti-ReDoS, CSP).
