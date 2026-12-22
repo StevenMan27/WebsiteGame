@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Gelombang B (#21-#50) TUNTAS! Masuk Gelombang C (#51-#60)
 - **Total Game Selesai:** `51/70`
-- **File Terakhir Di-Push:** `src/games/kinetic-sand-sandbox/elements.ts` (`#52`)
+- **File Terakhir Di-Push:** `src/games/kinetic-sand-sandbox/simulation.ts` (`#52`)
 - **Status Build & Security Audit:** `#51` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/kinetic-sand-sandbox/simulation.ts` (`#52`).
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/kinetic-sand-sandbox/index.tsx` (`#52`).
 
 ---
 
