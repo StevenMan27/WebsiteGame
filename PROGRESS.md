@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#20 TUNTAS! Masuk Gelombang B)
 - **Total Game Selesai:** `32/70`
-- **File Terakhir Di-Push:** `src/games/pendulum-stacker/meta.ts` (`#33`)
+- **File Terakhir Di-Push:** `src/games/pendulum-stacker/banner.svg` (`#33`)
 - **Status Build & Security Audit:** `#32` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/pendulum-stacker/banner.svg` (`#33`).
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/pendulum-stacker/engine.ts` (`#33`).
 
 ---
 
