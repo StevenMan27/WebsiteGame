@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#02 selesai)
 - **Total Game Selesai:** `2/70`
-- **File Terakhir Di-Push:** `src/games/blind-ten-seconds/meta.ts`
-- **Status Build & Security Audit:** `#01-#02` selesai & lulus; sedang membangun `#03 blind-ten-seconds`
+- **File Terakhir Di-Push:** `src/games/blind-ten-seconds/banner.svg`
+- **Status Build & Security Audit:** Banner SVG #03 valid & `< 12 KB`
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/blind-ten-seconds/banner.svg` (`[M]`: stopwatch `10.000` separuh tertutup kabut bergerak), validasi `< 12 KB`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/blind-ten-seconds/logic.ts` (`[M]`: target 5s/10s/30s, fade 30%, grading delta ms, riwayat 5 percobaan, auto-stop 3x), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
 
 ---
 
