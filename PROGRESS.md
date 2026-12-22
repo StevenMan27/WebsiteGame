@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 0 — Dokumentasi Pondasi (Sedang Berjalan)
 - **Total Game Selesai:** `0/70`
-- **File Terakhir Di-Push:** `MOTION_SYSTEM.md`
+- **File Terakhir Di-Push:** `GIT_WORKFLOW.md`
 - **Status Build & Security Audit:** Belum dimulai (menunggu Fase 1)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `GIT_WORKFLOW.md` -> update `PROGRESS.md` -> commit `[skip ci]` & push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `DESIGN_SYSTEM.md` -> update `PROGRESS.md` -> commit `[skip ci]` & push.
 
 ---
 
@@ -18,7 +18,7 @@
 - [x] `AGENT_ROUTING.md`
 - [x] `RULES.md`
 - [x] `MOTION_SYSTEM.md`
-- [ ] `GIT_WORKFLOW.md`
+- [x] `GIT_WORKFLOW.md`
 - [ ] `DESIGN_SYSTEM.md`
 - [ ] `AZURE_DEPLOY.md`
 - [ ] `GAME_CATALOG.md`
@@ -136,8 +136,9 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
-1. `2026-12-22` — Menambahkan `MOTION_SYSTEM.md` (spring presets, damp(), Zero-GC pools, harmonic audio, banner.svg).
-2. `2026-12-22` — Menambahkan `RULES.md` (TypeScript strict, `< 300` baris/file, Anti-AI-Slop, QA 70 game, cleanup memory leak).
-3. `2026-12-22` — Menambahkan `AGENT_ROUTING.md` (5 sub-agen per file, matriks effort M/H/XH, prioritas baca 1-4, aturan 2x gagal oper).
-4. `2026-12-22` — Menambahkan `SECURITY.md` (threat model, zero XSS, hardened Base64 save, anti-ReDoS, CSP).
-5. `2026-12-22` — Menambahkan `ARCHITECTURE.md` dan menginisialisasi `PROGRESS.md` untuk Fase 0.
+1. `2026-12-22` — Menambahkan `GIT_WORKFLOW.md` (zero attribution, push per file, aturan `[skip ci]`, urutan bottom-up).
+2. `2026-12-22` — Menambahkan `MOTION_SYSTEM.md` (spring presets, damp(), Zero-GC pools, harmonic audio, banner.svg).
+3. `2026-12-22` — Menambahkan `RULES.md` (TypeScript strict, `< 300` baris/file, Anti-AI-Slop, QA 70 game, cleanup memory leak).
+4. `2026-12-22` — Menambahkan `AGENT_ROUTING.md` (5 sub-agen per file, matriks effort M/H/XH, prioritas baca 1-4, aturan 2x gagal oper).
+5. `2026-12-22` — Menambahkan `SECURITY.md` (threat model, zero XSS, hardened Base64 save, anti-ReDoS, CSP).
+6. `2026-12-22` — Menambahkan `ARCHITECTURE.md` dan menginisialisasi `PROGRESS.md` untuk Fase 0.
