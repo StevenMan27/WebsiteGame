@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 1 (Scaffolding, Shared Engine, Hub & Shell)
 - **Total Game Selesai:** `0/70`
-- **File Terakhir Di-Push:** `src/app/components/FuzzySearchBar.tsx`
-- **Status Build & Security Audit:** FuzzySearchBar anti-typo & navigasi keyboard selesai (`tsc --noEmit` lulus)
+- **File Terakhir Di-Push:** `src/app/components/CategoryFilterBar.tsx`
+- **Status Build & Security Audit:** CategoryFilterBar layoutId morphing selesai (`tsc --noEmit` lulus)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/app/components/CategoryFilterBar.tsx` (`[M]`: filter kategori & durasi dengan `layoutId`, favorit, urutan, counter `tabular-nums`), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/app/components/GameCard.tsx` (`[M]`: kartu Neo-Brutalist + Animated Banner SVG 16:9 + favorit + Best Score), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
 
 ---
 
@@ -40,7 +40,7 @@
 - [x] Shared engine: search & math (`src/engine/fuzzySearch.ts`, `src/engine/mathUtils.ts`, `src/engine/exportCanvasPng.ts`)
 - [x] Shared engine — loop, canvas, pointer (`src/engine/useGameLoop.ts`, `src/engine/useCanvas.ts`, `src/engine/usePointer.ts`)
 - [x] Shared engine — motion, juice, particles, audio (`src/engine/motionPresets.ts`, `src/engine/juice.ts`, `src/engine/particles.ts`, `src/engine/useSound.ts`)
-- [ ] App shell components (`FuzzySearchBar.tsx` [x], `GameCard.tsx`, `CategoryFilterBar.tsx`, `GameShell.tsx`, `ImmersiveShell.tsx`, `SaveSlotModal.tsx`, `InstructionModal.tsx`)
+- [ ] App shell components (`FuzzySearchBar.tsx` [x], `GameCard.tsx`, `CategoryFilterBar.tsx` [x], `GameShell.tsx`, `ImmersiveShell.tsx`, `SaveSlotModal.tsx`, `InstructionModal.tsx`)
 - [ ] App pages (`src/app/App.tsx`, `src/app/HubPage.tsx`, `src/app/PlayPage.tsx`)
 - [ ] Fase 1 QA gate (`npm run typecheck && npm run build && npm audit --omit=dev`)
 
