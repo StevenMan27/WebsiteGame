@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#16 selesai)
 - **Total Game Selesai:** `16/70`
-- **File Terakhir Di-Push:** `src/games/tower-of-hanoi-speedrun/logic.ts`
-- **Status Build & Security Audit:** Logika validasi & solver rekursif Hanoi selesai (`tsc --noEmit` lulus)
+- **File Terakhir Di-Push:** `src/games/tower-of-hanoi-speedrun/index.tsx`
+- **Status Build & Security Audit:** UI Tower of Hanoi selesai (`tsc --noEmit` lulus), siap registrasi
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/tower-of-hanoi-speedrun/index.tsx` (`[M]`: 3-8 cakram, keyboard 1/2/3, Demo Auto-Solve, timer speedrun), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Daftarkan `#17 tower-of-hanoi-speedrun` ke `src/registry/gamesRegistry.ts`, jalankan `npm run typecheck && npm run build` + audit keamanan, tandai `[x]` (`17/70`), commit tanpa `[skip ci]`, dan push.
 
 ---
 
