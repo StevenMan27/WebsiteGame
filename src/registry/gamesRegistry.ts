@@ -101,6 +101,8 @@ import { meta as universeMeta } from '../games/universe-forecast/meta';
 import universeBanner from '../games/universe-forecast/banner.svg';
 import { meta as pendulumMeta } from '../games/double-pendulum-chaos/meta';
 import pendulumBanner from '../games/double-pendulum-chaos/banner.svg';
+import { meta as sandMeta } from '../games/kinetic-sand-sandbox/meta';
+import sandBanner from '../games/kinetic-sand-sandbox/banner.svg';
 
 // Each completed game (#01..#70) is appended here with a lazy component import.
 export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
@@ -358,6 +360,11 @@ export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
     meta: pendulumMeta,
     bannerUrl: pendulumBanner,
     load: () => import('../games/double-pendulum-chaos/index'),
+  },
+  {
+    meta: sandMeta,
+    bannerUrl: sandBanner,
+    load: () => import('../games/kinetic-sand-sandbox/index'),
   },
 ];
 
