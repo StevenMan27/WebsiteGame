@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Gelombang C (#51-#60) TUNTAS! Masuk Gelombang D (#61-#70 Marathon)
 - **Total Game Selesai:** `63/70`
-- **File Terakhir Di-Push:** `src/games/bastion-tower-defense/banner.svg` (`#64`)
+- **File Terakhir Di-Push:** `src/games/bastion-tower-defense/maps.ts` (`#64`)
 - **Status Build & Security Audit:** `#63` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/bastion-tower-defense/maps.ts` (`#64`).
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/bastion-tower-defense/towers.ts` (`#64`).
 
 ---
 
@@ -136,6 +136,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
+- `2026-12-23` — Menambahkan `src/games/bastion-tower-defense/maps.ts` (4 peta waypoint 16×10 & detector jalur terlarang).
 - `2026-12-23` — Menambahkan `src/games/bastion-tower-defense/banner.svg` (3.2 KB, jalur zig-zag & rantai petir menara Tesla).
 - `2026-12-23` — Menambahkan `src/games/bastion-tower-defense/meta.ts` (metadata Marathon 50 wave TD).
 - `2026-12-23` — Mendaftarkan `#63 micro-civilization-era` di `src/registry/gamesRegistry.ts` (typecheck + build + audit lulus).
@@ -150,4 +151,3 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - `2026-12-23` — Menambahkan `src/games/abyssal-rogue-crawler/index.tsx` (SaveSlotBridge Base64, 50 lantai + Abyss+ Endless, keyboard & D-Pad).
 - `2026-12-23` — Menambahkan `src/games/abyssal-rogue-crawler/DungeonHudPanel.tsx` (skill 1–4, Potion, D-Pad mobile, log tempur).
 - `2026-12-23` — Menambahkan `src/games/abyssal-rogue-crawler/VillageHub.tsx` (pilih 3 kelas & Meta-Upgrade permanen Soul Shards).
-- `2026-12-23` — Menambahkan `src/games/abyssal-rogue-crawler/DungeonCanvas.tsx` (Fog-of-War, torch glow, hit-flash, floating damage).
