@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#20 TUNTAS! Masuk Gelombang B)
 - **Total Game Selesai:** `25/70`
-- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (`#25 kata-lima-huruf`)
+- **File Terakhir Di-Push:** `src/games/absurd-trolley-problems/meta.ts` (`#26`)
 - **Status Build & Security Audit:** `#25` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/absurd-trolley-problems/meta.ts` (`#26`).
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/absurd-trolley-problems/banner.svg` (`#26`).
 
 ---
 
