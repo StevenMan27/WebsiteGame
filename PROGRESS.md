@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Gelombang C (#51-#60) TUNTAS! Masuk Gelombang D (#61-#70 Marathon)
 - **Total Game Selesai:** `68/70`
-- **File Terakhir Di-Push:** `src/games/synthmon-league/index.tsx` (`#69`)
+- **File Terakhir Di-Push:** `src/games/synthmon-league/SynthBattleView.tsx` (`#69`)
 - **Status Build & Security Audit:** `#68` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Daftarkan `#69 synthmon-league` di `src/registry/gamesRegistry.ts` & verifikasi QA build.
+- **TUGAS PERSIS BERIKUTNYA:** Rampungkan `src/games/synthmon-league/index.tsx` (<300 baris) (`#69`).
 
 ---
 
@@ -136,6 +136,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
+- `2026-12-23` — Menambahkan `src/games/synthmon-league/SynthBattleView.tsx` (arena duel & lempar Capture Core).
 - `2026-12-23` — Menambahkan `src/games/synthmon-league/index.tsx` (starter, 6 bioma, tangkap Core, evolusi, auto-heal Pusat Medis, SaveSlotBridge).
 - `2026-12-23` — Menambahkan `src/games/synthmon-league/SynthTabs.tsx` (tim aktif, kotak PC, 8 Gym + Liga, SynthDex 48).
 - `2026-12-23` — Menambahkan `src/games/synthmon-league/battleEngine.ts` (matriks 6 elemen, rumus tangkap, evolusi, save validator).
@@ -149,5 +150,4 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - `2026-12-23` — Menambahkan `src/games/netrunner-cyber-campaign/PuzzlePanel.tsx` (UI interaktif Hex, Signal Match, Port Sequence).
 - `2026-12-23` — Menambahkan `src/games/netrunner-cyber-campaign/networkMap.tsx` (graf node SVG interaktif & paket cahaya).
 - `2026-12-23` — Menambahkan `src/games/netrunner-cyber-campaign/hackingPuzzles.ts` (Hex Matrix, Signal Match, Port Sequence).
-- `2026-12-23` — Menambahkan `src/games/netrunner-cyber-campaign/commands.ts` (parser whitelisted aman tanpa eval & validator save).
 - `2026-12-23` — Menambahkan `src/games/galactic-merchant-odyssey/galaxy.ts` (20 sistem bintang, 4 faksi, jarak bahan bakar).
