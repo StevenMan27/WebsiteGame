@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Gelombang C (#51-#60) TUNTAS! Masuk Gelombang D (#61-#70 Marathon)
 - **Total Game Selesai:** `61/70`
-- **File Terakhir Di-Push:** `src/games/abyssal-rogue-crawler/DungeonHudPanel.tsx` (`#62`)
+- **File Terakhir Di-Push:** `src/games/abyssal-rogue-crawler/index.tsx` (`#62`)
 - **Status Build & Security Audit:** `#61` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Commit `src/games/abyssal-rogue-crawler/index.tsx` (`#62`).
+- **TUGAS PERSIS BERIKUTNYA:** Daftarkan `#62 abyssal-rogue-crawler` di `src/registry/gamesRegistry.ts` + QA & build gate.
 
 ---
 
@@ -136,6 +136,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
+- `2026-12-23` — Menambahkan `src/games/abyssal-rogue-crawler/index.tsx` (SaveSlotBridge Base64, 50 lantai + Abyss+ Endless, keyboard & D-Pad).
 - `2026-12-23` — Menambahkan `src/games/abyssal-rogue-crawler/DungeonHudPanel.tsx` (skill 1–4, Potion, D-Pad mobile, log tempur).
 - `2026-12-23` — Menambahkan `src/games/abyssal-rogue-crawler/VillageHub.tsx` (pilih 3 kelas & Meta-Upgrade permanen Soul Shards).
 - `2026-12-23` — Menambahkan `src/games/abyssal-rogue-crawler/DungeonCanvas.tsx` (Fog-of-War, torch glow, hit-flash, floating damage).
@@ -150,4 +151,3 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - `2026-12-23` — Menambahkan `src/games/orbital-factory-idle/components/DysonCanvas.tsx` (orbit satelit Dyson Swarm 60 FPS, `ResizeObserver` bersih).
 - `2026-12-23` — Menambahkan `src/games/orbital-factory-idle/engine.ts` (ekonomi/detik, power bottleneck, offline cap 24 jam, Prestige Dark Matter, save validator).
 - `2026-12-23` — Menambahkan `src/games/orbital-factory-idle/data.ts` (5 Era, 12 resource, 24 mesin, 45 riset, 36 achievement).
-- `2026-12-23` — Menambahkan `src/games/orbital-factory-idle/banner.svg` (4.5 KB, matahari emas & cincin satelit orbital berputar).
