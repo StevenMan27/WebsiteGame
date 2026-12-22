@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 1 (Scaffolding, Shared Engine, Hub & Shell)
 - **Total Game Selesai:** `0/70`
-- **File Terakhir Di-Push:** `.gitignore`
-- **Status Build & Security Audit:** Scaffolding dimulai; build & audit dijalankan di akhir Fase 1
+- **File Terakhir Di-Push:** `package.json`
+- **Status Build & Security Audit:** Dependensi ditetapkan di `package.json`; install dan audit menyusul
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `package.json`, install dependensi (`react`, `react-dom`, `react-router-dom`, `framer-motion`, `tailwindcss`, `@tailwindcss/vite`, `vite`, `@vitejs/plugin-react`, `typescript`), commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Jalankan `npm install` untuk menghasilkan `package-lock.json`, lalu commit `[skip ci]` dan push `package-lock.json`.
 
 ---
 
@@ -32,7 +32,7 @@
 
 ## Fase 1 — Scaffolding, Shared Engine, Hub & Shell
 
-- [ ] Project setup (`.gitignore` [x], `package.json`, `tsconfig.json`, `vite.config.ts`, `index.html`)
+- [ ] Project setup (`.gitignore` [x], `package.json` [x], `tsconfig.json`, `vite.config.ts`, `index.html`)
 - [ ] Dual-hosting & security config (`public/staticwebapp.config.json`, `public/favicon.svg`)
 - [ ] Core styles & tokens (`src/index.css`, `src/main.tsx`)
 - [ ] Registry contracts (`src/registry/types.ts`, `src/registry/gamesRegistry.ts`)
@@ -136,7 +136,8 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
-1. `2026-12-22` — Menambahkan `.gitignore` (mengecualikan `node_modules/`, `dist/`, `.env*`, cache, dan file lokal sementara).
+1. `2026-12-22` — Menambahkan `package.json` (React 19, Router 7, Framer Motion 15, Vite 8, Tailwind CSS 4, TypeScript 7 strict).
+2. `2026-12-22` — Menambahkan `.gitignore` (mengecualikan `node_modules/`, `dist/`, `.env*`, cache, dan file lokal sementara).
 2. `2026-12-22` — Menambahkan `docs/specs/phase-d-61-70.md` (blueprint rinci 10 game Marathon #61-#70) dan menandai Fase 0 selesai menunggu approval.
 2. `2026-12-22` — Menambahkan `docs/specs/phase-c-51-60.md` (blueprint rinci 10 game Gelombang C #51-#60 termasuk 56 objek flagship #60).
 3. `2026-12-22` — Menambahkan `docs/specs/phase-b-21-50.md` (blueprint rinci 30 game Gelombang B #21-#50).
