@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#20 TUNTAS! Masuk Gelombang B)
 - **Total Game Selesai:** `48/70`
-- **File Terakhir Di-Push:** `src/games/space-elevator/meta.ts` (`#49`)
+- **File Terakhir Di-Push:** `src/games/space-elevator/banner.svg` (`#49`)
 - **Status Build & Security Audit:** `#48` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/space-elevator/banner.svg` (`#49`).
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/space-elevator/data.ts` (`#49`).
 
 ---
 

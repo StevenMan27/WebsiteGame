@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" role="img" aria-label="Space Elevator">
+  <style>
+    .cab{animation:rise 2.8s ease-in-out infinite alternate}
+    .star{transform-box:fill-box;transform-origin:center;animation:tw 1.6s ease-in-out infinite alternate}
+    @keyframes rise{from{transform:translateY(28px)}to{transform:translateY(-30px)}}
+    @keyframes tw{to{opacity:.35;transform:scale(.8)}}
+    @media (prefers-reduced-motion:reduce){.cab,.star{animation:none}}
+  </style>
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#020617"/>
+      <stop offset="50%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="225" fill="url(#skyGrad)"/>
+  <circle class="star" cx="84" cy="36" r="2.5" fill="#FFFFFF"/>
+  <circle class="star" cx="316" cy="48" r="2" fill="#FFFFFF"/>
+  <circle class="star" cx="272" cy="24" r="2" fill="#FACC15"/>
+  <circle class="star" cx="122" cy="64" r="1.5" fill="#FFFFFF"/>
+  <ellipse cx="96" cy="176" rx="54" ry="18" fill="#FFFFFF" opacity="0.72"/>
+  <ellipse cx="318" cy="164" rx="58" ry="20" fill="#FFFFFF" opacity="0.65"/>
+  <line x1="200" y1="0" x2="200" y2="225" stroke="#E2E8F0" stroke-width="5"/>
+  <g class="cab" transform="translate(200,118)">
+    <rect x="-24" y="-22" width="48" height="44" rx="8" fill="#0F172A" stroke="#FACC15" stroke-width="3"/>
+    <rect x="-15" y="-12" width="30" height="20" rx="4" fill="#38BDF8"/>
+    <circle cx="-12" cy="22" r="4" fill="#94A3B8"/>
+    <circle cx="12" cy="22" r="4" fill="#94A3B8"/>
+  </g>
+</svg>
