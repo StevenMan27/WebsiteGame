@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Gelombang B (#21-#50) TUNTAS! Masuk Gelombang C (#51-#60)
 - **Total Game Selesai:** `59/70`
-- **File Terakhir Di-Push:** `src/games/size-of-space/SpaceSvgCosmic.tsx` (`#60`)
+- **File Terakhir Di-Push:** `src/games/size-of-space/components/TimelineScrubber.tsx` (`#60`)
 - **Status Build & Security Audit:** `#59` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/size-of-space/components/TimelineScrubber.tsx` (`#60`).
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/size-of-space/components/ComparisonHud.tsx` (`#60`).
 
 ---
 
@@ -136,6 +136,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
+- `2026-12-22` — Menambahkan `src/games/size-of-space/components/TimelineScrubber.tsx` (scrubber kontinu 56 objek & lompat 8 Era Kosmik).
 - `2026-12-22` — Menambahkan `src/games/size-of-space/SpaceSvgCosmic.tsx` (ilustrasi vektor objek kosmik #29–#56 + dispatcher `SpaceObjectSvg`).
 - `2026-12-22` — Menambahkan `src/games/size-of-space/SpaceSvgSmall.tsx` (ilustrasi vektor objek kosmik #01–#28).
 - `2026-12-22` — Menambahkan `src/games/size-of-space/engine.ts` (kamera logaritmik kontinu damp 7.5, rasio piksel nyata, formatter satuan).
@@ -150,4 +151,3 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - `2026-12-22` — Menambahkan `src/games/the-password-game/banner.svg` (4.3 KB, gembok biru kobalt + api bergerak + telur bergoyang).
 - `2026-12-22` — Menambahkan `src/games/the-password-game/meta.ts` (metadata bilingual The Password Game 20 aturan).
 - `2026-12-22` — Mendaftarkan `#58 im-not-a-robot` di `src/registry/gamesRegistry.ts` (typecheck + build + audit lulus).
-- `2026-12-22` — Menambahkan `src/games/im-not-a-robot/index.tsx` (orkestrasi kotak CAPTCHA, 15 tahap berurutan, sertifikat PNG & rekor waktu).
