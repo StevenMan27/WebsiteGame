@@ -55,6 +55,8 @@ import { meta as spendMeta } from '../games/spend-one-trillion/meta';
 import spendBanner from '../games/spend-one-trillion/banner.svg';
 import { meta as phoneMeta } from '../games/design-next-phone/meta';
 import phoneBanner from '../games/design-next-phone/banner.svg';
+import { meta as stimMeta } from '../games/stimulation-clicker/meta';
+import stimBanner from '../games/stimulation-clicker/banner.svg';
 
 // Each completed game (#01..#70) is appended here with a lazy component import.
 export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
@@ -197,6 +199,11 @@ export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
     meta: phoneMeta,
     bannerUrl: phoneBanner,
     load: () => import('../games/design-next-phone/index'),
+  },
+  {
+    meta: stimMeta,
+    bannerUrl: stimBanner,
+    load: () => import('../games/stimulation-clicker/index'),
   },
 ];
 
