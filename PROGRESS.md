@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#20 TUNTAS! Masuk Gelombang B)
 - **Total Game Selesai:** `21/70`
-- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (`#21 speed-typing-terminal`)
+- **File Terakhir Di-Push:** `src/games/aim-trainer-micro/meta.ts` (`#22`)
 - **Status Build & Security Audit:** `#21` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** `#22 aim-trainer-micro` meta.ts (menunggu instruksi user; sementara hanya #21 yang dikerjakan).
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/aim-trainer-micro/banner.svg` (`#22`, hanya game ini).
 
 ---
 
