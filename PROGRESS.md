@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Gelombang C (#51-#60) TUNTAS! Masuk Gelombang D (#61-#70 Marathon)
 - **Total Game Selesai:** `60/70`
-- **File Terakhir Di-Push:** `src/games/orbital-factory-idle/components/FactoryTabs.tsx` (`#61`)
+- **File Terakhir Di-Push:** `src/games/orbital-factory-idle/index.tsx` (`#61`)
 - **Status Build & Security Audit:** `#60` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/orbital-factory-idle/index.tsx` (`#61`).
+- **TUGAS PERSIS BERIKUTNYA:** Daftarkan `#61 orbital-factory-idle` di `src/registry/gamesRegistry.ts` + QA & build gate.
 
 ---
 
@@ -136,6 +136,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
+- `2026-12-23` — Menambahkan `src/games/orbital-factory-idle/index.tsx` (SaveSlotBridge Base64, auto-save 10s, modal offline 24 jam).
 - `2026-12-23` — Menambahkan `src/games/orbital-factory-idle/components/FactoryTabs.tsx` (tab Pabrik x1/x10/MAX, Riset 45, Trofi 36, Prestige DM).
 - `2026-12-23` — Menambahkan `src/games/orbital-factory-idle/components/DysonCanvas.tsx` (orbit satelit Dyson Swarm 60 FPS, `ResizeObserver` bersih).
 - `2026-12-23` — Menambahkan `src/games/orbital-factory-idle/engine.ts` (ekonomi/detik, power bottleneck, offline cap 24 jam, Prestige Dark Matter, save validator).
@@ -150,4 +151,3 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - `2026-12-22` — Menambahkan `src/games/size-of-space/SpaceSvgSmall.tsx` (ilustrasi vektor objek kosmik #01–#28).
 - `2026-12-22` — Menambahkan `src/games/size-of-space/engine.ts` (kamera logaritmik kontinu damp 7.5, rasio piksel nyata, formatter satuan).
 - `2026-12-22` — Menambahkan `src/games/size-of-space/data.ts` (56 objek kosmik terurut mutlak menaik dalam 8 Era + fakta ilmiah).
-- `2026-12-22` — Menambahkan `src/games/size-of-space/banner.svg` (4.1 KB, Bumi kecil, garis skala mengalir menuju Matahari & Saturnus).
