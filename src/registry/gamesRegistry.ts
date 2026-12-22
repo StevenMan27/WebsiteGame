@@ -129,6 +129,8 @@ import { meta as bastionMeta } from '../games/bastion-tower-defense/meta';
 import bastionBanner from '../games/bastion-tower-defense/banner.svg';
 import { meta as spireMeta } from '../games/arcane-deckbuilder-spire/meta';
 import spireBanner from '../games/arcane-deckbuilder-spire/banner.svg';
+import { meta as merchantMeta } from '../games/galactic-merchant-odyssey/meta';
+import merchantBanner from '../games/galactic-merchant-odyssey/banner.svg';
 
 // Each completed game (#01..#70) is appended here with a lazy component import.
 export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
@@ -456,6 +458,11 @@ export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
     meta: spireMeta,
     bannerUrl: spireBanner,
     load: () => import('../games/arcane-deckbuilder-spire/index'),
+  },
+  {
+    meta: merchantMeta,
+    bannerUrl: merchantBanner,
+    load: () => import('../games/galactic-merchant-odyssey/index'),
   },
 ];
 
