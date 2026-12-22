@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" role="img" aria-label="Universe Forecast">
+  <style>
+    .gal{transform-box:fill-box;transform-origin:center;animation:sp 10s linear infinite}
+    .dust{animation:dr 2.2s linear infinite}
+    @keyframes sp{to{transform:rotate(360deg)}}
+    @keyframes dr{from{transform:translateY(-8px);opacity:.9}to{transform:translateY(26px);opacity:.2}}
+    @media (prefers-reduced-motion:reduce){.gal,.dust{animation:none}}
+  </style>
+  <rect width="400" height="225" fill="#05070E"/>
+  <circle cx="62" cy="40" r="1.5" fill="#FFFFFF" opacity="0.6"/>
+  <circle cx="338" cy="48" r="2" fill="#FFFFFF" opacity="0.5"/>
+  <circle cx="316" cy="178" r="1.5" fill="#FFFFFF" opacity="0.6"/>
+  <g transform="translate(200,112)">
+    <path d="M-46 -78H46L10 0L46 78H-46L-10 0Z" fill="rgba(30,41,59,0.55)" stroke="#CBD5E1" stroke-width="3"/>
+    <g class="gal" transform="translate(0,-36)">
+      <ellipse cx="0" cy="0" rx="22" ry="8" fill="#60A5FA" opacity="0.8"/>
+      <ellipse cx="0" cy="0" rx="8" ry="22" fill="#A78BFA" opacity="0.5"/>
+      <circle cx="0" cy="0" r="5" fill="#FEF08A"/>
+    </g>
+    <g class="dust" fill="#FACC15">
+      <circle cx="0" cy="18" r="2.5"/>
+      <circle cx="-4" cy="30" r="2"/>
+      <circle cx="5" cy="38" r="2"/>
+    </g>
+    <ellipse cx="0" cy="68" rx="30" ry="6" fill="#60A5FA" opacity="0.7"/>
+  </g>
+</svg>
