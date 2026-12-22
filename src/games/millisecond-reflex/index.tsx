@@ -101,32 +101,30 @@ export default function MillisecondReflexGame() {
 
       if (phase === 'ready') {
         const deltaMs = Math.max(1, Math.round(performance.now() - greenStartRef.current));
+        const next = [...rounds, deltaMs];
         setLastReactionMs(deltaMs);
-        setRounds((prev) => {
-          const next = [...prev, deltaMs];
-          if (next.length >= TOTAL_ROUNDS) {
-            const summary = summarizeRounds(next, falseStarts);
-            const improved = updateBestScore('millisecond-reflex', summary.averageMs, {
-              mode: 'lower',
-              label: `${summary.averageMs} ms`,
-            });
-            if (improved) {
-              setBestAvg(summary.averageMs);
-              setIsNewBest(true);
-              sound.milestone();
-            } else {
-              sound.success();
-            }
-            setPhase('summary');
+        setRounds(next);
+        if (next.length >= TOTAL_ROUNDS) {
+          const summary = summarizeRounds(next, falseStarts);
+          const improved = updateBestScore('millisecond-reflex', summary.averageMs, {
+            mode: 'lower',
+            label: `${summary.averageMs} ms`,
+          });
+          if (improved) {
+            setBestAvg(summary.averageMs);
+            setIsNewBest(true);
+            sound.milestone();
           } else {
-            sound.combo(next.length, 440);
-            setPhase('round-result');
+            sound.success();
           }
-          return next;
-        });
+          setPhase('summary');
+        } else {
+          sound.combo(next.length, 440);
+          setPhase('round-result');
+        }
       }
     },
-    [phase, startWaiting, handleRestartAll, clearWaitTimer, falseStarts, sound]
+    [phase, rounds, startWaiting, handleRestartAll, clearWaitTimer, falseStarts, sound]
   );
 
   useEffect(() => {
