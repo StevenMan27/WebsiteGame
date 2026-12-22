@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#06 selesai)
 - **Total Game Selesai:** `6/70`
-- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (registrasi `#06 earth-speed`)
-- **Status Build & Security Audit:** LULUS (`typecheck` 0 error, `build` 610ms, `earth-speed` 2.66 kB gzip, `AUDIT_CLEAN`)
+- **File Terakhir Di-Push:** `src/games/where-does-the-day-go/meta.ts`
+- **Status Build & Security Audit:** `#01-#06` selesai & lulus; sedang membangun `#07 where-does-the-day-go`
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Mulai `#07 where-does-the-day-go` (`docs/specs/phase-a-01-20.md`): buat `src/games/where-does-the-day-go/meta.ts` (`[M]`), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/where-does-the-day-go/banner.svg` (`[M]`: jam 24 jam editorial 5 segmen warna dengan jarum berputar pelan), validasi `< 12 KB`, commit `[skip ci]`, dan push.
 
 ---
 
