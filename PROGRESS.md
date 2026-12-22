@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#20 TUNTAS! Masuk Gelombang B)
 - **Total Game Selesai:** `30/70`
-- **File Terakhir Di-Push:** `src/games/mini-market-panic/newsData.ts` (`#31`)
+- **File Terakhir Di-Push:** `src/games/mini-market-panic/marketEngine.ts` (`#31`)
 - **Status Build & Security Audit:** `#30` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/mini-market-panic/marketEngine.ts` (`#31`).
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/mini-market-panic/ChartCanvas.tsx` (`#31`).
 
 ---
 
