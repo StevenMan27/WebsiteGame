@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#18 selesai)
 - **Total Game Selesai:** `18/70`
-- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (`#18 life-in-weeks`)
-- **Status Build & Security Audit:** Menunggu verifikasi `npm run typecheck && npm run build` + audit `#18`
+- **File Terakhir Di-Push:** `src/games/printing-money/meta.ts`
+- **Status Build & Security Audit:** `meta.ts` Printing Money siap (`tsc --noEmit` lulus)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/printing-money/meta.ts` (`[M]`: mesin cetak uang 10 profil & 10 barang, keywords bilingual), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/printing-money/banner.svg` (`[M]`: mesin cetak menembakkan lembaran uang melengkung, `< 12 KB`), commit `[skip ci]`, dan push.
 
 ---
 
