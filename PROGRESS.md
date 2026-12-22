@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#09 selesai)
 - **Total Game Selesai:** `9/70`
-- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (registrasi `#09 odd-hue-spotter`)
-- **Status Build & Security Audit:** LULUS (`typecheck` 0 error, `build` 588ms, `odd-hue-spotter` 2.50 kB gzip, `AUDIT_CLEAN`)
+- **File Terakhir Di-Push:** `src/games/stroop-color-clash/meta.ts`
+- **Status Build & Security Audit:** `#01-#09` selesai & lulus; sedang membangun `#10 stroop-color-clash`
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Mulai `#10 stroop-color-clash` (`docs/specs/phase-a-01-20.md`): buat `src/games/stroop-color-clash/meta.ts` (`[M]`), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/stroop-color-clash/banner.svg` (`[M]`: kata "BIRU" dicetak merah terang + 4 tombol warna), validasi `< 12 KB`, commit `[skip ci]`, dan push.
 
 ---
 
