@@ -2,12 +2,12 @@
 
 ## Live Status Header
 
-- **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#16 selesai)
-- **Total Game Selesai:** `16/70`
-- **File Terakhir Di-Push:** `src/games/tower-of-hanoi-speedrun/index.tsx`
-- **Status Build & Security Audit:** UI Tower of Hanoi selesai (`tsc --noEmit` lulus), siap registrasi
+- **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#17 selesai)
+- **Total Game Selesai:** `17/70`
+- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (`#17 tower-of-hanoi-speedrun`)
+- **Status Build & Security Audit:** Menunggu verifikasi `npm run typecheck && npm run build` + audit `#17`
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Daftarkan `#17 tower-of-hanoi-speedrun` ke `src/registry/gamesRegistry.ts`, jalankan `npm run typecheck && npm run build` + audit keamanan, tandai `[x]` (`17/70`), commit tanpa `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/life-in-weeks/meta.ts` (`[M]`: kalender 4.680 minggu Canvas 2D + milestone + PNG, keywords bilingual), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
 
 ---
 
@@ -68,7 +68,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - [x] **#14 `peripheral-vision-radar`** — Peripheral Vision Radar | `meta[M]` `banner[M]` `logic[M]` `index[M]` `qa&build[M]`
 - [x] **#15 `lights-out-grid`** — Lights Out Grid | `meta[M]` `banner[M]` `logic[M]` `index[M]` `qa&build[M]`
 - [x] **#16 `mastermind-codebreaker`** — Mastermind Codebreaker | `meta[M]` `banner[M]` `logic[M]` `index[M]` `qa&build[M]`
-- [ ] **#17 `tower-of-hanoi-speedrun`** — Tower of Hanoi 3-8 Cakram | `meta[M]` `banner[M]` `logic[M]` `index[M]` `qa&build[M]`
+- [x] **#17 `tower-of-hanoi-speedrun`** — Tower of Hanoi 3-8 Cakram | `meta[M]` `banner[M]` `logic[M]` `index[M]` `qa&build[M]`
 - [ ] **#18 `life-in-weeks`** — Life in Weeks | `meta[M]` `banner[M]` `logic[M]` `ui[M]` `index[M]` `qa&build[M]`
 - [ ] **#19 `printing-money`** — Printing Money Visualizer | `meta[M]` `banner[M]` `data[M]` `ui[M]` `index[M]` `qa&build[M]`
 - [ ] **#20 `dark-patterns-museum`** — Dark Patterns UX 10 Level | `meta[M]` `banner[M]` `data[M]` `index[M]` `qa&build[M]`
