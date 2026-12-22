@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 1 (Scaffolding, Shared Engine, Hub & Shell)
 - **Total Game Selesai:** `0/70`
-- **File Terakhir Di-Push:** `src/engine/security.ts`
-- **Status Build & Security Audit:** Modul keamanan inti selesai (`tsc --noEmit` lulus)
+- **File Terakhir Di-Push:** `src/engine/saveManager.ts`
+- **Status Build & Security Audit:** Pipeline Base64 UTF-8 + 64 KB cap + checksum + anti-prototype-pollution selesai
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/engine/saveManager.ts` (`[H]`: Base64 UTF-8 encode/decode, batas 64 KB, anti-prototype-pollution, verifikasi checksum & validator), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/engine/useStorage.ts` (`[M]`: wrapper `localStorage` dengan prefix `pg70_`, anti-Incognito/QuotaExceeded crash, fallback in-memory, hook `useStorageValue`), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
 
 ---
 
@@ -36,7 +36,7 @@
 - [x] Dual-hosting & security config (`public/staticwebapp.config.json`, `public/favicon.svg`)
 - [ ] Core styles & tokens (`src/vite-env.d.ts` [x], `src/index.css` [x], `src/main.tsx`)
 - [x] Registry contracts (`src/registry/types.ts`, `src/registry/gamesRegistry.ts`)
-- [ ] Shared engine: security & persistence (`src/engine/security.ts` [x], `src/engine/saveManager.ts`, `src/engine/useStorage.ts`)
+- [ ] Shared engine: security & persistence (`src/engine/security.ts` [x], `src/engine/saveManager.ts` [x], `src/engine/useStorage.ts`)
 - [ ] Shared engine — search & math (`src/engine/fuzzySearch.ts`, `src/engine/mathUtils.ts`, `src/engine/exportCanvasPng.ts`)
 - [ ] Shared engine — loop, canvas, pointer (`src/engine/useGameLoop.ts`, `src/engine/useCanvas.ts`, `src/engine/usePointer.ts`)
 - [ ] Shared engine — motion, juice, particles, audio (`src/engine/motionPresets.ts`, `src/engine/juice.ts`, `src/engine/particles.ts`, `src/engine/useSound.ts`)
@@ -136,6 +136,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
+- `2026-12-22` — Menambahkan `src/engine/saveManager.ts` (encode/decode Base64 UTF-8 aman, cap 64 KB, cek checksum & validator).
 - `2026-12-22` — Menambahkan `src/engine/security.ts` (sanitasi teks, `safeJsonParse` anti-prototype-pollution, `clampFinite`, canonical JSON, dual FNV-1a checksum).
 - `2026-12-22` — Menambahkan `src/registry/gamesRegistry.ts` (`GAMES_REGISTRY`, `getGameBySlug`, `sortGames` dengan pin `featuredOrder`).
 - `2026-12-22` — Menambahkan `src/registry/types.ts` (kontrak tipe `GameMeta`, `GameRegistryEntry`, `SaveEnvelope`, label kategori & durasi).
@@ -146,8 +147,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - `2026-12-22` — Menambahkan `index.html` (CSP GitHub Pages, Google Fonts Space Grotesk/Plus Jakarta Sans/JetBrains Mono, tanpa inline script).
 - `2026-12-22` — Menambahkan `vite.config.ts` (`base: './'`, Tailwind v4, chunking vendor React/Router/Motion, SVG banner tidak di-inline).
 - `2026-12-22` — Menambahkan `tsconfig.json` (strict, noUnusedLocals, noUnusedParameters, noUncheckedIndexedAccess, noImplicitReturns, noFallthroughCasesInSwitch).
-1. `2026-12-22` — Menambahkan `package-lock.json` hasil `npm install` (48 paket).
-2. `2026-12-22` — Menambahkan `package.json` (React 19, Router 7, Framer Motion 15, Vite 8, Tailwind CSS 4, TypeScript 7 strict).
-2. `2026-12-22` — Menambahkan `.gitignore` (mengecualikan `node_modules/`, `dist/`, `.env*`, cache, dan file lokal sementara).
-2. `2026-12-22` — Menambahkan `docs/specs/phase-d-61-70.md` (blueprint rinci 10 game Marathon #61-#70) dan menandai Fase 0 selesai menunggu approval.
-2. `2026-12-22` — Menambahkan `docs/specs/phase-c-51-60.md` (blueprint rinci 10 game Gelombang C #51-#60 termasuk 56 objek flagship #60).
+- `2026-12-22` — Menambahkan `package-lock.json` hasil `npm install` (48 paket).
+- `2026-12-22` — Menambahkan `package.json` (React 19, Router 7, Framer Motion 15, Vite 8, Tailwind CSS 4, TypeScript 7 strict).
+- `2026-12-22` — Menambahkan `.gitignore` (mengecualikan `node_modules/`, `dist/`, `.env*`, cache, dan file lokal sementara).
+- `2026-12-22` — Menambahkan `docs/specs/phase-d-61-70.md` (blueprint rinci 10 game Marathon #61-#70) dan menandai Fase 0 selesai menunggu approval.
