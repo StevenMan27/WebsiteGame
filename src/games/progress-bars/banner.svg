@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" role="img" aria-label="Progress of Time banner">
+  <style>
+    .bg { fill: #F8FAFC; }
+    .panel { fill: #FFFFFF; stroke: #0F172A; stroke-width: 3; }
+    .shadow { fill: #0F172A; }
+    .track { fill: #E2E8F0; stroke: #0F172A; stroke-width: 2; }
+    .tip {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: slideTip 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate;
+    }
+    .bar-a {
+      transform-box: fill-box;
+      transform-origin: left center;
+      animation: pulseBar 3.6s ease-in-out infinite alternate;
+    }
+    .bar-b {
+      transform-box: fill-box;
+      transform-origin: left center;
+      animation: pulseBar 2.4s ease-in-out infinite alternate;
+      animation-delay: -0.9s;
+    }
+    .bar-c {
+      transform-box: fill-box;
+      transform-origin: left center;
+      animation: pulseBar 4.2s ease-in-out infinite alternate;
+      animation-delay: -1.4s;
+    }
+    .dot {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: blinkDot 1.8s ease-in-out infinite;
+    }
+    @keyframes slideTip {
+      from { transform: translateX(-10px); opacity: 0.7; }
+      to { transform: translateX(10px); opacity: 1; }
+    }
+    @keyframes pulseBar {
+      from { transform: scaleX(0.94); }
+      to { transform: scaleX(1.04); }
+    }
+    @keyframes blinkDot {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+
+  <rect class="bg" width="400" height="225"/>
+  <path d="M0 45H400M0 90H400M0 135H400M0 180H400M80 0V225M160 0V225M240 0V225M320 0V225" stroke="#E2E8F0" stroke-width="1"/>
+
+  <rect class="shadow" x="48" y="34" width="312" height="164" rx="10"/>
+  <rect class="panel" x="42" y="28" width="312" height="164" rx="10"/>
+
+  <circle class="dot" cx="62" cy="48" r="4" fill="#2563EB"/>
+  <rect x="74" y="44" width="90" height="8" rx="4" fill="#0F172A"/>
+  <rect x="288" y="44" width="46" height="8" rx="4" fill="#94A3B8"/>
+
+  <rect class="track" x="62" y="68" width="272" height="18" rx="5"/>
+  <rect class="bar-a" x="64" y="70" width="224" height="14" rx="3" fill="#1D4ED8"/>
+  <rect class="tip" x="278" y="70" width="10" height="14" rx="2" fill="#93C5FD"/>
+
+  <rect class="track" x="62" y="98" width="272" height="18" rx="5"/>
+  <rect class="bar-b" x="64" y="100" width="176" height="14" rx="3" fill="#2563EB"/>
+  <rect class="tip" x="230" y="100" width="10" height="14" rx="2" fill="#BFDBFE"/>
+
+  <rect class="track" x="62" y="128" width="272" height="18" rx="5"/>
+  <rect class="bar-c" x="64" y="130" width="128" height="14" rx="3" fill="#3B82F6"/>
+  <rect class="tip" x="182" y="130" width="10" height="14" rx="2" fill="#DBEAFE"/>
+
+  <rect class="track" x="62" y="158" width="272" height="18" rx="5"/>
+  <rect class="bar-b" x="64" y="160" width="76" height="14" rx="3" fill="#F59E0B"/>
+  <rect class="tip" x="130" y="160" width="10" height="14" rx="2" fill="#FEF3C7"/>
+</svg>
