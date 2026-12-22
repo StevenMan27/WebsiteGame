@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#03 selesai)
 - **Total Game Selesai:** `3/70`
-- **File Terakhir Di-Push:** `src/games/millisecond-reflex/logic.ts`
-- **Status Build & Security Audit:** Logika 5 ronde + kurva lonceng erf selesai (`tsc --noEmit` lulus)
+- **File Terakhir Di-Push:** `src/games/millisecond-reflex/index.tsx`
+- **Status Build & Security Audit:** UI `#04 millisecond-reflex` selesai (`tsc --noEmit` lulus); siap registrasi & build
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/millisecond-reflex/index.tsx` (`[M]`: `onPointerDown` + Space, `clearTimeout` ketat, ripple ring, kurva persentil draw-path), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Daftarkan `#04 millisecond-reflex` di `src/registry/gamesRegistry.ts`, jalankan `npm run typecheck && npm run build` + audit keamanan, tandai `[x]` di `PROGRESS.md`, commit TANPA `[skip ci]`, dan push.
 
 ---
 
