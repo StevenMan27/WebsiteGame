@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Gelombang C (#51-#60) TUNTAS! Masuk Gelombang D (#61-#70 Marathon)
 - **Total Game Selesai:** `66/70`
-- **File Terakhir Di-Push:** `src/games/pixel-valley-sim/farmEngine.ts` (`#67`)
+- **File Terakhir Di-Push:** `src/games/pixel-valley-sim/FarmCanvas.tsx` (`#67`)
 - **Status Build & Security Audit:** `#66` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/pixel-valley-sim/FarmCanvas.tsx` (`#67`).
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/pixel-valley-sim/FishingMiniGame.tsx` (`#67`).
 
 ---
 
@@ -136,6 +136,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
+- `2026-12-23` — Menambahkan `src/games/pixel-valley-sim/FarmCanvas.tsx` (kanvas 12×10 musiman, hujan/salju, sprinkler).
 - `2026-12-23` — Menambahkan `src/games/pixel-valley-sim/farmEngine.ts` (siklus 4 musim, hujan/sprinkler, peringatan hari 25, save validator).
 - `2026-12-23` — Menambahkan `src/games/pixel-valley-sim/data.ts` (4 musim, 24 benih, 4 ternak, 16 ikan, 40 museum, 18 quest).
 - `2026-12-23` — Menambahkan `src/games/pixel-valley-sim/banner.svg` (3.2 KB, ladang piksel, kincir angin berputar, 4 ikon musim).
@@ -150,4 +151,3 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - `2026-12-23` — Menambahkan `src/games/galactic-merchant-odyssey/banner.svg` (2.3 KB, rasi bintang rute perdagangan & kapal kargo).
 - `2026-12-23` — Menambahkan `src/games/galactic-merchant-odyssey/meta.ts` (metadata Marathon space trading).
 - `2026-12-23` — Mendaftarkan `#65 arcane-deckbuilder-spire` di `src/registry/gamesRegistry.ts` (typecheck + build + audit lulus).
-- `2026-12-23` — Menambahkan `src/games/arcane-deckbuilder-spire/meta.ts` (metadata Marathon 3-Act deckbuilder).
