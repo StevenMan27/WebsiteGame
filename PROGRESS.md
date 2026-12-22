@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Gelombang B (#21-#50) TUNTAS! Masuk Gelombang C (#51-#60)
 - **Total Game Selesai:** `52/70`
-- **File Terakhir Di-Push:** `src/games/micro-drift-circuit/carPhysics.ts` (`#53`)
+- **File Terakhir Di-Push:** `src/games/micro-drift-circuit/index.tsx` (`#53`)
 - **Status Build & Security Audit:** `#52` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/micro-drift-circuit/index.tsx` (`#53`).
+- **TUGAS PERSIS BERIKUTNYA:** Registrasi `#53` ke `gamesRegistry.ts` + verifikasi build.
 
 ---
 
