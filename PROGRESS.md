@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#20 TUNTAS! Masuk Gelombang B)
 - **Total Game Selesai:** `41/70`
-- **File Terakhir Di-Push:** `src/games/asteroid-impact-lab/physics.ts` (`#42`)
+- **File Terakhir Di-Push:** `src/games/asteroid-impact-lab/WorldMapSvg.tsx` (`#42`)
 - **Status Build & Security Audit:** `#41` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/asteroid-impact-lab/WorldMapSvg.tsx` (`#42`).
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/asteroid-impact-lab/index.tsx` (`#42`).
 
 ---
 
