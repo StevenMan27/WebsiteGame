@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Gelombang C (#51-#60) TUNTAS! Masuk Gelombang D (#61-#70 Marathon)
 - **Total Game Selesai:** `63/70`
-- **File Terakhir Di-Push:** `src/games/bastion-tower-defense/towers.ts` (`#64`)
+- **File Terakhir Di-Push:** `src/games/bastion-tower-defense/enemies.ts` (`#64`)
 - **Status Build & Security Audit:** `#63` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/bastion-tower-defense/enemies.ts` (`#64`).
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/bastion-tower-defense/tdEngine.ts` (`#64`).
 
 ---
 
@@ -136,6 +136,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
+- `2026-12-23` — Menambahkan `src/games/bastion-tower-defense/enemies.ts` (12 jenis musuh, 5 Boss, wave builder Endless).
 - `2026-12-23` — Menambahkan `src/games/bastion-tower-defense/towers.ts` (6 menara × 3 tier & 4 prioritas bidik).
 - `2026-12-23` — Menambahkan `src/games/bastion-tower-defense/maps.ts` (4 peta waypoint 16×10 & detector jalur terlarang).
 - `2026-12-23` — Menambahkan `src/games/bastion-tower-defense/banner.svg` (3.2 KB, jalur zig-zag & rantai petir menara Tesla).
@@ -148,6 +149,5 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - `2026-12-23` — Menambahkan `src/games/micro-civilization-era/data.ts` (8 Era, 8 resource, 28 bangunan, 5 Wonder, 45 tech, 25 event).
 - `2026-12-23` — Menambahkan `src/games/micro-civilization-era/banner.svg` (3.7 KB, evolusi tenda purba -> menara modern -> roket).
 - `2026-12-23` — Menambahkan `src/games/micro-civilization-era/meta.ts` (metadata Marathon 8 Era city builder).
-- `2026-12-23` — Mendaftarkan `#62 abyssal-rogue-crawler` di `src/registry/gamesRegistry.ts` (typecheck + build + audit lulus).
 - `2026-12-23` — Menambahkan `src/games/abyssal-rogue-crawler/index.tsx` (SaveSlotBridge Base64, 50 lantai + Abyss+ Endless, keyboard & D-Pad).
 - `2026-12-23` — Menambahkan `src/games/abyssal-rogue-crawler/DungeonHudPanel.tsx` (skill 1–4, Potion, D-Pad mobile, log tempur).
