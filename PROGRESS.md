@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#20 TUNTAS! Masuk Gelombang B)
 - **Total Game Selesai:** `25/70`
-- **File Terakhir Di-Push:** `src/games/absurd-trolley-problems/TrackSceneSvg.tsx` (`#26`)
+- **File Terakhir Di-Push:** `src/games/absurd-trolley-problems/index.tsx` (`#26`)
 - **Status Build & Security Audit:** `#25` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/absurd-trolley-problems/index.tsx` (`#26`).
+- **TUGAS PERSIS BERIKUTNYA:** Registrasi `#26` ke `gamesRegistry.ts` + verifikasi build.
 
 ---
 
