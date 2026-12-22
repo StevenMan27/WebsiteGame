@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#20 TUNTAS! Masuk Gelombang B)
 - **Total Game Selesai:** `22/70`
-- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (`#22 aim-trainer-micro`)
+- **File Terakhir Di-Push:** `src/games/sliding-2048-plus/meta.ts` (`#23`)
 - **Status Build & Security Audit:** `#22` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** `#23` (menunggu instruksi user; hanya satu game per perintah).
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/sliding-2048-plus/banner.svg` (`#23`, hanya game ini).
 
 ---
 
