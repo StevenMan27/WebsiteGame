@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#06 selesai)
 - **Total Game Selesai:** `6/70`
-- **File Terakhir Di-Push:** `src/games/where-does-the-day-go/meta.ts`
-- **Status Build & Security Audit:** `#01-#06` selesai & lulus; sedang membangun `#07 where-does-the-day-go`
+- **File Terakhir Di-Push:** `src/games/where-does-the-day-go/banner.svg`
+- **Status Build & Security Audit:** Banner SVG #07 valid & `< 12 KB`
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/where-does-the-day-go/banner.svg` (`[M]`: jam 24 jam editorial 5 segmen warna dengan jarum berputar pelan), validasi `< 12 KB`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/where-does-the-day-go/logic.ts` (`[M]`: 3 preset + 8 aktivitas step 0.25j + auto-balance 24 jam + proyeksi 80 thn), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
 
 ---
 
