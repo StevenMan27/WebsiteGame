@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#15 selesai)
 - **Total Game Selesai:** `15/70`
-- **File Terakhir Di-Push:** `src/games/mastermind-codebreaker/meta.ts`
-- **Status Build & Security Audit:** `meta.ts` Mastermind Codebreaker siap (`tsc --noEmit` lulus)
+- **File Terakhir Di-Push:** `src/games/mastermind-codebreaker/banner.svg`
+- **Status Build & Security Audit:** `banner.svg` Mastermind bersih (`< 12 KB`, bebas script/foreignObject)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/mastermind-codebreaker/banner.svg` (`[M]`: 4 bulatan warna solid & panel pin hitam-putih, `< 12 KB`), commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/mastermind-codebreaker/logic.ts` (`[M]`: evaluasi 2-pass exact & color-only, 4/5 slot, toggle duplikat), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
 
 ---
 
