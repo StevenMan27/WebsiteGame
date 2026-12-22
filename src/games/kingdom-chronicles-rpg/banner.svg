@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="bg70" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FEF3C7" />
+      <stop offset="55%" stop-color="#FDE68A" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+    <linearGradient id="gold70" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FEF08A" />
+      <stop offset="100%" stop-color="#D97706" />
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg70)" />
+  <g stroke="#1E293B" stroke-width="3" transform="translate(86,98)">
+    <polygon points="0,42 96,12 126,76 28,96" fill="#86EFAC" />
+    <polygon points="96,12 204,2 216,66 126,76" fill="#6EE7B7" />
+    <polygon points="204,2 328,16 318,78 216,66" fill="#93C5FD" />
+    <polygon points="328,16 446,36 426,96 318,78" fill="#FCA5A5" />
+    <polygon points="28,96 126,76 138,142 36,154" fill="#FDE047" />
+    <polygon points="126,76 216,66 232,138 138,142" fill="#FDBA74" />
+    <polygon points="216,66 318,78 334,148 232,138" fill="#C4B5FD" />
+    <polygon points="318,78 426,96 410,162 334,148" fill="#67E8F9" />
+    <polygon points="36,154 138,142 152,208 46,198" fill="#BEF264" />
+    <polygon points="138,142 232,138 242,212 152,208" fill="#FED7AA" />
+    <polygon points="232,138 334,148 326,216 242,212" fill="#A5B4FC" />
+    <polygon points="334,148 410,162 396,218 326,216" fill="#99F6E4" />
+  </g>
+  <g stroke="#0F172A" stroke-width="3">
+    <line x1="92" y1="68" x2="92" y2="178" stroke-width="5" />
+    <path d="M94 74 Q124 62 154 76 Q128 90 154 102 Q124 94 94 106 Z" fill="#DC2626" />
+    <line x1="548" y1="68" x2="548" y2="178" stroke-width="5" />
+    <path d="M546 74 Q516 62 486 76 Q512 90 486 102 Q516 94 546 106 Z" fill="#1D4ED8" />
+  </g>
+  <g transform="translate(320,90)">
+    <path d="M-86,44 L-100,-24 L-44,8 L0,-46 L44,8 L100,-24 L86,44 Z" fill="url(#gold70)" stroke="#0F172A" stroke-width="5" stroke-linejoin="round" />
+    <rect x="-86" y="34" width="172" height="18" rx="4" fill="#B45309" stroke="#0F172A" stroke-width="4" />
+    <circle cx="-100" cy="-28" r="8" fill="#FEF08A" stroke="#0F172A" stroke-width="3" />
+    <circle cx="0" cy="-50" r="10" fill="#EF4444" stroke="#0F172A" stroke-width="3" />
+    <circle cx="100" cy="-28" r="8" fill="#FEF08A" stroke="#0F172A" stroke-width="3" />
+    <circle cx="0" cy="43" r="6" fill="#38BDF8" stroke="#0F172A" stroke-width="2" />
+    <circle cx="-46" cy="43" r="5" fill="#10B981" stroke="#0F172A" stroke-width="2" />
+    <circle cx="46" cy="43" r="5" fill="#10B981" stroke="#0F172A" stroke-width="2" />
+  </g>
+  <rect x="148" y="302" width="344" height="36" rx="10" fill="#0F172A" />
+  <text x="320" y="326" text-anchor="middle" font-family="serif" font-size="21" font-weight="700" fill="#FDE68A" letter-spacing="1.5">KINGDOM CHRONICLES</text>
+</svg>
