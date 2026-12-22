@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" role="img" aria-label="Aim Trainer Micro">
+  <style>
+    .pulse{animation:pulse 2.4s ease-in-out infinite;transform-origin:200px 112px}
+    .ch{animation:drift 4s ease-in-out infinite alternate}
+    @keyframes pulse{50%{transform:scale(1.07)}}
+    @keyframes drift{from{transform:translate(-8px,6px)}to{transform:translate(0,0)}}
+    @media (prefers-reduced-motion:reduce){.pulse,.ch{animation:none}}
+  </style>
+  <rect width="400" height="225" fill="#F8FAFC"/>
+  <path d="M0 45H400M0 90H400M0 135H400M0 180H400M80 0V225M160 0V225M240 0V225M320 0V225" stroke="#E2E8F0" stroke-width="1"/>
+  <g class="pulse">
+    <circle cx="200" cy="112" r="70" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
+    <circle cx="200" cy="112" r="52" fill="#DC2626" stroke="#0F172A" stroke-width="3"/>
+    <circle cx="200" cy="112" r="34" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
+    <circle cx="200" cy="112" r="16" fill="#DC2626" stroke="#0F172A" stroke-width="3"/>
+  </g>
+  <circle cx="82" cy="60" r="16" fill="#2563EB" stroke="#0F172A" stroke-width="3"/>
+  <circle cx="322" cy="168" r="16" fill="#2563EB" stroke="#0F172A" stroke-width="3"/>
+  <g class="ch" stroke="#0F172A" stroke-width="3" fill="none">
+    <circle cx="200" cy="112" r="22"/>
+    <path d="M200 74V96M200 128V150M162 112H184M216 112H238"/>
+  </g>
+</svg>
