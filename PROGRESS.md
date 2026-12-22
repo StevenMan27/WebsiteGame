@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#14 selesai)
 - **Total Game Selesai:** `14/70`
-- **File Terakhir Di-Push:** `src/games/lights-out-grid/meta.ts`
-- **Status Build & Security Audit:** `meta.ts` Lights Out Grid siap (`tsc --noEmit` lulus)
+- **File Terakhir Di-Push:** `src/games/lights-out-grid/banner.svg`
+- **Status Build & Security Audit:** `banner.svg` Lights Out Grid bersih (`< 12 KB`, bebas script/foreignObject)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/lights-out-grid/banner.svg` (`[M]`: grid 3x3 lampu biru berganti nyala pola `+`, `< 12 KB`), commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/lights-out-grid/logic.ts` (`[M]`: generator reverse-XOR + `solutionSet` Hint 100% valid), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
 
 ---
 
