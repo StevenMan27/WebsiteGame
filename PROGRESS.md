@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#20 TUNTAS! Masuk Gelombang B)
 - **Total Game Selesai:** `44/70`
-- **File Terakhir Di-Push:** `src/games/pixel-canvas-animator/logic.ts` (`#45`)
+- **File Terakhir Di-Push:** `src/games/pixel-canvas-animator/PixelGridCanvas.tsx` (`#45`)
 - **Status Build & Security Audit:** `#44` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/pixel-canvas-animator/PixelGridCanvas.tsx` (`#45`).
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/pixel-canvas-animator/index.tsx` (`#45`).
 
 ---
 
