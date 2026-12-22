@@ -21,6 +21,8 @@ import { meta as stroopMeta } from '../games/stroop-color-clash/meta';
 import stroopBanner from '../games/stroop-color-clash/banner.svg';
 import { meta as chimpMeta } from '../games/chimp-memory-grid/meta';
 import chimpBanner from '../games/chimp-memory-grid/banner.svg';
+import { meta as echoMeta } from '../games/sequence-echo/meta';
+import echoBanner from '../games/sequence-echo/banner.svg';
 
 // Each completed game (#01..#70) is appended here with a lazy component import.
 export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
@@ -78,6 +80,11 @@ export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
     meta: chimpMeta,
     bannerUrl: chimpBanner,
     load: () => import('../games/chimp-memory-grid/index'),
+  },
+  {
+    meta: echoMeta,
+    bannerUrl: echoBanner,
+    load: () => import('../games/sequence-echo/index'),
   },
 ];
 
