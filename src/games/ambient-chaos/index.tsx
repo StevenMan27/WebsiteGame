@@ -1,0 +1,170 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ResetIcon, VolumeOffIcon, VolumeOnIcon } from '../../app/components/Icons';
+import { updateBestScore } from '../../engine/useStorage';
+import { VisualizerCanvas } from './VisualizerCanvas';
+import { AMBIENT_PRESETS, AmbientMixerEngine, SOUND_CHANNELS } from './audioEngine';
+import type { AmbientPreset, SoundChannelId } from './audioEngine';
+
+const SLUG = 'ambient-chaos';
+
+function emptyLevels(): Record<SoundChannelId, number> {
+  return {
+    rain: 0, thunder: 0, wind: 0, fire: 0, waves: 0, clock: 0,
+    crickets: 0, cafe: 0, typewriter: 0, white: 0, pink: 0, drone: 0,
+  };
+}
+
+export default function AmbientChaos() {
+  const engineRef = useRef<AmbientMixerEngine | null>(null);
+  const [levels, setLevels] = useState<Record<SoundChannelId, number>>(() => emptyLevels());
+  const [master, setMaster] = useState<number>(0.75);
+  const [muted, setMuted] = useState<boolean>(false);
+
+  useEffect(() => {
+    const engine = new AmbientMixerEngine();
+    engineRef.current = engine;
+    return () => {
+      engine.dispose();
+      engineRef.current = null;
+    };
+  }, []);
+
+  const activeCount = useMemo(() => Object.values(levels).filter((v) => v > 0).length, [levels]);
+
+  const setChannelLevel = useCallback((id: SoundChannelId, val: number) => {
+    const clamped = Math.max(0, Math.min(1, val));
+    setLevels((prev) => {
+      const next = { ...prev, [id]: clamped };
+      const count = Object.values(next).filter((v) => v > 0).length;
+      if (count > 0) updateBestScore(SLUG, count);
+      return next;
+    });
+    engineRef.current?.setChannel(id, clamped);
+    engineRef.current?.setMaster(muted ? 0 : master);
+  }, [master, muted]);
+
+  const applyPreset = useCallback((preset: AmbientPreset) => {
+    const next = emptyLevels();
+    for (const ch of SOUND_CHANNELS) {
+      const v = preset.levels[ch.id] ?? 0;
+      next[ch.id] = v;
+      engineRef.current?.setChannel(ch.id, v);
+    }
+    engineRef.current?.setMaster(muted ? 0 : master);
+    setLevels(next);
+    const count = Object.values(next).filter((v) => v > 0).length;
+    updateBestScore(SLUG, count);
+  }, [master, muted]);
+
+  const stopAll = useCallback(() => {
+    const next = emptyLevels();
+    for (const ch of SOUND_CHANNELS) engineRef.current?.setChannel(ch.id, 0);
+    setLevels(next);
+  }, []);
+
+  const onMasterChange = (val: number): void => {
+    setMaster(val);
+    setMuted(false);
+    engineRef.current?.setMaster(val);
+  };
+
+  const toggleMuteAll = (): void => {
+    setMuted((m) => {
+      const next = !m;
+      engineRef.current?.setMaster(next ? 0 : master);
+      return next;
+    });
+  };
+
+  const getAnalyser = useCallback(() => engineRef.current?.getAnalyser() ?? null, []);
+
+  return (
+    <div className="mx-auto max-w-5xl space-y-4 p-4">
+      <VisualizerCanvas getAnalyser={getAnalyser} activeCount={muted ? 0 : activeCount} />
+
+      <div className="flex flex-wrap items-center justify-between gap-3 border-2 border-[var(--border)] bg-[var(--surface)] p-3 shadow-[4px_4px_0px_var(--shadow)]">
+        <div className="flex flex-wrap gap-2">
+          {AMBIENT_PRESETS.map((preset) => (
+            <button
+              key={preset.id}
+              type="button"
+              onClick={() => applyPreset(preset)}
+              className="border-2 border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 text-xs font-bold text-[var(--ink)] hover:bg-[var(--accent)] hover:text-[var(--accent-ink)]"
+            >
+              {preset.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={toggleMuteAll}
+            className="flex items-center gap-1 border-2 border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-bold text-[var(--ink)]"
+          >
+            {muted ? <VolumeOffIcon className="h-4 w-4" /> : <VolumeOnIcon className="h-4 w-4" />}
+            {muted ? 'Buka Suara' : 'Mute'}
+          </button>
+          <input
+            type="range"
+            min={0}
+            max={1}
+            step={0.05}
+            value={muted ? 0 : master}
+            onChange={(e) => onMasterChange(Number(e.target.value))}
+            aria-label="Master Volume"
+            className="w-24 accent-[#2563EB]"
+          />
+          <button type="button" onClick={stopAll} className="flex items-center gap-1 border-2 border-[var(--border)] bg-[#FEE2E2] px-3 py-1.5 text-xs font-bold text-[#991B1B]">
+            <ResetIcon className="h-3.5 w-3.5" /> Hentikan
+          </button>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {SOUND_CHANNELS.map((ch) => {
+          const val = levels[ch.id];
+          const on = val > 0;
+          return (
+            <div
+              key={ch.id}
+              className={`space-y-2 border-2 border-[var(--border)] p-3 shadow-[3px_3px_0px_var(--shadow)] ${
+                on ? 'bg-[var(--surface)]' : 'bg-[var(--bg)] opacity-85'
+              }`}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="h-3 w-3 border border-[#0F172A]" style={{ backgroundColor: ch.color }} />
+                    <span className="font-display text-sm font-bold text-[var(--ink)]">{ch.label}</span>
+                  </div>
+                  <p className="text-[11px] text-[var(--muted)]">{ch.desc}</p>
+                </div>
+                <button
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => setChannelLevel(ch.id, on ? 0 : 0.5)}
+                  className={`border-2 border-[var(--border)] px-2.5 py-1 font-mono text-[11px] font-bold ${
+                    on ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'bg-[var(--surface)] text-[var(--ink)]'
+                  }`}
+                >
+                  {on ? 'ON' : 'OFF'}
+                </button>
+              </div>
+              <input
+                type="range"
+                min={0}
+                max={1}
+                step={0.05}
+                value={val}
+                aria-label={`Volume ${ch.label}`}
+                onChange={(e) => setChannelLevel(ch.id, Number(e.target.value))}
+                className="w-full accent-[#2563EB]"
+              />
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

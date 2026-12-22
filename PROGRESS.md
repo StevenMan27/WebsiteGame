@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#20 TUNTAS! Masuk Gelombang B)
 - **Total Game Selesai:** `42/70`
-- **File Terakhir Di-Push:** `src/games/ambient-chaos/VisualizerCanvas.tsx` (`#43`)
+- **File Terakhir Di-Push:** `src/games/ambient-chaos/index.tsx` (`#43`)
 - **Status Build & Security Audit:** `#42` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/ambient-chaos/index.tsx` (`#43`).
+- **TUGAS PERSIS BERIKUTNYA:** Registrasi `#43` ke `gamesRegistry.ts` + verifikasi build.
 
 ---
 
