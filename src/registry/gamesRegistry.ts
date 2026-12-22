@@ -43,6 +43,8 @@ import { meta as speedTypingMeta } from '../games/speed-typing-terminal/meta';
 import speedTypingBanner from '../games/speed-typing-terminal/banner.svg';
 import { meta as aimMeta } from '../games/aim-trainer-micro/meta';
 import aimBanner from '../games/aim-trainer-micro/banner.svg';
+import { meta as s2048Meta } from '../games/sliding-2048-plus/meta';
+import s2048Banner from '../games/sliding-2048-plus/banner.svg';
 
 // Each completed game (#01..#70) is appended here with a lazy component import.
 export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
@@ -155,6 +157,11 @@ export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
     meta: aimMeta,
     bannerUrl: aimBanner,
     load: () => import('../games/aim-trainer-micro/index'),
+  },
+  {
+    meta: s2048Meta,
+    bannerUrl: s2048Banner,
+    load: () => import('../games/sliding-2048-plus/index'),
   },
 ];
 
