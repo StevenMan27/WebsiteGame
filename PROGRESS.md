@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#20 TUNTAS! Masuk Gelombang B)
 - **Total Game Selesai:** `27/70`
-- **File Terakhir Di-Push:** `src/games/design-next-phone/PhoneCanvas.tsx` (`#28`)
+- **File Terakhir Di-Push:** `src/games/design-next-phone/KeynoteModal.tsx` (`#28`)
 - **Status Build & Security Audit:** `#27` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/design-next-phone/KeynoteModal.tsx` (`#28`).
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/design-next-phone/index.tsx` (`#28`).
 
 ---
 
