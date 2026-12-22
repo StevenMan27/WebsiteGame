@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 1 (Scaffolding, Shared Engine, Hub & Shell)
 - **Total Game Selesai:** `0/70`
-- **File Terakhir Di-Push:** `src/engine/particles.ts`
-- **Status Build & Security Audit:** Zero-GC ParticlePool (cap 150) & FloatingTextPool selesai (`tsc --noEmit` lulus)
+- **File Terakhir Di-Push:** `src/engine/useSound.ts`
+- **Status Build & Security Audit:** Seluruh 13 modul `src/engine/*` selesai (`tsc --noEmit` lulus)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/engine/useSound.ts` (`[M]`: Web Audio procedural synth, harmonic pitch-up, global mute), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/app/components/AppContext.tsx` (`[M]`: context Theme, Audio Mute, Reduced Motion, Favorites), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
 
 ---
 
@@ -39,7 +39,7 @@
 - [x] Shared engine: security & persistence (`src/engine/security.ts`, `src/engine/saveManager.ts`, `src/engine/useStorage.ts`)
 - [x] Shared engine: search & math (`src/engine/fuzzySearch.ts`, `src/engine/mathUtils.ts`, `src/engine/exportCanvasPng.ts`)
 - [x] Shared engine — loop, canvas, pointer (`src/engine/useGameLoop.ts`, `src/engine/useCanvas.ts`, `src/engine/usePointer.ts`)
-- [ ] Shared engine — motion, juice, particles, audio (`src/engine/motionPresets.ts` [x], `src/engine/juice.ts` [x], `src/engine/particles.ts` [x], `src/engine/useSound.ts`)
+- [x] Shared engine — motion, juice, particles, audio (`src/engine/motionPresets.ts`, `src/engine/juice.ts`, `src/engine/particles.ts`, `src/engine/useSound.ts`)
 - [ ] App shell components (`FuzzySearchBar.tsx`, `GameCard.tsx`, `CategoryFilterBar.tsx`, `GameShell.tsx`, `ImmersiveShell.tsx`, `SaveSlotModal.tsx`, `InstructionModal.tsx`)
 - [ ] App pages (`src/app/App.tsx`, `src/app/HubPage.tsx`, `src/app/PlayPage.tsx`)
 - [ ] Fase 1 QA gate (`npm run typecheck && npm run build && npm audit --omit=dev`)
