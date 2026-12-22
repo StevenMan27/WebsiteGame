@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#17 selesai)
 - **Total Game Selesai:** `17/70`
-- **File Terakhir Di-Push:** `src/games/life-in-weeks/banner.svg`
-- **Status Build & Security Audit:** `banner.svg` Life in Weeks bersih (`< 12 KB`, bebas script/foreignObject)
+- **File Terakhir Di-Push:** `src/games/life-in-weeks/logic.ts`
+- **Status Build & Security Audit:** Logika fase hidup & milestone aman selesai (`tsc --noEmit` lulus)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/life-in-weeks/logic.ts` (`[M]`: fase hidup, kalkulasi minggu akurat, formatter kalender), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/life-in-weeks/WeeksGridCanvas.tsx` (`[M]`: Canvas 2D 52xN 60 FPS, DPR akurat, tooltip halus via `damp`), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
 
 ---
 
