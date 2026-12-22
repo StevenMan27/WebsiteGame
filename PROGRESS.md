@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#02 selesai)
 - **Total Game Selesai:** `2/70`
-- **File Terakhir Di-Push:** `src/games/blind-ten-seconds/banner.svg`
-- **Status Build & Security Audit:** Banner SVG #03 valid & `< 12 KB`
+- **File Terakhir Di-Push:** `src/games/blind-ten-seconds/logic.ts`
+- **Status Build & Security Audit:** Logika stopwatch buta + fog fade + grading selesai (`tsc --noEmit` lulus)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/blind-ten-seconds/logic.ts` (`[M]`: target 5s/10s/30s, fade 30%, grading delta ms, riwayat 5 percobaan, auto-stop 3x), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/blind-ten-seconds/index.tsx` (`[M]`: UI `performance.now()`, fade 30% -> `??.???`, Space/klik, riwayat 5 percobaan, confetti `<= 50ms`), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
 
 ---
 
