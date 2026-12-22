@@ -1,0 +1,86 @@
+import { STAR_SYSTEMS, calcJumpFuel, getStarSystem, type StarSystemDef } from './galaxy';
+
+interface StarMapCanvasProps {
+  currentSystemId: string;
+  contractSystemId: string | null;
+  fuel: number;
+  fuelDiscount: number;
+  onJump: (system: StarSystemDef) => void;
+}
+
+export function StarMapCanvas({
+  currentSystemId,
+  contractSystemId,
+  fuel,
+  fuelDiscount,
+  onJump,
+}: StarMapCanvasProps) {
+  const current = getStarSystem(currentSystemId);
+
+  return (
+    <div className="relative w-full rounded-[10px] border-2 border-[var(--border-strong)] bg-[#05070E] overflow-hidden">
+      <svg viewBox="0 0 100 100" className="w-full block aspect-[5/4] max-h-[420px]" role="img" aria-label="Peta galaksi 20 sistem bintang">
+        {/* Nearby route lines */}
+        {STAR_SYSTEMS.map((sys) => {
+          if (sys.id === current.id) return null;
+          const rawFuel = calcJumpFuel(current, sys);
+          if (rawFuel > 28 && sys.id !== contractSystemId) return null;
+          const cost = Math.max(3, Math.round(rawFuel * (1 - fuelDiscount)));
+          const affordable = fuel >= cost;
+          return (
+            <line
+              key={sys.id}
+              x1={current.x}
+              y1={current.y}
+              x2={sys.x}
+              y2={sys.y}
+              stroke={sys.id === contractSystemId ? '#FACC15' : affordable ? '#38BDF8' : '#475569'}
+              strokeWidth={sys.id === contractSystemId ? 0.65 : 0.35}
+              strokeDasharray="1.4 1.2"
+              opacity={affordable ? 0.72 : 0.35}
+            />
+          );
+        })}
+
+        {/* Star nodes */}
+        {STAR_SYSTEMS.map((sys) => {
+          const isCurr = sys.id === current.id;
+          const isTarget = sys.id === contractSystemId;
+          const cost = Math.max(3, Math.round(calcJumpFuel(current, sys) * (1 - fuelDiscount)));
+          return (
+            <g
+              key={sys.id}
+              onClick={() => { if (!isCurr) onJump(sys); }}
+              className={isCurr ? '' : 'cursor-pointer'}
+              role={isCurr ? undefined : 'button'}
+              aria-label={`${sys.name} (${cost} BBM)`}
+            >
+              {isCurr && (
+                <circle cx={sys.x} cy={sys.y} r="3.9" fill="none" stroke="#38BDF8" strokeWidth="0.7" />
+              )}
+              {isTarget && (
+                <circle cx={sys.x} cy={sys.y} r="3.2" fill="none" stroke="#FACC15" strokeWidth="0.6" strokeDasharray="1 0.8" />
+              )}
+              <circle cx={sys.x} cy={sys.y} r={isCurr ? 2.2 : 1.75} fill={sys.color} stroke="#05070E" strokeWidth="0.35" />
+              <text
+                x={sys.x}
+                y={sys.y + 4.3}
+                textAnchor="middle"
+                fontSize="2.2"
+                fontFamily="sans-serif"
+                fontWeight="bold"
+                fill={isCurr ? '#38BDF8' : isTarget ? '#FEF08A' : '#CBD5E1'}
+              >
+                {sys.name.split(' ')[0]}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+      <div className="px-3 py-1.5 bg-[#0F172A] border-t border-white/15 flex items-center justify-between text-[11px] font-mono text-[#BAE6FD]">
+        <span>Lokasi: <strong>{current.name}</strong> ({current.economy.toUpperCase()})</span>
+        <span>Bahaya Lv.{current.danger}/5</span>
+      </div>
+    </div>
+  );
+}
