@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" role="img" aria-label="Double Pendulum Chaos">
+  <style>
+    .tr{stroke-dasharray:260;stroke-dashoffset:260;animation:draw 3s ease-out infinite alternate}
+    @keyframes draw{to{stroke-dashoffset:0}}
+    @media (prefers-reduced-motion:reduce){.tr{animation:none;stroke-dashoffset:0}}
+  </style>
+  <rect width="400" height="225" fill="#070B14"/>
+  <path class="tr" d="M270 110C310 170 210 205 140 164C78 126 110 46 184 74C244 96 290 154 220 184" fill="none" stroke="#38BDF8" stroke-width="3" opacity="0.8"/>
+  <path class="tr" d="M262 114C294 180 188 212 126 154C66 98 134 36 206 80C264 116 250 188 188 194" fill="none" stroke="#FB923C" stroke-width="3" opacity="0.8"/>
+  <circle cx="200" cy="48" r="6" fill="#FFFFFF"/>
+  <line x1="200" y1="48" x2="254" y2="102" stroke="#38BDF8" stroke-width="4" stroke-linecap="round"/>
+  <line x1="254" y1="102" x2="218" y2="162" stroke="#38BDF8" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="254" cy="102" r="8" fill="#38BDF8"/>
+  <circle cx="218" cy="162" r="10" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+  <line x1="200" y1="48" x2="262" y2="96" stroke="#FB923C" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+  <line x1="262" y1="96" x2="250" y2="158" stroke="#FB923C" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+  <circle cx="250" cy="158" r="8" fill="#F97316" stroke="#FFFFFF" stroke-width="1.5"/>
+</svg>
