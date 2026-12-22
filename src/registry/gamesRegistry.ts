@@ -109,6 +109,8 @@ import { meta as rhythmMeta } from '../games/rhythm-pulse-tapper/meta';
 import rhythmBanner from '../games/rhythm-pulse-tapper/banner.svg';
 import { meta as lofiMeta } from '../games/lofi-beat-sequencer/meta';
 import lofiBanner from '../games/lofi-beat-sequencer/banner.svg';
+import { meta as sudokuMeta } from '../games/sudoku-smart-grid/meta';
+import sudokuBanner from '../games/sudoku-smart-grid/banner.svg';
 
 // Each completed game (#01..#70) is appended here with a lazy component import.
 export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
@@ -386,6 +388,11 @@ export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
     meta: lofiMeta,
     bannerUrl: lofiBanner,
     load: () => import('../games/lofi-beat-sequencer/index'),
+  },
+  {
+    meta: sudokuMeta,
+    bannerUrl: sudokuBanner,
+    load: () => import('../games/sudoku-smart-grid/index'),
   },
 ];
 
