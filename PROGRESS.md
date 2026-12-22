@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#07 selesai)
 - **Total Game Selesai:** `7/70`
-- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (registrasi `#07 where-does-the-day-go`)
-- **Status Build & Security Audit:** LULUS (`typecheck` 0 error, `build` 667ms, `where-does-the-day-go` 2.89 kB gzip, `AUDIT_CLEAN`)
+- **File Terakhir Di-Push:** `src/games/life-stats/meta.ts`
+- **Status Build & Security Audit:** `#01-#07` selesai & lulus; sedang membangun `#08 life-stats`
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Mulai `#08 life-stats` (`docs/specs/phase-a-01-20.md`): buat `src/games/life-stats/meta.ts` (`[M]`), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/life-stats/banner.svg` (`[M]`: sinyal ECG mengalir melintasi kalender kecil & lintasan orbit), validasi `< 12 KB`, commit `[skip ci]`, dan push.
 
 ---
 
