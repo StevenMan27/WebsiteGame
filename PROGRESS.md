@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#10 selesai)
 - **Total Game Selesai:** `10/70`
-- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (registrasi `#10 stroop-color-clash`)
-- **Status Build & Security Audit:** LULUS (`typecheck` 0 error, `build` 586ms, `stroop-color-clash` 3.07 kB gzip, `AUDIT_CLEAN`)
+- **File Terakhir Di-Push:** `src/games/chimp-memory-grid/meta.ts`
+- **Status Build & Security Audit:** `#01-#10` selesai & lulus; sedang membangun `#11 chimp-memory-grid`
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Mulai `#11 chimp-memory-grid` (`docs/specs/phase-a-01-20.md`): buat `src/games/chimp-memory-grid/meta.ts` (`[M]`), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/chimp-memory-grid/banner.svg` (`[M]`: grid biru dengan angka 1 terbuka & kotak `?` bergoyang), validasi `< 12 KB`, commit `[skip ci]`, dan push.
 
 ---
 
