@@ -17,6 +17,8 @@ import { meta as lifeStatsMeta } from '../games/life-stats/meta';
 import lifeStatsBanner from '../games/life-stats/banner.svg';
 import { meta as oddHueMeta } from '../games/odd-hue-spotter/meta';
 import oddHueBanner from '../games/odd-hue-spotter/banner.svg';
+import { meta as stroopMeta } from '../games/stroop-color-clash/meta';
+import stroopBanner from '../games/stroop-color-clash/banner.svg';
 
 // Each completed game (#01..#70) is appended here with a lazy component import.
 export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
@@ -64,6 +66,11 @@ export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
     meta: oddHueMeta,
     bannerUrl: oddHueBanner,
     load: () => import('../games/odd-hue-spotter/index'),
+  },
+  {
+    meta: stroopMeta,
+    bannerUrl: stroopBanner,
+    load: () => import('../games/stroop-color-clash/index'),
   },
 ];
 

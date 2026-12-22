@@ -2,12 +2,12 @@
 
 ## Live Status Header
 
-- **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#09 selesai)
-- **Total Game Selesai:** `9/70`
-- **File Terakhir Di-Push:** `src/games/stroop-color-clash/index.tsx`
-- **Status Build & Security Audit:** UI `#10 stroop-color-clash` selesai (`tsc --noEmit` lulus); siap registrasi & build
+- **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#10 selesai)
+- **Total Game Selesai:** `10/70`
+- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (registrasi `#10 stroop-color-clash`)
+- **Status Build & Security Audit:** LULUS (`typecheck` 0 error, `build` 586ms, `stroop-color-clash` 3.07 kB gzip, `AUDIT_CLEAN`)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Daftarkan `#10 stroop-color-clash` di `src/registry/gamesRegistry.ts`, jalankan `npm run typecheck && npm run build` + audit keamanan, tandai `[x]` di `PROGRESS.md`, commit TANPA `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Mulai `#11 chimp-memory-grid` (`docs/specs/phase-a-01-20.md`): buat `src/games/chimp-memory-grid/meta.ts` (`[M]`), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
 
 ---
 
@@ -61,7 +61,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - [x] **#07 `where-does-the-day-go`** — Where Does the Day Go? | `meta[M]` `banner[M]` `logic[M]` `ui[M]` `index[M]` `qa&build[M]`
 - [x] **#08 `life-stats`** — Life Stats | `meta[M]` `banner[M]` `data[M]` `logic[M]` `index[M]` `qa&build[M]`
 - [x] **#09 `odd-hue-spotter`** — Odd Hue Spotter | `meta[M]` `banner[M]` `logic[M]` `index[M]` `qa&build[M]`
-- [ ] **#10 `stroop-color-clash`** — Stroop Color Clash | `meta[M]` `banner[M]` `logic[M]` `index[M]` `qa&build[M]`
+- [x] **#10 `stroop-color-clash`** — Stroop Color Clash | `meta[M]` `banner[M]` `logic[M]` `index[M]` `qa&build[M]`
 - [ ] **#11 `chimp-memory-grid`** — Chimp Memory Test | `meta[M]` `banner[M]` `logic[M]` `index[M]` `qa&build[M]`
 - [ ] **#12 `sequence-echo`** — Sequence Echo | `meta[M]` `banner[M]` `logic[M]` `index[M]` `qa&build[M]`
 - [ ] **#13 `mental-math-blitz`** — Mental Math Blitz | `meta[M]` `banner[M]` `engine[M]` `index[M]` `qa&build[M]`
