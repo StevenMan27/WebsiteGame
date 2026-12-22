@@ -81,6 +81,8 @@ import { meta as sokoMeta } from '../games/sokoban-warehouse/meta';
 import sokoBanner from '../games/sokoban-warehouse/banner.svg';
 import { meta as hexMeta } from '../games/hex-territory-capture/meta';
 import hexBanner from '../games/hex-territory-capture/banner.svg';
+import { meta as asteroidMeta } from '../games/asteroid-impact-lab/meta';
+import asteroidBanner from '../games/asteroid-impact-lab/banner.svg';
 
 // Each completed game (#01..#70) is appended here with a lazy component import.
 export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
@@ -288,6 +290,11 @@ export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
     meta: hexMeta,
     bannerUrl: hexBanner,
     load: () => import('../games/hex-territory-capture/index'),
+  },
+  {
+    meta: asteroidMeta,
+    bannerUrl: asteroidBanner,
+    load: () => import('../games/asteroid-impact-lab/index'),
   },
 ];
 
