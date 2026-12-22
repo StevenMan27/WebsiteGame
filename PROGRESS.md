@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#11 selesai)
 - **Total Game Selesai:** `11/70`
-- **File Terakhir Di-Push:** `src/games/sequence-echo/logic.ts`
-- **Status Build & Security Audit:** Logika Sequence Echo pentatonik & tempo ramp siap (`tsc --noEmit` lulus)
+- **File Terakhir Di-Push:** `src/games/sequence-echo/index.tsx`
+- **Status Build & Security Audit:** UI Sequence Echo selesai (`tsc --noEmit` lulus), siap registrasi
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/sequence-echo/index.tsx` (`[M]`: 4/6 pad, kunci input saat playback, cleanup timer ref array, Web Audio envelope), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Daftarkan `#12 sequence-echo` ke `src/registry/gamesRegistry.ts`, jalankan `npm run typecheck && npm run build` + audit keamanan, tandai `[x]` (`12/70`), commit tanpa `[skip ci]`, dan push.
 
 ---
 
