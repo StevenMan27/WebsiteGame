@@ -1,0 +1,31 @@
+import type { GameRegistryEntry, SortOption } from './types';
+
+// Each completed game (#01..#70) is appended here with a lazy component import.
+export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [];
+
+export function getGameBySlug(slug: string): GameRegistryEntry | undefined {
+  return GAMES_REGISTRY.find((entry) => entry.meta.slug === slug);
+}
+
+export function sortGames(
+  games: readonly GameRegistryEntry[],
+  sort: SortOption,
+): GameRegistryEntry[] {
+  const copy = [...games];
+  switch (sort) {
+    case 'id-asc':
+      return copy.sort((a, b) => a.meta.id - b.meta.id);
+    case 'id-desc':
+      return copy.sort((a, b) => b.meta.id - a.meta.id);
+    case 'title-asc':
+      return copy.sort((a, b) => a.meta.title.localeCompare(b.meta.title, 'id'));
+    case 'featured':
+    default:
+      return copy.sort((a, b) => {
+        const orderA = a.meta.featuredOrder ?? Number.MAX_SAFE_INTEGER;
+        const orderB = b.meta.featuredOrder ?? Number.MAX_SAFE_INTEGER;
+        if (orderA !== orderB) return orderA - orderB;
+        return a.meta.id - b.meta.id;
+      });
+  }
+}
