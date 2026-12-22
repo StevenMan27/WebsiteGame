@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Gelombang C (#51-#60) TUNTAS! Masuk Gelombang D (#61-#70 Marathon)
 - **Total Game Selesai:** `60/70`
-- **File Terakhir Di-Push:** `src/games/orbital-factory-idle/banner.svg` (`#61`)
+- **File Terakhir Di-Push:** `src/games/orbital-factory-idle/data.ts` (`#61`)
 - **Status Build & Security Audit:** `#60` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/orbital-factory-idle/data.ts` (`#61`).
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/orbital-factory-idle/engine.ts` (`#61`).
 
 ---
 
@@ -136,6 +136,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
+- `2026-12-23` — Menambahkan `src/games/orbital-factory-idle/data.ts` (5 Era, 12 resource, 24 mesin, 45 riset, 36 achievement).
 - `2026-12-23` — Menambahkan `src/games/orbital-factory-idle/banner.svg` (4.5 KB, matahari emas & cincin satelit orbital berputar).
 - `2026-12-23` — Menambahkan `src/games/orbital-factory-idle/meta.ts` (metadata Marathon `supportsSaveExport: true`).
 - `2026-12-22` — Mendaftarkan Flagship `#60 size-of-space` di `src/registry/gamesRegistry.ts` (Gelombang C #51-#60 tuntas, typecheck + build + audit lulus).
@@ -150,4 +151,3 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - `2026-12-22` — Menambahkan `src/games/size-of-space/meta.ts` (metadata Flagship #1 `featuredOrder: 1`, `immersive: true`).
 - `2026-12-22` — Mendaftarkan `#59 the-password-game` di `src/registry/gamesRegistry.ts` (typecheck + build + audit lulus).
 - `2026-12-22` — Menambahkan `src/games/the-password-game/index.tsx` (orkestrasi 20 aturan berjenjang, timer api/cacing, auto-pause tab, win/loss).
-- `2026-12-22` — Menambahkan `src/games/the-password-game/RuleCard.tsx` (kartu aturan animasi layout, SVG sponsor/bendera/CAPTCHA/warna).
