@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Gelombang B (#21-#50) TUNTAS! Masuk Gelombang C (#51-#60)
 - **Total Game Selesai:** `59/70`
-- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (`#59 the-password-game` terdaftar)
+- **File Terakhir Di-Push:** `src/games/size-of-space/meta.ts` (`#60`)
 - **Status Build & Security Audit:** `#59` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/size-of-space/meta.ts` (`#60`).
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/size-of-space/banner.svg` (`#60`).
 
 ---
 
@@ -136,6 +136,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
+- `2026-12-22` — Menambahkan `src/games/size-of-space/meta.ts` (metadata Flagship #1 `featuredOrder: 1`, `immersive: true`).
 - `2026-12-22` — Mendaftarkan `#59 the-password-game` di `src/registry/gamesRegistry.ts` (typecheck + build + audit lulus).
 - `2026-12-22` — Menambahkan `src/games/the-password-game/index.tsx` (orkestrasi 20 aturan berjenjang, timer api/cacing, auto-pause tab, win/loss).
 - `2026-12-22` — Menambahkan `src/games/the-password-game/RuleCard.tsx` (kartu aturan animasi layout, SVG sponsor/bendera/CAPTCHA/warna).
@@ -150,4 +151,3 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - `2026-12-22` — Menambahkan `src/games/im-not-a-robot/stages/Stages01To05.tsx` (Tahap 1–5: lampu, sepeda, teks distorsi, slider, tombol menghindar).
 - `2026-12-22` — Menambahkan `src/games/im-not-a-robot/logic.ts` (validator 15 tahap, bot Tic-Tac-Toe, grade & Sertifikat Manusia canvas).
 - `2026-12-22` — Menambahkan `src/games/im-not-a-robot/banner.svg` (3.6 KB, kotak CAPTCHA + kaca pembesar memindai siluet robot).
-- `2026-12-22` — Menambahkan `src/games/im-not-a-robot/meta.ts` (metadata bilingual Escape the CAPTCHA 15 tahap).
