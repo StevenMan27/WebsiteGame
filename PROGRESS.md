@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#04 selesai)
 - **Total Game Selesai:** `4/70`
-- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (registrasi `#04 millisecond-reflex`)
-- **Status Build & Security Audit:** LULUS (`typecheck` 0 error, `build` 582ms, `millisecond-reflex` 3.56 kB gzip, `AUDIT_CLEAN`)
+- **File Terakhir Di-Push:** `src/games/paper-fold-to-moon/meta.ts`
+- **Status Build & Security Audit:** `#01-#04` selesai & lulus; sedang membangun `#05 paper-fold-to-moon`
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Mulai `#05 paper-fold-to-moon` (`docs/specs/phase-a-01-20.md`): buat `src/games/paper-fold-to-moon/meta.ts` (`[M]`), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/paper-fold-to-moon/banner.svg` (`[M]`: kertas zig-zag meninggi menyentuh bulan sabit), validasi `< 12 KB`, commit `[skip ci]`, dan push.
 
 ---
 
