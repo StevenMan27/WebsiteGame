@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#20 TUNTAS! Masuk Gelombang B)
 - **Total Game Selesai:** `31/70`
-- **File Terakhir Di-Push:** `src/games/draw-a-perfect-circle/engine.ts` (`#32`)
+- **File Terakhir Di-Push:** `src/games/draw-a-perfect-circle/CircleCanvas.tsx` (`#32`)
 - **Status Build & Security Audit:** `#31` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/draw-a-perfect-circle/CircleCanvas.tsx` (`#32`).
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/draw-a-perfect-circle/index.tsx` (`#32`).
 
 ---
 
