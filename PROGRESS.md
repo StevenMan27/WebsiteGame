@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01 selesai)
 - **Total Game Selesai:** `1/70`
-- **File Terakhir Di-Push:** `src/games/life-checklist/banner.svg`
-- **Status Build & Security Audit:** Banner SVG #02 valid & `< 12 KB`
+- **File Terakhir Di-Push:** `src/games/life-checklist/data.ts`
+- **Status Build & Security Audit:** Dataset 66 item unik (6x11) + validator selesai (`tsc --noEmit` lulus)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/life-checklist/data.ts` (`[M]`: 66 item unik dalam 6 kategori x 11 item + 6 gelar dinamis), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/life-checklist/index.tsx` (`[M]`: sticky progress X/66 + gelar, filter status/kategori, auto-save, Export Kartu PNG, Reset 2 klik, draw-path centang + harmonic pop), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
 
 ---
 
