@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Gelombang C (#51-#60) TUNTAS! Masuk Gelombang D (#61-#70 Marathon)
 - **Total Game Selesai:** `68/70`
-- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (`#68` terdaftar)
+- **File Terakhir Di-Push:** `src/games/synthmon-league/meta.ts` (`#69`)
 - **Status Build & Security Audit:** `#68` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/synthmon-league/meta.ts` (`#69`).
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/synthmon-league/banner.svg` (`#69`).
 
 ---
 
@@ -136,6 +136,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
+- `2026-12-23` — Menambahkan `src/games/synthmon-league/meta.ts` (metadata Marathon 48 spesies & 8 Gym League).
 - `2026-12-23` — Mendaftarkan `#68 netrunner-cyber-campaign` di `src/registry/gamesRegistry.ts` (typecheck + build + audit lulus).
 - `2026-12-23` — Menambahkan `src/games/netrunner-cyber-campaign/index.tsx` (3 panel responsif, SaveSlotBridge, hardware 6 tier, Trace 100% aman).
 - `2026-12-23` — Menambahkan `src/games/netrunner-cyber-campaign/PuzzlePanel.tsx` (UI interaktif Hex, Signal Match, Port Sequence).
@@ -149,5 +150,4 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - `2026-12-23` — Menambahkan `src/games/pixel-valley-sim/index.tsx` (SaveSlotBridge Base64, alat, sprinkler, upgrade, peringatan H25).
 - `2026-12-23` — Menambahkan `src/games/pixel-valley-sim/VillageTabs.tsx` (tab Ternak, 18 Quest NPC, Museum 40 item).
 - `2026-12-23` — Menambahkan `src/games/pixel-valley-sim/FishingMiniGame.tsx` (mini-game pancing bar bergerak berbasis kesulitan ikan musiman).
-- `2026-12-23` — Menambahkan `src/games/pixel-valley-sim/FarmCanvas.tsx` (kanvas 12×10 musiman, hujan/salju, sprinkler).
 - `2026-12-23` — Menambahkan `src/games/galactic-merchant-odyssey/galaxy.ts` (20 sistem bintang, 4 faksi, jarak bahan bakar).
