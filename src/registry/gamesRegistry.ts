@@ -47,6 +47,8 @@ import { meta as s2048Meta } from '../games/sliding-2048-plus/meta';
 import s2048Banner from '../games/sliding-2048-plus/banner.svg';
 import { meta as minesweeperMeta } from '../games/minesweeper-tactical/meta';
 import minesweeperBanner from '../games/minesweeper-tactical/banner.svg';
+import { meta as kataLimaMeta } from '../games/kata-lima-huruf/meta';
+import kataLimaBanner from '../games/kata-lima-huruf/banner.svg';
 
 // Each completed game (#01..#70) is appended here with a lazy component import.
 export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
@@ -169,6 +171,11 @@ export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
     meta: minesweeperMeta,
     bannerUrl: minesweeperBanner,
     load: () => import('../games/minesweeper-tactical/index'),
+  },
+  {
+    meta: kataLimaMeta,
+    bannerUrl: kataLimaBanner,
+    load: () => import('../games/kata-lima-huruf/index'),
   },
 ];
 
