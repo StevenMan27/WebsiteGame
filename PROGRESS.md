@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#09 selesai)
 - **Total Game Selesai:** `9/70`
-- **File Terakhir Di-Push:** `src/games/stroop-color-clash/banner.svg`
-- **Status Build & Security Audit:** Banner SVG #10 valid & `< 12 KB`
+- **File Terakhir Di-Push:** `src/games/stroop-color-clash/logic.ts`
+- **Status Build & Security Audit:** Logika Stroop 4->6 warna + multiplier x1..x5 selesai (`tsc --noEmit` lulus)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/stroop-color-clash/logic.ts` (`[M]`: 4->6 warna setelah skor 12, >=75% incongruent, anti kembar beruntun, multiplier x1..x5), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/stroop-color-clash/index.tsx` (`[M]`: Sprint 45s / Survival 3 Nyawa, keyboard 1-6, akurasi %, rata-rata ms), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
 
 ---
 
