@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#06 selesai)
 - **Total Game Selesai:** `6/70`
-- **File Terakhir Di-Push:** `src/games/where-does-the-day-go/logic.ts`
-- **Status Build & Security Audit:** Logika 8 aktivitas + auto-balance 24 jam selesai (`tsc --noEmit` lulus)
+- **File Terakhir Di-Push:** `src/games/where-does-the-day-go/DonutChartSvg.tsx`
+- **Status Build & Security Audit:** DonutChartSvg 24 jam selesai (`tsc --noEmit` lulus)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/where-does-the-day-go/DonutChartSvg.tsx` (`[M]`: Donut Chart 24 jam SVG bermorfing halus), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/where-does-the-day-go/index.tsx` (`[M]`: 3 preset, 8 slider, Auto-Seimbangkan 24 Jam, proyeksi 80 tahun), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
 
 ---
 
