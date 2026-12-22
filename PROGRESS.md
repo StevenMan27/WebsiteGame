@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Gelombang C (#51-#60) TUNTAS! Masuk Gelombang D (#61-#70 Marathon)
 - **Total Game Selesai:** `61/70`
-- **File Terakhir Di-Push:** `src/games/abyssal-rogue-crawler/combat.ts` (`#62`)
+- **File Terakhir Di-Push:** `src/games/abyssal-rogue-crawler/DungeonCanvas.tsx` (`#62`)
 - **Status Build & Security Audit:** `#61` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/abyssal-rogue-crawler/DungeonCanvas.tsx` (`#62`).
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/abyssal-rogue-crawler/index.tsx` (`#62`).
 
 ---
 
@@ -136,6 +136,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
+- `2026-12-23` — Menambahkan `src/games/abyssal-rogue-crawler/DungeonCanvas.tsx` (Fog-of-War, torch glow, hit-flash, floating damage).
 - `2026-12-23` — Menambahkan `src/games/abyssal-rogue-crawler/combat.ts` (stats RPG, turn-based AI, crit, skill cooldown, save validator).
 - `2026-12-23` — Menambahkan `src/games/abyssal-rogue-crawler/dungeonGen.ts` (BSP 24×18, Fog-of-War, BFS path verifier, Boss Lantai 10–50).
 - `2026-12-23` — Menambahkan `src/games/abyssal-rogue-crawler/data.ts` (3 kelas, 25 musuh, 5 Boss, 42 loot, 18 skill, 5 meta-upgrade).
@@ -150,4 +151,3 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - `2026-12-23` — Menambahkan `src/games/orbital-factory-idle/banner.svg` (4.5 KB, matahari emas & cincin satelit orbital berputar).
 - `2026-12-23` — Menambahkan `src/games/orbital-factory-idle/meta.ts` (metadata Marathon `supportsSaveExport: true`).
 - `2026-12-22` — Mendaftarkan Flagship `#60 size-of-space` di `src/registry/gamesRegistry.ts` (Gelombang C #51-#60 tuntas, typecheck + build + audit lulus).
-- `2026-12-22` — Menambahkan `src/games/size-of-space/index.tsx` (ImmersiveShell, 3-layer starfield parallax, kamera damped, swipe/keyboard/auto-tour).
