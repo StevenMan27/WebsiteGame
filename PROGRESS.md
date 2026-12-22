@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#20 TUNTAS! Masuk Gelombang B)
 - **Total Game Selesai:** `36/70`
-- **File Terakhir Di-Push:** `src/games/laser-mirror-labyrinth/levels.ts` (`#37`)
+- **File Terakhir Di-Push:** `src/games/laser-mirror-labyrinth/index.tsx` (`#37`)
 - **Status Build & Security Audit:** `#36` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/laser-mirror-labyrinth/index.tsx` (`#37`).
+- **TUGAS PERSIS BERIKUTNYA:** Registrasi `#37` ke `gamesRegistry.ts` + verifikasi build.
 
 ---
 
