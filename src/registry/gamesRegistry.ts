@@ -13,6 +13,8 @@ import { meta as earthSpeedMeta } from '../games/earth-speed/meta';
 import earthSpeedBanner from '../games/earth-speed/banner.svg';
 import { meta as dayGoMeta } from '../games/where-does-the-day-go/meta';
 import dayGoBanner from '../games/where-does-the-day-go/banner.svg';
+import { meta as lifeStatsMeta } from '../games/life-stats/meta';
+import lifeStatsBanner from '../games/life-stats/banner.svg';
 
 // Each completed game (#01..#70) is appended here with a lazy component import.
 export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
@@ -50,6 +52,11 @@ export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
     meta: dayGoMeta,
     bannerUrl: dayGoBanner,
     load: () => import('../games/where-does-the-day-go/index'),
+  },
+  {
+    meta: lifeStatsMeta,
+    bannerUrl: lifeStatsBanner,
+    load: () => import('../games/life-stats/index'),
   },
 ];
 
