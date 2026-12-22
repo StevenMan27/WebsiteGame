@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#20 TUNTAS! Masuk Gelombang B)
 - **Total Game Selesai:** `20/70`
-- **File Terakhir Di-Push:** `src/games/speed-typing-terminal/banner.svg` (`#21`)
+- **File Terakhir Di-Push:** `src/games/speed-typing-terminal/wordsId.ts` (`#21`)
 - **Status Build & Security Audit:** Menunggu verifikasi `npm run typecheck && npm run build` + audit penuh Gelombang A
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/speed-typing-terminal/wordsId.ts` (`#21`, hanya game ini).
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/speed-typing-terminal/wordsEn.ts` (`#21`, hanya game ini).
 
 ---
 
