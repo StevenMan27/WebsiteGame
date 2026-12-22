@@ -2,12 +2,12 @@
 
 ## Live Status Header
 
-- **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#06 selesai)
-- **Total Game Selesai:** `6/70`
-- **File Terakhir Di-Push:** `src/games/where-does-the-day-go/index.tsx`
-- **Status Build & Security Audit:** UI `#07 where-does-the-day-go` selesai (`tsc --noEmit` lulus); siap registrasi & build
+- **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#07 selesai)
+- **Total Game Selesai:** `7/70`
+- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (registrasi `#07 where-does-the-day-go`)
+- **Status Build & Security Audit:** LULUS (`typecheck` 0 error, `build` 667ms, `where-does-the-day-go` 2.89 kB gzip, `AUDIT_CLEAN`)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Daftarkan `#07 where-does-the-day-go` di `src/registry/gamesRegistry.ts`, jalankan `npm run typecheck && npm run build` + audit keamanan, tandai `[x]` di `PROGRESS.md`, commit TANPA `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Mulai `#08 life-stats` (`docs/specs/phase-a-01-20.md`): buat `src/games/life-stats/meta.ts` (`[M]`), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
 
 ---
 
@@ -58,7 +58,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - [x] **#04 `millisecond-reflex`** — Millisecond Reflex Test | `meta[M]` `banner[M]` `logic[M]` `index[M]` `qa&build[M]`
 - [x] **#05 `paper-fold-to-moon`** — Paper Fold to the Moon | `meta[M]` `banner[M]` `data[M]` `ui[M]` `index[M]` `qa&build[M]`
 - [x] **#06 `earth-speed`** — Cosmic Speedometer | `meta[M]` `banner[M]` `logic[M]` `ui[M]` `index[M]` `qa&build[M]`
-- [ ] **#07 `where-does-the-day-go`** — Where Does the Day Go? | `meta[M]` `banner[M]` `logic[M]` `ui[M]` `index[M]` `qa&build[M]`
+- [x] **#07 `where-does-the-day-go`** — Where Does the Day Go? | `meta[M]` `banner[M]` `logic[M]` `ui[M]` `index[M]` `qa&build[M]`
 - [ ] **#08 `life-stats`** — Life Stats | `meta[M]` `banner[M]` `data[M]` `logic[M]` `index[M]` `qa&build[M]`
 - [ ] **#09 `odd-hue-spotter`** — Odd Hue Spotter | `meta[M]` `banner[M]` `logic[M]` `index[M]` `qa&build[M]`
 - [ ] **#10 `stroop-color-clash`** — Stroop Color Clash | `meta[M]` `banner[M]` `logic[M]` `index[M]` `qa&build[M]`
