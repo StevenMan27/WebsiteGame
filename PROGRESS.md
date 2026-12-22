@@ -3,11 +3,11 @@
 ## Live Status Header
 
 - **Fase Aktif:** Fase 2 — Gelombang C (#51-#60) TUNTAS! Masuk Gelombang D (#61-#70 Marathon)
-- **Total Game Selesai:** `66/70`
-- **File Terakhir Di-Push:** `src/games/pixel-valley-sim/index.tsx` (`#67`)
-- **Status Build & Security Audit:** `#66` lulus typecheck + build + audit
+- **Total Game Selesai:** `67/70`
+- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (`#67` terdaftar)
+- **Status Build & Security Audit:** `#67` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Daftarkan `#67 pixel-valley-sim` di `src/registry/gamesRegistry.ts` & verifikasi QA build.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/netrunner-cyber-campaign/meta.ts` (`#68`).
 
 ---
 
@@ -127,7 +127,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - [x] **#64 `bastion-tower-defense`** — Bastion TD 50 Waves + Endless | `meta[M]` `banner[M]` `data[M]` `engine[XH]` `ui[H]` `index[H]` `qa&build[M]`
 - [x] **#65 `arcane-deckbuilder-spire`** — Arcane Spire 3-Act Deckbuilder | `meta[M]` `banner[M]` `data[H]` `engine[XH]` `ui[H]` `index[H]` `qa&build[M]`
 - [x] **#66 `galactic-merchant-odyssey`** — Galactic Merchant Space Trading & Fleet | `meta[M]` `banner[M]` `data[M]` `engine[XH]` `ui[H]` `index[H]` `qa&build[M]`
-- [ ] **#67 `pixel-valley-sim`** — Pixel Valley 4-Season Farming & Town Sim | `meta[M]` `banner[M]` `data[H]` `engine[XH]` `ui[H]` `index[H]` `qa&build[M]`
+- [x] **#67 `pixel-valley-sim`** — Pixel Valley 4-Season Farming & Town Sim | `meta[M]` `banner[M]` `data[H]` `engine[XH]` `ui[H]` `index[H]` `qa&build[M]`
 - [ ] **#68 `netrunner-cyber-campaign`** — NetRunner 30-Mission Cyber Sim | `meta[M]` `banner[M]` `data[H]` `engine[XH]` `ui[H]` `index[H]` `qa&build[M]`
 - [ ] **#69 `synthmon-league`** — SynthMon 48 Spesies & 8 Gym League | `meta[M]` `banner[M]` `data[H]` `engine[XH]` `ui[XH]` `index[H]` `qa&build[M]`
 - [ ] **#70 `kingdom-chronicles-rpg`** — Kingdom Chronicles 100-Year Dynasty | `meta[M]` `banner[M]` `data[XH]` `engine[XH]` `ui[H]` `index[H]` `qa&build[M]`
@@ -136,6 +136,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
+- `2026-12-23` — Mendaftarkan `#67 pixel-valley-sim` di `src/registry/gamesRegistry.ts` (typecheck + build + audit lulus).
 - `2026-12-23` — Menambahkan `src/games/pixel-valley-sim/index.tsx` (SaveSlotBridge Base64, alat, sprinkler, upgrade, peringatan H25).
 - `2026-12-23` — Menambahkan `src/games/pixel-valley-sim/VillageTabs.tsx` (tab Ternak, 18 Quest NPC, Museum 40 item).
 - `2026-12-23` — Menambahkan `src/games/pixel-valley-sim/FishingMiniGame.tsx` (mini-game pancing bar bergerak berbasis kesulitan ikan musiman).
@@ -149,5 +150,4 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - `2026-12-23` — Menambahkan `src/games/galactic-merchant-odyssey/StarMapCanvas.tsx` (peta SVG 20 sistem bintang interaktif).
 - `2026-12-23` — Menambahkan `src/games/galactic-merchant-odyssey/combat.ts` (duel bajak laut & derek darurat anti-softlock).
 - `2026-12-23` — Menambahkan `src/games/galactic-merchant-odyssey/economy.ts` (15 komoditas, supply-demand, kontrak, save validator).
-- `2026-12-23` — Menambahkan `src/games/galactic-merchant-odyssey/ships.ts` (8 kelas kapal s.d. Dreadnought + 15 modul + 5 tahap Stasiun).
 - `2026-12-23` — Menambahkan `src/games/galactic-merchant-odyssey/galaxy.ts` (20 sistem bintang, 4 faksi, jarak bahan bakar).
