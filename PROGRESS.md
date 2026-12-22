@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#15 selesai)
 - **Total Game Selesai:** `15/70`
-- **File Terakhir Di-Push:** `src/games/mastermind-codebreaker/logic.ts`
-- **Status Build & Security Audit:** Logika evaluasi 2-pass Mastermind selesai (`tsc --noEmit` lulus)
+- **File Terakhir Di-Push:** `src/games/mastermind-codebreaker/index.tsx`
+- **Status Build & Security Audit:** UI Mastermind Codebreaker selesai (`tsc --noEmit` lulus), siap registrasi
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/mastermind-codebreaker/index.tsx` (`[M]`: Klasik 4/6 & Ahli 5/8, toggle duplikat, 10 baris, keyboard 1-8/Backspace/Enter), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Daftarkan `#16 mastermind-codebreaker` ke `src/registry/gamesRegistry.ts`, jalankan `npm run typecheck && npm run build` + audit keamanan, tandai `[x]` (`16/70`), commit tanpa `[skip ci]`, dan push.
 
 ---
 
