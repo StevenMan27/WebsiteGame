@@ -111,6 +111,8 @@ import { meta as lofiMeta } from '../games/lofi-beat-sequencer/meta';
 import lofiBanner from '../games/lofi-beat-sequencer/banner.svg';
 import { meta as sudokuMeta } from '../games/sudoku-smart-grid/meta';
 import sudokuBanner from '../games/sudoku-smart-grid/banner.svg';
+import { meta as alchemyMeta } from '../games/static-alchemy-lab/meta';
+import alchemyBanner from '../games/static-alchemy-lab/banner.svg';
 
 // Each completed game (#01..#70) is appended here with a lazy component import.
 export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
@@ -393,6 +395,11 @@ export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
     meta: sudokuMeta,
     bannerUrl: sudokuBanner,
     load: () => import('../games/sudoku-smart-grid/index'),
+  },
+  {
+    meta: alchemyMeta,
+    bannerUrl: alchemyBanner,
+    load: () => import('../games/static-alchemy-lab/index'),
   },
 ];
 
