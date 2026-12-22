@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#10 selesai)
 - **Total Game Selesai:** `10/70`
-- **File Terakhir Di-Push:** `src/games/chimp-memory-grid/logic.ts`
-- **Status Build & Security Audit:** Logika Chimp grid 40 sel + Fisher-Yates selesai (`tsc --noEmit` lulus)
+- **File Terakhir Di-Push:** `src/games/chimp-memory-grid/index.tsx`
+- **Status Build & Security Audit:** UI Chimp Memory selesai (`tsc --noEmit` lulus), siap registrasi
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/chimp-memory-grid/index.tsx` (`[M]`: grid 8x5/5x8, flip serentak saat klik 1, reveal 1.2s terkunci saat salah, cleanup timeout), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Daftarkan `#11 chimp-memory-grid` ke `src/registry/gamesRegistry.ts`, jalankan `npm run typecheck && npm run build` + audit keamanan, tandai `[x]` (`11/70`), commit tanpa `[skip ci]`, dan push.
 
 ---
 
