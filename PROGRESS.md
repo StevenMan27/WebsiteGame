@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 1 (Scaffolding, Shared Engine, Hub & Shell)
 - **Total Game Selesai:** `0/70`
-- **File Terakhir Di-Push:** `src/engine/useGameLoop.ts`
-- **Status Build & Security Audit:** Hook rAF clamped dt + auto-pause selesai (`tsc --noEmit` lulus)
+- **File Terakhir Di-Push:** `src/engine/useCanvas.ts`
+- **Status Build & Security Audit:** Hook Canvas ResizeObserver + DPR cap selesai (`tsc --noEmit` lulus)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/engine/useCanvas.ts` (`[M]`: ResizeObserver + DPR scaling max 2 + context cleanup), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/engine/usePointer.ts` (`[M]`: unified mouse/touch/drag + deteksi swipe 4 arah), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
 
 ---
 
@@ -38,7 +38,7 @@
 - [x] Registry contracts (`src/registry/types.ts`, `src/registry/gamesRegistry.ts`)
 - [x] Shared engine: security & persistence (`src/engine/security.ts`, `src/engine/saveManager.ts`, `src/engine/useStorage.ts`)
 - [x] Shared engine: search & math (`src/engine/fuzzySearch.ts`, `src/engine/mathUtils.ts`, `src/engine/exportCanvasPng.ts`)
-- [ ] Shared engine — loop, canvas, pointer (`src/engine/useGameLoop.ts` [x], `src/engine/useCanvas.ts`, `src/engine/usePointer.ts`)
+- [ ] Shared engine — loop, canvas, pointer (`src/engine/useGameLoop.ts` [x], `src/engine/useCanvas.ts` [x], `src/engine/usePointer.ts`)
 - [ ] Shared engine — motion, juice, particles, audio (`src/engine/motionPresets.ts`, `src/engine/juice.ts`, `src/engine/particles.ts`, `src/engine/useSound.ts`)
 - [ ] App shell components (`FuzzySearchBar.tsx`, `GameCard.tsx`, `CategoryFilterBar.tsx`, `GameShell.tsx`, `ImmersiveShell.tsx`, `SaveSlotModal.tsx`, `InstructionModal.tsx`)
 - [ ] App pages (`src/app/App.tsx`, `src/app/HubPage.tsx`, `src/app/PlayPage.tsx`)
