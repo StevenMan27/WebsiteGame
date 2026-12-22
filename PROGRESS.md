@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#20 TUNTAS! Masuk Gelombang B)
 - **Total Game Selesai:** `47/70`
-- **File Terakhir Di-Push:** `src/games/the-deep-sea/data.ts` (`#48`)
+- **File Terakhir Di-Push:** `src/games/the-deep-sea/logic.ts` (`#48`)
 - **Status Build & Security Audit:** `#47` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/the-deep-sea/logic.ts` (`#48`).
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/the-deep-sea/CreatureSvg.tsx` (`#48`).
 
 ---
 
