@@ -2,12 +2,12 @@
 
 ## Live Status Header
 
-- **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Fase 1 SELESAI 100%)
-- **Total Game Selesai:** `0/70`
-- **File Terakhir Di-Push:** `src/games/progress-bars/index.tsx`
-- **Status Build & Security Audit:** UI `#01 progress-bars` selesai (`tsc --noEmit` lulus); siap registrasi & build
+- **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01 selesai)
+- **Total Game Selesai:** `1/70`
+- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (registrasi `#01 progress-bars`)
+- **Status Build & Security Audit:** LULUS (`typecheck` 0 error, `build` 611ms, `progress-bars` 4.24 kB gzip, `AUDIT_CLEAN`)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Daftarkan `#01 progress-bars` di `src/registry/gamesRegistry.ts`, jalankan `npm run typecheck && npm run build` + audit keamanan, tandai `[x]` di `PROGRESS.md`, commit TANPA `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Mulai `#02 life-checklist` (`docs/specs/phase-a-01-20.md`): buat `src/games/life-checklist/meta.ts` (`[M]`), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
 
 ---
 
@@ -52,7 +52,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ### Gelombang A: #01 s.d. #20 (`docs/specs/phase-a-01-20.md`)
 
-- [ ] **#01 `progress-bars`** — Progress of Time | `meta[M]` `banner[M]` `logic[M]` `index[M]` `qa&build[M]`
+- [x] **#01 `progress-bars`** — Progress of Time | `meta[M]` `banner[M]` `logic[M]` `index[M]` `qa&build[M]`
 - [ ] **#02 `life-checklist`** — Life Checklist 66 Pencapaian | `meta[M]` `banner[M]` `data[M]` `index[M]` `qa&build[M]`
 - [ ] **#03 `blind-ten-seconds`** — 10-Second Blind Clock | `meta[M]` `banner[M]` `logic[M]` `index[M]` `qa&build[M]`
 - [ ] **#04 `millisecond-reflex`** — Millisecond Reflex Test | `meta[M]` `banner[M]` `logic[M]` `index[M]` `qa&build[M]`

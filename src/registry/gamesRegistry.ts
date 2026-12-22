@@ -1,7 +1,15 @@
 import type { GameRegistryEntry, SortOption } from './types';
+import { meta as progressBarsMeta } from '../games/progress-bars/meta';
+import progressBarsBanner from '../games/progress-bars/banner.svg';
 
 // Each completed game (#01..#70) is appended here with a lazy component import.
-export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [];
+export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
+  {
+    meta: progressBarsMeta,
+    bannerUrl: progressBarsBanner,
+    load: () => import('../games/progress-bars/index'),
+  },
+];
 
 export function getGameBySlug(slug: string): GameRegistryEntry | undefined {
   return GAMES_REGISTRY.find((entry) => entry.meta.slug === slug);
