@@ -45,6 +45,8 @@ import { meta as aimMeta } from '../games/aim-trainer-micro/meta';
 import aimBanner from '../games/aim-trainer-micro/banner.svg';
 import { meta as s2048Meta } from '../games/sliding-2048-plus/meta';
 import s2048Banner from '../games/sliding-2048-plus/banner.svg';
+import { meta as minesweeperMeta } from '../games/minesweeper-tactical/meta';
+import minesweeperBanner from '../games/minesweeper-tactical/banner.svg';
 
 // Each completed game (#01..#70) is appended here with a lazy component import.
 export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
@@ -162,6 +164,11 @@ export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
     meta: s2048Meta,
     bannerUrl: s2048Banner,
     load: () => import('../games/sliding-2048-plus/index'),
+  },
+  {
+    meta: minesweeperMeta,
+    bannerUrl: minesweeperBanner,
+    load: () => import('../games/minesweeper-tactical/index'),
   },
 ];
 
