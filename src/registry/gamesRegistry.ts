@@ -51,6 +51,8 @@ import { meta as kataLimaMeta } from '../games/kata-lima-huruf/meta';
 import kataLimaBanner from '../games/kata-lima-huruf/banner.svg';
 import { meta as trolleyMeta } from '../games/absurd-trolley-problems/meta';
 import trolleyBanner from '../games/absurd-trolley-problems/banner.svg';
+import { meta as spendMeta } from '../games/spend-one-trillion/meta';
+import spendBanner from '../games/spend-one-trillion/banner.svg';
 
 // Each completed game (#01..#70) is appended here with a lazy component import.
 export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
@@ -183,6 +185,11 @@ export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
     meta: trolleyMeta,
     bannerUrl: trolleyBanner,
     load: () => import('../games/absurd-trolley-problems/index'),
+  },
+  {
+    meta: spendMeta,
+    bannerUrl: spendBanner,
+    load: () => import('../games/spend-one-trillion/index'),
   },
 ];
 
