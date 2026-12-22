@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#08 selesai)
 - **Total Game Selesai:** `8/70`
-- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (registrasi `#08 life-stats`)
-- **Status Build & Security Audit:** LULUS (`typecheck` 0 error, `build` 654ms, 40 peristiwa sejarah, `life-stats` 4.90 kB gzip, `AUDIT_CLEAN`)
+- **File Terakhir Di-Push:** `src/games/odd-hue-spotter/meta.ts`
+- **Status Build & Security Audit:** `#01-#08` selesai & lulus; sedang membangun `#09 odd-hue-spotter`
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Mulai `#09 odd-hue-spotter` (`docs/specs/phase-a-01-20.md`): buat `src/games/odd-hue-spotter/meta.ts` (`[M]`), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/odd-hue-spotter/banner.svg` (`[M]`: grid 4x4 biru dengan 1 kotak lebih terang + kaca pembesar), validasi `< 12 KB`, commit `[skip ci]`, dan push.
 
 ---
 
