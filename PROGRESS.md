@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Gelombang B (#21-#50) TUNTAS! Masuk Gelombang C (#51-#60)
 - **Total Game Selesai:** `58/70`
-- **File Terakhir Di-Push:** `src/games/the-password-game/meta.ts` (`#59`)
+- **File Terakhir Di-Push:** `src/games/the-password-game/banner.svg` (`#59`)
 - **Status Build & Security Audit:** `#58` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/the-password-game/banner.svg` (`#59`).
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/the-password-game/data.ts` (`#59`).
 
 ---
 
@@ -136,6 +136,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
+- `2026-12-22` — Menambahkan `src/games/the-password-game/banner.svg` (4.3 KB, gembok biru kobalt + api bergerak + telur bergoyang).
 - `2026-12-22` — Menambahkan `src/games/the-password-game/meta.ts` (metadata bilingual The Password Game 20 aturan).
 - `2026-12-22` — Mendaftarkan `#58 im-not-a-robot` di `src/registry/gamesRegistry.ts` (typecheck + build + audit lulus).
 - `2026-12-22` — Menambahkan `src/games/im-not-a-robot/index.tsx` (orkestrasi kotak CAPTCHA, 15 tahap berurutan, sertifikat PNG & rekor waktu).
@@ -150,4 +151,3 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - `2026-12-22` — Menambahkan `src/games/static-alchemy-lab/WorkbenchPanel.tsx` (area drag-drop, umpan balik spring/shake, hint instan, riwayat).
 - `2026-12-22` — Menambahkan `src/games/static-alchemy-lab/ElementTile.tsx` (kartu elemen berikon SVG 8 kategori, mendukung Drag-and-Drop & Tap-2-Elemen).
 - `2026-12-22` — Menambahkan `src/games/static-alchemy-lab/logic.ts` (lookup O(1), hint pintar, BFS `validateReachability`, validator save state).
-- `2026-12-22` — Menambahkan `src/games/static-alchemy-lab/data.ts` (162 elemen unik dalam 8 kategori & 329 kunci resep kanonik, 100% BFS reachable).
