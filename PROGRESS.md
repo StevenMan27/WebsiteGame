@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#04 selesai)
 - **Total Game Selesai:** `4/70`
-- **File Terakhir Di-Push:** `src/games/paper-fold-to-moon/data.ts`
-- **Status Build & Security Audit:** 43 milestone + mode kosmik 103 lipatan selesai (`tsc --noEmit` lulus)
+- **File Terakhir Di-Push:** `src/games/paper-fold-to-moon/PaperStackSvg.tsx`
+- **Status Build & Security Audit:** PaperStackSvg 3D-feel + latar dinamis selesai (`tsc --noEmit` lulus)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/paper-fold-to-moon/PaperStackSvg.tsx` (`[M]`: ilustrasi SVG lipatan kertas 3D-feel + latar transisi ruang->bulan->kosmos), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/paper-fold-to-moon/index.tsx` (`[M]`: tombol Fold/Unfold/Reset, Space/Arrow, slider, Mode Kosmik 103 lipatan, SFX kertas), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
 
 ---
 
