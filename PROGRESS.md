@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 1 (Scaffolding, Shared Engine, Hub & Shell)
 - **Total Game Selesai:** `0/70`
-- **File Terakhir Di-Push:** `vite.config.ts`
-- **Status Build & Security Audit:** Vite 8 + React + Tailwind v4 + chunk splitting dikonfigurasi
+- **File Terakhir Di-Push:** `index.html`
+- **Status Build & Security Audit:** Project setup selesai (`gitignore`, `package.json`, `package-lock.json`, `tsconfig.json`, `vite.config.ts`, `index.html`)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `index.html` (Google Fonts, `<html lang="id">`, CSP kompatibel GitHub Pages tanpa inline script), commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `public/staticwebapp.config.json` (CSP penuh, security headers, SPA fallback Azure SWA), commit `[skip ci]`, dan push.
 
 ---
 
@@ -32,7 +32,7 @@
 
 ## Fase 1 — Scaffolding, Shared Engine, Hub & Shell
 
-- [ ] Project setup (`.gitignore` [x], `package.json` [x], `tsconfig.json` [x], `vite.config.ts` [x], `index.html`)
+- [x] Project setup (`.gitignore`, `package.json`, `package-lock.json`, `tsconfig.json`, `vite.config.ts`, `index.html`)
 - [ ] Dual-hosting & security config (`public/staticwebapp.config.json`, `public/favicon.svg`)
 - [ ] Core styles & tokens (`src/index.css`, `src/main.tsx`)
 - [ ] Registry contracts (`src/registry/types.ts`, `src/registry/gamesRegistry.ts`)
@@ -136,6 +136,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
+- `2026-12-22` — Menambahkan `index.html` (CSP GitHub Pages, Google Fonts Space Grotesk/Plus Jakarta Sans/JetBrains Mono, tanpa inline script).
 - `2026-12-22` — Menambahkan `vite.config.ts` (`base: './'`, Tailwind v4, chunking vendor React/Router/Motion, SVG banner tidak di-inline).
 - `2026-12-22` — Menambahkan `tsconfig.json` (strict, noUnusedLocals, noUnusedParameters, noUncheckedIndexedAccess, noImplicitReturns, noFallthroughCasesInSwitch).
 1. `2026-12-22` — Menambahkan `package-lock.json` hasil `npm install` (48 paket).
@@ -150,4 +151,3 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 7. `2026-12-22` — Menambahkan `DESIGN_SYSTEM.md` (token Light/Dark, tipografi, GameCard, FuzzySearchBar, Shell, SaveSlotModal).
 8. `2026-12-22` — Menambahkan `GIT_WORKFLOW.md` (zero attribution, push per file, aturan `[skip ci]`, urutan bottom-up).
 9. `2026-12-22` — Menambahkan `MOTION_SYSTEM.md` (spring presets, damp(), Zero-GC pools, harmonic audio, banner.svg).
-10. `2026-12-22` — Menambahkan `RULES.md` (TypeScript strict, `< 300` baris/file, Anti-AI-Slop, QA 70 game, cleanup memory leak).
