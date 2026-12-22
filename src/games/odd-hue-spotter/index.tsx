@@ -36,9 +36,16 @@ export default function OddHueSpotterGame() {
   const [isNewBest, setIsNewBest] = useState(false);
   const [bestLevel, setBestLevel] = useState<number>(() => readBestScore('odd-hue-spotter')?.value ?? 0);
 
+  const timeLeftRef = useState(() => ({ value: START_TIME_SEC }))[0];
+
+  useEffect(() => {
+    timeLeftRef.value = timeLeft;
+  }, [timeLeft, timeLeftRef]);
+
   const finishGame = useCallback(
     (finalLevel: number): void => {
       setTimeLeft(0);
+      timeLeftRef.value = 0;
       setPhase('ended');
       const improved = updateBestScore('odd-hue-spotter', finalLevel, {
         mode: 'higher',
@@ -52,21 +59,21 @@ export default function OddHueSpotterGame() {
         sound.error();
       }
     },
-    [sound]
+    [sound, timeLeftRef]
   );
 
   const tick = useCallback(
     (dt: number): void => {
       if (phase !== 'playing') return;
-      setTimeLeft((prev) => {
-        const next = Math.max(0, prev - dt);
-        if (next === 0) {
-          finishGame(level);
-        }
-        return next;
-      });
+      const next = Math.max(0, timeLeftRef.value - dt);
+      timeLeftRef.value = next;
+      if (next === 0) {
+        finishGame(level);
+      } else {
+        setTimeLeft(next);
+      }
     },
-    [phase, level, finishGame]
+    [phase, level, finishGame, timeLeftRef]
   );
 
   useGameLoop(tick, { paused: phase !== 'playing' });
