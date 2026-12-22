@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" width="400" height="225">
+  <style>
+    .pad { transform-box: fill-box; transform-origin: center; }
+    .p1 { animation: pulse1 3.2s infinite ease-in-out; }
+    .p2 { animation: pulse2 3.2s infinite ease-in-out; }
+    .p3 { animation: pulse3 3.2s infinite ease-in-out; }
+    .p4 { animation: pulse4 3.2s infinite ease-in-out; }
+    .wave { stroke-dasharray: 120; animation: flow 2.4s infinite linear; }
+    .note { transform-box: fill-box; transform-origin: center; animation: bob 2s infinite ease-in-out; }
+    @keyframes pulse1 { 0%, 24% { opacity: 1; transform: scale(1.04); } 28%, 100% { opacity: 0.45; transform: scale(1); } }
+    @keyframes pulse2 { 0%, 24% { opacity: 0.45; transform: scale(1); } 25%, 49% { opacity: 1; transform: scale(1.04); } 53%, 100% { opacity: 0.45; transform: scale(1); } }
+    @keyframes pulse3 { 0%, 49% { opacity: 0.45; transform: scale(1); } 50%, 74% { opacity: 1; transform: scale(1.04); } 78%, 100% { opacity: 0.45; transform: scale(1); } }
+    @keyframes pulse4 { 0%, 74% { opacity: 0.45; transform: scale(1); } 75%, 96% { opacity: 1; transform: scale(1.04); } 100% { opacity: 0.45; transform: scale(1); } }
+    @keyframes flow { from { stroke-dashoffset: 120; } to { stroke-dashoffset: 0; } }
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+  </style>
+  <rect width="400" height="225" fill="#F8FAFC" />
+  <g stroke="#CBD5E1" stroke-width="1" opacity="0.5">
+    <path d="M0 45h400M0 90h400M0 135h400M0 180h400M50 0v225M100 0v225M150 0v225M200 0v225M250 0v225M300 0v225M350 0v225" />
+  </g>
+  <g transform="translate(88, 32)">
+    <rect x="6" y="6" width="160" height="160" rx="22" fill="#0F172A" />
+    <rect x="0" y="0" width="160" height="160" rx="22" fill="#FFFFFF" stroke="#0F172A" stroke-width="3" />
+    <rect class="pad p1" x="14" y="14" width="60" height="60" rx="12" fill="#2563EB" stroke="#0F172A" stroke-width="3" />
+    <rect class="pad p2" x="86" y="14" width="60" height="60" rx="12" fill="#10B981" stroke="#0F172A" stroke-width="3" />
+    <rect class="pad p3" x="14" y="86" width="60" height="60" rx="12" fill="#F59E0B" stroke="#0F172A" stroke-width="3" />
+    <rect class="pad p4" x="86" y="86" width="60" height="60" rx="12" fill="#EF4444" stroke="#0F172A" stroke-width="3" />
+    <circle cx="80" cy="80" r="16" fill="#0F172A" />
+    <circle cx="80" cy="80" r="6" fill="#FFFFFF" />
+  </g>
+  <g transform="translate(274, 72)">
+    <rect x="4" y="4" width="82" height="82" rx="14" fill="#0F172A" />
+    <rect x="0" y="0" width="82" height="82" rx="14" fill="#0B1120" stroke="#0F172A" stroke-width="3" />
+    <path class="wave" d="M12 48 Q 26 22, 41 48 T 70 48" fill="none" stroke="#38BDF8" stroke-width="4" stroke-linecap="round" />
+    <g class="note" transform="translate(30, 14)">
+      <path d="M8 22V6l12-3v16" fill="none" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="5" cy="22" r="3.5" fill="#F59E0B" />
+      <circle cx="17" cy="19" r="3.5" fill="#10B981" />
+    </g>
+  </g>
+</svg>

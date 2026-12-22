@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#11 selesai)
 - **Total Game Selesai:** `11/70`
-- **File Terakhir Di-Push:** `src/games/sequence-echo/meta.ts`
-- **Status Build & Security Audit:** `meta.ts` Sequence Echo siap (`tsc --noEmit` lulus)
+- **File Terakhir Di-Push:** `src/games/sequence-echo/banner.svg`
+- **Status Build & Security Audit:** `banner.svg` Sequence Echo bersih (`< 12 KB`, bebas script/foreignObject)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/sequence-echo/banner.svg` (`[M]`: 4 kuadran warna menyala bergantian + gelombang nada, `< 12 KB`), commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/sequence-echo/logic.ts` (`[M]`: pad pentatonik 4/6, tempo ramp 560ms->240ms, generator urutan), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
 
 ---
 
