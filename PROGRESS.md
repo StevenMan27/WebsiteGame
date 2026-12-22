@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Gelombang B (#21-#50) TUNTAS! Masuk Gelombang C (#51-#60)
 - **Total Game Selesai:** `57/70`
-- **File Terakhir Di-Push:** `src/games/im-not-a-robot/stages/Stages06To10.tsx` (`#58`)
+- **File Terakhir Di-Push:** `src/games/im-not-a-robot/stages/Stages11To15.tsx` (`#58`)
 - **Status Build & Security Audit:** `#57` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/im-not-a-robot/stages/Stages11To15.tsx` (`#58`).
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/im-not-a-robot/index.tsx` (`#58`).
 
 ---
 
@@ -136,6 +136,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
+- `2026-12-22` — Menambahkan `src/games/im-not-a-robot/stages/Stages11To15.tsx` (Tahap 11–15: slider 67, bandul, kata terbalik, 25 wajah, blind hold).
 - `2026-12-22` — Menambahkan `src/games/im-not-a-robot/stages/Stages06To10.tsx` (Tahap 6–10: putar hewan, Tic-Tac-Toe, tahan lingkaran, warna beda, hitung segitiga).
 - `2026-12-22` — Menambahkan `src/games/im-not-a-robot/stages/Stages01To05.tsx` (Tahap 1–5: lampu, sepeda, teks distorsi, slider, tombol menghindar).
 - `2026-12-22` — Menambahkan `src/games/im-not-a-robot/logic.ts` (validator 15 tahap, bot Tic-Tac-Toe, grade & Sertifikat Manusia canvas).
@@ -150,4 +151,3 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - `2026-12-22` — Menambahkan `src/engine/fuzzySearch.ts` (multi-layer scoring, Damerau-Levenshtein anti-typo, subsequence, acronym, highlight JSX aman).
 - `2026-12-22` — Menambahkan `src/engine/useStorage.ts` (prefix `pg70_`, fallback memori, `readBestScore`/`updateBestScore`, `useStorageState`).
 - `2026-12-22` — Menambahkan `src/engine/saveManager.ts` (encode/decode Base64 UTF-8 aman, cap 64 KB, cek checksum & validator).
-- `2026-12-22` — Menambahkan `src/engine/security.ts` (sanitasi teks, `safeJsonParse` anti-prototype-pollution, `clampFinite`, canonical JSON, dual FNV-1a checksum).
