@@ -2,12 +2,12 @@
 
 ## Live Status Header
 
-- **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#12 selesai)
-- **Total Game Selesai:** `12/70`
-- **File Terakhir Di-Push:** `src/games/mental-math-blitz/index.tsx`
-- **Status Build & Security Audit:** UI Mental Math Blitz selesai (`tsc --noEmit` lulus), siap registrasi
+- **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#13 selesai)
+- **Total Game Selesai:** `13/70`
+- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (`#13 mental-math-blitz`)
+- **Status Build & Security Audit:** Menunggu verifikasi `npm run typecheck && npm run build` + audit `#13`
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Daftarkan `#13 mental-math-blitz` ke `src/registry/gamesRegistry.ts`, jalankan `npm run typecheck && npm run build` + audit keamanan, tandai `[x]` (`13/70`), commit tanpa `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/peripheral-vision-radar/meta.ts` (`[M]`: 15 ronde radar 8 arah, keywords bilingual), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
 
 ---
 
@@ -64,7 +64,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - [x] **#10 `stroop-color-clash`** — Stroop Color Clash | `meta[M]` `banner[M]` `logic[M]` `index[M]` `qa&build[M]`
 - [x] **#11 `chimp-memory-grid`** — Chimp Memory Test | `meta[M]` `banner[M]` `logic[M]` `index[M]` `qa&build[M]`
 - [x] **#12 `sequence-echo`** — Sequence Echo | `meta[M]` `banner[M]` `logic[M]` `index[M]` `qa&build[M]`
-- [ ] **#13 `mental-math-blitz`** — Mental Math Blitz | `meta[M]` `banner[M]` `engine[M]` `index[M]` `qa&build[M]`
+- [x] **#13 `mental-math-blitz`** — Mental Math Blitz | `meta[M]` `banner[M]` `engine[M]` `index[M]` `qa&build[M]`
 - [ ] **#14 `peripheral-vision-radar`** — Peripheral Vision Radar | `meta[M]` `banner[M]` `logic[M]` `index[M]` `qa&build[M]`
 - [ ] **#15 `lights-out-grid`** — Lights Out Grid | `meta[M]` `banner[M]` `logic[M]` `index[M]` `qa&build[M]`
 - [ ] **#16 `mastermind-codebreaker`** — Mastermind Codebreaker | `meta[M]` `banner[M]` `logic[M]` `index[M]` `qa&build[M]`

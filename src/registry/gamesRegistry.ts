@@ -23,6 +23,8 @@ import { meta as chimpMeta } from '../games/chimp-memory-grid/meta';
 import chimpBanner from '../games/chimp-memory-grid/banner.svg';
 import { meta as echoMeta } from '../games/sequence-echo/meta';
 import echoBanner from '../games/sequence-echo/banner.svg';
+import { meta as mathMeta } from '../games/mental-math-blitz/meta';
+import mathBanner from '../games/mental-math-blitz/banner.svg';
 
 // Each completed game (#01..#70) is appended here with a lazy component import.
 export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
@@ -85,6 +87,11 @@ export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
     meta: echoMeta,
     bannerUrl: echoBanner,
     load: () => import('../games/sequence-echo/index'),
+  },
+  {
+    meta: mathMeta,
+    bannerUrl: mathBanner,
+    load: () => import('../games/mental-math-blitz/index'),
   },
 ];
 
