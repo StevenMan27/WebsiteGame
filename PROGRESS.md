@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#02 selesai)
 - **Total Game Selesai:** `2/70`
-- **File Terakhir Di-Push:** `src/games/blind-ten-seconds/logic.ts`
-- **Status Build & Security Audit:** Logika stopwatch buta + fog fade + grading selesai (`tsc --noEmit` lulus)
+- **File Terakhir Di-Push:** `src/games/blind-ten-seconds/index.tsx`
+- **Status Build & Security Audit:** UI `#03 blind-ten-seconds` selesai (`tsc --noEmit` lulus); siap registrasi & build
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/blind-ten-seconds/index.tsx` (`[M]`: UI `performance.now()`, fade 30% -> `??.???`, Space/klik, riwayat 5 percobaan, confetti `<= 50ms`), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Daftarkan `#03 blind-ten-seconds` di `src/registry/gamesRegistry.ts`, jalankan `npm run typecheck && npm run build` + audit keamanan, tandai `[x]` di `PROGRESS.md`, commit TANPA `[skip ci]`, dan push.
 
 ---
 
