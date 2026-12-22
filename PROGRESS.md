@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Gelombang C (#51-#60) TUNTAS! Masuk Gelombang D (#61-#70 Marathon)
 - **Total Game Selesai:** `67/70`
-- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (`#67` terdaftar)
+- **File Terakhir Di-Push:** `src/games/netrunner-cyber-campaign/meta.ts` (`#68`)
 - **Status Build & Security Audit:** `#67` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/netrunner-cyber-campaign/meta.ts` (`#68`).
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/netrunner-cyber-campaign/banner.svg` (`#68`).
 
 ---
 
@@ -136,6 +136,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
+- `2026-12-23` — Menambahkan `src/games/netrunner-cyber-campaign/meta.ts` (metadata Marathon 30-mission cyber sim).
 - `2026-12-23` — Mendaftarkan `#67 pixel-valley-sim` di `src/registry/gamesRegistry.ts` (typecheck + build + audit lulus).
 - `2026-12-23` — Menambahkan `src/games/pixel-valley-sim/index.tsx` (SaveSlotBridge Base64, alat, sprinkler, upgrade, peringatan H25).
 - `2026-12-23` — Menambahkan `src/games/pixel-valley-sim/VillageTabs.tsx` (tab Ternak, 18 Quest NPC, Museum 40 item).
@@ -149,5 +150,4 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - `2026-12-23` — Menambahkan `src/games/galactic-merchant-odyssey/index.tsx` (SaveSlotBridge Base64, pasar, duel bajak laut, derek darurat, Stasiun 5 tahap).
 - `2026-12-23` — Menambahkan `src/games/galactic-merchant-odyssey/StarMapCanvas.tsx` (peta SVG 20 sistem bintang interaktif).
 - `2026-12-23` — Menambahkan `src/games/galactic-merchant-odyssey/combat.ts` (duel bajak laut & derek darurat anti-softlock).
-- `2026-12-23` — Menambahkan `src/games/galactic-merchant-odyssey/economy.ts` (15 komoditas, supply-demand, kontrak, save validator).
 - `2026-12-23` — Menambahkan `src/games/galactic-merchant-odyssey/galaxy.ts` (20 sistem bintang, 4 faksi, jarak bahan bakar).
