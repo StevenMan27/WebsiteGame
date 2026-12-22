@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" role="img" aria-label="Asteroid Impact Simulator">
+  <style>
+    .ring{transform-box:fill-box;transform-origin:center;animation:ex 2.2s ease-out infinite}
+    .met{animation:fall 2.2s ease-in infinite}
+    @keyframes ex{0%{transform:scale(.2);opacity:.95}100%{transform:scale(1.65);opacity:0}}
+    @keyframes fall{0%{transform:translate(-60px,-50px)}65%,100%{transform:translate(0,0)}}
+    @media (prefers-reduced-motion:reduce){.ring,.met{animation:none}}
+  </style>
+  <rect width="400" height="225" fill="#070B14"/>
+  <circle cx="200" cy="310" r="190" fill="#1D4ED8" stroke="#60A5FA" stroke-width="4"/>
+  <path d="M120 160C160 142 200 156 238 144C268 158 292 178 300 202" fill="#16A34A" opacity="0.65"/>
+  <circle class="ring" cx="200" cy="126" r="40" fill="none" stroke="#FACC15" stroke-width="4"/>
+  <circle class="ring" cx="200" cy="126" r="24" fill="none" stroke="#EF4444" stroke-width="4"/>
+  <g class="met">
+    <line x1="120" y1="36" x2="196" y2="118" stroke="#F97316" stroke-width="10" stroke-linecap="round" opacity="0.7"/>
+    <circle cx="198" cy="120" r="14" fill="#475569" stroke="#FACC15" stroke-width="3"/>
+  </g>
+</svg>
