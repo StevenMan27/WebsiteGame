@@ -3,11 +3,11 @@
 ## Live Status Header
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#20 TUNTAS! Masuk Gelombang B)
-- **Total Game Selesai:** `21/70`
-- **File Terakhir Di-Push:** `src/games/aim-trainer-micro/index.tsx` (`#22`)
-- **Status Build & Security Audit:** `#21` lulus typecheck + build + audit
+- **Total Game Selesai:** `22/70`
+- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (`#22 aim-trainer-micro`)
+- **Status Build & Security Audit:** `#22` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Registrasi `#22` ke `gamesRegistry.ts` + verifikasi build.
+- **TUGAS PERSIS BERIKUTNYA:** `#23` (menunggu instruksi user; hanya satu game per perintah).
 
 ---
 
@@ -76,7 +76,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 ### Gelombang B: #21 s.d. #50 (`docs/specs/phase-b-21-50.md`)
 
 - [x] **#21 `speed-typing-terminal`** — Speed Typing Terminal | `meta[M]` `banner[M]` `data[M]` `index[M]` `qa&build[M]`
-- [ ] **#22 `aim-trainer-micro`** — Aim Trainer Micro | `meta[M]` `banner[M]` `logic[M]` `ui[M]` `index[M]` `qa&build[M]`
+- [x] **#22 `aim-trainer-micro`** — Aim Trainer Micro | `meta[M]` `banner[M]` `logic[M]` `ui[M]` `index[M]` `qa&build[M]`
 - [ ] **#23 `sliding-2048-plus`** — 2048 Tactical 4x4 & 5x5 | `meta[M]` `banner[M]` `logic[M]` `index[M]` `qa&build[M]`
 - [ ] **#24 `minesweeper-tactical`** — Minesweeper Tactical | `meta[M]` `banner[M]` `engine[H]` `index[M]` `qa&build[M]`
 - [ ] **#25 `kata-lima-huruf`** — Kata 5 Huruf (ID & EN) | `meta[M]` `banner[M]` `data[M]` `logic[M]` `index[M]` `qa&build[M]`

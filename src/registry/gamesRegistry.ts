@@ -41,6 +41,8 @@ import { meta as darkPatternsMeta } from '../games/dark-patterns-museum/meta';
 import darkPatternsBanner from '../games/dark-patterns-museum/banner.svg';
 import { meta as speedTypingMeta } from '../games/speed-typing-terminal/meta';
 import speedTypingBanner from '../games/speed-typing-terminal/banner.svg';
+import { meta as aimMeta } from '../games/aim-trainer-micro/meta';
+import aimBanner from '../games/aim-trainer-micro/banner.svg';
 
 // Each completed game (#01..#70) is appended here with a lazy component import.
 export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
@@ -148,6 +150,11 @@ export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
     meta: speedTypingMeta,
     bannerUrl: speedTypingBanner,
     load: () => import('../games/speed-typing-terminal/index'),
+  },
+  {
+    meta: aimMeta,
+    bannerUrl: aimBanner,
+    load: () => import('../games/aim-trainer-micro/index'),
   },
 ];
 
