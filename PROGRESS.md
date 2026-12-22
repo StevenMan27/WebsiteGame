@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#18 selesai)
 - **Total Game Selesai:** `18/70`
-- **File Terakhir Di-Push:** `src/games/printing-money/data.ts`
-- **Status Build & Security Audit:** Data 10 profil pendapatan & 10 barang pembanding siap (`tsc --noEmit` lulus)
+- **File Terakhir Di-Push:** `src/games/printing-money/MoneyCanvas.tsx`
+- **Status Build & Security Audit:** Canvas mesin cetak uang (cap 80 lembar) selesai (`tsc --noEmit` lulus)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/printing-money/MoneyCanvas.tsx` (`[M]`: mesin cetak Canvas 2D cap keras 80 lembar fisik, 60 FPS), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/printing-money/index.tsx` (`[M]`: 10 profil, counter live, 10 progress bar barang, Pause/Reset), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
 
 ---
 
