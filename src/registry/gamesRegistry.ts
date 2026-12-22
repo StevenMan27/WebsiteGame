@@ -9,6 +9,8 @@ import { meta as reflexMeta } from '../games/millisecond-reflex/meta';
 import reflexBanner from '../games/millisecond-reflex/banner.svg';
 import { meta as paperFoldMeta } from '../games/paper-fold-to-moon/meta';
 import paperFoldBanner from '../games/paper-fold-to-moon/banner.svg';
+import { meta as earthSpeedMeta } from '../games/earth-speed/meta';
+import earthSpeedBanner from '../games/earth-speed/banner.svg';
 
 // Each completed game (#01..#70) is appended here with a lazy component import.
 export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
@@ -36,6 +38,11 @@ export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
     meta: paperFoldMeta,
     bannerUrl: paperFoldBanner,
     load: () => import('../games/paper-fold-to-moon/index'),
+  },
+  {
+    meta: earthSpeedMeta,
+    bannerUrl: earthSpeedBanner,
+    load: () => import('../games/earth-speed/index'),
   },
 ];
 
