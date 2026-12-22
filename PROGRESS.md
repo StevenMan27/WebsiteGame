@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Gelombang C (#51-#60) TUNTAS! Masuk Gelombang D (#61-#70 Marathon)
 - **Total Game Selesai:** `69/70`
-- **File Terakhir Di-Push:** `src/games/kingdom-chronicles-rpg/banner.svg` (`#70`)
+- **File Terakhir Di-Push:** `src/games/kingdom-chronicles-rpg/events.ts` (`#70`)
 - **Status Build & Security Audit:** `#69` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/kingdom-chronicles-rpg/events.ts` (`#70`).
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/kingdom-chronicles-rpg/mapProvinces.ts` (`#70`).
 
 ---
 
@@ -136,6 +136,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
+- `2026-12-23` — Menambahkan `src/games/kingdom-chronicles-rpg/events.ts` (90 event berantai lintas 6 kategori dinasti).
 - `2026-12-23` — Menambahkan `src/games/kingdom-chronicles-rpg/banner.svg` (mahkota emas di atas peta 12 provinsi & panji berkibar).
 - `2026-12-23` — Menambahkan `src/games/kingdom-chronicles-rpg/meta.ts` (metadata Marathon 100-Year Dynasty Finale).
 - `2026-12-23` — Mendaftarkan `#69 synthmon-league` di `src/registry/gamesRegistry.ts` (typecheck + build + audit lulus).
@@ -149,5 +150,4 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - `2026-12-23` — Menambahkan `src/games/synthmon-league/monsters.ts` (48 spesies unik, 16 famili evolusi 3 tahap, 6 elemen).
 - `2026-12-23` — Menambahkan `src/games/synthmon-league/banner.svg` (3 siluet monster geometris & kapsul penangkap).
 - `2026-12-23` — Menambahkan `src/games/synthmon-league/meta.ts` (metadata Marathon 48 spesies & 8 Gym League).
-- `2026-12-23` — Mendaftarkan `#68 netrunner-cyber-campaign` di `src/registry/gamesRegistry.ts` (typecheck + build + audit lulus).
 - `2026-12-23` — Menambahkan `src/games/galactic-merchant-odyssey/galaxy.ts` (20 sistem bintang, 4 faksi, jarak bahan bakar).
