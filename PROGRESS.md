@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#19 selesai)
 - **Total Game Selesai:** `19/70`
-- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (`#19 printing-money`)
-- **Status Build & Security Audit:** Menunggu verifikasi `npm run typecheck && npm run build` + audit `#19`
+- **File Terakhir Di-Push:** `src/games/dark-patterns-museum/meta.ts`
+- **Status Build & Security Audit:** `meta.ts` Dark Patterns UX siap (`tsc --noEmit` lulus)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/dark-patterns-museum/meta.ts` (`[M]`: 10 level edukasi dark patterns UX, keywords bilingual), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/dark-patterns-museum/banner.svg` (`[M]`: kursor menghindari pop-up & checkbox jebakan, `< 12 KB`), commit `[skip ci]`, dan push.
 
 ---
 
