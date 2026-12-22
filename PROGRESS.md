@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#19 selesai)
 - **Total Game Selesai:** `19/70`
-- **File Terakhir Di-Push:** `src/games/dark-patterns-museum/LevelStage.tsx`
-- **Status Build & Security Audit:** 10 level interaktif Dark Patterns UX selesai (`tsc --noEmit` lulus)
+- **File Terakhir Di-Push:** `src/games/dark-patterns-museum/index.tsx`
+- **Status Build & Security Audit:** UI Dark Patterns UX Museum selesai (`tsc --noEmit` lulus), siap registrasi
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/dark-patterns-museum/index.tsx` (`[M]`: kartu edukasi UX, skor ketahanan 0-100, waktu total), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Daftarkan `#20 dark-patterns-museum` ke `src/registry/gamesRegistry.ts`, jalankan `npm run typecheck && npm run build` + audit keamanan, tandai `[x]` (`20/70` — Gelombang A Tuntas!), commit tanpa `[skip ci]`, dan push.
 
 ---
 
