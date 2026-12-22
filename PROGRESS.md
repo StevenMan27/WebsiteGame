@@ -3,11 +3,11 @@
 ## Live Status Header
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#20 TUNTAS! Masuk Gelombang B)
-- **Total Game Selesai:** `29/70`
-- **File Terakhir Di-Push:** `src/games/auction-bluff-duel/index.tsx` (`#30`)
-- **Status Build & Security Audit:** `#29` lulus typecheck + build + audit
+- **Total Game Selesai:** `30/70`
+- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (`#30 auction-bluff-duel`)
+- **Status Build & Security Audit:** `#30` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Registrasi `#30` ke `gamesRegistry.ts` + verifikasi build.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/mini-market-panic/meta.ts` (`#31`).
 
 ---
 
@@ -84,7 +84,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - [x] **#27 `spend-one-trillion`** — Spend Rp 1 Triliun / $100B | `meta[M]` `banner[M]` `data[M]` `ui[M]` `index[M]` `qa&build[M]`
 - [x] **#28 `design-next-phone`** — Design the Next Phone | `meta[M]` `banner[M]` `data[M]` `ui[H]` `index[M]` `qa&build[M]`
 - [x] **#29 `stimulation-clicker`** — Stimulation Clicker 26 Upgrade | `meta[M]` `banner[M]` `data[M]` `ui[H]` `logic[M]` `index[M]` `qa&build[M]`
-- [ ] **#30 `auction-bluff-duel`** — The Auction Game + 3 AI Bot | `meta[M]` `banner[M]` `data[M]` `engine[H]` `index[M]` `qa&build[M]`
+- [x] **#30 `auction-bluff-duel`** — The Auction Game + 3 AI Bot | `meta[M]` `banner[M]` `data[M]` `engine[H]` `index[M]` `qa&build[M]`
 - [ ] **#31 `mini-market-panic`** — Mini Market Panic Trading Sim | `meta[M]` `banner[M]` `data[M]` `engine[H]` `ui[M]` `index[M]` `qa&build[M]`
 - [ ] **#32 `draw-a-perfect-circle`** — Draw a Perfect Circle | `meta[M]` `banner[M]` `engine[H]` `ui[H]` `index[M]` `qa&build[M]`
 - [ ] **#33 `pendulum-stacker`** — Pendulum Stacker | `meta[M]` `banner[M]` `engine[H]` `index[M]` `qa&build[M]`
