@@ -4,17 +4,17 @@
 
 - **Fase Aktif:** Fase 0 — Dokumentasi Pondasi (Sedang Berjalan)
 - **Total Game Selesai:** `0/70`
-- **File Terakhir Di-Push:** `ARCHITECTURE.md`
+- **File Terakhir Di-Push:** `SECURITY.md`
 - **Status Build & Security Audit:** Belum dimulai (menunggu Fase 1)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `SECURITY.md` -> update `PROGRESS.md` -> commit `[skip ci]` & push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `AGENT_ROUTING.md` -> update `PROGRESS.md` -> commit `[skip ci]` & push.
 
 ---
 
 ## Fase 0 — Dokumentasi Pondasi (Approval Gate)
 
 - [x] `ARCHITECTURE.md`
-- [ ] `SECURITY.md`
+- [x] `SECURITY.md`
 - [ ] `AGENT_ROUTING.md`
 - [ ] `RULES.md`
 - [ ] `MOTION_SYSTEM.md`
@@ -136,4 +136,5 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
-1. `2026-12-22` — Menambahkan `ARCHITECTURE.md` dan menginisialisasi `PROGRESS.md` untuk Fase 0.
+1. `2026-12-22` — Menambahkan `SECURITY.md` (threat model, zero XSS, hardened Base64 save, anti-ReDoS, CSP).
+2. `2026-12-22` — Menambahkan `ARCHITECTURE.md` dan menginisialisasi `PROGRESS.md` untuk Fase 0.
