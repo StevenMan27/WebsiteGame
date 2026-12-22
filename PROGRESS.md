@@ -3,11 +3,11 @@
 ## Live Status Header
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#20 TUNTAS! Masuk Gelombang B)
-- **Total Game Selesai:** `35/70`
-- **File Terakhir Di-Push:** `src/games/zero-g-lander/index.tsx` (`#36`)
-- **Status Build & Security Audit:** `#35` lulus typecheck + build + audit (HALFWAY 35/70!)
+- **Total Game Selesai:** `36/70`
+- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (`#36 zero-g-lander`)
+- **Status Build & Security Audit:** `#36` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Registrasi `#36` ke `gamesRegistry.ts` + verifikasi build.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/laser-mirror-labyrinth/meta.ts` (`#37`).
 
 ---
 
@@ -90,7 +90,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - [x] **#33 `pendulum-stacker`** — Pendulum Stacker | `meta[M]` `banner[M]` `engine[H]` `index[M]` `qa&build[M]`
 - [x] **#34 `brick-breaker-overdrive`** — Brick Breaker 20 Stage + Endless | `meta[M]` `banner[M]` `data[M]` `engine[H]` `index[M]` `qa&build[M]`
 - [x] **#35 `gravity-slingshot`** — Gravity Slingshot 15 Level | `meta[M]` `banner[M]` `data[M]` `engine[H]` `index[M]` `qa&build[M]`
-- [ ] **#36 `zero-g-lander`** — Zero-G Asteroid Lander 10 Level | `meta[M]` `banner[M]` `data[M]` `engine[H]` `index[M]` `qa&build[M]`
+- [x] **#36 `zero-g-lander`** — Zero-G Asteroid Lander 10 Level | `meta[M]` `banner[M]` `data[M]` `engine[H]` `index[M]` `qa&build[M]`
 - [ ] **#37 `laser-mirror-labyrinth`** — Laser Mirror Labyrinth 20 Level | `meta[M]` `banner[M]` `data[H]` `engine[H]` `index[M]` `qa&build[M]`
 - [ ] **#38 `nonogram-matrix`** — Nonogram Matrix 25 Puzzle | `meta[M]` `banner[M]` `data[M]` `engine[H]` `index[M]` `qa&build[M]`
 - [ ] **#39 `circuit-flow-connect`** — Circuit Flow Connect 30 Level | `meta[M]` `banner[M]` `data[H]` `engine[H]` `index[M]` `qa&build[M]`
