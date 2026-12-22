@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#09 selesai)
 - **Total Game Selesai:** `9/70`
-- **File Terakhir Di-Push:** `src/games/stroop-color-clash/meta.ts`
-- **Status Build & Security Audit:** `#01-#09` selesai & lulus; sedang membangun `#10 stroop-color-clash`
+- **File Terakhir Di-Push:** `src/games/stroop-color-clash/banner.svg`
+- **Status Build & Security Audit:** Banner SVG #10 valid & `< 12 KB`
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/stroop-color-clash/banner.svg` (`[M]`: kata "BIRU" dicetak merah terang + 4 tombol warna), validasi `< 12 KB`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/stroop-color-clash/logic.ts` (`[M]`: 4->6 warna setelah skor 12, >=75% incongruent, anti kembar beruntun, multiplier x1..x5), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
 
 ---
 
