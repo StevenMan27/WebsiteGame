@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 1 (Scaffolding, Shared Engine, Hub & Shell)
 - **Total Game Selesai:** `0/70`
-- **File Terakhir Di-Push:** `src/app/components/SaveSlotModal.tsx`
-- **Status Build & Security Audit:** SaveSlotModal Export/Import Base64 + Reset 2-klik selesai (`tsc --noEmit` lulus)
+- **File Terakhir Di-Push:** `src/app/components/GameShell.tsx`
+- **Status Build & Security Audit:** GameShell standar + integrasi modal selesai (`tsc --noEmit` lulus)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/app/components/GameShell.tsx` (`[M]`: top bar standar game + utilitas Audio/Motion/Tema/Panduan/Save/Reset), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/app/components/ImmersiveShell.tsx` (`[M]`: frame layar penuh + tombol melayang `"<- Hub"` + pill utilitas ringkas), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
 
 ---
 
@@ -40,7 +40,7 @@
 - [x] Shared engine: search & math (`src/engine/fuzzySearch.ts`, `src/engine/mathUtils.ts`, `src/engine/exportCanvasPng.ts`)
 - [x] Shared engine — loop, canvas, pointer (`src/engine/useGameLoop.ts`, `src/engine/useCanvas.ts`, `src/engine/usePointer.ts`)
 - [x] Shared engine — motion, juice, particles, audio (`src/engine/motionPresets.ts`, `src/engine/juice.ts`, `src/engine/particles.ts`, `src/engine/useSound.ts`)
-- [ ] App shell components (`FuzzySearchBar.tsx` [x], `GameCard.tsx` [x], `CategoryFilterBar.tsx` [x], `GameShell.tsx`, `ImmersiveShell.tsx`, `SaveSlotModal.tsx` [x], `InstructionModal.tsx` [x])
+- [ ] App shell components (`FuzzySearchBar.tsx` [x], `GameCard.tsx` [x], `CategoryFilterBar.tsx` [x], `GameShell.tsx` [x], `ImmersiveShell.tsx`, `SaveSlotModal.tsx` [x], `InstructionModal.tsx` [x])
 - [ ] App pages (`src/app/App.tsx`, `src/app/HubPage.tsx`, `src/app/PlayPage.tsx`)
 - [ ] Fase 1 QA gate (`npm run typecheck && npm run build && npm audit --omit=dev`)
 
