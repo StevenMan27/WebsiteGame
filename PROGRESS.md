@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#17 selesai)
 - **Total Game Selesai:** `17/70`
-- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (`#17 tower-of-hanoi-speedrun`)
-- **Status Build & Security Audit:** Menunggu verifikasi `npm run typecheck && npm run build` + audit `#17`
+- **File Terakhir Di-Push:** `src/games/life-in-weeks/meta.ts`
+- **Status Build & Security Audit:** `meta.ts` Life in Weeks siap (`tsc --noEmit` lulus)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/life-in-weeks/meta.ts` (`[M]`: kalender 4.680 minggu Canvas 2D + milestone + PNG, keywords bilingual), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/life-in-weeks/banner.svg` (`[M]`: matriks kotak mini berwarna fase hidup + 1 kotak kuning berdenyut, `< 12 KB`), commit `[skip ci]`, dan push.
 
 ---
 
