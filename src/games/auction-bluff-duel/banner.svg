@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" role="img" aria-label="The Auction Game">
+  <style>
+    .gavel{transform-box:fill-box;transform-origin:bottom right;animation:hit 1.8s ease-in-out infinite}
+    .tag{transform-box:fill-box;transform-origin:center;animation:bob 2.2s ease-in-out infinite alternate}
+    @keyframes hit{0%,60%,100%{transform:rotate(0deg)}75%{transform:rotate(-26deg)}86%{transform:rotate(6deg)}}
+    @keyframes bob{to{transform:translateY(-5px)}}
+    @media (prefers-reduced-motion:reduce){.gavel,.tag{animation:none}}
+  </style>
+  <rect width="400" height="225" fill="#F8FAFC"/>
+  <path d="M0 45H400M0 90H400M0 135H400M0 180H400M80 0V225M160 0V225M240 0V225M320 0V225" stroke="#E2E8F0" stroke-width="1"/>
+  <g transform="translate(86,32)">
+    <rect x="0" y="0" width="132" height="156" fill="#D97706" stroke="#0F172A" stroke-width="3.5"/>
+    <rect x="14" y="14" width="104" height="128" fill="#EFF6FF" stroke="#0F172A" stroke-width="2.5"/>
+    <circle cx="52" cy="56" r="22" fill="#2563EB" stroke="#0F172A" stroke-width="2"/>
+    <polygon points="30,126 70,74 108,126" fill="#FBBF24" stroke="#0F172A" stroke-width="2"/>
+    <rect x="24" y="114" width="84" height="18" fill="#DC2626" opacity="0.88"/>
+  </g>
+  <g class="gavel" transform="translate(242,74)">
+    <line x1="18" y1="22" x2="72" y2="76" stroke="#78350F" stroke-width="10" stroke-linecap="round"/>
+    <rect x="0" y="0" width="44" height="22" rx="4" transform="rotate(-45 22 11)" fill="#B45309" stroke="#0F172A" stroke-width="3"/>
+  </g>
+  <rect x="234" y="158" width="90" height="16" rx="3" fill="#0F172A"/>
+  <g class="tag">
+    <rect x="262" y="34" width="84" height="36" fill="#16A34A" stroke="#0F172A" stroke-width="3"/>
+    <text x="304" y="58" text-anchor="middle" font-family="monospace" font-size="16" font-weight="800" fill="#FFFFFF">$45K</text>
+  </g>
+</svg>
