@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#09 selesai)
 - **Total Game Selesai:** `9/70`
-- **File Terakhir Di-Push:** `src/games/stroop-color-clash/logic.ts`
-- **Status Build & Security Audit:** Logika Stroop 4->6 warna + multiplier x1..x5 selesai (`tsc --noEmit` lulus)
+- **File Terakhir Di-Push:** `src/games/stroop-color-clash/index.tsx`
+- **Status Build & Security Audit:** UI `#10 stroop-color-clash` selesai (`tsc --noEmit` lulus); siap registrasi & build
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/stroop-color-clash/index.tsx` (`[M]`: Sprint 45s / Survival 3 Nyawa, keyboard 1-6, akurasi %, rata-rata ms), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Daftarkan `#10 stroop-color-clash` di `src/registry/gamesRegistry.ts`, jalankan `npm run typecheck && npm run build` + audit keamanan, tandai `[x]` di `PROGRESS.md`, commit TANPA `[skip ci]`, dan push.
 
 ---
 
