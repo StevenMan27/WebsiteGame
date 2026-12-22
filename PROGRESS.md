@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#20 TUNTAS! Masuk Gelombang B)
 - **Total Game Selesai:** `35/70`
-- **File Terakhir Di-Push:** `src/games/zero-g-lander/banner.svg` (`#36`)
+- **File Terakhir Di-Push:** `src/games/zero-g-lander/levels.ts` (`#36`)
 - **Status Build & Security Audit:** `#35` lulus typecheck + build + audit (HALFWAY 35/70!)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/zero-g-lander/levels.ts` (`#36`).
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/zero-g-lander/physics.ts` (`#36`).
 
 ---
 
