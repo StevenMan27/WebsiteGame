@@ -95,6 +95,8 @@ import { meta as boidsMeta } from '../games/boids-flock-simulator/meta';
 import boidsBanner from '../games/boids-flock-simulator/banner.svg';
 import { meta as deepSeaMeta } from '../games/the-deep-sea/meta';
 import deepSeaBanner from '../games/the-deep-sea/banner.svg';
+import { meta as elevatorMeta } from '../games/space-elevator/meta';
+import elevatorBanner from '../games/space-elevator/banner.svg';
 
 // Each completed game (#01..#70) is appended here with a lazy component import.
 export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
@@ -337,6 +339,11 @@ export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
     meta: deepSeaMeta,
     bannerUrl: deepSeaBanner,
     load: () => import('../games/the-deep-sea/index'),
+  },
+  {
+    meta: elevatorMeta,
+    bannerUrl: elevatorBanner,
+    load: () => import('../games/space-elevator/index'),
   },
 ];
 
