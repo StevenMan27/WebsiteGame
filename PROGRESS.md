@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Gelombang B (#21-#50) TUNTAS! Masuk Gelombang C (#51-#60)
 - **Total Game Selesai:** `57/70`
-- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (`#57 static-alchemy-lab` terdaftar)
+- **File Terakhir Di-Push:** `src/games/im-not-a-robot/meta.ts` (`#58`)
 - **Status Build & Security Audit:** `#57` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/im-not-a-robot/meta.ts` (`#58`).
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/im-not-a-robot/banner.svg` (`#58`).
 
 ---
 
@@ -136,6 +136,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
+- `2026-12-22` — Menambahkan `src/games/im-not-a-robot/meta.ts` (metadata bilingual Escape the CAPTCHA 15 tahap).
 - `2026-12-22` — Mendaftarkan `#57 static-alchemy-lab` di `src/registry/gamesRegistry.ts` (typecheck + build + BFS 162/162 lulus).
 - `2026-12-22` — Menambahkan `src/games/static-alchemy-lab/index.tsx` (orkestrasi Meja Alkimia, koleksi filter/cari, auto-save & best score).
 - `2026-12-22` — Menambahkan `src/games/static-alchemy-lab/WorkbenchPanel.tsx` (area drag-drop, umpan balik spring/shake, hint instan, riwayat).
@@ -150,4 +151,3 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - `2026-12-22` — Menambahkan `src/registry/types.ts` (kontrak tipe `GameMeta`, `GameRegistryEntry`, `SaveEnvelope`, label kategori & durasi).
 - `2026-12-22` — Menambahkan `src/index.css` (Tailwind v4, token Light/Dark lolos WCAG AA, dark border `#64748B`, dark accent ink `#0F172A`, tactile states & reduced-motion).
 - `2026-12-22` — Menambahkan `src/vite-env.d.ts` untuk deklarasi tipe aset Vite dan SVG.
-- `2026-12-22` — Menambahkan `public/favicon.svg` (ikon vektor Neo-Brutalist cobalt, bersih dari script/foreignObject).
