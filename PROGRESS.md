@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Gelombang C (#51-#60) TUNTAS! Masuk Gelombang D (#61-#70 Marathon)
 - **Total Game Selesai:** `63/70`
-- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (`#63 micro-civilization-era` terdaftar)
+- **File Terakhir Di-Push:** `src/games/bastion-tower-defense/meta.ts` (`#64`)
 - **Status Build & Security Audit:** `#63` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/bastion-tower-defense/meta.ts` (`#64`).
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/bastion-tower-defense/banner.svg` (`#64`).
 
 ---
 
@@ -136,6 +136,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
+- `2026-12-23` — Menambahkan `src/games/bastion-tower-defense/meta.ts` (metadata Marathon 50 wave TD).
 - `2026-12-23` — Mendaftarkan `#63 micro-civilization-era` di `src/registry/gamesRegistry.ts` (typecheck + build + audit lulus).
 - `2026-12-23` — Menambahkan `src/games/micro-civilization-era/index.tsx` (SaveSlotBridge Base64, tempo Pause/1x/2x/5x, ekspedisi, Kapal Koloni).
 - `2026-12-23` — Menambahkan `src/games/micro-civilization-era/TechTreeModal.tsx` (Pohon Teknologi 8 Era, 45 riset).
@@ -150,4 +151,3 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - `2026-12-23` — Menambahkan `src/games/abyssal-rogue-crawler/VillageHub.tsx` (pilih 3 kelas & Meta-Upgrade permanen Soul Shards).
 - `2026-12-23` — Menambahkan `src/games/abyssal-rogue-crawler/DungeonCanvas.tsx` (Fog-of-War, torch glow, hit-flash, floating damage).
 - `2026-12-23` — Menambahkan `src/games/abyssal-rogue-crawler/combat.ts` (stats RPG, turn-based AI, crit, skill cooldown, save validator).
-- `2026-12-23` — Menambahkan `src/games/abyssal-rogue-crawler/dungeonGen.ts` (BSP 24×18, Fog-of-War, BFS path verifier, Boss Lantai 10–50).
