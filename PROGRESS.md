@@ -3,11 +3,11 @@
 ## Live Status Header
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#20 TUNTAS! Masuk Gelombang B)
-- **Total Game Selesai:** `46/70`
-- **File Terakhir Di-Push:** `src/games/boids-flock-simulator/index.tsx` (`#47`)
-- **Status Build & Security Audit:** `#46` lulus typecheck + build + audit
+- **Total Game Selesai:** `47/70`
+- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (`#47 boids-flock-simulator`)
+- **Status Build & Security Audit:** `#47` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Registrasi `#47` ke `gamesRegistry.ts` + verifikasi build.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/the-deep-sea/meta.ts` (`#48`).
 
 ---
 
@@ -101,7 +101,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - [x] **#44 `sound-wave-lab`** — Sound Wave Synth & Oscilloscope | `meta[M]` `banner[M]` `engine[H]` `ui[M]` `index[M]` `qa&build[M]`
 - [x] **#45 `pixel-canvas-animator`** — Pixel Canvas Animator | `meta[M]` `banner[M]` `engine[H]` `ui[H]` `index[M]` `qa&build[M]`
 - [x] **#46 `game-of-life-studio`** — Conway's Game of Life | `meta[M]` `banner[M]` `data[M]` `engine[H]` `index[M]` `qa&build[M]`
-- [ ] **#47 `boids-flock-simulator`** — Boids Flock Simulator | `meta[M]` `banner[M]` `engine[H]` `ui[M]` `index[M]` `qa&build[M]`
+- [x] **#47 `boids-flock-simulator`** — Boids Flock Simulator | `meta[M]` `banner[M]` `engine[H]` `ui[M]` `index[M]` `qa&build[M]`
 - [ ] **#48 `the-deep-sea`** — The Deep Sea | `meta[M]` `banner[M]` `data[M]` `logic[M]` `ui[H]` `index[H]` `qa&build[M]`
 - [ ] **#49 `space-elevator`** — Space Elevator | `meta[M]` `banner[M]` `data[M]` `logic[M]` `ui[H]` `index[H]` `qa&build[M]`
 - [ ] **#50 `universe-forecast`** — Universe Forecast | `meta[M]` `banner[M]` `data[M]` `ui[H]` `index[M]` `qa&build[M]`

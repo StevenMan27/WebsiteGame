@@ -91,6 +91,8 @@ import { meta as pixelMeta } from '../games/pixel-canvas-animator/meta';
 import pixelBanner from '../games/pixel-canvas-animator/banner.svg';
 import { meta as lifeMeta } from '../games/game-of-life-studio/meta';
 import lifeBanner from '../games/game-of-life-studio/banner.svg';
+import { meta as boidsMeta } from '../games/boids-flock-simulator/meta';
+import boidsBanner from '../games/boids-flock-simulator/banner.svg';
 
 // Each completed game (#01..#70) is appended here with a lazy component import.
 export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
@@ -323,6 +325,11 @@ export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
     meta: lifeMeta,
     bannerUrl: lifeBanner,
     load: () => import('../games/game-of-life-studio/index'),
+  },
+  {
+    meta: boidsMeta,
+    bannerUrl: boidsBanner,
+    load: () => import('../games/boids-flock-simulator/index'),
   },
 ];
 
