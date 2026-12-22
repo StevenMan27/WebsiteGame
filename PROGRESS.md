@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#18 selesai)
 - **Total Game Selesai:** `18/70`
-- **File Terakhir Di-Push:** `src/games/printing-money/meta.ts`
-- **Status Build & Security Audit:** `meta.ts` Printing Money siap (`tsc --noEmit` lulus)
+- **File Terakhir Di-Push:** `src/games/printing-money/banner.svg`
+- **Status Build & Security Audit:** `banner.svg` Printing Money bersih (`< 12 KB`, bebas script/foreignObject)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/printing-money/banner.svg` (`[M]`: mesin cetak menembakkan lembaran uang melengkung, `< 12 KB`), commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/printing-money/data.ts` (`[M]`: 10 profil pendapatan UMR..APBN & 10 barang pembanding), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
 
 ---
 
