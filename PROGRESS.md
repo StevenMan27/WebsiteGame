@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#05 selesai)
 - **Total Game Selesai:** `5/70`
-- **File Terakhir Di-Push:** `src/games/earth-speed/banner.svg`
-- **Status Build & Security Audit:** Banner SVG #06 valid & `< 12 KB`
+- **File Terakhir Di-Push:** `src/games/earth-speed/logic.ts`
+- **Status Build & Security Audit:** Logika 8 lintasan kecepatan kosmik selesai (`tsc --noEmit` lulus)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/earth-speed/logic.ts` (`[M]`: 8 lintasan kecepatan kosmik + skala logaritmik + perbandingan keliling Bumi/jarak Bulan), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/earth-speed/SpeedLaneCanvas.tsx` (`[M]`: visualisasi speed-streak 60 FPS berskala logaritmik), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
 
 ---
 
