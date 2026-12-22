@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#12 selesai)
 - **Total Game Selesai:** `12/70`
-- **File Terakhir Di-Push:** `src/games/mental-math-blitz/meta.ts`
-- **Status Build & Security Audit:** `meta.ts` Mental Math Blitz siap (`tsc --noEmit` lulus)
+- **File Terakhir Di-Push:** `src/games/mental-math-blitz/banner.svg`
+- **Status Build & Security Audit:** `banner.svg` Mental Math Blitz bersih (`< 12 KB`, bebas script/foreignObject)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/mental-math-blitz/banner.svg` (`[M]`: simbol `+ - x /` melayang di atas timer tajam, `< 12 KB`), commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/mental-math-blitz/generator.ts` (`[M]`: 5 tier adaptif, pembagian terbalik 100% bulat), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
 
 ---
 
