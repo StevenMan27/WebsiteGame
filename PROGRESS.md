@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Gelombang B (#21-#50) TUNTAS! Masuk Gelombang C (#51-#60)
 - **Total Game Selesai:** `56/70`
-- **File Terakhir Di-Push:** `src/games/static-alchemy-lab/ElementTile.tsx` (`#57`)
+- **File Terakhir Di-Push:** `src/games/static-alchemy-lab/WorkbenchPanel.tsx` (`#57`)
 - **Status Build & Security Audit:** `#56` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/static-alchemy-lab/index.tsx` (`#57`).
+- **TUGAS PERSIS BERIKUTNYA:** Commit `src/games/static-alchemy-lab/index.tsx` (`#57`).
 
 ---
 
@@ -136,6 +136,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
+- `2026-12-22` — Menambahkan `src/games/static-alchemy-lab/WorkbenchPanel.tsx` (area drag-drop, umpan balik spring/shake, hint instan, riwayat).
 - `2026-12-22` — Menambahkan `src/games/static-alchemy-lab/ElementTile.tsx` (kartu elemen berikon SVG 8 kategori, mendukung Drag-and-Drop & Tap-2-Elemen).
 - `2026-12-22` — Menambahkan `src/games/static-alchemy-lab/logic.ts` (lookup O(1), hint pintar, BFS `validateReachability`, validator save state).
 - `2026-12-22` — Menambahkan `src/games/static-alchemy-lab/data.ts` (162 elemen unik dalam 8 kategori & 329 kunci resep kanonik, 100% BFS reachable).
@@ -150,4 +151,3 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - `2026-12-22` — Menambahkan `public/favicon.svg` (ikon vektor Neo-Brutalist cobalt, bersih dari script/foreignObject).
 - `2026-12-22` — Menambahkan `public/staticwebapp.config.json` (header CSP ketat, anti-clickjacking, SPA fallback Azure SWA, MIME types).
 - `2026-12-22` — Menambahkan `index.html` (CSP GitHub Pages, Google Fonts Space Grotesk/Plus Jakarta Sans/JetBrains Mono, tanpa inline script).
-- `2026-12-22` — Menambahkan `vite.config.ts` (`base: './'`, Tailwind v4, chunking vendor React/Router/Motion, SVG banner tidak di-inline).
