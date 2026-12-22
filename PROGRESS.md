@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#16 selesai)
 - **Total Game Selesai:** `16/70`
-- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (`#16 mastermind-codebreaker`)
-- **Status Build & Security Audit:** Menunggu verifikasi `npm run typecheck && npm run build` + audit `#16`
+- **File Terakhir Di-Push:** `src/games/tower-of-hanoi-speedrun/meta.ts`
+- **Status Build & Security Audit:** `meta.ts` Tower of Hanoi siap (`tsc --noEmit` lulus)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/tower-of-hanoi-speedrun/meta.ts` (`[M]`: Hanoi 3-8 cakram + auto-solve, keywords bilingual), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/tower-of-hanoi-speedrun/banner.svg` (`[M]`: 3 tiang dengan 5 cakram gradasi biru & puncak melayang, `< 12 KB`), commit `[skip ci]`, dan push.
 
 ---
 
