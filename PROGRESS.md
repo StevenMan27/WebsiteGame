@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 1 (Scaffolding, Shared Engine, Hub & Shell)
 - **Total Game Selesai:** `0/70`
-- **File Terakhir Di-Push:** `package.json`
-- **Status Build & Security Audit:** Dependensi ditetapkan di `package.json`; install dan audit menyusul
+- **File Terakhir Di-Push:** `package-lock.json`
+- **Status Build & Security Audit:** 48 paket terpasang (`npm install` selesai); audit dijalankan di akhir Fase 1
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Jalankan `npm install` untuk menghasilkan `package-lock.json`, lalu commit `[skip ci]` dan push `package-lock.json`.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `tsconfig.json` (TypeScript strict mode lengkap sesuai `RULES.md`), commit `[skip ci]`, dan push.
 
 ---
 
@@ -136,7 +136,8 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
-1. `2026-12-22` — Menambahkan `package.json` (React 19, Router 7, Framer Motion 15, Vite 8, Tailwind CSS 4, TypeScript 7 strict).
+1. `2026-12-22` — Menambahkan `package-lock.json` hasil `npm install` (48 paket).
+2. `2026-12-22` — Menambahkan `package.json` (React 19, Router 7, Framer Motion 15, Vite 8, Tailwind CSS 4, TypeScript 7 strict).
 2. `2026-12-22` — Menambahkan `.gitignore` (mengecualikan `node_modules/`, `dist/`, `.env*`, cache, dan file lokal sementara).
 2. `2026-12-22` — Menambahkan `docs/specs/phase-d-61-70.md` (blueprint rinci 10 game Marathon #61-#70) dan menandai Fase 0 selesai menunggu approval.
 2. `2026-12-22` — Menambahkan `docs/specs/phase-c-51-60.md` (blueprint rinci 10 game Gelombang C #51-#60 termasuk 56 objek flagship #60).
@@ -150,4 +151,3 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 10. `2026-12-22` — Menambahkan `RULES.md` (TypeScript strict, `< 300` baris/file, Anti-AI-Slop, QA 70 game, cleanup memory leak).
 11. `2026-12-22` — Menambahkan `AGENT_ROUTING.md` (5 sub-agen per file, matriks effort M/H/XH, prioritas baca 1-4, aturan 2x gagal oper).
 12. `2026-12-22` — Menambahkan `SECURITY.md` (threat model, zero XSS, hardened Base64 save, anti-ReDoS, CSP).
-13. `2026-12-22` — Menambahkan `ARCHITECTURE.md` dan menginisialisasi `PROGRESS.md` untuk Fase 0.
