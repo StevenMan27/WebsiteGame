@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Gelombang C (#51-#60) TUNTAS! Masuk Gelombang D (#61-#70 Marathon)
 - **Total Game Selesai:** `69/70`
-- **File Terakhir Di-Push:** `src/games/kingdom-chronicles-rpg/dynastyEngine.ts` (`#70`)
+- **File Terakhir Di-Push:** `src/games/kingdom-chronicles-rpg/KingdomTabs.tsx` (`#70`)
 - **Status Build & Security Audit:** `#69` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/kingdom-chronicles-rpg/KingdomTabs.tsx` (`#70`).
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/kingdom-chronicles-rpg/index.tsx` (`#70`).
 
 ---
 
@@ -136,6 +136,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
+- `2026-12-23` — Menambahkan `src/games/kingdom-chronicles-rpg/KingdomTabs.tsx` (peta SVG 12 provinsi, ekspor Kronik, galeri 10 ending).
 - `2026-12-23` — Menambahkan `src/games/kingdom-chronicles-rpg/dynastyEngine.ts` (400 musim, suksesi pewaris, 10 ending rahasia, ekspor Kronik aman).
 - `2026-12-23` — Menambahkan `src/games/kingdom-chronicles-rpg/mapProvinces.ts` (12 provinsi peta SVG, pajak & pembangunan).
 - `2026-12-23` — Menambahkan `src/games/kingdom-chronicles-rpg/events.ts` (90 event berantai lintas 6 kategori dinasti).
@@ -149,5 +150,4 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - `2026-12-23` — Menambahkan `src/games/synthmon-league/battleEngine.ts` (matriks 6 elemen, rumus tangkap, evolusi, save validator).
 - `2026-12-23` — Menambahkan `src/games/synthmon-league/MonsterSvg.tsx` (renderer vektor modular untuk 48 spesies & evolusi).
 - `2026-12-23` — Menambahkan `src/games/synthmon-league/worldData.ts` (6 bioma, 8 Gym Leader, Liga Juara, 3 tier Capture Core).
-- `2026-12-23` — Menambahkan `src/games/synthmon-league/monsters.ts` (48 spesies unik, 16 famili evolusi 3 tahap, 6 elemen).
 - `2026-12-23` — Menambahkan `src/games/galactic-merchant-odyssey/galaxy.ts` (20 sistem bintang, 4 faksi, jarak bahan bakar).
