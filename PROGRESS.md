@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#14 selesai)
 - **Total Game Selesai:** `14/70`
-- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (`#14 peripheral-vision-radar`)
-- **Status Build & Security Audit:** Menunggu verifikasi `npm run typecheck && npm run build` + audit `#14`
+- **File Terakhir Di-Push:** `src/games/lights-out-grid/meta.ts`
+- **Status Build & Security Audit:** `meta.ts` Lights Out Grid siap (`tsc --noEmit` lulus)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/lights-out-grid/meta.ts` (`[M]`: puzzle lampu 3x3-6x6 reverse-XOR, keywords bilingual), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/lights-out-grid/banner.svg` (`[M]`: grid 3x3 lampu biru berganti nyala pola `+`, `< 12 KB`), commit `[skip ci]`, dan push.
 
 ---
 
