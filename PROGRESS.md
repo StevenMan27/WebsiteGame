@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#20 TUNTAS! Masuk Gelombang B)
 - **Total Game Selesai:** `23/70`
-- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (`#23 sliding-2048-plus`)
+- **File Terakhir Di-Push:** `src/games/minesweeper-tactical/meta.ts` (`#24`)
 - **Status Build & Security Audit:** `#23` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** `#24` (menunggu instruksi user; hanya satu game per perintah).
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/minesweeper-tactical/banner.svg` (`#24`).
 
 ---
 
