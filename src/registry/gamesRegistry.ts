@@ -133,6 +133,8 @@ import { meta as merchantMeta } from '../games/galactic-merchant-odyssey/meta';
 import merchantBanner from '../games/galactic-merchant-odyssey/banner.svg';
 import { meta as pixelValleyMeta } from '../games/pixel-valley-sim/meta';
 import pixelValleyBanner from '../games/pixel-valley-sim/banner.svg';
+import { meta as netRunnerMeta } from '../games/netrunner-cyber-campaign/meta';
+import netRunnerBanner from '../games/netrunner-cyber-campaign/banner.svg';
 
 // Each completed game (#01..#70) is appended here with a lazy component import.
 export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
@@ -470,6 +472,11 @@ export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
     meta: pixelValleyMeta,
     bannerUrl: pixelValleyBanner,
     load: () => import('../games/pixel-valley-sim/index'),
+  },
+  {
+    meta: netRunnerMeta,
+    bannerUrl: netRunnerBanner,
+    load: () => import('../games/netrunner-cyber-campaign/index'),
   },
 ];
 
