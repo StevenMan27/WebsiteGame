@@ -3,11 +3,11 @@
 ## Live Status Header
 
 - **Fase Aktif:** Fase 2 — Gelombang C (#51-#60) TUNTAS! Masuk Gelombang D (#61-#70 Marathon)
-- **Total Game Selesai:** `61/70`
-- **File Terakhir Di-Push:** `src/games/abyssal-rogue-crawler/index.tsx` (`#62`)
-- **Status Build & Security Audit:** `#61` lulus typecheck + build + audit
+- **Total Game Selesai:** `62/70`
+- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (`#62 abyssal-rogue-crawler` terdaftar)
+- **Status Build & Security Audit:** `#62` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Daftarkan `#62 abyssal-rogue-crawler` di `src/registry/gamesRegistry.ts` + QA & build gate.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/micro-civilization-era/meta.ts` (`#63`).
 
 ---
 
@@ -122,7 +122,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 ### Gelombang D: #61 s.d. #70 Marathon (`docs/specs/phase-d-61-70.md`)
 
 - [x] **#61 `orbital-factory-idle`** — Orbital Factory & Dyson Swarm Tycoon | `meta[M]` `banner[M]` `data[H]` `engine[XH]` `ui[H]` `index[H]` `qa&build[M]`
-- [ ] **#62 `abyssal-rogue-crawler`** — Abyssal Dungeon 50-Floor Roguelike RPG | `meta[M]` `banner[M]` `data[H]` `engine[XH]` `ui[H]` `index[H]` `qa&build[M]`
+- [x] **#62 `abyssal-rogue-crawler`** — Abyssal Dungeon 50-Floor Roguelike RPG | `meta[M]` `banner[M]` `data[H]` `engine[XH]` `ui[H]` `index[H]` `qa&build[M]`
 - [ ] **#63 `micro-civilization-era`** — Micro Civilization: Stone to Stars | `meta[M]` `banner[M]` `data[H]` `engine[XH]` `ui[H]` `index[H]` `qa&build[M]`
 - [ ] **#64 `bastion-tower-defense`** — Bastion TD 50 Waves + Endless | `meta[M]` `banner[M]` `data[M]` `engine[XH]` `ui[H]` `index[H]` `qa&build[M]`
 - [ ] **#65 `arcane-deckbuilder-spire`** — Arcane Spire 3-Act Deckbuilder | `meta[M]` `banner[M]` `data[H]` `engine[XH]` `ui[H]` `index[H]` `qa&build[M]`
@@ -136,6 +136,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
+- `2026-12-23` — Mendaftarkan `#62 abyssal-rogue-crawler` di `src/registry/gamesRegistry.ts` (typecheck + build + audit lulus).
 - `2026-12-23` — Menambahkan `src/games/abyssal-rogue-crawler/index.tsx` (SaveSlotBridge Base64, 50 lantai + Abyss+ Endless, keyboard & D-Pad).
 - `2026-12-23` — Menambahkan `src/games/abyssal-rogue-crawler/DungeonHudPanel.tsx` (skill 1–4, Potion, D-Pad mobile, log tempur).
 - `2026-12-23` — Menambahkan `src/games/abyssal-rogue-crawler/VillageHub.tsx` (pilih 3 kelas & Meta-Upgrade permanen Soul Shards).
@@ -150,4 +151,3 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - `2026-12-23` — Menambahkan `src/games/orbital-factory-idle/components/FactoryTabs.tsx` (tab Pabrik x1/x10/MAX, Riset 45, Trofi 36, Prestige DM).
 - `2026-12-23` — Menambahkan `src/games/orbital-factory-idle/components/DysonCanvas.tsx` (orbit satelit Dyson Swarm 60 FPS, `ResizeObserver` bersih).
 - `2026-12-23` — Menambahkan `src/games/orbital-factory-idle/engine.ts` (ekonomi/detik, power bottleneck, offline cap 24 jam, Prestige Dark Matter, save validator).
-- `2026-12-23` — Menambahkan `src/games/orbital-factory-idle/data.ts` (5 Era, 12 resource, 24 mesin, 45 riset, 36 achievement).
