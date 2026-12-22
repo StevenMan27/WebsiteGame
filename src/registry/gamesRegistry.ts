@@ -117,6 +117,8 @@ import { meta as captchaMeta } from '../games/im-not-a-robot/meta';
 import captchaBanner from '../games/im-not-a-robot/banner.svg';
 import { meta as passwordMeta } from '../games/the-password-game/meta';
 import passwordBanner from '../games/the-password-game/banner.svg';
+import { meta as sizeOfSpaceMeta } from '../games/size-of-space/meta';
+import sizeOfSpaceBanner from '../games/size-of-space/banner.svg';
 
 // Each completed game (#01..#70) is appended here with a lazy component import.
 export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
@@ -414,6 +416,11 @@ export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
     meta: passwordMeta,
     bannerUrl: passwordBanner,
     load: () => import('../games/the-password-game/index'),
+  },
+  {
+    meta: sizeOfSpaceMeta,
+    bannerUrl: sizeOfSpaceBanner,
+    load: () => import('../games/size-of-space/index'),
   },
 ];
 

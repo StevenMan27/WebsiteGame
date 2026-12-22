@@ -2,12 +2,12 @@
 
 ## Live Status Header
 
-- **Fase Aktif:** Fase 2 — Gelombang B (#21-#50) TUNTAS! Masuk Gelombang C (#51-#60)
-- **Total Game Selesai:** `59/70`
-- **File Terakhir Di-Push:** `src/games/size-of-space/index.tsx` (`#60`)
-- **Status Build & Security Audit:** `#59` lulus typecheck + build + audit
+- **Fase Aktif:** Fase 2 — Gelombang C (#51-#60) TUNTAS! Masuk Gelombang D (#61-#70 Marathon)
+- **Total Game Selesai:** `60/70`
+- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (`#60 size-of-space` Flagship #1 terdaftar)
+- **Status Build & Security Audit:** `#60` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Daftarkan `#60 size-of-space` di `src/registry/gamesRegistry.ts` + QA & build gate.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/orbital-factory-idle/meta.ts` (`#61`).
 
 ---
 
@@ -117,7 +117,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - [x] **#57 `static-alchemy-lab`** — Static Alchemy Lab 150+ Elemen | `meta[M]` `banner[M]` `data[XH]` `engine[XH]` `ui[M]` `index[H]` `qa&build[M]`
 - [x] **#58 `im-not-a-robot`** — Escape the CAPTCHA 15 Tahap | `meta[M]` `banner[M]` `logic[M]` `ui[H]` `index[H]` `qa&build[M]`
 - [x] **#59 `the-password-game`** — The Password Game 20 Aturan | `meta[M]` `banner[M]` `data[M]` `engine[XH]` `ui[M]` `index[H]` `qa&build[M]`
-- [ ] **#60 `size-of-space`** — The Size of Space (Flagship #1 di Hub) | `meta[M]` `banner[M]` `data[H]` `engine[XH]` `ui[XH]` `index[H]` `qa&build[M]`
+- [x] **#60 `size-of-space`** — The Size of Space (Flagship #1 di Hub) | `meta[M]` `banner[M]` `data[H]` `engine[XH]` `ui[XH]` `index[H]` `qa&build[M]`
 
 ### Gelombang D: #61 s.d. #70 Marathon (`docs/specs/phase-d-61-70.md`)
 
@@ -136,6 +136,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
+- `2026-12-22` — Mendaftarkan Flagship `#60 size-of-space` di `src/registry/gamesRegistry.ts` (Gelombang C #51-#60 tuntas, typecheck + build + audit lulus).
 - `2026-12-22` — Menambahkan `src/games/size-of-space/index.tsx` (ImmersiveShell, 3-layer starfield parallax, kamera damped, swipe/keyboard/auto-tour).
 - `2026-12-22` — Menambahkan `src/games/size-of-space/components/ComparisonHud.tsx` (badge era, metrik m/km/AU/LY, mil, rasio, Auto-Tour, refleksi #56).
 - `2026-12-22` — Menambahkan `src/games/size-of-space/components/TimelineScrubber.tsx` (scrubber kontinu 56 objek & lompat 8 Era Kosmik).
@@ -150,4 +151,3 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - `2026-12-22` — Menambahkan `src/games/the-password-game/RuleCard.tsx` (kartu aturan animasi layout, SVG sponsor/bendera/CAPTCHA/warna).
 - `2026-12-22` — Menambahkan `src/games/the-password-game/rules.ts` (20 validator linear anti-ReDoS, parser Romawi, api & cacing).
 - `2026-12-22` — Menambahkan `src/games/the-password-game/data.ts` (3 sponsor, 12 bendera, 10 CAPTCHA, 8 warna HEX, bulan, siklus fase bulan).
-- `2026-12-22` — Menambahkan `src/games/the-password-game/banner.svg` (4.3 KB, gembok biru kobalt + api bergerak + telur bergoyang).
