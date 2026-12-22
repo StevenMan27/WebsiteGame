@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#20 TUNTAS! Masuk Gelombang B)
 - **Total Game Selesai:** `24/70`
-- **File Terakhir Di-Push:** `src/games/kata-lima-huruf/wordsId.ts` (`#25`)
+- **File Terakhir Di-Push:** `src/games/kata-lima-huruf/wordsEn.ts` (`#25`)
 - **Status Build & Security Audit:** `#24` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/kata-lima-huruf/wordsEn.ts` (`#25`).
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/kata-lima-huruf/logic.ts` (`#25`).
 
 ---
 
