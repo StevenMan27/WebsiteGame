@@ -61,6 +61,8 @@ import { meta as auctionMeta } from '../games/auction-bluff-duel/meta';
 import auctionBanner from '../games/auction-bluff-duel/banner.svg';
 import { meta as marketMeta } from '../games/mini-market-panic/meta';
 import marketBanner from '../games/mini-market-panic/banner.svg';
+import { meta as circleMeta } from '../games/draw-a-perfect-circle/meta';
+import circleBanner from '../games/draw-a-perfect-circle/banner.svg';
 
 // Each completed game (#01..#70) is appended here with a lazy component import.
 export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
@@ -218,6 +220,11 @@ export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
     meta: marketMeta,
     bannerUrl: marketBanner,
     load: () => import('../games/mini-market-panic/index'),
+  },
+  {
+    meta: circleMeta,
+    bannerUrl: circleBanner,
+    load: () => import('../games/draw-a-perfect-circle/index'),
   },
 ];
 

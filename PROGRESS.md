@@ -3,11 +3,11 @@
 ## Live Status Header
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#20 TUNTAS! Masuk Gelombang B)
-- **Total Game Selesai:** `31/70`
-- **File Terakhir Di-Push:** `src/games/draw-a-perfect-circle/index.tsx` (`#32`)
-- **Status Build & Security Audit:** `#31` lulus typecheck + build + audit
+- **Total Game Selesai:** `32/70`
+- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (`#32 draw-a-perfect-circle`)
+- **Status Build & Security Audit:** `#32` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Registrasi `#32` ke `gamesRegistry.ts` + verifikasi build.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/pendulum-stacker/meta.ts` (`#33`).
 
 ---
 
@@ -86,7 +86,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - [x] **#29 `stimulation-clicker`** — Stimulation Clicker 26 Upgrade | `meta[M]` `banner[M]` `data[M]` `ui[H]` `logic[M]` `index[M]` `qa&build[M]`
 - [x] **#30 `auction-bluff-duel`** — The Auction Game + 3 AI Bot | `meta[M]` `banner[M]` `data[M]` `engine[H]` `index[M]` `qa&build[M]`
 - [x] **#31 `mini-market-panic`** — Mini Market Panic Trading Sim | `meta[M]` `banner[M]` `data[M]` `engine[H]` `ui[M]` `index[M]` `qa&build[M]`
-- [ ] **#32 `draw-a-perfect-circle`** — Draw a Perfect Circle | `meta[M]` `banner[M]` `engine[H]` `ui[H]` `index[M]` `qa&build[M]`
+- [x] **#32 `draw-a-perfect-circle`** — Draw a Perfect Circle | `meta[M]` `banner[M]` `engine[H]` `ui[H]` `index[M]` `qa&build[M]`
 - [ ] **#33 `pendulum-stacker`** — Pendulum Stacker | `meta[M]` `banner[M]` `engine[H]` `index[M]` `qa&build[M]`
 - [ ] **#34 `brick-breaker-overdrive`** — Brick Breaker 20 Stage + Endless | `meta[M]` `banner[M]` `data[M]` `engine[H]` `index[M]` `qa&build[M]`
 - [ ] **#35 `gravity-slingshot`** — Gravity Slingshot 15 Level | `meta[M]` `banner[M]` `data[M]` `engine[H]` `index[M]` `qa&build[M]`
