@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" role="img" aria-label="Speed Typing Terminal">
+  <style>
+    .cur{animation:blink 1s steps(1) infinite}
+    .ln{stroke-dasharray:200;stroke-dashoffset:200;animation:draw 3s ease-out infinite alternate}
+    .b{animation:pop 2.4s ease-in-out infinite;transform-origin:318px 52px}
+    @keyframes blink{50%{opacity:0}}
+    @keyframes draw{to{stroke-dashoffset:0}}
+    @keyframes pop{50%{transform:scale(1.06)}}
+    @media (prefers-reduced-motion:reduce){.cur,.ln,.b{animation:none}.ln{stroke-dashoffset:0}}
+  </style>
+  <rect width="400" height="225" fill="#F8FAFC"/>
+  <path d="M0 45H400M0 90H400M0 135H400M0 180H400M80 0V225M160 0V225M240 0V225M320 0V225" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="46" y="40" width="312" height="150" fill="#0F172A" stroke="#0F172A" stroke-width="2"/>
+  <rect x="54" y="48" width="312" height="150" fill="#0F172A" opacity="0"/>
+  <rect x="46" y="40" width="312" height="22" fill="#1E293B"/>
+  <circle cx="60" cy="51" r="4" fill="#475569"/><circle cx="74" cy="51" r="4" fill="#475569"/><circle cx="88" cy="51" r="4" fill="#475569"/>
+  <text x="66" y="92" font-family="monospace" font-size="15" fill="#4ADE80">$ type --fast</text>
+  <path class="ln" d="M66 112H250" stroke="#4ADE80" stroke-width="3"/>
+  <path class="ln" d="M66 132H210" stroke="#94A3B8" stroke-width="3"/>
+  <path class="ln" d="M66 152H280" stroke="#94A3B8" stroke-width="3"/>
+  <rect class="cur" x="290" y="144" width="9" height="16" fill="#4ADE80"/>
+  <g class="b">
+    <rect x="280" y="34" width="76" height="30" fill="#2563EB" stroke="#0F172A" stroke-width="2"/>
+    <text x="318" y="55" text-anchor="middle" font-family="monospace" font-size="15" font-weight="700" fill="#FFFFFF">86 WPM</text>
+  </g>
+</svg>
