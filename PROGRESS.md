@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 1 (Scaffolding, Shared Engine, Hub & Shell)
 - **Total Game Selesai:** `0/70`
-- **File Terakhir Di-Push:** `src/engine/saveManager.ts`
-- **Status Build & Security Audit:** Pipeline Base64 UTF-8 + 64 KB cap + checksum + anti-prototype-pollution selesai
+- **File Terakhir Di-Push:** `src/engine/useStorage.ts`
+- **Status Build & Security Audit:** Tiga modul security & persistence selesai (`tsc --noEmit` lulus)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/engine/useStorage.ts` (`[M]`: wrapper `localStorage` dengan prefix `pg70_`, anti-Incognito/QuotaExceeded crash, fallback in-memory, hook `useStorageValue`), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/engine/fuzzySearch.ts` (`[H]`: multi-layer scoring, Damerau-Levenshtein anti-typo, ordered subsequence & acronym, highlight segments, `didYouMean`, fallback 4 game terdekat), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
 
 ---
 
@@ -36,7 +36,7 @@
 - [x] Dual-hosting & security config (`public/staticwebapp.config.json`, `public/favicon.svg`)
 - [ ] Core styles & tokens (`src/vite-env.d.ts` [x], `src/index.css` [x], `src/main.tsx`)
 - [x] Registry contracts (`src/registry/types.ts`, `src/registry/gamesRegistry.ts`)
-- [ ] Shared engine: security & persistence (`src/engine/security.ts` [x], `src/engine/saveManager.ts` [x], `src/engine/useStorage.ts`)
+- [x] Shared engine: security & persistence (`src/engine/security.ts`, `src/engine/saveManager.ts`, `src/engine/useStorage.ts`)
 - [ ] Shared engine — search & math (`src/engine/fuzzySearch.ts`, `src/engine/mathUtils.ts`, `src/engine/exportCanvasPng.ts`)
 - [ ] Shared engine — loop, canvas, pointer (`src/engine/useGameLoop.ts`, `src/engine/useCanvas.ts`, `src/engine/usePointer.ts`)
 - [ ] Shared engine — motion, juice, particles, audio (`src/engine/motionPresets.ts`, `src/engine/juice.ts`, `src/engine/particles.ts`, `src/engine/useSound.ts`)
@@ -136,6 +136,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
+- `2026-12-22` — Menambahkan `src/engine/useStorage.ts` (prefix `pg70_`, fallback memori, `readBestScore`/`updateBestScore`, `useStorageState`).
 - `2026-12-22` — Menambahkan `src/engine/saveManager.ts` (encode/decode Base64 UTF-8 aman, cap 64 KB, cek checksum & validator).
 - `2026-12-22` — Menambahkan `src/engine/security.ts` (sanitasi teks, `safeJsonParse` anti-prototype-pollution, `clampFinite`, canonical JSON, dual FNV-1a checksum).
 - `2026-12-22` — Menambahkan `src/registry/gamesRegistry.ts` (`GAMES_REGISTRY`, `getGameBySlug`, `sortGames` dengan pin `featuredOrder`).
@@ -150,4 +151,3 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - `2026-12-22` — Menambahkan `package-lock.json` hasil `npm install` (48 paket).
 - `2026-12-22` — Menambahkan `package.json` (React 19, Router 7, Framer Motion 15, Vite 8, Tailwind CSS 4, TypeScript 7 strict).
 - `2026-12-22` — Menambahkan `.gitignore` (mengecualikan `node_modules/`, `dist/`, `.env*`, cache, dan file lokal sementara).
-- `2026-12-22` — Menambahkan `docs/specs/phase-d-61-70.md` (blueprint rinci 10 game Marathon #61-#70) dan menandai Fase 0 selesai menunggu approval.
