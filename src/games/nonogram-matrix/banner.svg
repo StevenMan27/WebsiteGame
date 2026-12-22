@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" role="img" aria-label="Nonogram Matrix">
+  <style>
+    .pop{transform-box:fill-box;transform-origin:center;animation:p 2.4s ease-in-out infinite}
+    @keyframes p{0%,60%,100%{opacity:1}80%{opacity:.45}}
+    @media (prefers-reduced-motion:reduce){.pop{animation:none}}
+  </style>
+  <rect width="400" height="225" fill="#F8FAFC"/>
+  <path d="M0 45H400M0 90H400M0 135H400M0 180H400M80 0V225M160 0V225M240 0V225M320 0V225" stroke="#E2E8F0" stroke-width="1"/>
+  <g font-family="monospace" font-size="14" font-weight="800" fill="#0F172A" text-anchor="middle">
+    <text x="150" y="42">1</text>
+    <text x="180" y="42">3</text>
+    <text x="210" y="42">3</text>
+    <text x="240" y="42">3</text>
+    <text x="270" y="42">1</text>
+    <text x="118" y="76">1 1</text>
+    <text x="122" y="106">5</text>
+    <text x="122" y="136">5</text>
+    <text x="122" y="166">3</text>
+    <text x="122" y="196">1</text>
+  </g>
+  <g transform="translate(135,54)" stroke="#0F172A" stroke-width="2">
+    <rect x="0" y="0" width="150" height="150" fill="#FFFFFF"/>
+    <rect x="30" y="0" width="30" height="30" fill="#0F172A"/>
+    <rect x="90" y="0" width="30" height="30" fill="#0F172A"/>
+    <rect x="0" y="30" width="150" height="30" fill="#0F172A"/>
+    <rect x="0" y="60" width="150" height="30" fill="#0F172A"/>
+    <rect class="pop" x="30" y="90" width="90" height="30" fill="#2563EB"/>
+    <rect class="pop" x="60" y="120" width="30" height="30" fill="#2563EB"/>
+    <path d="M30 0V150M60 0V150M90 0V150M120 0V150M0 30H150M0 60H150M0 90H150M0 120H150" stroke="#94A3B8" stroke-width="1.5"/>
+  </g>
+</svg>
