@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 1 (Scaffolding, Shared Engine, Hub & Shell)
 - **Total Game Selesai:** `0/70`
-- **File Terakhir Di-Push:** `src/vite-env.d.ts`
-- **Status Build & Security Audit:** `src/` diinisialisasi; `tsc --noEmit` dicek per file mulai sekarang
+- **File Terakhir Di-Push:** `src/index.css`
+- **Status Build & Security Audit:** Token Light/Dark terverifikasi WCAG AA + base layer aksesibilitas selesai
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/index.css` (Tailwind v4, token Light/Dark `DESIGN_SYSTEM.md`, base a11y/focus/cursor/tabular-nums/reduced-motion), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/registry/types.ts` (kontrak tipe ketat untuk `GameMeta`, `GameRegistryEntry`, kategori, durasi, dan `SaveEnvelope`), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
 
 ---
 
@@ -34,7 +34,7 @@
 
 - [x] Project setup (`.gitignore`, `package.json`, `package-lock.json`, `tsconfig.json`, `vite.config.ts`, `index.html`)
 - [x] Dual-hosting & security config (`public/staticwebapp.config.json`, `public/favicon.svg`)
-- [ ] Core styles & tokens (`src/vite-env.d.ts` [x], `src/index.css`, `src/main.tsx`)
+- [ ] Core styles & tokens (`src/vite-env.d.ts` [x], `src/index.css` [x], `src/main.tsx`)
 - [ ] Registry contracts (`src/registry/types.ts`, `src/registry/gamesRegistry.ts`)
 - [ ] Shared engine — security & persistence (`src/engine/security.ts`, `src/engine/saveManager.ts`, `src/engine/useStorage.ts`)
 - [ ] Shared engine — search & math (`src/engine/fuzzySearch.ts`, `src/engine/mathUtils.ts`, `src/engine/exportCanvasPng.ts`)
@@ -136,6 +136,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
+- `2026-12-22` — Menambahkan `src/index.css` (Tailwind v4, token Light/Dark lolos WCAG AA, dark border `#64748B`, dark accent ink `#0F172A`, tactile states & reduced-motion).
 - `2026-12-22` — Menambahkan `src/vite-env.d.ts` untuk deklarasi tipe aset Vite dan SVG.
 - `2026-12-22` — Menambahkan `public/favicon.svg` (ikon vektor Neo-Brutalist cobalt, bersih dari script/foreignObject).
 - `2026-12-22` — Menambahkan `public/staticwebapp.config.json` (header CSP ketat, anti-clickjacking, SPA fallback Azure SWA, MIME types).
@@ -150,4 +151,3 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 3. `2026-12-22` — Menambahkan `docs/specs/phase-b-21-50.md` (blueprint rinci 30 game Gelombang B #21-#50).
 4. `2026-12-22` — Menambahkan `docs/specs/phase-a-01-20.md` (blueprint rinci 20 game Gelombang A #01-#20).
 5. `2026-12-22` — Menambahkan `GAME_CATALOG.md` (indeks 70 game #01-#70 lengkap dengan peta file dan effort M/H/XH).
-6. `2026-12-22` — Menambahkan `AZURE_DEPLOY.md` (konfigurasi Azure Static Web Apps Free Tier + GitHub Pages dual-hosting).
