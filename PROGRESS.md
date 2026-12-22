@@ -3,11 +3,11 @@
 ## Live Status Header
 
 - **Fase Aktif:** Fase 2 — Gelombang B (#21-#50) TUNTAS! Masuk Gelombang C (#51-#60)
-- **Total Game Selesai:** `50/70`
-- **File Terakhir Di-Push:** `src/games/double-pendulum-chaos/index.tsx` (`#51`)
-- **Status Build & Security Audit:** Gelombang B (`#21-#50`) lulus penuh typecheck + build + audit
+- **Total Game Selesai:** `51/70`
+- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (`#51 double-pendulum-chaos`)
+- **Status Build & Security Audit:** `#51` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Registrasi `#51` ke `gamesRegistry.ts` + verifikasi build.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/kinetic-sand-sandbox/meta.ts` (`#52`).
 
 ---
 
@@ -108,7 +108,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ### Gelombang C: #51 s.d. #60 (`docs/specs/phase-c-51-60.md`)
 
-- [ ] **#51 `double-pendulum-chaos`** — Double Pendulum Chaos RK4 | `meta[M]` `banner[M]` `engine[XH]` `ui[H]` `index[M]` `qa&build[M]`
+- [x] **#51 `double-pendulum-chaos`** — Double Pendulum Chaos RK4 | `meta[M]` `banner[M]` `engine[XH]` `ui[H]` `index[M]` `qa&build[M]`
 - [ ] **#52 `kinetic-sand-sandbox`** — Falling Sand & Alchemy Physics | `meta[M]` `banner[M]` `data[M]` `engine[XH]` `index[H]` `qa&build[M]`
 - [ ] **#53 `micro-drift-circuit`** — Micro Drift Circuit 5 Sirkuit + Ghost | `meta[M]` `banner[M]` `data[H]` `engine[XH]` `index[H]` `qa&build[M]`
 - [ ] **#54 `rhythm-pulse-tapper`** — Rhythm Pulse Tapper 4 Track | `meta[M]` `banner[M]` `data[M]` `engine[XH]` `ui[H]` `index[M]` `qa&build[M]`
