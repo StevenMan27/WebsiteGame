@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Gelombang B (#21-#50) TUNTAS! Masuk Gelombang C (#51-#60)
 - **Total Game Selesai:** `50/70`
-- **File Terakhir Di-Push:** `src/games/double-pendulum-chaos/banner.svg` (`#51`)
+- **File Terakhir Di-Push:** `src/games/double-pendulum-chaos/rk4Physics.ts` (`#51`)
 - **Status Build & Security Audit:** Gelombang B (`#21-#50`) lulus penuh typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/double-pendulum-chaos/rk4Physics.ts` (`#51`).
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/double-pendulum-chaos/PendulumCanvas.tsx` (`#51`).
 
 ---
 
