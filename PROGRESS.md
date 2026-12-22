@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#17 selesai)
 - **Total Game Selesai:** `17/70`
-- **File Terakhir Di-Push:** `src/games/life-in-weeks/WeeksGridCanvas.tsx`
-- **Status Build & Security Audit:** Canvas 52xN DPR-aware + tooltip `damp()` selesai (`tsc --noEmit` lulus)
+- **File Terakhir Di-Push:** `src/games/life-in-weeks/index.tsx`
+- **Status Build & Security Audit:** UI Life in Weeks selesai (`tsc --noEmit` lulus), siap registrasi
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/life-in-weeks/index.tsx` (`[M]`: input lahir & target umur, milestone `sanitizeUserText`, Export PNG), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Daftarkan `#18 life-in-weeks` ke `src/registry/gamesRegistry.ts`, jalankan `npm run typecheck && npm run build` + audit keamanan, tandai `[x]` (`18/70`), commit tanpa `[skip ci]`, dan push.
 
 ---
 
