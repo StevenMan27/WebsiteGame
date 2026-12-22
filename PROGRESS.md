@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 1 (Scaffolding, Shared Engine, Hub & Shell)
 - **Total Game Selesai:** `0/70`
-- **File Terakhir Di-Push:** `public/staticwebapp.config.json`
-- **Status Build & Security Audit:** Konfigurasi Azure SWA + CSP penuh selesai
+- **File Terakhir Di-Push:** `public/favicon.svg`
+- **Status Build & Security Audit:** Dual-hosting & security config selesai
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `public/favicon.svg` (ikon vektor utama, `< 12 KB`, bebas script/foreignObject), commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/vite-env.d.ts` (deklarasi tipe Vite & SVG), commit `[skip ci]`, dan push.
 
 ---
 
@@ -33,7 +33,7 @@
 ## Fase 1 — Scaffolding, Shared Engine, Hub & Shell
 
 - [x] Project setup (`.gitignore`, `package.json`, `package-lock.json`, `tsconfig.json`, `vite.config.ts`, `index.html`)
-- [ ] Dual-hosting & security config (`public/staticwebapp.config.json` [x], `public/favicon.svg`)
+- [x] Dual-hosting & security config (`public/staticwebapp.config.json`, `public/favicon.svg`)
 - [ ] Core styles & tokens (`src/index.css`, `src/main.tsx`)
 - [ ] Registry contracts (`src/registry/types.ts`, `src/registry/gamesRegistry.ts`)
 - [ ] Shared engine — security & persistence (`src/engine/security.ts`, `src/engine/saveManager.ts`, `src/engine/useStorage.ts`)
@@ -136,6 +136,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
+- `2026-12-22` — Menambahkan `public/favicon.svg` (ikon vektor Neo-Brutalist cobalt, bersih dari script/foreignObject).
 - `2026-12-22` — Menambahkan `public/staticwebapp.config.json` (header CSP ketat, anti-clickjacking, SPA fallback Azure SWA, MIME types).
 - `2026-12-22` — Menambahkan `index.html` (CSP GitHub Pages, Google Fonts Space Grotesk/Plus Jakarta Sans/JetBrains Mono, tanpa inline script).
 - `2026-12-22` — Menambahkan `vite.config.ts` (`base: './'`, Tailwind v4, chunking vendor React/Router/Motion, SVG banner tidak di-inline).
@@ -150,4 +151,3 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 5. `2026-12-22` — Menambahkan `GAME_CATALOG.md` (indeks 70 game #01-#70 lengkap dengan peta file dan effort M/H/XH).
 6. `2026-12-22` — Menambahkan `AZURE_DEPLOY.md` (konfigurasi Azure Static Web Apps Free Tier + GitHub Pages dual-hosting).
 7. `2026-12-22` — Menambahkan `DESIGN_SYSTEM.md` (token Light/Dark, tipografi, GameCard, FuzzySearchBar, Shell, SaveSlotModal).
-8. `2026-12-22` — Menambahkan `GIT_WORKFLOW.md` (zero attribution, push per file, aturan `[skip ci]`, urutan bottom-up).
