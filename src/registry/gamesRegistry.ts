@@ -119,6 +119,8 @@ import { meta as passwordMeta } from '../games/the-password-game/meta';
 import passwordBanner from '../games/the-password-game/banner.svg';
 import { meta as sizeOfSpaceMeta } from '../games/size-of-space/meta';
 import sizeOfSpaceBanner from '../games/size-of-space/banner.svg';
+import { meta as orbitalFactoryMeta } from '../games/orbital-factory-idle/meta';
+import orbitalFactoryBanner from '../games/orbital-factory-idle/banner.svg';
 
 // Each completed game (#01..#70) is appended here with a lazy component import.
 export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
@@ -421,6 +423,11 @@ export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
     meta: sizeOfSpaceMeta,
     bannerUrl: sizeOfSpaceBanner,
     load: () => import('../games/size-of-space/index'),
+  },
+  {
+    meta: orbitalFactoryMeta,
+    bannerUrl: orbitalFactoryBanner,
+    load: () => import('../games/orbital-factory-idle/index'),
   },
 ];
 

@@ -3,11 +3,11 @@
 ## Live Status Header
 
 - **Fase Aktif:** Fase 2 — Gelombang C (#51-#60) TUNTAS! Masuk Gelombang D (#61-#70 Marathon)
-- **Total Game Selesai:** `60/70`
-- **File Terakhir Di-Push:** `src/games/orbital-factory-idle/index.tsx` (`#61`)
-- **Status Build & Security Audit:** `#60` lulus typecheck + build + audit
+- **Total Game Selesai:** `61/70`
+- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (`#61 orbital-factory-idle` terdaftar)
+- **Status Build & Security Audit:** `#61` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Daftarkan `#61 orbital-factory-idle` di `src/registry/gamesRegistry.ts` + QA & build gate.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/abyssal-rogue-crawler/meta.ts` (`#62`).
 
 ---
 
@@ -121,7 +121,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ### Gelombang D: #61 s.d. #70 Marathon (`docs/specs/phase-d-61-70.md`)
 
-- [ ] **#61 `orbital-factory-idle`** — Orbital Factory & Dyson Swarm Tycoon | `meta[M]` `banner[M]` `data[H]` `engine[XH]` `ui[H]` `index[H]` `qa&build[M]`
+- [x] **#61 `orbital-factory-idle`** — Orbital Factory & Dyson Swarm Tycoon | `meta[M]` `banner[M]` `data[H]` `engine[XH]` `ui[H]` `index[H]` `qa&build[M]`
 - [ ] **#62 `abyssal-rogue-crawler`** — Abyssal Dungeon 50-Floor Roguelike RPG | `meta[M]` `banner[M]` `data[H]` `engine[XH]` `ui[H]` `index[H]` `qa&build[M]`
 - [ ] **#63 `micro-civilization-era`** — Micro Civilization: Stone to Stars | `meta[M]` `banner[M]` `data[H]` `engine[XH]` `ui[H]` `index[H]` `qa&build[M]`
 - [ ] **#64 `bastion-tower-defense`** — Bastion TD 50 Waves + Endless | `meta[M]` `banner[M]` `data[M]` `engine[XH]` `ui[H]` `index[H]` `qa&build[M]`
@@ -136,6 +136,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
+- `2026-12-23` — Mendaftarkan `#61 orbital-factory-idle` di `src/registry/gamesRegistry.ts` (typecheck + build + audit lulus).
 - `2026-12-23` — Menambahkan `src/games/orbital-factory-idle/index.tsx` (SaveSlotBridge Base64, auto-save 10s, modal offline 24 jam).
 - `2026-12-23` — Menambahkan `src/games/orbital-factory-idle/components/FactoryTabs.tsx` (tab Pabrik x1/x10/MAX, Riset 45, Trofi 36, Prestige DM).
 - `2026-12-23` — Menambahkan `src/games/orbital-factory-idle/components/DysonCanvas.tsx` (orbit satelit Dyson Swarm 60 FPS, `ResizeObserver` bersih).
@@ -150,4 +151,3 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - `2026-12-22` — Menambahkan `src/games/size-of-space/SpaceSvgCosmic.tsx` (ilustrasi vektor objek kosmik #29–#56 + dispatcher `SpaceObjectSvg`).
 - `2026-12-22` — Menambahkan `src/games/size-of-space/SpaceSvgSmall.tsx` (ilustrasi vektor objek kosmik #01–#28).
 - `2026-12-22` — Menambahkan `src/games/size-of-space/engine.ts` (kamera logaritmik kontinu damp 7.5, rasio piksel nyata, formatter satuan).
-- `2026-12-22` — Menambahkan `src/games/size-of-space/data.ts` (56 objek kosmik terurut mutlak menaik dalam 8 Era + fakta ilmiah).
