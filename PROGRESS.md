@@ -2,12 +2,12 @@
 
 ## Live Status Header
 
-- **Fase Aktif:** Fase 1 (Scaffolding, Shared Engine, Hub & Shell)
+- **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Fase 1 SELESAI 100%)
 - **Total Game Selesai:** `0/70`
-- **File Terakhir Di-Push:** `src/app/App.tsx`
-- **Status Build & Security Audit:** Root App + ErrorBoundary + routing selesai (`tsc --noEmit` lulus)
+- **File Terakhir Di-Push:** `src/main.tsx`
+- **Status Build & Security Audit:** LULUS (`typecheck` 0 error, `build` 593ms / ~148 KB gzip JS, `audit --omit=dev` 0 vuln, 0 forbidden sinks, 0 `any`)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/main.tsx` (`[M]`: entry point React 19 + `HashRouter` + `index.css`), lalu jalankan QA gate Fase 1 (`npm run typecheck && npm run build && npm audit --omit=dev`).
+- **TUGAS PERSIS BERIKUTNYA:** Mulai `#01 progress-bars` (`docs/specs/phase-a-01-20.md`): buat `src/games/progress-bars/meta.ts` (`[M]`), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
 
 ---
 
@@ -34,7 +34,7 @@
 
 - [x] Project setup (`.gitignore`, `package.json`, `package-lock.json`, `tsconfig.json`, `vite.config.ts`, `index.html`)
 - [x] Dual-hosting & security config (`public/staticwebapp.config.json`, `public/favicon.svg`)
-- [ ] Core styles & tokens (`src/vite-env.d.ts` [x], `src/index.css` [x], `src/main.tsx`)
+- [x] Core styles & tokens (`src/vite-env.d.ts`, `src/index.css`, `src/main.tsx`)
 - [x] Registry contracts (`src/registry/types.ts`, `src/registry/gamesRegistry.ts`)
 - [x] Shared engine: security & persistence (`src/engine/security.ts`, `src/engine/saveManager.ts`, `src/engine/useStorage.ts`)
 - [x] Shared engine: search & math (`src/engine/fuzzySearch.ts`, `src/engine/mathUtils.ts`, `src/engine/exportCanvasPng.ts`)
@@ -42,7 +42,7 @@
 - [x] Shared engine — motion, juice, particles, audio (`src/engine/motionPresets.ts`, `src/engine/juice.ts`, `src/engine/particles.ts`, `src/engine/useSound.ts`)
 - [x] App shell components (`FuzzySearchBar.tsx`, `GameCard.tsx`, `CategoryFilterBar.tsx`, `GameShell.tsx`, `ImmersiveShell.tsx`, `SaveSlotModal.tsx`, `InstructionModal.tsx`)
 - [x] App pages (`src/app/App.tsx`, `src/app/HubPage.tsx`, `src/app/PlayPage.tsx`)
-- [ ] Fase 1 QA gate (`npm run typecheck && npm run build && npm audit --omit=dev`)
+- [x] Fase 1 QA gate (`npm run typecheck && npm run build && npm audit --omit=dev`)
 
 ---
 
