@@ -3,11 +3,11 @@
 ## Live Status Header
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#20 TUNTAS! Masuk Gelombang B)
-- **Total Game Selesai:** `42/70`
-- **File Terakhir Di-Push:** `src/games/ambient-chaos/index.tsx` (`#43`)
-- **Status Build & Security Audit:** `#42` lulus typecheck + build + audit
+- **Total Game Selesai:** `43/70`
+- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (`#43 ambient-chaos`)
+- **Status Build & Security Audit:** `#43` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Registrasi `#43` ke `gamesRegistry.ts` + verifikasi build.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/sound-wave-lab/meta.ts` (`#44`).
 
 ---
 
@@ -97,7 +97,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - [x] **#40 `sokoban-warehouse`** — Sokoban Warehouse 25 Level | `meta[M]` `banner[M]` `data[H]` `logic[M]` `index[M]` `qa&build[M]`
 - [x] **#41 `hex-territory-capture`** — Hex Territory Capture | `meta[M]` `banner[M]` `engine[H]` `ui[M]` `index[M]` `qa&build[M]`
 - [x] **#42 `asteroid-impact-lab`** — Asteroid Impact Simulator | `meta[M]` `banner[M]` `engine[H]` `ui[H]` `index[M]` `qa&build[M]`
-- [ ] **#43 `ambient-chaos`** — Ambient Sound Mixer Web Audio | `meta[M]` `banner[M]` `engine[H]` `ui[M]` `index[M]` `qa&build[M]`
+- [x] **#43 `ambient-chaos`** — Ambient Sound Mixer Web Audio | `meta[M]` `banner[M]` `engine[H]` `ui[M]` `index[M]` `qa&build[M]`
 - [ ] **#44 `sound-wave-lab`** — Sound Wave Synth & Oscilloscope | `meta[M]` `banner[M]` `engine[H]` `ui[M]` `index[M]` `qa&build[M]`
 - [ ] **#45 `pixel-canvas-animator`** — Pixel Canvas Animator | `meta[M]` `banner[M]` `engine[H]` `ui[H]` `index[M]` `qa&build[M]`
 - [ ] **#46 `game-of-life-studio`** — Conway's Game of Life | `meta[M]` `banner[M]` `data[M]` `engine[H]` `index[M]` `qa&build[M]`
