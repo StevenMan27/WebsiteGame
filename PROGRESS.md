@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01 selesai)
 - **Total Game Selesai:** `1/70`
-- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (registrasi `#01 progress-bars`)
-- **Status Build & Security Audit:** LULUS (`typecheck` 0 error, `build` 611ms, `progress-bars` 4.24 kB gzip, `AUDIT_CLEAN`)
+- **File Terakhir Di-Push:** `src/games/life-checklist/meta.ts`
+- **Status Build & Security Audit:** `#01` selesai & lulus; sedang membangun `#02 life-checklist`
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Mulai `#02 life-checklist` (`docs/specs/phase-a-01-20.md`): buat `src/games/life-checklist/meta.ts` (`[M]`), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/life-checklist/banner.svg` (`[M]`: clipboard editorial + centang hijau draw-path + bintang), validasi `< 12 KB`, commit `[skip ci]`, dan push.
 
 ---
 
