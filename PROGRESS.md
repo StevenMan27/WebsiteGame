@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#03 selesai)
 - **Total Game Selesai:** `3/70`
-- **File Terakhir Di-Push:** `src/games/millisecond-reflex/meta.ts`
-- **Status Build & Security Audit:** `#01-#03` selesai & lulus; sedang membangun `#04 millisecond-reflex`
+- **File Terakhir Di-Push:** `src/games/millisecond-reflex/banner.svg`
+- **Status Build & Security Audit:** Banner SVG #04 valid & `< 12 KB`
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/millisecond-reflex/banner.svg` (`[M]`: layar hijau tegas + petir kuning + `198 ms`), validasi `< 12 KB`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/millisecond-reflex/logic.ts` (`[M]`: mean 250ms sigma 45ms percentile curve, random delay 1.5-4.5s, grading), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
 
 ---
 
