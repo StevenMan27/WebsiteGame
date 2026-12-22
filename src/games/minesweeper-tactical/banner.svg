@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" role="img" aria-label="Minesweeper Tactical">
+  <style>
+    .flag{transform-box:fill-box;transform-origin:left center;animation:wave 1.8s ease-in-out infinite alternate}
+    .mine{transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-in-out infinite}
+    @keyframes wave{from{transform:skewY(-4deg)}to{transform:skewY(5deg)}}
+    @keyframes pulse{50%{transform:scale(1.09)}}
+    @media (prefers-reduced-motion:reduce){.flag,.mine{animation:none}}
+  </style>
+  <rect width="400" height="225" fill="#F8FAFC"/>
+  <path d="M0 45H400M0 90H400M0 135H400M0 180H400M80 0V225M160 0V225M240 0V225M320 0V225" stroke="#E2E8F0" stroke-width="1"/>
+  <g transform="translate(96,26)" stroke="#0F172A" stroke-width="2.5">
+    <rect x="0" y="0" width="208" height="173" fill="#CBD5E1"/>
+    <rect x="4" y="4" width="48" height="40" fill="#FFFFFF"/>
+    <rect x="55" y="4" width="48" height="40" fill="#FFFFFF"/>
+    <rect x="106" y="4" width="48" height="40" fill="#E2E8F0"/>
+    <rect x="157" y="4" width="47" height="40" fill="#E2E8F0"/>
+    <rect x="4" y="47" width="48" height="40" fill="#FFFFFF"/>
+    <rect x="55" y="47" width="48" height="40" fill="#FFFFFF"/>
+    <rect x="106" y="47" width="48" height="40" fill="#FFFFFF"/>
+    <rect x="157" y="47" width="47" height="40" fill="#E2E8F0"/>
+    <rect x="4" y="90" width="48" height="40" fill="#E2E8F0"/>
+    <rect x="55" y="90" width="48" height="40" fill="#FFFFFF"/>
+    <rect x="106" y="90" width="48" height="40" fill="#FEE2E2"/>
+    <rect x="157" y="90" width="47" height="40" fill="#E2E8F0"/>
+    <rect x="4" y="133" width="48" height="36" fill="#E2E8F0"/>
+    <rect x="55" y="133" width="48" height="36" fill="#FFFFFF"/>
+    <rect x="106" y="133" width="48" height="36" fill="#FFFFFF"/>
+    <rect x="157" y="133" width="47" height="36" fill="#E2E8F0"/>
+    <g font-family="monospace" font-size="22" font-weight="800" text-anchor="middle" stroke="none">
+      <text x="28" y="32" fill="#2563EB">1</text>
+      <text x="79" y="32" fill="#16A34A">2</text>
+      <text x="28" y="75" fill="#16A34A">2</text>
+      <text x="79" y="75" fill="#DC2626">3</text>
+      <text x="130" y="75" fill="#2563EB">1</text>
+      <text x="79" y="118" fill="#2563EB">1</text>
+      <text x="79" y="159" fill="#2563EB">1</text>
+      <text x="130" y="159" fill="#2563EB">1</text>
+    </g>
+    <g transform="translate(119,10)">
+      <path d="M4 28V6" stroke="#0F172A" stroke-width="3"/>
+      <path class="flag" d="M5 7L24 13L5 19Z" fill="#DC2626" stroke="#0F172A" stroke-width="2"/>
+      <rect x="0" y="27" width="12" height="4" fill="#0F172A" stroke="none"/>
+    </g>
+    <g class="mine" transform="translate(130,110)">
+      <circle cx="0" cy="0" r="10" fill="#0F172A" stroke="none"/>
+      <path d="M-15 0H15M0 -15V15M-11 -11L11 11M11 -11L-11 11" stroke="#0F172A" stroke-width="2.5"/>
+      <circle cx="-3" cy="-3" r="2.5" fill="#FFFFFF" stroke="none"/>
+    </g>
+  </g>
+</svg>
