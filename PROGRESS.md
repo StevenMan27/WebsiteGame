@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Gelombang C (#51-#60) TUNTAS! Masuk Gelombang D (#61-#70 Marathon)
 - **Total Game Selesai:** `65/70`
-- **File Terakhir Di-Push:** `src/games/galactic-merchant-odyssey/galaxy.ts` (`#66`)
+- **File Terakhir Di-Push:** `src/games/galactic-merchant-odyssey/ships.ts` (`#66`)
 - **Status Build & Security Audit:** `#65` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/galactic-merchant-odyssey/ships.ts` (`#66`).
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/galactic-merchant-odyssey/economy.ts` (`#66`).
 
 ---
 
@@ -136,6 +136,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
+- `2026-12-23` — Menambahkan `src/games/galactic-merchant-odyssey/ships.ts` (8 kelas kapal s.d. Dreadnought + 15 modul + 5 tahap Stasiun).
 - `2026-12-23` — Menambahkan `src/games/galactic-merchant-odyssey/galaxy.ts` (20 sistem bintang, 4 faksi, jarak bahan bakar).
 - `2026-12-23` — Menambahkan `src/games/galactic-merchant-odyssey/banner.svg` (2.3 KB, rasi bintang rute perdagangan & kapal kargo).
 - `2026-12-23` — Menambahkan `src/games/galactic-merchant-odyssey/meta.ts` (metadata Marathon space trading).
@@ -144,7 +145,6 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - `2026-12-23` — Menambahkan `src/games/arcane-deckbuilder-spire/SpireBattleView.tsx` (HUD niat musuh, status, tangan kartu spring).
 - `2026-12-23` — Menambahkan `src/games/arcane-deckbuilder-spire/battleEngine.ts` (status, Exhaust/Ethereal, reshuffle, save validator).
 - `2026-12-23` — Menambahkan `src/games/arcane-deckbuilder-spire/mapGen.ts` (peta cabang 3 Act × 15 = 45 node).
-- `2026-12-23` — Menambahkan `src/games/arcane-deckbuilder-spire/enemies.ts` (20 musuh + 3 Boss Act dengan siklus intent).
 - `2026-12-23` — Menambahkan `src/games/arcane-deckbuilder-spire/meta.ts` (metadata Marathon 3-Act deckbuilder).
 - `2026-12-23` — Mendaftarkan `#64 bastion-tower-defense` di `src/registry/gamesRegistry.ts` (typecheck + build + audit lulus).
 - `2026-12-23` — Menambahkan `src/games/bastion-tower-defense/index.tsx` (SaveSlotBridge Base64, 2-tap, Meteor/Overclock, auto-wave).
