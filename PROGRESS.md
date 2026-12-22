@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#20 TUNTAS! Masuk Gelombang B)
 - **Total Game Selesai:** `29/70`
-- **File Terakhir Di-Push:** `src/games/auction-bluff-duel/botAi.ts` (`#30`)
+- **File Terakhir Di-Push:** `src/games/auction-bluff-duel/index.tsx` (`#30`)
 - **Status Build & Security Audit:** `#29` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/auction-bluff-duel/index.tsx` (`#30`).
+- **TUGAS PERSIS BERIKUTNYA:** Registrasi `#30` ke `gamesRegistry.ts` + verifikasi build.
 
 ---
 
