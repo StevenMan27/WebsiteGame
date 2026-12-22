@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#07 selesai)
 - **Total Game Selesai:** `7/70`
-- **File Terakhir Di-Push:** `src/games/life-stats/data.ts`
-- **Status Build & Security Audit:** Kurva populasi 1900-2030 & 40 peristiwa sejarah selesai (`tsc --noEmit` lulus)
+- **File Terakhir Di-Push:** `src/games/life-stats/logic.ts`
+- **Status Build & Security Audit:** Logika validasi 1900..hari ini & statistik hidup selesai (`tsc --noEmit` lulus)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/life-stats/logic.ts` (`[M]`: validasi 1900..hari ini, kalkulasi jantung/napas/kedipan/darah/tidur/orbit/purnama/populasi), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/life-stats/index.tsx` (`[M]`: dashboard live 100ms, 3 preset generasi, jantung berdenyut 72 BPM, garis waktu sejarah, Export PNG), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
 
 ---
 
