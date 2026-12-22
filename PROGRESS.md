@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Gelombang C (#51-#60) TUNTAS! Masuk Gelombang D (#61-#70 Marathon)
 - **Total Game Selesai:** `66/70`
-- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (`#66 galactic-merchant-odyssey` terdaftar)
+- **File Terakhir Di-Push:** `src/games/pixel-valley-sim/meta.ts` (`#67`)
 - **Status Build & Security Audit:** `#66` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/pixel-valley-sim/meta.ts` (`#67`).
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/pixel-valley-sim/banner.svg` (`#67`).
 
 ---
 
@@ -136,6 +136,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
+- `2026-12-23` — Menambahkan `src/games/pixel-valley-sim/meta.ts` (metadata Marathon 4-season farming sim).
 - `2026-12-23` — Mendaftarkan `#66 galactic-merchant-odyssey` di `src/registry/gamesRegistry.ts` (typecheck + build + audit lulus).
 - `2026-12-23` — Menambahkan `src/games/galactic-merchant-odyssey/index.tsx` (SaveSlotBridge Base64, pasar, duel bajak laut, derek darurat, Stasiun 5 tahap).
 - `2026-12-23` — Menambahkan `src/games/galactic-merchant-odyssey/StarMapCanvas.tsx` (peta SVG 20 sistem bintang interaktif).
@@ -150,4 +151,3 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - `2026-12-23` — Mendaftarkan `#64 bastion-tower-defense` di `src/registry/gamesRegistry.ts` (typecheck + build + audit lulus).
 - `2026-12-23` — Menambahkan `src/games/bastion-tower-defense/index.tsx` (SaveSlotBridge Base64, 2-tap, Meteor/Overclock, auto-wave).
 - `2026-12-23` — Menambahkan `src/games/micro-civilization-era/data.ts` (8 Era, 8 resource, 28 bangunan, 5 Wonder, 45 tech, 25 event).
-- `2026-12-23` — Menambahkan `src/games/abyssal-rogue-crawler/index.tsx` (SaveSlotBridge Base64, 50 lantai + Abyss+ Endless, keyboard & D-Pad).
