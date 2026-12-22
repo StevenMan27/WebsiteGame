@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#10 selesai)
 - **Total Game Selesai:** `10/70`
-- **File Terakhir Di-Push:** `src/games/chimp-memory-grid/banner.svg`
-- **Status Build & Security Audit:** Banner SVG #11 valid & `< 12 KB`
+- **File Terakhir Di-Push:** `src/games/chimp-memory-grid/logic.ts`
+- **Status Build & Security Audit:** Logika Chimp grid 40 sel + Fisher-Yates selesai (`tsc --noEmit` lulus)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/chimp-memory-grid/logic.ts` (`[M]`: Fisher-Yates koordinat unik, start N=4 cap 35, 3 nyawa, bandingkan vs simpanse Ayumu 9), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/chimp-memory-grid/index.tsx` (`[M]`: grid 8x5/5x8, flip serentak saat klik 1, reveal 1.2s terkunci saat salah, cleanup timeout), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
 
 ---
 
