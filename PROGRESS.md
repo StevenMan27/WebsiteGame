@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#08 selesai)
 - **Total Game Selesai:** `8/70`
-- **File Terakhir Di-Push:** `src/games/odd-hue-spotter/meta.ts`
-- **Status Build & Security Audit:** `#01-#08` selesai & lulus; sedang membangun `#09 odd-hue-spotter`
+- **File Terakhir Di-Push:** `src/games/odd-hue-spotter/banner.svg`
+- **Status Build & Security Audit:** Banner SVG #09 valid & `< 12 KB`
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/odd-hue-spotter/banner.svg` (`[M]`: grid 4x4 biru dengan 1 kotak lebih terang + kaca pembesar), validasi `< 12 KB`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/odd-hue-spotter/logic.ts` (`[M]`: grid 2x2..8x8, delta lightness 18%->2.5%, clamp L [32%,68%], gelar penglihatan), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
 
 ---
 
