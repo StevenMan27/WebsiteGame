@@ -77,6 +77,8 @@ import { meta as nonoMeta } from '../games/nonogram-matrix/meta';
 import nonoBanner from '../games/nonogram-matrix/banner.svg';
 import { meta as flowMeta } from '../games/circuit-flow-connect/meta';
 import flowBanner from '../games/circuit-flow-connect/banner.svg';
+import { meta as sokoMeta } from '../games/sokoban-warehouse/meta';
+import sokoBanner from '../games/sokoban-warehouse/banner.svg';
 
 // Each completed game (#01..#70) is appended here with a lazy component import.
 export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
@@ -274,6 +276,11 @@ export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
     meta: flowMeta,
     bannerUrl: flowBanner,
     load: () => import('../games/circuit-flow-connect/index'),
+  },
+  {
+    meta: sokoMeta,
+    bannerUrl: sokoBanner,
+    load: () => import('../games/sokoban-warehouse/index'),
   },
 ];
 

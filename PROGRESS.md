@@ -3,11 +3,11 @@
 ## Live Status Header
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#20 TUNTAS! Masuk Gelombang B)
-- **Total Game Selesai:** `39/70`
-- **File Terakhir Di-Push:** `src/games/sokoban-warehouse/index.tsx` (`#40`)
-- **Status Build & Security Audit:** `#39` lulus typecheck + build + audit
+- **Total Game Selesai:** `40/70`
+- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (`#40 sokoban-warehouse`)
+- **Status Build & Security Audit:** `#40` lulus typecheck + build + audit (25/25 BFS verified!)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Registrasi `#40` ke `gamesRegistry.ts` + verifikasi build.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/hex-territory-capture/meta.ts` (`#41`).
 
 ---
 
@@ -94,7 +94,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - [x] **#37 `laser-mirror-labyrinth`** — Laser Mirror Labyrinth 20 Level | `meta[M]` `banner[M]` `data[H]` `engine[H]` `index[M]` `qa&build[M]`
 - [x] **#38 `nonogram-matrix`** — Nonogram Matrix 25 Puzzle | `meta[M]` `banner[M]` `data[M]` `engine[H]` `index[M]` `qa&build[M]`
 - [x] **#39 `circuit-flow-connect`** — Circuit Flow Connect 30 Level | `meta[M]` `banner[M]` `data[H]` `engine[H]` `index[M]` `qa&build[M]`
-- [ ] **#40 `sokoban-warehouse`** — Sokoban Warehouse 25 Level | `meta[M]` `banner[M]` `data[H]` `logic[M]` `index[M]` `qa&build[M]`
+- [x] **#40 `sokoban-warehouse`** — Sokoban Warehouse 25 Level | `meta[M]` `banner[M]` `data[H]` `logic[M]` `index[M]` `qa&build[M]`
 - [ ] **#41 `hex-territory-capture`** — Hex Territory Capture | `meta[M]` `banner[M]` `engine[H]` `ui[M]` `index[M]` `qa&build[M]`
 - [ ] **#42 `asteroid-impact-lab`** — Asteroid Impact Simulator | `meta[M]` `banner[M]` `engine[H]` `ui[H]` `index[M]` `qa&build[M]`
 - [ ] **#43 `ambient-chaos`** — Ambient Sound Mixer Web Audio | `meta[M]` `banner[M]` `engine[H]` `ui[M]` `index[M]` `qa&build[M]`
