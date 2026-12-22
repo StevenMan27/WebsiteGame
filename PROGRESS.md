@@ -3,11 +3,11 @@
 ## Live Status Header
 
 - **Fase Aktif:** Fase 2 — Gelombang B (#21-#50) TUNTAS! Masuk Gelombang C (#51-#60)
-- **Total Game Selesai:** `58/70`
-- **File Terakhir Di-Push:** `src/games/the-password-game/index.tsx` (`#59`)
-- **Status Build & Security Audit:** `#58` lulus typecheck + build + audit
+- **Total Game Selesai:** `59/70`
+- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (`#59 the-password-game` terdaftar)
+- **Status Build & Security Audit:** `#59` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Daftarkan `#59 the-password-game` di `src/registry/gamesRegistry.ts` + QA & build gate.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/size-of-space/meta.ts` (`#60`).
 
 ---
 
@@ -116,7 +116,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - [x] **#56 `sudoku-smart-grid`** — Sudoku Smart Grid | `meta[M]` `banner[M]` `engine[XH]` `logic[H]` `index[H]` `qa&build[M]`
 - [x] **#57 `static-alchemy-lab`** — Static Alchemy Lab 150+ Elemen | `meta[M]` `banner[M]` `data[XH]` `engine[XH]` `ui[M]` `index[H]` `qa&build[M]`
 - [x] **#58 `im-not-a-robot`** — Escape the CAPTCHA 15 Tahap | `meta[M]` `banner[M]` `logic[M]` `ui[H]` `index[H]` `qa&build[M]`
-- [ ] **#59 `the-password-game`** — The Password Game 20 Aturan | `meta[M]` `banner[M]` `data[M]` `engine[XH]` `ui[M]` `index[H]` `qa&build[M]`
+- [x] **#59 `the-password-game`** — The Password Game 20 Aturan | `meta[M]` `banner[M]` `data[M]` `engine[XH]` `ui[M]` `index[H]` `qa&build[M]`
 - [ ] **#60 `size-of-space`** — The Size of Space (Flagship #1 di Hub) | `meta[M]` `banner[M]` `data[H]` `engine[XH]` `ui[XH]` `index[H]` `qa&build[M]`
 
 ### Gelombang D: #61 s.d. #70 Marathon (`docs/specs/phase-d-61-70.md`)
@@ -136,6 +136,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
+- `2026-12-22` — Mendaftarkan `#59 the-password-game` di `src/registry/gamesRegistry.ts` (typecheck + build + audit lulus).
 - `2026-12-22` — Menambahkan `src/games/the-password-game/index.tsx` (orkestrasi 20 aturan berjenjang, timer api/cacing, auto-pause tab, win/loss).
 - `2026-12-22` — Menambahkan `src/games/the-password-game/RuleCard.tsx` (kartu aturan animasi layout, SVG sponsor/bendera/CAPTCHA/warna).
 - `2026-12-22` — Menambahkan `src/games/the-password-game/rules.ts` (20 validator linear anti-ReDoS, parser Romawi, api & cacing).
@@ -150,4 +151,3 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - `2026-12-22` — Menambahkan `src/games/im-not-a-robot/logic.ts` (validator 15 tahap, bot Tic-Tac-Toe, grade & Sertifikat Manusia canvas).
 - `2026-12-22` — Menambahkan `src/games/im-not-a-robot/banner.svg` (3.6 KB, kotak CAPTCHA + kaca pembesar memindai siluet robot).
 - `2026-12-22` — Menambahkan `src/games/im-not-a-robot/meta.ts` (metadata bilingual Escape the CAPTCHA 15 tahap).
-- `2026-12-22` — Mendaftarkan `#57 static-alchemy-lab` di `src/registry/gamesRegistry.ts` (typecheck + build + BFS 162/162 lulus).
