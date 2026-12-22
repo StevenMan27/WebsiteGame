@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#19 selesai)
 - **Total Game Selesai:** `19/70`
-- **File Terakhir Di-Push:** `src/games/dark-patterns-museum/banner.svg`
-- **Status Build & Security Audit:** `banner.svg` Dark Patterns UX bersih (`< 12 KB`, bebas script/foreignObject)
+- **File Terakhir Di-Push:** `src/games/dark-patterns-museum/levels.ts`
+- **Status Build & Security Audit:** Data 10 level edukasi Dark Patterns UX siap (`tsc --noEmit` lulus)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/dark-patterns-museum/levels.ts` (`[M]`: 10 skenario dark pattern + kartu edukasi UX), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/dark-patterns-museum/LevelStage.tsx` (`[M]`: render interaktif 10 level ramah HP & desktop), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
 
 ---
 
