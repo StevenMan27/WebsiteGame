@@ -3,11 +3,11 @@
 ## Live Status Header
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#20 TUNTAS! Masuk Gelombang B)
-- **Total Game Selesai:** `27/70`
-- **File Terakhir Di-Push:** `src/games/design-next-phone/index.tsx` (`#28`)
-- **Status Build & Security Audit:** `#27` lulus typecheck + build + audit
+- **Total Game Selesai:** `28/70`
+- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (`#28 design-next-phone`)
+- **Status Build & Security Audit:** `#28` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Registrasi `#28` ke `gamesRegistry.ts` + verifikasi build.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/stimulation-clicker/meta.ts` (`#29`).
 
 ---
 
@@ -82,7 +82,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - [x] **#25 `kata-lima-huruf`** — Kata 5 Huruf (ID & EN) | `meta[M]` `banner[M]` `data[M]` `logic[M]` `index[M]` `qa&build[M]`
 - [x] **#26 `absurd-trolley-problems`** — Absurd Trolley Problems 28 Level | `meta[M]` `banner[M]` `data[M]` `ui[M]` `logic[M]` `index[M]` `qa&build[M]`
 - [x] **#27 `spend-one-trillion`** — Spend Rp 1 Triliun / $100B | `meta[M]` `banner[M]` `data[M]` `ui[M]` `index[M]` `qa&build[M]`
-- [ ] **#28 `design-next-phone`** — Design the Next Phone | `meta[M]` `banner[M]` `data[M]` `ui[H]` `index[M]` `qa&build[M]`
+- [x] **#28 `design-next-phone`** — Design the Next Phone | `meta[M]` `banner[M]` `data[M]` `ui[H]` `index[M]` `qa&build[M]`
 - [ ] **#29 `stimulation-clicker`** — Stimulation Clicker 26 Upgrade | `meta[M]` `banner[M]` `data[M]` `ui[H]` `logic[M]` `index[M]` `qa&build[M]`
 - [ ] **#30 `auction-bluff-duel`** — The Auction Game + 3 AI Bot | `meta[M]` `banner[M]` `data[M]` `engine[H]` `index[M]` `qa&build[M]`
 - [ ] **#31 `mini-market-panic`** — Mini Market Panic Trading Sim | `meta[M]` `banner[M]` `data[M]` `engine[H]` `ui[M]` `index[M]` `qa&build[M]`
