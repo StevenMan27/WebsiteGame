@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#20 TUNTAS! Masuk Gelombang B)
 - **Total Game Selesai:** `39/70`
-- **File Terakhir Di-Push:** `src/games/sokoban-warehouse/meta.ts` (`#40`)
+- **File Terakhir Di-Push:** `src/games/sokoban-warehouse/banner.svg` (`#40`)
 - **Status Build & Security Audit:** `#39` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/sokoban-warehouse/banner.svg` (`#40`).
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/sokoban-warehouse/levels.ts` (`#40`).
 
 ---
 
