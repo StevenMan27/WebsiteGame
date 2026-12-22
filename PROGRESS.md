@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Gelombang C (#51-#60) TUNTAS! Masuk Gelombang D (#61-#70 Marathon)
 - **Total Game Selesai:** `68/70`
-- **File Terakhir Di-Push:** `src/games/synthmon-league/monsters.ts` (`#69`)
+- **File Terakhir Di-Push:** `src/games/synthmon-league/worldData.ts` (`#69`)
 - **Status Build & Security Audit:** `#68` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/synthmon-league/worldData.ts` (`#69`).
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/synthmon-league/MonsterSvg.tsx` (`#69`).
 
 ---
 
@@ -136,6 +136,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
+- `2026-12-23` — Menambahkan `src/games/synthmon-league/worldData.ts` (6 bioma, 8 Gym Leader, Liga Juara, 3 tier Capture Core).
 - `2026-12-23` — Menambahkan `src/games/synthmon-league/monsters.ts` (48 spesies unik, 16 famili evolusi 3 tahap, 6 elemen).
 - `2026-12-23` — Menambahkan `src/games/synthmon-league/banner.svg` (3 siluet monster geometris & kapsul penangkap).
 - `2026-12-23` — Menambahkan `src/games/synthmon-league/meta.ts` (metadata Marathon 48 spesies & 8 Gym League).
@@ -149,5 +150,4 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - `2026-12-23` — Menambahkan `src/games/netrunner-cyber-campaign/banner.svg` (layar terminal gelap, graf node hijau-biru & gembok terbuka).
 - `2026-12-23` — Menambahkan `src/games/netrunner-cyber-campaign/meta.ts` (metadata Marathon 30-mission cyber sim).
 - `2026-12-23` — Mendaftarkan `#67 pixel-valley-sim` di `src/registry/gamesRegistry.ts` (typecheck + build + audit lulus).
-- `2026-12-23` — Menambahkan `src/games/pixel-valley-sim/index.tsx` (SaveSlotBridge Base64, alat, sprinkler, upgrade, peringatan H25).
 - `2026-12-23` — Menambahkan `src/games/galactic-merchant-odyssey/galaxy.ts` (20 sistem bintang, 4 faksi, jarak bahan bakar).
