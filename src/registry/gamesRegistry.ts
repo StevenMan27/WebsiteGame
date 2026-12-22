@@ -97,6 +97,8 @@ import { meta as deepSeaMeta } from '../games/the-deep-sea/meta';
 import deepSeaBanner from '../games/the-deep-sea/banner.svg';
 import { meta as elevatorMeta } from '../games/space-elevator/meta';
 import elevatorBanner from '../games/space-elevator/banner.svg';
+import { meta as universeMeta } from '../games/universe-forecast/meta';
+import universeBanner from '../games/universe-forecast/banner.svg';
 
 // Each completed game (#01..#70) is appended here with a lazy component import.
 export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
@@ -344,6 +346,11 @@ export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
     meta: elevatorMeta,
     bannerUrl: elevatorBanner,
     load: () => import('../games/space-elevator/index'),
+  },
+  {
+    meta: universeMeta,
+    bannerUrl: universeBanner,
+    load: () => import('../games/universe-forecast/index'),
   },
 ];
 
