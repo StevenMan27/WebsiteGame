@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#20 TUNTAS! Masuk Gelombang B)
 - **Total Game Selesai:** `37/70`
-- **File Terakhir Di-Push:** `src/games/nonogram-matrix/logic.ts` (`#38`)
+- **File Terakhir Di-Push:** `src/games/nonogram-matrix/puzzles.ts` (`#38`)
 - **Status Build & Security Audit:** `#37` lulus typecheck + build + audit (20/20 level verified)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/nonogram-matrix/puzzles.ts` (`#38`).
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/nonogram-matrix/index.tsx` (`#38`).
 
 ---
 
