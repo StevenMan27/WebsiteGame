@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#20 TUNTAS! Masuk Gelombang B)
 - **Total Game Selesai:** `46/70`
-- **File Terakhir Di-Push:** `src/games/boids-flock-simulator/banner.svg` (`#47`)
+- **File Terakhir Di-Push:** `src/games/boids-flock-simulator/boidsEngine.ts` (`#47`)
 - **Status Build & Security Audit:** `#46` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/boids-flock-simulator/boidsEngine.ts` (`#47`).
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/boids-flock-simulator/BoidsCanvas.tsx` (`#47`).
 
 ---
 
