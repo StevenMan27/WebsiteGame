@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 1 (Scaffolding, Shared Engine, Hub & Shell)
 - **Total Game Selesai:** `0/70`
-- **File Terakhir Di-Push:** `src/engine/fuzzySearch.ts`
-- **Status Build & Security Audit:** Fuzzy search anti-typo & highlight segments selesai (`tsc --noEmit` lulus)
+- **File Terakhir Di-Push:** `src/engine/mathUtils.ts`
+- **Status Build & Security Audit:** Utilitas matematika, PRNG, dan formatter selesai (`tsc --noEmit` lulus)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/engine/mathUtils.ts` (`[M]`: `clamp`, `lerp`, `inverseLerp`, `remap`, `seededRandom`, formatter angka/Rupiah/USD/ilmiah/jarak kosmik/durasi), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/engine/exportCanvasPng.ts` (`[M]`: render & unduh PNG aman via `toBlob` + `revokeObjectURL`), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
 
 ---
 
@@ -37,7 +37,7 @@
 - [ ] Core styles & tokens (`src/vite-env.d.ts` [x], `src/index.css` [x], `src/main.tsx`)
 - [x] Registry contracts (`src/registry/types.ts`, `src/registry/gamesRegistry.ts`)
 - [x] Shared engine: security & persistence (`src/engine/security.ts`, `src/engine/saveManager.ts`, `src/engine/useStorage.ts`)
-- [ ] Shared engine: search & math (`src/engine/fuzzySearch.ts` [x], `src/engine/mathUtils.ts`, `src/engine/exportCanvasPng.ts`)
+- [ ] Shared engine: search & math (`src/engine/fuzzySearch.ts` [x], `src/engine/mathUtils.ts` [x], `src/engine/exportCanvasPng.ts`)
 - [ ] Shared engine — loop, canvas, pointer (`src/engine/useGameLoop.ts`, `src/engine/useCanvas.ts`, `src/engine/usePointer.ts`)
 - [ ] Shared engine — motion, juice, particles, audio (`src/engine/motionPresets.ts`, `src/engine/juice.ts`, `src/engine/particles.ts`, `src/engine/useSound.ts`)
 - [ ] App shell components (`FuzzySearchBar.tsx`, `GameCard.tsx`, `CategoryFilterBar.tsx`, `GameShell.tsx`, `ImmersiveShell.tsx`, `SaveSlotModal.tsx`, `InstructionModal.tsx`)
