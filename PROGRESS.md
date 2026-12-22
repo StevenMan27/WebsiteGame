@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#20 TUNTAS! Masuk Gelombang B)
 - **Total Game Selesai:** `40/70`
-- **File Terakhir Di-Push:** `src/games/hex-territory-capture/meta.ts` (`#41`)
+- **File Terakhir Di-Push:** `src/games/hex-territory-capture/banner.svg` (`#41`)
 - **Status Build & Security Audit:** `#40` lulus typecheck + build + audit (25/25 BFS verified!)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/hex-territory-capture/banner.svg` (`#41`).
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/hex-territory-capture/hexMath.ts` (`#41`).
 
 ---
 
