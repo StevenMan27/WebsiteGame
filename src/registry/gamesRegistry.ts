@@ -5,6 +5,8 @@ import { meta as lifeChecklistMeta } from '../games/life-checklist/meta';
 import lifeChecklistBanner from '../games/life-checklist/banner.svg';
 import { meta as blindTenMeta } from '../games/blind-ten-seconds/meta';
 import blindTenBanner from '../games/blind-ten-seconds/banner.svg';
+import { meta as reflexMeta } from '../games/millisecond-reflex/meta';
+import reflexBanner from '../games/millisecond-reflex/banner.svg';
 
 // Each completed game (#01..#70) is appended here with a lazy component import.
 export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
@@ -22,6 +24,11 @@ export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
     meta: blindTenMeta,
     bannerUrl: blindTenBanner,
     load: () => import('../games/blind-ten-seconds/index'),
+  },
+  {
+    meta: reflexMeta,
+    bannerUrl: reflexBanner,
+    load: () => import('../games/millisecond-reflex/index'),
   },
 ];
 
