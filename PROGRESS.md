@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#07 selesai)
 - **Total Game Selesai:** `7/70`
-- **File Terakhir Di-Push:** `src/games/life-stats/banner.svg`
-- **Status Build & Security Audit:** Banner SVG #08 valid & `< 12 KB`
+- **File Terakhir Di-Push:** `src/games/life-stats/data.ts`
+- **Status Build & Security Audit:** Kurva populasi 1900-2030 & 40 peristiwa sejarah selesai (`tsc --noEmit` lulus)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/life-stats/data.ts` (`[M]`: kurva populasi dunia 1920-2026 + 40 peristiwa sejarah + 3 preset generasi), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/life-stats/logic.ts` (`[M]`: validasi 1900..hari ini, kalkulasi jantung/napas/kedipan/darah/tidur/orbit/purnama/populasi), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
 
 ---
 
