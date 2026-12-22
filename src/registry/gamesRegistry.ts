@@ -37,6 +37,8 @@ import { meta as weeksMeta } from '../games/life-in-weeks/meta';
 import weeksBanner from '../games/life-in-weeks/banner.svg';
 import { meta as printMoneyMeta } from '../games/printing-money/meta';
 import printMoneyBanner from '../games/printing-money/banner.svg';
+import { meta as darkPatternsMeta } from '../games/dark-patterns-museum/meta';
+import darkPatternsBanner from '../games/dark-patterns-museum/banner.svg';
 
 // Each completed game (#01..#70) is appended here with a lazy component import.
 export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
@@ -134,6 +136,11 @@ export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
     meta: printMoneyMeta,
     bannerUrl: printMoneyBanner,
     load: () => import('../games/printing-money/index'),
+  },
+  {
+    meta: darkPatternsMeta,
+    bannerUrl: darkPatternsBanner,
+    load: () => import('../games/dark-patterns-museum/index'),
   },
 ];
 

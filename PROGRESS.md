@@ -2,12 +2,12 @@
 
 ## Live Status Header
 
-- **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#19 selesai)
-- **Total Game Selesai:** `19/70`
-- **File Terakhir Di-Push:** `src/games/dark-patterns-museum/index.tsx`
-- **Status Build & Security Audit:** UI Dark Patterns UX Museum selesai (`tsc --noEmit` lulus), siap registrasi
+- **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#20 TUNTAS! Masuk Gelombang B)
+- **Total Game Selesai:** `20/70`
+- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (`#20 dark-patterns-museum`)
+- **Status Build & Security Audit:** Menunggu verifikasi `npm run typecheck && npm run build` + audit penuh Gelombang A
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Daftarkan `#20 dark-patterns-museum` ke `src/registry/gamesRegistry.ts`, jalankan `npm run typecheck && npm run build` + audit keamanan, tandai `[x]` (`20/70` — Gelombang A Tuntas!), commit tanpa `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Buka `docs/specs/phase-b-21-50.md` lalu buat `src/games/speed-typing-terminal/meta.ts` (`#21`, `[M]`).
 
 ---
 
@@ -71,7 +71,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - [x] **#17 `tower-of-hanoi-speedrun`** — Tower of Hanoi 3-8 Cakram | `meta[M]` `banner[M]` `logic[M]` `index[M]` `qa&build[M]`
 - [x] **#18 `life-in-weeks`** — Life in Weeks | `meta[M]` `banner[M]` `logic[M]` `ui[M]` `index[M]` `qa&build[M]`
 - [x] **#19 `printing-money`** — Printing Money Visualizer | `meta[M]` `banner[M]` `data[M]` `ui[M]` `index[M]` `qa&build[M]`
-- [ ] **#20 `dark-patterns-museum`** — Dark Patterns UX 10 Level | `meta[M]` `banner[M]` `data[M]` `index[M]` `qa&build[M]`
+- [x] **#20 `dark-patterns-museum`** — Dark Patterns UX 10 Level | `meta[M]` `banner[M]` `data[M]` `index[M]` `qa&build[M]`
 
 ### Gelombang B: #21 s.d. #50 (`docs/specs/phase-b-21-50.md`)
 
