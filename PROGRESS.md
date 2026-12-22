@@ -3,11 +3,11 @@
 ## Live Status Header
 
 - **Fase Aktif:** Fase 2 — Gelombang C (#51-#60) TUNTAS! Masuk Gelombang D (#61-#70 Marathon)
-- **Total Game Selesai:** `68/70`
-- **File Terakhir Di-Push:** `src/games/synthmon-league/index.tsx` (`#69`)
-- **Status Build & Security Audit:** `#68` lulus typecheck + build + audit
+- **Total Game Selesai:** `69/70`
+- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (`#69` terdaftar)
+- **Status Build & Security Audit:** `#69` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Daftarkan `#69 synthmon-league` di `src/registry/gamesRegistry.ts` & verifikasi QA build.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/kingdom-chronicles-rpg/meta.ts` (`#70`).
 
 ---
 
@@ -129,13 +129,14 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - [x] **#66 `galactic-merchant-odyssey`** — Galactic Merchant Space Trading & Fleet | `meta[M]` `banner[M]` `data[M]` `engine[XH]` `ui[H]` `index[H]` `qa&build[M]`
 - [x] **#67 `pixel-valley-sim`** — Pixel Valley 4-Season Farming & Town Sim | `meta[M]` `banner[M]` `data[H]` `engine[XH]` `ui[H]` `index[H]` `qa&build[M]`
 - [x] **#68 `netrunner-cyber-campaign`** — NetRunner 30-Mission Cyber Sim | `meta[M]` `banner[M]` `data[H]` `engine[XH]` `ui[H]` `index[H]` `qa&build[M]`
-- [ ] **#69 `synthmon-league`** — SynthMon 48 Spesies & 8 Gym League | `meta[M]` `banner[M]` `data[H]` `engine[XH]` `ui[XH]` `index[H]` `qa&build[M]`
+- [x] **#69 `synthmon-league`** — SynthMon 48 Spesies & 8 Gym League | `meta[M]` `banner[M]` `data[H]` `engine[XH]` `ui[XH]` `index[H]` `qa&build[M]`
 - [ ] **#70 `kingdom-chronicles-rpg`** — Kingdom Chronicles 100-Year Dynasty | `meta[M]` `banner[M]` `data[XH]` `engine[XH]` `ui[H]` `index[H]` `qa&build[M]`
 
 ---
 
 ## Recent Activity Log (Max 15 Entries)
 
+- `2026-12-23` — Mendaftarkan `#69 synthmon-league` di `src/registry/gamesRegistry.ts` (typecheck + build + audit lulus).
 - `2026-12-23` — Merampingkan `src/games/synthmon-league/index.tsx` (<300 baris) dengan `SynthBattleView`.
 - `2026-12-23` — Menambahkan `src/games/synthmon-league/SynthBattleView.tsx` (arena duel & lempar Capture Core).
 - `2026-12-23` — Menambahkan `src/games/synthmon-league/index.tsx` (starter, 6 bioma, tangkap Core, evolusi, auto-heal Pusat Medis, SaveSlotBridge).
@@ -149,5 +150,4 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - `2026-12-23` — Mendaftarkan `#68 netrunner-cyber-campaign` di `src/registry/gamesRegistry.ts` (typecheck + build + audit lulus).
 - `2026-12-23` — Menambahkan `src/games/netrunner-cyber-campaign/index.tsx` (3 panel responsif, SaveSlotBridge, hardware 6 tier, Trace 100% aman).
 - `2026-12-23` — Menambahkan `src/games/netrunner-cyber-campaign/PuzzlePanel.tsx` (UI interaktif Hex, Signal Match, Port Sequence).
-- `2026-12-23` — Menambahkan `src/games/netrunner-cyber-campaign/networkMap.tsx` (graf node SVG interaktif & paket cahaya).
 - `2026-12-23` — Menambahkan `src/games/galactic-merchant-odyssey/galaxy.ts` (20 sistem bintang, 4 faksi, jarak bahan bakar).
