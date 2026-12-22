@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01 selesai)
 - **Total Game Selesai:** `1/70`
-- **File Terakhir Di-Push:** `src/games/life-checklist/data.ts`
-- **Status Build & Security Audit:** Dataset 66 item unik (6x11) + validator selesai (`tsc --noEmit` lulus)
+- **File Terakhir Di-Push:** `src/games/life-checklist/index.tsx`
+- **Status Build & Security Audit:** UI `#02 life-checklist` selesai (`tsc --noEmit` lulus); siap registrasi & build
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/life-checklist/index.tsx` (`[M]`: sticky progress X/66 + gelar, filter status/kategori, auto-save, Export Kartu PNG, Reset 2 klik, draw-path centang + harmonic pop), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Daftarkan `#02 life-checklist` di `src/registry/gamesRegistry.ts`, jalankan `npm run typecheck && npm run build` + audit keamanan, tandai `[x]` di `PROGRESS.md`, commit TANPA `[skip ci]`, dan push.
 
 ---
 
