@@ -87,6 +87,8 @@ import { meta as ambientMeta } from '../games/ambient-chaos/meta';
 import ambientBanner from '../games/ambient-chaos/banner.svg';
 import { meta as synthMeta } from '../games/sound-wave-lab/meta';
 import synthBanner from '../games/sound-wave-lab/banner.svg';
+import { meta as pixelMeta } from '../games/pixel-canvas-animator/meta';
+import pixelBanner from '../games/pixel-canvas-animator/banner.svg';
 
 // Each completed game (#01..#70) is appended here with a lazy component import.
 export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
@@ -309,6 +311,11 @@ export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
     meta: synthMeta,
     bannerUrl: synthBanner,
     load: () => import('../games/sound-wave-lab/index'),
+  },
+  {
+    meta: pixelMeta,
+    bannerUrl: pixelBanner,
+    load: () => import('../games/pixel-canvas-animator/index'),
   },
 ];
 

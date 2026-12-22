@@ -3,11 +3,11 @@
 ## Live Status Header
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#20 TUNTAS! Masuk Gelombang B)
-- **Total Game Selesai:** `44/70`
-- **File Terakhir Di-Push:** `src/games/pixel-canvas-animator/index.tsx` (`#45`)
-- **Status Build & Security Audit:** `#44` lulus typecheck + build + audit
+- **Total Game Selesai:** `45/70`
+- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (`#45 pixel-canvas-animator`)
+- **Status Build & Security Audit:** `#45` lulus typecheck + build + audit
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Registrasi `#45` ke `gamesRegistry.ts` + verifikasi build.
+- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/game-of-life-studio/meta.ts` (`#46`).
 
 ---
 
@@ -99,7 +99,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - [x] **#42 `asteroid-impact-lab`** — Asteroid Impact Simulator | `meta[M]` `banner[M]` `engine[H]` `ui[H]` `index[M]` `qa&build[M]`
 - [x] **#43 `ambient-chaos`** — Ambient Sound Mixer Web Audio | `meta[M]` `banner[M]` `engine[H]` `ui[M]` `index[M]` `qa&build[M]`
 - [x] **#44 `sound-wave-lab`** — Sound Wave Synth & Oscilloscope | `meta[M]` `banner[M]` `engine[H]` `ui[M]` `index[M]` `qa&build[M]`
-- [ ] **#45 `pixel-canvas-animator`** — Pixel Canvas Animator | `meta[M]` `banner[M]` `engine[H]` `ui[H]` `index[M]` `qa&build[M]`
+- [x] **#45 `pixel-canvas-animator`** — Pixel Canvas Animator | `meta[M]` `banner[M]` `engine[H]` `ui[H]` `index[M]` `qa&build[M]`
 - [ ] **#46 `game-of-life-studio`** — Conway's Game of Life | `meta[M]` `banner[M]` `data[M]` `engine[H]` `index[M]` `qa&build[M]`
 - [ ] **#47 `boids-flock-simulator`** — Boids Flock Simulator | `meta[M]` `banner[M]` `engine[H]` `ui[M]` `index[M]` `qa&build[M]`
 - [ ] **#48 `the-deep-sea`** — The Deep Sea | `meta[M]` `banner[M]` `data[M]` `logic[M]` `ui[H]` `index[H]` `qa&build[M]`
