@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** Fase 2 — Pembangunan 70 Game (Gelombang A: #01-#08 selesai)
 - **Total Game Selesai:** `8/70`
-- **File Terakhir Di-Push:** `src/games/odd-hue-spotter/logic.ts`
-- **Status Build & Security Audit:** Logika grid 2x2..8x8 + kurva HSL selesai (`tsc --noEmit` lulus)
+- **File Terakhir Di-Push:** `src/games/odd-hue-spotter/index.tsx`
+- **Status Build & Security Audit:** UI `#09 odd-hue-spotter` selesai (`tsc --noEmit` lulus); siap registrasi & build
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Buat `src/games/odd-hue-spotter/index.tsx` (`[M]`: timer 60s, floating `+1s`/`-2s`, shake salah, reveal kotak benar saat habis), cek `tsc --noEmit`, commit `[skip ci]`, dan push.
+- **TUGAS PERSIS BERIKUTNYA:** Daftarkan `#09 odd-hue-spotter` di `src/registry/gamesRegistry.ts`, jalankan `npm run typecheck && npm run build` + audit keamanan, tandai `[x]` di `PROGRESS.md`, commit TANPA `[skip ci]`, dan push.
 
 ---
 
