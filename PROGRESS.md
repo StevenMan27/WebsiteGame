@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 4 - Multi-Agent Fix-All + Migrasi Console Shelf x Soft Modern + Re-Audit UI/UX Internasional (Tahap 0 Foundation)
 - **Total Game Selesai:** `70/70` (Tahap 1 migrasi per game berjalan)
-- **File Terakhir Di-Push:** `src/games/draw-a-perfect-circle/index.tsx` (border-2 -> border, resolveTransition badge, role status aria-live, salinan keyboard)
+- **File Terakhir Di-Push:** `src/games/nonogram-matrix/banner.svg` (ease-in-out -> cubic-bezier eksplisit, reduced-motion tetap)
 - **Status Build & Security Audit:** typecheck 0 error, build lulus, npm audit --omit=dev 0 vuln (QA final `synthmon-league`)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Lanjut antrean Tahap 1.
+- **TUGAS PERSIS BERIKUTNYA:** Commit `nonogram-matrix` index.tsx
 
 ---
 
