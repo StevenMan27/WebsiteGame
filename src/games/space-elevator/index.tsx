@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useAppContext } from '../../app/components/AppContext';
+import { clampFinite } from '../../engine/security';
 import { useGameLoop } from '../../engine/useGameLoop';
 import { updateBestScore } from '../../engine/useStorage';
 import { CabinSvg } from './CabinSvg';
@@ -7,6 +8,15 @@ import { ALTITUDE_STOPS } from './data';
 import { formatAltitude, kmToSlider, nearestStop, skyBgForKm, sliderToKm, windVolumeForKm } from './logic';
 
 const SLUG = 'space-elevator';
+const HOVER = '[@media(hover:hover)_and_(pointer:fine)]:';
+const STOP_TARGETS: readonly { km: number; label: string }[] = [
+  { km: 0, label: '0 km' },
+  { km: 8.85, label: 'Everest' },
+  { km: 100, label: 'Karman' },
+  { km: 408, label: 'ISS' },
+  { km: 35786, label: 'GEO' },
+  { km: 100000, label: '100K' },
+];
 
 type SpeedOption = { label: string; rate: number };
 const SPEEDS: readonly SpeedOption[] = [
@@ -25,6 +35,7 @@ export default function SpaceElevator() {
   const audioCtxRef = useRef<AudioContext | null>(null);
   const windGainRef = useRef<GainNode | null>(null);
   const noiseSrcRef = useRef<AudioBufferSourceNode | null>(null);
+  const lastFlushRef = useRef<number>(0);
 
   const km = sliderToKm(progress);
   const stop = nearestStop(km);
@@ -72,26 +83,35 @@ export default function SpaceElevator() {
     gain.gain.setTargetAtTime(target, ctx.currentTime, 0.08);
   }, [km, moving, soundMuted]);
 
-  useGameLoop((dt) => {
-    if (rate === 0) return;
-    const next = Math.max(0, Math.min(1, progRef.current + rate * dt));
-    progRef.current = next;
-    setProgress(next);
-    const nextKm = sliderToKm(next);
-    if (nextKm > 0) updateBestScore(SLUG, Math.round(nextKm));
-    if (next === 0 || next === 1) setRate(0);
-  });
+  useGameLoop(
+    (dt) => {
+      if (rate === 0) return;
+      const next = Math.max(0, Math.min(1, progRef.current + rate * dt));
+      progRef.current = next;
+      const now = typeof performance !== 'undefined' ? performance.now() : 0;
+      if (now - lastFlushRef.current >= 80 || next === 0 || next === 1) {
+        lastFlushRef.current = now;
+        setProgress(next);
+      }
+      const nextKm = sliderToKm(next);
+      if (nextKm > 0) updateBestScore(SLUG, Math.round(nextKm));
+      if (next === 0 || next === 1) setRate(0);
+    },
+    { paused: rate === 0 }
+  );
 
   const setSpeed = (nextRate: number): void => {
     ensureWindAudio();
     if (audioCtxRef.current?.state === 'suspended') void audioCtxRef.current.resume();
+    lastFlushRef.current = 0;
     setRate(nextRate);
   };
 
   const onSlider = (val: number): void => {
-    progRef.current = val;
-    setProgress(val);
-    const nextKm = sliderToKm(val);
+    const safe = clampFinite(val, 0, 1, progRef.current);
+    progRef.current = safe;
+    setProgress(safe);
+    const nextKm = sliderToKm(safe);
     if (nextKm > 0) updateBestScore(SLUG, Math.round(nextKm));
   };
 
@@ -101,9 +121,13 @@ export default function SpaceElevator() {
 
   return (
     <div
-      className="relative flex h-screen w-full flex-col justify-between overflow-hidden text-white transition-colors duration-500"
+      className="relative flex h-screen w-full flex-col justify-between overflow-hidden text-white transition-colors duration-500 ease-[var(--ease-out-expo)] motion-reduce:transition-none"
       style={{ backgroundColor: skyBgForKm(km) }}
     >
+      <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+        {`Ketinggian ${formatAltitude(km)}, lapisan ${stop.layer}, ${stop.name}. ${moving ? 'Kabin bergerak' : 'Kabin berhenti'}.`}
+      </div>
+
       {/* Stars layer */}
       <div aria-hidden className="pointer-events-none absolute inset-0" style={{ opacity: starOpacity }}>
         {Array.from({ length: 42 }, (_, i) => (
@@ -132,7 +156,7 @@ export default function SpaceElevator() {
         src="./images/space/earth.jpg"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-[68vh] left-1/2 w-[115vmin] min-w-[680px] aspect-square -translate-x-1/2 rounded-full object-cover mix-blend-screen transition-transform duration-300"
+        className="pointer-events-none absolute -bottom-[68vh] left-1/2 w-[115vmin] min-w-[680px] aspect-square -translate-x-1/2 rounded-full object-cover mix-blend-screen transition-transform duration-300 ease-[var(--ease-out-expo)] motion-reduce:transition-none"
         style={{
           maskImage: 'radial-gradient(circle, #000 66%, transparent 99%)',
           WebkitMaskImage: 'radial-gradient(circle, #000 66%, transparent 99%)',
@@ -145,7 +169,7 @@ export default function SpaceElevator() {
         <img
           src="./images/space/iss.jpg"
           alt="Stasiun Antariksa Internasional"
-          className="pointer-events-none absolute right-6 top-24 w-36 sm:w-52 rounded-2xl border border-white/25 object-cover opacity-85 shadow-[0_10px_28px_rgba(0,0,0,0.45)]"
+          className="pointer-events-none absolute right-6 top-24 w-36 sm:w-52 rounded-2xl border border-white/25 object-cover opacity-85 shadow-[var(--shadow-md)]"
         />
       )}
 
@@ -170,14 +194,14 @@ export default function SpaceElevator() {
           <div className="text-2xl font-extrabold tabular-nums text-[#FACC15]">{formatAltitude(km)}</div>
         </div>
         <div className="flex flex-wrap gap-1.5">
-          {[0, 8.85, 100, 408, 35786, 100000].map((targetKm) => (
+          {STOP_TARGETS.map(({ km: targetKm, label }) => (
             <button
               key={targetKm}
               type="button"
               onClick={() => onSlider(kmToSlider(targetKm))}
-              className="rounded-full border border-white/20 bg-[#020617]/65 px-3 py-1 font-mono text-[11px] font-bold text-[#CBD5E1] hover:bg-[#2563EB] hover:text-white cursor-pointer backdrop-blur-md"
+              className={`min-h-[44px] min-w-[44px] touch-manipulation rounded-full border border-white/20 bg-[#020617]/65 px-3 py-1 font-mono text-[11px] font-bold text-[#E2E8F0] ${HOVER}hover:bg-[#2563EB] ${HOVER}hover:text-white cursor-pointer backdrop-blur-md transition-colors duration-200 ease-[var(--ease-out-expo)] motion-reduce:transition-none`}
             >
-              {targetKm === 0 ? '0 km' : targetKm === 8.85 ? 'Everest' : targetKm === 100 ? 'Karman' : targetKm === 408 ? 'ISS' : targetKm === 35786 ? 'GEO' : '100K'}
+              {label}
             </button>
           ))}
         </div>
@@ -186,9 +210,10 @@ export default function SpaceElevator() {
       {/* Center Stage: Cabin + Current Landmark Card */}
       <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center justify-center gap-6 px-4 sm:flex-row">
         <CabinSvg moving={moving} km={km} reducedMotion={reducedMotion} />
-        <div className="max-w-md space-y-2 rounded-3xl border border-white/20 bg-[#020617]/72 p-5 backdrop-blur-md shadow-[0_14px_34px_rgba(0,0,0,0.4)]">
-          <p className="font-mono text-xs font-bold text-[#38BDF8]">
-            {formatAltitude(stop.km)} · {ALTITUDE_STOPS.indexOf(stop) + 1}/{ALTITUDE_STOPS.length}
+        <div className="max-w-md space-y-2 rounded-3xl border border-white/20 bg-[#020617]/72 p-5 backdrop-blur-md shadow-[var(--shadow-md)]">
+          <p className="font-mono text-xs font-bold text-[#7DD3FC]">
+            <span aria-hidden="true">▲ </span>{formatAltitude(stop.km)} <span aria-hidden="true">·</span>{' '}
+            <span className="sr-only">, </span>{ALTITUDE_STOPS.indexOf(stop) + 1}/{ALTITUDE_STOPS.length} posisi
           </p>
           <h2 className="font-display text-2xl font-extrabold sm:text-3xl">{stop.name}</h2>
           <p className="text-sm leading-relaxed text-[#E2E8F0]">{stop.fact}</p>
@@ -209,8 +234,9 @@ export default function SpaceElevator() {
           step={0.001}
           value={progress}
           aria-label="Ketinggian lift"
+          aria-valuetext={`${formatAltitude(km)}, ${stop.layer}`}
           onChange={(e) => onSlider(Number(e.target.value))}
-          className="w-full accent-[#FACC15]"
+          className="w-full min-h-[44px] touch-manipulation cursor-pointer accent-[#FACC15]"
         />
         <div className="flex flex-wrap justify-center gap-2">
           {SPEEDS.map((sp) => (
@@ -219,8 +245,10 @@ export default function SpaceElevator() {
               type="button"
               aria-pressed={rate === sp.rate}
               onClick={() => setSpeed(sp.rate)}
-              className={`rounded-full border px-4 py-1.5 font-mono text-xs font-bold cursor-pointer backdrop-blur-md ${
-                rate === sp.rate ? 'border-[#FACC15] bg-[#FACC15] text-[#0F172A]' : 'border-white/25 bg-[#020617]/70 text-white'
+              className={`min-h-[44px] min-w-[44px] touch-manipulation rounded-full border px-4 py-1.5 font-mono text-xs font-bold cursor-pointer backdrop-blur-md transition-[background-color,color,border-color] duration-200 ease-[var(--ease-out-expo)] motion-reduce:transition-none ${
+                rate === sp.rate
+                  ? 'border-[#FACC15] bg-[#FACC15] text-[#0F172A]'
+                  : `border-white/25 bg-[#020617]/70 text-white ${HOVER}hover:border-white/60 ${HOVER}hover:bg-[#020617]`
               }`}
             >
               {sp.label}
