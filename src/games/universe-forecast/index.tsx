@@ -26,7 +26,7 @@ export default function UniverseForecast() {
   const [autoPlay, setAutoPlay] = useState<boolean>(false);
   const [pageHidden, setPageHidden] = useState<boolean>(false);
 
-  const era = COSMIC_ERAS[idx] ?? COSMIC_ERAS[0]!;
+  const era = COSMIC_ERAS[idx] ?? COSMIC_ERAS[0];
   const isEnd = idx === COSMIC_ERAS.length - 1;
 
   const goTo = useCallback((nextIdx: number) => {
@@ -81,6 +81,8 @@ export default function UniverseForecast() {
   const buttonTone =
     'min-h-[44px] min-w-[44px] touch-manipulation cursor-pointer transition-colors duration-150 ease-[var(--ease-out-expo)] motion-reduce:transition-none';
 
+  if (!era) return null;
+
   return (
     <div className="relative flex min-h-[100dvh] w-full flex-col justify-between overflow-x-clip bg-[#05070E] text-white">
       <CanvasCosmos visual={era.visual} />
@@ -89,6 +91,9 @@ export default function UniverseForecast() {
         src={cosmicPhotoForEra(era.id, COSMIC_ERAS.length)}
         alt=""
         aria-hidden="true"
+        width={520}
+        height={520}
+        decoding="async"
         className={`pointer-events-none fixed left-1/2 top-1/2 w-[58vmin] max-w-[520px] aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full object-cover mix-blend-screen opacity-40 motion-reduce:transition-none ${
           reducedMotion ? '' : 'transition-opacity duration-700'
         }`}
@@ -99,10 +104,10 @@ export default function UniverseForecast() {
       />
 
       <div className="relative z-10 mx-auto mt-5 flex w-full max-w-4xl items-center justify-between px-4 pl-28 sm:pl-4">
-        <span className="rounded-full border border-white/20 bg-[#020617]/70 px-3.5 py-1 font-mono text-xs font-bold tabular-nums text-[#CBD5E1] backdrop-blur-md">
+        <span className="rounded-full border border-white/20 bg-[#020617]/85 px-3.5 py-1 font-mono text-xs font-bold tabular-nums text-[#CBD5E1]">
           ERA {era.id} / {COSMIC_ERAS.length}
         </span>
-        <span className="rounded-full border border-[#FACC15]/40 bg-[#020617]/70 px-3.5 py-1 font-mono text-xs font-bold tabular-nums text-[#FACC15] backdrop-blur-md">
+        <span className="rounded-full border border-[#FACC15]/40 bg-[#020617]/85 px-3.5 py-1 font-mono text-xs font-bold tabular-nums text-[#FACC15]">
           log10 = {era.log10Years.toFixed(1)}
         </span>
       </div>
