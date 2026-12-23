@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 4 - Multi-Agent Fix-All + Migrasi Console Shelf x Soft Modern + Re-Audit UI/UX Internasional (Tahap 0 Foundation)
 - **Total Game Selesai:** `70/70` (Tahap 1 migrasi per game berjalan)
-- **File Terakhir Di-Push:** `src/games/im-not-a-robot/stages/Stages06To10.tsx` (border-2 -> border, target 44px, rAF berhenti saat hidden, hindari setState per frame)
+- **File Terakhir Di-Push:** `src/games/im-not-a-robot/stages/Stages11To15.tsx` (border-2 -> border, hover media query, target 44px, aria-live hasil, token status, em dash dihapus)
 - **Status Build & Security Audit:** `typecheck` lulus (`0` error) setelah edit Tahap 0
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Commit `im-not-a-robot` Stages11To15.tsx
+- **TUGAS PERSIS BERIKUTNYA:** Commit `im-not-a-robot` index.tsx
 
 ---
 

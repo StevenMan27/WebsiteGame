@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
+import { sanitizeUserText } from '../../../engine/security';
 import {
   REVERSED_WORDS,
   normalizeTextAnswer,
@@ -8,7 +9,7 @@ import {
 
 export function Stage11WigglySlider({ onPass }: StageProps) {
   const [value, setValue] = useState(32);
-  const [holdMs, setHoldMs] = useState(0);
+  const [holdPct, setHoldPct] = useState(0);
   const valRef = useRef(32);
   const holdRef = useRef(0);
   const passedRef = useRef(false);
@@ -20,19 +21,21 @@ export function Stage11WigglySlider({ onPass }: StageProps) {
   useEffect(() => {
     let driftTick = 0;
     const id = window.setInterval(() => {
-      if (passedRef.current) return;
+      if (passedRef.current || document.hidden) return;
       driftTick += 1;
       if (valRef.current === 67) {
         holdRef.current += 80;
-        setHoldMs(holdRef.current);
+        setHoldPct(Math.min(100, Math.round((holdRef.current / 800) * 100)));
         if (holdRef.current >= 800) {
           passedRef.current = true;
           onPass();
         }
         return;
       }
-      holdRef.current = 0;
-      setHoldMs(0);
+      if (holdRef.current !== 0) {
+        holdRef.current = 0;
+        setHoldPct(0);
+      }
       if (driftTick % 4 === 0) {
         const delta = driftTick % 8 === 0 ? -1 : 1;
         setValue((prev) => Math.max(0, Math.min(100, prev + delta)));
@@ -41,14 +44,12 @@ export function Stage11WigglySlider({ onPass }: StageProps) {
     return () => window.clearInterval(id);
   }, [onPass]);
 
-  const pct = Math.min(100, Math.round((holdMs / 800) * 100));
-
   return (
     <div className="flex flex-col items-center gap-4">
       <p className="text-sm font-semibold text-[var(--text-secondary)]">
         Tahan slider tepat di angka <strong>67</strong> selama 0.8 detik!
       </p>
-      <div className={`font-mono text-4xl font-bold tabular-nums ${value === 67 ? 'text-[#16A34A]' : 'text-[var(--text-primary)]'}`}>
+      <div className={`font-mono text-4xl font-bold tabular-nums ${value === 67 ? 'text-[var(--status-success)]' : 'text-[var(--text-primary)]'}`}>
         {value}
       </div>
       <input
@@ -58,38 +59,43 @@ export function Stage11WigglySlider({ onPass }: StageProps) {
         value={value}
         onChange={(e) => setValue(Number(e.target.value))}
         aria-label="Slider target angka 67"
-        className="w-full max-w-[300px] accent-[var(--accent)]"
+        className="w-full max-w-[300px] min-h-[44px] accent-[var(--accent)] touch-manipulation"
       />
       <div className="flex items-center gap-2">
-        <button type="button" onClick={() => setValue((v) => Math.max(0, v - 1))} className="tactile-btn-flat min-h-[44px] min-w-[44px] px-3 bg-[var(--bg-subtle)] font-mono font-bold">
+        <button type="button" onClick={() => setValue((v) => Math.max(0, v - 1))} className="tactile-btn-flat min-h-[44px] min-w-[44px] px-3 bg-[var(--bg-subtle)] font-mono font-bold touch-manipulation">
           -1
         </button>
-        <button type="button" onClick={() => setValue((v) => Math.min(100, v + 1))} className="tactile-btn-flat min-h-[44px] min-w-[44px] px-3 bg-[var(--bg-subtle)] font-mono font-bold">
+        <button type="button" onClick={() => setValue((v) => Math.min(100, v + 1))} className="tactile-btn-flat min-h-[44px] min-w-[44px] px-3 bg-[var(--bg-subtle)] font-mono font-bold touch-manipulation">
           +1
         </button>
       </div>
-      <div className="w-full max-w-[300px] h-2.5 rounded-full border-2 border-[var(--border-strong)] bg-[var(--bg-subtle)] overflow-hidden">
-        <div className="h-full bg-[#16A34A] origin-left" style={{ transform: `scaleX(${pct / 100})` }} />
+      <div className="w-full max-w-[300px] h-2.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-subtle)] overflow-hidden">
+        <div className="h-full bg-[#16A34A] origin-left transition-transform duration-100" style={{ transform: `scaleX(${holdPct / 100})` }} />
       </div>
     </div>
   );
 }
 
 export function Stage12PendulumStop({ onPass, onFail, reducedMotion }: StageProps) {
-  const [pos, setPos] = useState(50);
   const phaseRef = useRef(0);
   const posRef = useRef(50);
+  const needleRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     let rafId = 0;
     let last = performance.now();
     const tick = (now: number): void => {
+      if (document.hidden) {
+        last = now;
+        rafId = window.requestAnimationFrame(tick);
+        return;
+      }
       const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
       last = now;
       phaseRef.current += dt * (reducedMotion ? 1.6 : 2.9);
       const next = 50 + Math.sin(phaseRef.current) * 46;
       posRef.current = next;
-      setPos(next);
+      if (needleRef.current) needleRef.current.style.left = `${next}%`;
       rafId = window.requestAnimationFrame(tick);
     };
     rafId = window.requestAnimationFrame(tick);
@@ -98,7 +104,7 @@ export function Stage12PendulumStop({ onPass, onFail, reducedMotion }: StageProp
 
   const stop = (): void => {
     if (posRef.current >= 42 && posRef.current <= 58) onPass();
-    else onFail(`Meleset di ${Math.round(posRef.current)}% — incar zona hijau 42%–58%.`);
+    else onFail(`Meleset di ${Math.round(posRef.current)}% - incar zona hijau 42%-58%.`);
   };
 
   return (
@@ -106,19 +112,22 @@ export function Stage12PendulumStop({ onPass, onFail, reducedMotion }: StageProp
       <p className="text-sm font-semibold text-[var(--text-secondary)]">
         Hentikan jarum tepat di <strong>zona hijau tengah</strong>.
       </p>
-      <div className="relative w-full max-w-[320px] h-14 rounded-[10px] border-2 border-[var(--border-strong)] bg-[var(--bg-subtle)] overflow-hidden">
-        <div className="absolute top-0 bottom-0 left-[42%] bg-[#22C55E]/40 border-x-2 border-[#15803D]" style={{ width: '16%' }} />
+      <div className="relative w-full max-w-[320px] h-14 rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg-subtle)] overflow-hidden">
+        <div className="absolute top-0 bottom-0 left-[42%] bg-[#22C55E]/40 border-x border-[#15803D]" style={{ width: '16%' }} />
         <div
+          ref={needleRef}
           className="absolute top-1 bottom-1 w-2 -ml-1 rounded-full bg-[#0F172A] dark:bg-[#F8FAFC]"
-          style={{ left: `${pos}%` }}
+          style={{ left: '50%' }}
         />
       </div>
-      <button type="button" onClick={stop} className="tactile-btn min-h-[44px] px-6 bg-[var(--accent)] text-[var(--accent-ink)] font-bold text-sm">
+      <button type="button" onClick={stop} className="tactile-btn min-h-[44px] px-6 bg-[var(--accent)] text-[var(--accent-ink)] font-bold text-sm touch-manipulation">
         HENTIKAN
       </button>
     </div>
   );
 }
+
+const REVERSE_INPUT_MAX = 24;
 
 export function Stage13ReverseWord({ onPass, onFail }: StageProps) {
   const [word] = useState(() => REVERSED_WORDS[Math.floor(Math.random() * REVERSED_WORDS.length)] ?? 'MANUSIA');
@@ -134,20 +143,21 @@ export function Stage13ReverseWord({ onPass, onFail }: StageProps) {
       <p className="text-sm font-semibold text-[var(--text-secondary)]">
         Ketik kata di bawah ini secara <strong>terbalik</strong>:
       </p>
-      <div className="px-5 py-2.5 rounded-[10px] border-2 border-[var(--border-strong)] bg-[var(--bg-subtle)] font-mono text-2xl font-bold tracking-widest">
+      <div className="px-5 py-2.5 rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg-subtle)] font-mono text-2xl font-bold tracking-widest">
         {word}
       </div>
       <div className="flex gap-2 w-full max-w-[300px]">
         <input
           type="text"
           value={val}
-          onChange={(e) => setVal(e.target.value.slice(0, 24))}
+          maxLength={REVERSE_INPUT_MAX}
+          onChange={(e) => setVal(sanitizeUserText(e.target.value, REVERSE_INPUT_MAX))}
           onKeyDown={(e) => { if (e.key === 'Enter') submit(); }}
           placeholder="Ketik terbalik..."
           aria-label="Ketik kata terbalik"
-          className="flex-1 min-h-[44px] px-3 rounded-[8px] border-2 border-[var(--border-strong)] bg-[var(--bg-subtle)] font-mono uppercase text-sm font-bold"
+          className="flex-1 min-h-[44px] px-3 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-subtle)] font-mono uppercase text-sm font-bold"
         />
-        <button type="button" onClick={submit} className="tactile-btn min-h-[44px] px-4 bg-[var(--accent)] text-[var(--accent-ink)] text-sm font-bold">
+        <button type="button" onClick={submit} className="tactile-btn min-h-[44px] px-4 bg-[var(--accent)] text-[var(--accent-ink)] text-sm font-bold touch-manipulation">
           Cek
         </button>
       </div>
@@ -177,7 +187,7 @@ export function Stage14OddFace({ onPass, onFail }: StageProps) {
               type="button"
               onClick={() => pick(i)}
               aria-label={`Wajah ${i + 1}`}
-              className="aspect-square rounded-xl border border-[#FCD34D]/60 bg-gradient-to-br from-[#FEF9C3] to-[#FEF08A] shadow-[var(--shadow-sm)] flex items-center justify-center transition-transform hover:scale-105 active:scale-95"
+              className="aspect-square rounded-xl border border-[#FCD34D]/60 bg-gradient-to-br from-[#FEF9C3] to-[#FEF08A] shadow-[var(--shadow-sm)] flex items-center justify-center transition-transform [@media(hover:hover)_and_(pointer:fine)]:hover:scale-105 active:scale-95 touch-manipulation"
             >
               <svg viewBox="0 0 40 40" className="w-8 h-8" aria-hidden="true">
                 <defs>
@@ -213,14 +223,28 @@ export function Stage15BlindHold({ onPass, onFail }: StageProps) {
   const [lastResult, setLastResult] = useState<string | null>(null);
   const startRef = useRef<number | null>(null);
 
-  const handleDown = (): void => {
+  const handleDown = (e: ReactPointerEvent<HTMLButtonElement>): void => {
     if (startRef.current !== null) return;
+    if (e.currentTarget.setPointerCapture) {
+      try {
+        e.currentTarget.setPointerCapture(e.pointerId);
+      } catch {
+        // ignore capture failures on synthetic pointers
+      }
+    }
     startRef.current = performance.now();
     setHolding(true);
     setLastResult(null);
   };
 
-  const handleUp = (): void => {
+  const handleUp = (e: ReactPointerEvent<HTMLButtonElement>): void => {
+    if (e.currentTarget.hasPointerCapture && e.currentTarget.hasPointerCapture(e.pointerId)) {
+      try {
+        e.currentTarget.releasePointerCapture(e.pointerId);
+      } catch {
+        // ignore release failures
+      }
+    }
     if (startRef.current === null) return;
     const elapsed = performance.now() - startRef.current;
     startRef.current = null;
@@ -231,30 +255,31 @@ export function Stage15BlindHold({ onPass, onFail }: StageProps) {
     }
     const sec = (elapsed / 1000).toFixed(2);
     setLastResult(`Kamu menahan ${sec} detik.`);
-    onFail(`Kamu menahan ${sec} detik — target tepat 4.00 s.d. 5.00 detik.`);
+    onFail(`Kamu menahan ${sec} detik - target tepat 4.00 s.d. 5.00 detik.`);
   };
 
   return (
     <div className="flex flex-col items-center gap-4">
       <p className="text-sm font-semibold text-[var(--text-secondary)] text-center">
-        Tahan tombol di bawah antara <strong>4.0 – 5.0 detik</strong> lalu lepas (tanpa angka timer!).
+        Tahan tombol di bawah antara <strong>4.0 - 5.0 detik</strong> lalu lepas (tanpa angka timer!).
       </p>
       <button
         type="button"
+        aria-label="Tahan tombol lalu lepas antara 4 dan 5 detik"
+        aria-pressed={holding}
         onPointerDown={handleDown}
         onPointerUp={handleUp}
         onPointerCancel={handleUp}
-        onPointerLeave={() => { if (startRef.current !== null) handleUp(); }}
-        className={`tactile-btn w-44 h-44 rounded-full font-bold text-base select-none touch-none ${
+        className={`tactile-btn w-44 h-44 rounded-full font-bold text-base select-none touch-none touch-manipulation ${
           holding
             ? 'bg-[#16A34A] text-white'
             : 'bg-[var(--accent)] text-[var(--accent-ink)]'
         }`}
       >
-        {holding ? 'LEPAS DI 4–5 DETIK' : 'TAHAN TOMBOL'}
+        {holding ? 'LEPAS DI 4-5 DETIK' : 'TAHAN TOMBOL'}
       </button>
       {lastResult && (
-        <p className="font-mono text-xs font-bold text-[var(--status-danger)] tabular-nums">
+        <p role="status" aria-live="polite" className="font-mono text-xs font-bold text-[var(--status-danger)] tabular-nums">
           {lastResult}
         </p>
       )}
