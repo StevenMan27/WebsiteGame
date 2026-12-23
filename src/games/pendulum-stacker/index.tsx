@@ -16,7 +16,7 @@ const FLOOR_MARGIN = 48;
 export default function PendulumStacker() {
   const { reducedMotion } = useAppContext();
   const sound = useSound();
-  const { canvasRef, metrics, getContext, clear } = useCanvas();
+  const { canvasRef, metrics, getContext, clear } = useCanvas({ touchNone: true });
 
   const [phase, setPhase] = useState<'menu' | 'playing' | 'gameover'>('menu');
   const [score, setScore] = useState<number>(0);
@@ -150,28 +150,47 @@ export default function PendulumStacker() {
   return (
     <div className="mx-auto max-w-md space-y-3 p-4">
       <div className="grid grid-cols-3 gap-2 font-mono tabular-nums">
-        <div className="border-2 border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-[var(--ink)]">
+        <div className="border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-[var(--ink)]">
           <div className="text-[10px] uppercase text-[var(--muted)]">Tinggi</div>
           <div className="text-xl font-bold">{score}</div>
         </div>
-        <div className="border-2 border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-[var(--ink)]">
+        <div className="border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-[var(--ink)]">
           <div className="text-[10px] uppercase text-[var(--muted)]">Streak</div>
           <div className="text-xl font-bold text-[#D97706]">{streak}</div>
         </div>
-        <div className="border-2 border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-[var(--ink)]">
+        <div className="border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-[var(--ink)]">
           <div className="flex items-center gap-1 text-[10px] uppercase text-[var(--muted)]"><TrophyIcon className="h-3 w-3" /> Terbaik</div>
           <div className="text-xl font-bold">{bestScore}</div>
         </div>
       </div>
 
-      <div className="relative h-[460px] w-full overflow-hidden border-2 border-[var(--border)] bg-[#0B1120] shadow-[4px_4px_0px_var(--shadow)]">
+      <p className="sr-only" role="status" aria-live="polite">
+        {phase === 'playing'
+          ? `Tinggi ${score}. Streak ${streak}.`
+          : phase === 'gameover'
+            ? `Menara runtuh. Tinggi akhir ${score}.`
+            : 'Pendulum Stacker siap dimainkan.'}
+      </p>
+
+      <div className="relative h-[460px] w-full overflow-hidden border border-[var(--border)] bg-[#0B1120] shadow-[var(--shadow-md)]">
         <canvas
           ref={canvasRef}
-          onPointerDown={() => {
+          onPointerDown={(e) => {
+            e.currentTarget.setPointerCapture(e.pointerId);
             if (phase === 'playing') handleDrop();
           }}
+          onPointerUp={(e) => {
+            if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+              e.currentTarget.releasePointerCapture(e.pointerId);
+            }
+          }}
+          onPointerCancel={(e) => {
+            if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+              e.currentTarget.releasePointerCapture(e.pointerId);
+            }
+          }}
           className="block h-full w-full cursor-pointer touch-none select-none"
-          aria-label="Arena tumpuk balok"
+          aria-label="Arena tumpuk balok. Ketuk untuk menjatuhkan balok."
         />
         {phase !== 'playing' && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-[#0B1120]/75 p-6 text-center text-white">
@@ -187,7 +206,7 @@ export default function PendulumStacker() {
             <button
               type="button"
               onClick={startGame}
-              className="flex items-center gap-2 border-2 border-white bg-[#2563EB] px-6 py-3 font-bold text-white shadow-[4px_4px_0px_#FFFFFF]"
+              className="flex min-h-[44px] min-w-[44px] touch-manipulation items-center gap-2 border border-white bg-[#2563EB] px-6 py-3 font-bold text-white shadow-[var(--shadow-sm)] transition-[transform,filter] duration-150 ease-[var(--ease-out-expo)] active:scale-[0.98] [@media(hover:hover)_and_(pointer:fine)]:hover:brightness-110"
             >
               <ResetIcon className="h-4 w-4" />
               {phase === 'menu' ? 'Mulai' : 'Main Lagi'}
