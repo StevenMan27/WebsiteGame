@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" role="img" aria-label="Boids Flock Simulator">
   <style>
-    .fl{animation:sw 2.6s ease-in-out infinite alternate}
+    .fl{animation:sw 2.6s cubic-bezier(0.45,0,0.55,1) infinite alternate;transform-box:fill-box;transform-origin:center}
     @keyframes sw{from{transform:translate(-14px,8px)}to{transform:translate(16px,-10px)}}
     @media (prefers-reduced-motion:reduce){.fl{animation:none}}
   </style>
   <rect width="400" height="225" fill="#F8FAFC"/>
   <path d="M0 45H400M0 90H400M0 135H400M0 180H400M80 0V225M160 0V225M240 0V225M320 0V225" stroke="#E2E8F0" stroke-width="1"/>
   <path d="M40 166C130 148 210 66 364 62" fill="none" stroke="#BFDBFE" stroke-width="4" stroke-dasharray="8 8"/>
-  <g class="fl" stroke="#0F172A" stroke-width="2">
+  <g class="fl" stroke="#0F172A" stroke-width="2" style="transform-box:fill-box;transform-origin:center">
     <polygon points="104,148 80,144 88,160" fill="#2563EB"/>
     <polygon points="148,132 122,126 130,144" fill="#3B82F6"/>
     <polygon points="178,108 152,104 162,120" fill="#1D4ED8"/>
