@@ -13,14 +13,15 @@ interface Props {
   mode: AimMode;
   onHud: (hits: number, shots: number, left: number) => void;
   onEnd: (stats: AimStats) => void;
+  onFeedback?: (result: 'hit' | 'miss') => void;
 }
 
 const COUNTDOWN = 1.0;
 
-export function AimCanvas({ mode, onHud, onEnd }: Props) {
+export function AimCanvas({ mode, onHud, onEnd, onFeedback }: Props) {
   const { reducedMotion } = useAppContext();
   const sound = useSound();
-  const { canvasRef, metrics, getContext, clear } = useCanvas();
+  const { canvasRef, metrics, getContext, clear } = useCanvas({ touchNone: true });
 
   const targetsRef = useRef<Target[]>([]);
   const poolRef = useRef<ParticlePool | null>(null);
@@ -28,16 +29,19 @@ export function AimCanvas({ mode, onHud, onEnd }: Props) {
   const statsRef = useRef<AimStats>({ hits: 0, shots: 0, reactionSum: 0, elapsedSec: 0 });
   const streakRef = useRef<number>(0);
   const clockRef = useRef<number>(0);
+  const activePointerRef = useRef<number | null>(null);
   const startedRef = useRef<boolean>(false);
   const doneRef = useRef<boolean>(false);
   const lastHudRef = useRef<string>('');
   const onEndRef = useRef(onEnd);
   const onHudRef = useRef(onHud);
+  const onFeedbackRef = useRef(onFeedback);
 
   useEffect(() => {
     onEndRef.current = onEnd;
     onHudRef.current = onHud;
-  }, [onEnd, onHud]);
+    onFeedbackRef.current = onFeedback;
+  }, [onEnd, onHud, onFeedback]);
 
   useEffect(() => {
     poolRef.current = new ParticlePool();
@@ -46,6 +50,7 @@ export function AimCanvas({ mode, onHud, onEnd }: Props) {
     statsRef.current = { hits: 0, shots: 0, reactionSum: 0, elapsedSec: 0 };
     streakRef.current = 0;
     clockRef.current = 0;
+    activePointerRef.current = null;
     startedRef.current = false;
     doneRef.current = false;
     lastHudRef.current = '';
@@ -63,6 +68,12 @@ export function AimCanvas({ mode, onHud, onEnd }: Props) {
 
   const onPointerDown = (e: PointerEvent<HTMLCanvasElement>): void => {
     if (!startedRef.current || doneRef.current) return;
+    activePointerRef.current = e.pointerId;
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      // Capture can fail when the pointer is already gone.
+    }
     const rect = e.currentTarget.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
@@ -72,6 +83,9 @@ export function AimCanvas({ mode, onHud, onEnd }: Props) {
     if (i < 0) {
       streakRef.current = 0;
       sound.error();
+      poolRef.current?.sparkImpact(x, y, '#B91C1C', 6);
+      floatRef.current?.spawn('Meleset', x, Math.max(16, y - 12), '#B91C1C', 14);
+      onFeedbackRef.current?.('miss');
       return;
     }
     const t = targetsRef.current[i];
@@ -83,6 +97,7 @@ export function AimCanvas({ mode, onHud, onEnd }: Props) {
     poolRef.current?.sparkImpact(t.x, t.y, '#DC2626', 14);
     poolRef.current?.rippleRing(t.x, t.y, '#2563EB', t.r * 1.8);
     floatRef.current?.spawn('+1', t.x, t.y - t.r, '#0F172A', 16);
+    onFeedbackRef.current?.('hit');
     const rest = targetsRef.current.filter((_, k) => k !== i);
     const done = mode === 'precision' && st.hits >= PRECISION_COUNT;
     if (done) {
@@ -93,6 +108,19 @@ export function AimCanvas({ mode, onHud, onEnd }: Props) {
     }
     rest.push(spawnTarget(mode, rest, metrics.width, metrics.height, clockRef.current));
     targetsRef.current = rest;
+  };
+
+  const resetPointer = (e: PointerEvent<HTMLCanvasElement>): void => {
+    if (activePointerRef.current !== null && activePointerRef.current !== e.pointerId) return;
+    activePointerRef.current = null;
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      try {
+        e.currentTarget.releasePointerCapture(e.pointerId);
+      } catch {
+        // Capture may already be released by the browser.
+      }
+    }
+    streakRef.current = 0;
   };
 
   useGameLoop((dt) => {
@@ -164,8 +192,12 @@ export function AimCanvas({ mode, onHud, onEnd }: Props) {
     <canvas
       ref={canvasRef}
       onPointerDown={onPointerDown}
-      className="block h-[60vh] min-h-[320px] w-full cursor-crosshair touch-none select-none border-2 border-[var(--border)] shadow-[4px_4px_0px_var(--shadow)]"
-      aria-label="Arena bidik"
+      onPointerUp={resetPointer}
+      onPointerCancel={resetPointer}
+      onLostPointerCapture={resetPointer}
+      className="block h-[60vh] min-h-[320px] w-full min-w-[44px] cursor-crosshair touch-none select-none border border-[var(--border)] shadow-[var(--shadow-sm)]"
+      aria-label="Arena bidik: ketuk atau klik target secepat mungkin"
+      role="img"
     />
   );
 }
