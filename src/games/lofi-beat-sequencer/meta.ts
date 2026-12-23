@@ -13,7 +13,7 @@ export const meta: GameMeta = {
   controls: {
     desktop: [
       'Klik pad pada matriks 16×6 untuk mengaktifkan ketukan, tekan Spasi untuk Play/Stop.',
-      'Atur BPM (60–150), Swing (0–35%), Mute, dan volume tiap instrumen.',
+      'Atur BPM (60–180), Swing (0–35%), Mute, dan volume tiap instrumen.',
     ],
     mobile: [
       'Geser matriks secara horizontal untuk mengedit langkah 1–16.',
