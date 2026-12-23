@@ -28,20 +28,20 @@ const NUM_COLORS: Record<number, string> = {
 
 function FlagSvg() {
   return (
-    <svg viewBox="0 0 24 24" className="h-[62%] w-[62%]" aria-hidden>
-      <path d="M7 20V5" stroke="#0F172A" strokeWidth="2.4" strokeLinecap="round" />
-      <path d="M7.5 5.5L19 9.5L7.5 13.5Z" fill="#DC2626" stroke="#0F172A" strokeWidth="1.8" strokeLinejoin="round" />
-      <path d="M4.5 20H10.5" stroke="#0F172A" strokeWidth="2.4" strokeLinecap="round" />
+    <svg viewBox="0 0 24 24" className="h-[64%] w-[64%]" aria-hidden>
+      <path d="M7.5 19.5V5.5" stroke="#334155" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M8 5.2L19 9.5L8 13.8Z" fill="#EF4444" stroke="#B91C1C" strokeWidth="1" strokeLinejoin="round" />
+      <path d="M5 20H11" stroke="#334155" strokeWidth="2.2" strokeLinecap="round" />
     </svg>
   );
 }
 
 function MineSvg({ exploded }: { exploded: boolean }) {
   return (
-    <svg viewBox="0 0 24 24" className="h-[66%] w-[66%]" aria-hidden>
-      <path d="M12 3V21M3 12H21M5.6 5.6L18.4 18.4M18.4 5.6L5.6 18.4" stroke={exploded ? '#FFFFFF' : '#0F172A'} strokeWidth="2.2" strokeLinecap="round" />
-      <circle cx="12" cy="12" r="5.5" fill={exploded ? '#FEF08A' : '#0F172A'} stroke="#0F172A" strokeWidth="1.5" />
-      <circle cx="10" cy="10" r="1.4" fill="#FFFFFF" />
+    <svg viewBox="0 0 24 24" className="h-[68%] w-[68%]" aria-hidden>
+      <path d="M12 3V21M3 12H21M5.6 5.6L18.4 18.4M18.4 5.6L5.6 18.4" stroke={exploded ? '#FEF9C3' : '#1E293B'} strokeWidth="2.2" strokeLinecap="round" />
+      <circle cx="12" cy="12" r="5.8" fill={exploded ? '#FEF08A' : '#0F172A'} stroke={exploded ? '#F59E0B' : '#334155'} strokeWidth="1.2" />
+      <circle cx="10" cy="10" r="1.5" fill="#FFFFFF" opacity="0.9" />
     </svg>
   );
 }
@@ -177,8 +177,8 @@ export default function MinesweeperTactical() {
             type="button"
             aria-pressed={diff.id === cfg.id}
             onClick={() => resetBoard(cfg)}
-            className={`border-2 border-[var(--border)] px-3 py-1.5 text-sm font-bold shadow-[3px_3px_0px_var(--shadow)] active:translate-x-[1px] active:translate-y-[1px] ${
-              diff.id === cfg.id ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'bg-[var(--surface)] text-[var(--ink)]'
+            className={`cursor-pointer rounded-xl border px-3.5 py-1.5 text-sm font-bold shadow-[var(--shadow-sm)] transition-all active:scale-95 ${
+              diff.id === cfg.id ? 'border-transparent bg-[var(--accent)] text-[var(--accent-ink)]' : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] hover:bg-[var(--bg)]'
             }`}
           >
             {cfg.label}
@@ -187,22 +187,22 @@ export default function MinesweeperTactical() {
         <button
           type="button"
           onClick={() => resetBoard(diff)}
-          className="ml-auto flex items-center gap-1.5 border-2 border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-sm font-bold text-[var(--ink)] shadow-[3px_3px_0px_var(--shadow)]"
+          className="ml-auto flex cursor-pointer items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1.5 text-sm font-bold text-[var(--ink)] shadow-[var(--shadow-sm)] hover:bg-[var(--bg)]"
         >
           <ResetIcon className="h-4 w-4" /> Ulangi
         </button>
       </div>
 
-      <div className="grid grid-cols-3 gap-2 font-mono tabular-nums">
-        <div className="border-2 border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-[var(--ink)]">
+      <div className="grid grid-cols-3 gap-2.5 font-mono tabular-nums">
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-[var(--ink)] shadow-[var(--shadow-sm)]">
           <div className="text-[11px] uppercase text-[var(--muted)]">Ranjau</div>
           <div className="text-xl font-bold">{minesLeft}</div>
         </div>
-        <div className="border-2 border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-[var(--ink)]">
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-[var(--ink)] shadow-[var(--shadow-sm)]">
           <div className="text-[11px] uppercase text-[var(--muted)]">Waktu</div>
           <div className="text-xl font-bold">{formatSec(elapsedSec)}</div>
         </div>
-        <div className="border-2 border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-[var(--ink)]">
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-[var(--ink)] shadow-[var(--shadow-sm)]">
           <div className="flex items-center gap-1 text-[11px] uppercase text-[var(--muted)]"><TrophyIcon className="h-3 w-3" /> Terbaik</div>
           <div className="text-xl font-bold">{bestTime === null ? '--' : formatSec(bestTime)}</div>
         </div>
@@ -213,8 +213,8 @@ export default function MinesweeperTactical() {
           type="button"
           aria-pressed={tool === 'dig'}
           onClick={() => setTool('dig')}
-          className={`border-2 border-[var(--border)] py-2.5 text-sm font-bold shadow-[3px_3px_0px_var(--shadow)] ${
-            tool === 'dig' ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'bg-[var(--surface)] text-[var(--ink)]'
+          className={`cursor-pointer rounded-xl border py-2.5 text-sm font-bold shadow-[var(--shadow-sm)] transition-all ${
+            tool === 'dig' ? 'border-transparent bg-[var(--accent)] text-[var(--accent-ink)]' : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] hover:bg-[var(--bg)]'
           }`}
         >
           Mode Gali
@@ -223,8 +223,8 @@ export default function MinesweeperTactical() {
           type="button"
           aria-pressed={tool === 'flag'}
           onClick={() => setTool('flag')}
-          className={`border-2 border-[var(--border)] py-2.5 text-sm font-bold shadow-[3px_3px_0px_var(--shadow)] ${
-            tool === 'flag' ? 'bg-[#DC2626] text-white' : 'bg-[var(--surface)] text-[var(--ink)]'
+          className={`cursor-pointer rounded-xl border py-2.5 text-sm font-bold shadow-[var(--shadow-sm)] transition-all ${
+            tool === 'flag' ? 'border-transparent bg-[#DC2626] text-white' : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] hover:bg-[var(--bg)]'
           }`}
         >
           Mode Bendera
@@ -232,7 +232,7 @@ export default function MinesweeperTactical() {
       </div>
 
       <div className="overflow-x-auto pb-2">
-        <div ref={boardWrapRef} className="relative mx-auto w-fit border-2 border-[var(--border)] bg-[#CBD5E1] p-1 shadow-[4px_4px_0px_var(--shadow)]">
+        <div ref={boardWrapRef} className="relative mx-auto w-fit rounded-2xl border border-[var(--border)] bg-[#CBD5E1] p-2 shadow-[var(--shadow-md)] dark:bg-[#1E293B]">
           <div
             className="grid gap-[2px]"
             style={{ gridTemplateColumns: `repeat(${diff.cols}, minmax(0, 1fr))` }}
@@ -255,7 +255,7 @@ export default function MinesweeperTactical() {
                   initial={false}
                   animate={cell.revealed && !reducedMotion ? { scale: [0.88, 1] } : { scale: 1 }}
                   transition={{ duration: 0.14, delay: cell.revealDelay / 1000 }}
-                  className={`flex aspect-square items-center justify-center border border-[#0F172A]/70 font-mono font-extrabold leading-none select-none ${cellPx} ${bg}`}
+                  className={`flex aspect-square items-center justify-center rounded-[5px] border border-slate-400/45 font-mono font-extrabold leading-none select-none transition-colors ${cellPx} ${bg}`}
                 >
                   {cell.revealed ? (
                     cell.mine ? (
@@ -277,8 +277,8 @@ export default function MinesweeperTactical() {
       </div>
 
       {(board.phase === 'won' || board.phase === 'lost') && (
-        <div className={`flex flex-wrap items-center justify-between gap-3 border-2 border-[var(--border)] p-4 shadow-[4px_4px_0px_var(--shadow)] ${
-          board.phase === 'won' ? 'bg-[#DCFCE7] text-[#0F172A]' : 'bg-[#FEE2E2] text-[#0F172A]'
+        <div className={`flex flex-wrap items-center justify-between gap-3 rounded-2xl border p-4 shadow-[var(--shadow-md)] ${
+          board.phase === 'won' ? 'border-[#86EFAC] bg-[#DCFCE7] text-[#0F172A]' : 'border-[#FCA5A5] bg-[#FEE2E2] text-[#0F172A]'
         }`}>
           <div>
             <p className="font-display text-xl font-bold">
@@ -292,7 +292,7 @@ export default function MinesweeperTactical() {
           <button
             type="button"
             onClick={() => resetBoard(diff)}
-            className="border-2 border-[var(--border)] bg-[var(--accent)] px-4 py-2 font-bold text-[var(--accent-ink)] shadow-[3px_3px_0px_var(--shadow)]"
+            className="cursor-pointer rounded-xl bg-[var(--accent)] px-4 py-2 font-bold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] hover:bg-[var(--accent-hover)]"
           >
             Main Lagi
           </button>
