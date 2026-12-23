@@ -1,3 +1,5 @@
+import { clampFinite } from '../../engine/security';
+
 export interface Boid {
   x: number;
   y: number;
@@ -28,13 +30,16 @@ const PERCEPTION_R = 54;
 const SEPARATION_R = 24;
 
 export function createBoids(count: number, w: number, h: number): Boid[] {
+  const safeW = Math.max(1, Number.isFinite(w) ? w : 1);
+  const safeH = Math.max(1, Number.isFinite(h) ? h : 1);
+  const target = Math.round(clampFinite(count, 60, 250, 150));
   const out: Boid[] = [];
-  for (let i = 0; i < count; i++) {
+  for (let i = 0; i < target; i++) {
     const ang = Math.random() * Math.PI * 2;
     const speed = MIN_SPEED + Math.random() * (MAX_SPEED - MIN_SPEED) * 0.6;
     out.push({
-      x: Math.random() * w,
-      y: Math.random() * h,
+      x: Math.random() * safeW,
+      y: Math.random() * safeH,
       vx: Math.cos(ang) * speed,
       vy: Math.sin(ang) * speed,
       hue: 205 + (i % 4) * 12,
@@ -52,7 +57,14 @@ export function stepBoids(
   pointer: { x: number; y: number; active: boolean; mode: InteractionMode },
   obstacles: readonly Obstacle[],
 ): void {
-  const targetCount = Math.max(60, Math.min(250, params.count));
+  const dtSafe = clampFinite(dt, 0, 0.05, 0);
+  const p = {
+    separation: clampFinite(params.separation, 0.2, 2.8, 1.2),
+    alignment: clampFinite(params.alignment, 0, 2.5, 1.0),
+    cohesion: clampFinite(params.cohesion, 0, 2.5, 0.9),
+    count: Math.round(clampFinite(params.count, 60, 250, 150)),
+  };
+  const targetCount = p.count;
   while (boids.length < targetCount) {
     boids.push(...createBoids(1, w, h));
   }
@@ -90,16 +102,16 @@ export function stepBoids(
     let ax = 0;
     let ay = 0;
     if (sepN > 0) {
-      ax += (sepX / sepN) * 260 * params.separation;
-      ay += (sepY / sepN) * 260 * params.separation;
+      ax += (sepX / sepN) * 260 * p.separation;
+      ay += (sepY / sepN) * 260 * p.separation;
     }
     if (aliN > 0) {
-      ax += (aliX / aliN - b.vx) * 2.1 * params.alignment;
-      ay += (aliY / aliN - b.vy) * 2.1 * params.alignment;
+      ax += (aliX / aliN - b.vx) * 2.1 * p.alignment;
+      ay += (aliY / aliN - b.vy) * 2.1 * p.alignment;
     }
     if (cohN > 0) {
-      ax += (cohX / cohN - b.x) * 1.45 * params.cohesion;
-      ay += (cohY / cohN - b.y) * 1.45 * params.cohesion;
+      ax += (cohX / cohN - b.x) * 1.45 * p.cohesion;
+      ay += (cohY / cohN - b.y) * 1.45 * p.cohesion;
     }
 
     // Soft boundary steering at margin 40px
@@ -134,14 +146,14 @@ export function stepBoids(
       }
     }
 
-    b.vx += ax * dt;
-    b.vy += ay * dt;
+    b.vx += ax * dtSafe;
+    b.vy += ay * dtSafe;
     const speed = Math.hypot(b.vx, b.vy) || 1;
     const clamped = Math.max(MIN_SPEED, Math.min(MAX_SPEED, speed));
     b.vx = (b.vx / speed) * clamped;
     b.vy = (b.vy / speed) * clamped;
-    b.x += b.vx * dt;
-    b.y += b.vy * dt;
+    b.x += b.vx * dtSafe;
+    b.y += b.vy * dtSafe;
 
     if (b.x < 0) b.x = 0;
     if (b.x > w) b.x = w;
