@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useAppContext } from '../../app/components/AppContext';
 import { GameShell } from '../../app/components/GameShell';
-import { sanitizeControlCharsOnly } from '../../engine/security';
+import { sanitizeUserText } from '../../engine/security';
 import { useSound } from '../../engine/useSound';
 import { formatDurationMs } from '../../engine/mathUtils';
 import { updateBestScore } from '../../engine/useStorage';
@@ -149,11 +149,18 @@ export default function ThePasswordGame() {
   }, [chickHatched, phase, sound]);
 
   const handleChange = useCallback((raw: string) => {
-    setPassword(sanitizeControlCharsOnly(raw, 512));
+    const endsWithSpace = raw.endsWith(' ');
+    const clean = sanitizeUserText(raw, 40);
+    // Keep one trailing space so multi-word moon names can be typed naturally.
+    if (endsWithSpace && clean.length > 0 && clean.length < 40) {
+      setPassword(`${clean} `);
+      return;
+    }
+    setPassword(clean);
   }, []);
 
   const insertText = useCallback((snippet: string) => {
-    setPassword((prev) => sanitizeControlCharsOnly(`${prev}${snippet}`, 512));
+    setPassword((prev) => sanitizeUserText(`${prev}${snippet}`, 40));
     sound.click();
   }, [sound]);
 
@@ -203,13 +210,13 @@ export default function ThePasswordGame() {
 
   const hud = (
     <>
-      <span className="px-2.5 py-1 rounded-[6px] border-2 border-[var(--border-strong)] bg-[var(--accent-soft)] text-[var(--accent-soft-ink)] font-bold">
+      <span className="px-2.5 py-1 rounded-[6px] border border-[var(--border-strong)] bg-[var(--accent-soft)] text-[var(--accent-soft-ink)] font-bold">
         {rules.filter((r) => r.passed).length}/20
       </span>
-      <span className="hidden sm:inline px-2.5 py-1 rounded-[6px] border-2 border-[var(--border-strong)] bg-[var(--bg-subtle)]">
+      <span className="hidden sm:inline px-2.5 py-1 rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-subtle)]">
         Pjg {charCount}
       </span>
-      <span className="hidden md:inline px-2.5 py-1 rounded-[6px] border-2 border-[var(--border-strong)] bg-[var(--bg-subtle)]">
+      <span className="hidden md:inline px-2.5 py-1 rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-subtle)]">
         Digit {digitTotal}
       </span>
     </>
@@ -219,9 +226,9 @@ export default function ThePasswordGame() {
     <GameShell meta={meta} hud={hud} onReset={handleReset}>
       <div className="max-w-[720px] mx-auto flex flex-col gap-4 pb-8">
         {phase === 'won' && (
-          <div className="tactile-card p-6 text-center flex flex-col items-center gap-3 bg-[#F0FDF4] text-[#14532D]">
+          <div role="status" aria-live="polite" className="tactile-card p-6 text-center flex flex-col items-center gap-3 bg-[#F0FDF4] text-[#14532D]">
             {isNewBest && (
-              <span className="px-3 py-1 rounded-[6px] border-2 border-[var(--border-strong)] bg-[#FEF08A] text-[#713F12] text-xs font-bold">
+              <span className="px-3 py-1 rounded-[6px] border border-[var(--border-strong)] bg-[#FEF08A] text-[#713F12] text-xs font-bold">
                 NEW BEST!
               </span>
             )}
@@ -229,17 +236,17 @@ export default function ThePasswordGame() {
             <p className="text-sm font-semibold">
               Seluruh 20 aturan terpenuhi bersamaan dalam <strong className="font-mono">{formatDurationMs(elapsedMs, false)}</strong>.
             </p>
-            <button type="button" onClick={handleReset} className="tactile-btn min-h-[44px] px-5 bg-[var(--accent)] text-[var(--accent-ink)] font-bold text-sm">
+            <button type="button" onClick={handleReset} className="tactile-btn touch-manipulation min-h-[44px] px-5 bg-[var(--accent)] text-[var(--accent-ink)] font-bold text-sm">
               Main Lagi
             </button>
           </div>
         )}
 
         {phase === 'lost' && (
-          <div className="tactile-card p-6 text-center flex flex-col items-center gap-3 bg-[#FEF2F2] text-[#7F1D1D]">
+          <div role="status" aria-live="polite" className="tactile-card p-6 text-center flex flex-col items-center gap-3 bg-[#FEF2F2] text-[#7F1D1D]">
             <h2 className="text-2xl font-bold">Game Over</h2>
             <p className="text-sm font-semibold">{lossReason}</p>
-            <button type="button" onClick={handleReset} className="tactile-btn min-h-[44px] px-5 bg-[var(--accent)] text-[var(--accent-ink)] font-bold text-sm">
+            <button type="button" onClick={handleReset} className="tactile-btn touch-manipulation min-h-[44px] px-5 bg-[var(--accent)] text-[var(--accent-ink)] font-bold text-sm">
               Ulangi dari Awal
             </button>
           </div>
@@ -247,29 +254,32 @@ export default function ThePasswordGame() {
 
         {phase === 'playing' && (
           <>
+            <p role="status" aria-live="polite" className="sr-only">
+              {rules.filter((r) => r.passed).length} dari 20 aturan terpenuhi. Aturan aktif: {unlocked}.
+            </p>
             <div className="tactile-card p-4 flex flex-col gap-3">
               <div className="flex items-center justify-between gap-2">
                 <label htmlFor="pw-input" className="text-sm font-bold">Masukkan Password</label>
                 <span className="font-mono text-xs font-bold text-[var(--text-secondary)] tabular-nums">
-                  {charCount} / 512 karakter · {timeHHMM}
+                  {charCount} / 40 karakter · {timeHHMM}
                 </span>
               </div>
               <textarea
                 id="pw-input"
                 rows={3}
-                maxLength={512}
+                maxLength={40}
                 value={password}
                 onChange={(e) => handleChange(e.target.value)}
                 placeholder="Mulai ketik password di sini..."
-                className="w-full p-3 rounded-[8px] border-2 border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-primary)] font-mono text-base leading-relaxed resize-y"
+                className="w-full min-h-[44px] touch-manipulation p-3 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-primary)] font-mono text-base leading-relaxed resize-y"
               />
               <div className="flex flex-wrap items-center gap-2">
-                <button type="button" onClick={() => insertText(EGG_SYMBOL)} className="tactile-btn-flat min-h-[44px] px-3 bg-[var(--bg-subtle)] text-xs font-bold">+ Telur ({EGG_SYMBOL})</button>
-                <button type="button" onClick={() => insertText(WORM_SYMBOL)} className="tactile-btn-flat min-h-[44px] px-3 bg-[var(--bg-subtle)] text-xs font-bold">+ Cacing ({WORM_SYMBOL}) {chickHatched ? `[${wormCount}]` : ''}</button>
-                <button type="button" onClick={() => insertText(moon.symbol)} className="tactile-btn-flat min-h-[44px] px-3 bg-[var(--bg-subtle)] text-xs font-bold">+ Bulan ({moon.symbol})</button>
-                <button type="button" onClick={() => insertText(timeHHMM)} className="tactile-btn-flat min-h-[44px] px-3 bg-[var(--bg-subtle)] font-mono text-xs font-bold">+ Jam ({timeHHMM})</button>
+                <button type="button" onClick={() => insertText(EGG_SYMBOL)} className="tactile-btn-flat touch-manipulation min-h-[44px] px-3 bg-[var(--bg-subtle)] text-xs font-bold">+ Telur ({EGG_SYMBOL})</button>
+                <button type="button" onClick={() => insertText(WORM_SYMBOL)} className="tactile-btn-flat touch-manipulation min-h-[44px] px-3 bg-[var(--bg-subtle)] text-xs font-bold">+ Cacing ({WORM_SYMBOL}) {chickHatched ? `[${wormCount}]` : ''}</button>
+                <button type="button" onClick={() => insertText(moon.symbol)} className="tactile-btn-flat touch-manipulation min-h-[44px] px-3 bg-[var(--bg-subtle)] text-xs font-bold">+ Bulan ({moon.symbol})</button>
+                <button type="button" onClick={() => insertText(timeHHMM)} className="tactile-btn-flat touch-manipulation min-h-[44px] px-3 bg-[var(--bg-subtle)] font-mono text-xs font-bold">+ Jam ({timeHHMM})</button>
                 {allPassed && (
-                  <button type="button" onClick={handleConfirmFinal} className="tactile-btn min-h-[44px] px-4 ml-auto bg-[#16A34A] text-white text-xs font-bold">Konfirmasi Password Final</button>
+                  <button type="button" onClick={handleConfirmFinal} className="tactile-btn touch-manipulation min-h-[44px] px-4 ml-auto bg-[#16A34A] text-white text-xs font-bold">Konfirmasi Password Final</button>
                 )}
               </div>
             </div>
