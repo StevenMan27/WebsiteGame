@@ -32,6 +32,7 @@ export default function OrbitalFactoryIdle() {
     return loaded ?? createInitialFactoryState();
   });
   const [lastSavedAt, setLastSavedAt] = useState<number | null>(() => Date.now());
+  const [announcement, setAnnouncement] = useState('');
   const [offlineModal, setOfflineModal] = useState<OfflineSummary | null>(() => {
     const loaded = readStorageJson<FactoryState | null>(SAVE_KEY, null, validateFactorySave);
     if (!loaded) return null;
@@ -73,6 +74,8 @@ export default function OrbitalFactoryIdle() {
       lastEraRef.current = state.era;
       sound.milestone();
       updateBestScore(meta.slug, state.era, { mode: 'higher', label: `Era ${state.era}/5` });
+      const eraName = ERAS[state.era - 1]?.name ?? `Era ${state.era}`;
+      setAnnouncement(`Era ${state.era}/5 tercapai: ${eraName}`);
     }
   }, [sound, state.era]);
 
@@ -192,13 +195,13 @@ export default function OrbitalFactoryIdle() {
   const powerPct = Math.round(econ.efficiency * 100);
   const hud = (
     <>
-      <span className="px-2.5 py-1 rounded-[6px] border-2 border-[var(--border-strong)] bg-[var(--accent-soft)] text-[var(--accent-soft-ink)] font-bold">
+      <span className="px-2.5 py-1 rounded-[6px] border border-[var(--border-strong)] bg-[var(--accent-soft)] text-[var(--accent-soft-ink)] font-bold">
         Era {state.era}/5
       </span>
-      <span className={`px-2.5 py-1 rounded-[6px] border-2 border-[var(--border-strong)] font-bold ${powerPct < 100 ? 'bg-[#FEE2E2] text-[#7F1D1D]' : 'bg-[#DCFCE7] text-[#14532D]'}`}>
+      <span className={`px-2.5 py-1 rounded-[6px] border border-[var(--border-strong)] font-bold ${powerPct < 100 ? 'bg-[#FEE2E2] text-[#7F1D1D]' : 'bg-[#DCFCE7] text-[#14532D]'}`}>
         Daya {powerPct}%
       </span>
-      <span className="hidden sm:inline px-2.5 py-1 rounded-[6px] border-2 border-[var(--border-strong)] bg-[var(--bg-subtle)]">
+      <span className="hidden sm:inline px-2.5 py-1 rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-subtle)]">
         DM {state.darkMatter}
       </span>
     </>
@@ -222,12 +225,12 @@ export default function OrbitalFactoryIdle() {
               <button
                 type="button"
                 onClick={handleMine}
-                className="tactile-btn min-h-[44px] px-4 bg-[var(--accent)] text-[var(--accent-ink)] text-xs font-bold whitespace-nowrap"
+                className="tactile-btn min-h-[44px] touch-manipulation px-4 bg-[var(--accent)] text-[var(--accent-ink)] text-xs font-bold whitespace-nowrap transition-[transform,background-color] duration-150 ease-[var(--ease-out-expo)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--accent-hover)]"
               >
                 + Tambang Regolith
               </button>
             </div>
-            <div className="rounded-[8px] border-2 border-[var(--border-strong)] bg-[var(--bg-subtle)] p-2.5 text-xs font-mono flex items-center justify-between tabular-nums">
+            <div className="rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-subtle)] p-2.5 text-xs font-mono flex items-center justify-between tabular-nums">
               <span>{formatCompactNumber(econ.powerGen, 0)} MW / {formatCompactNumber(econ.powerDemand, 0)} MW</span>
               <span className={powerPct < 100 ? 'font-bold text-[var(--status-danger)]' : 'font-bold text-[#15803D]'}>
                 {powerPct < 100 ? `Bottleneck (${powerPct}%)` : 'Optimal (100%)'}
@@ -266,12 +269,17 @@ export default function OrbitalFactoryIdle() {
                 </div>
               ))}
             </div>
-            <button type="button" onClick={handleClaimOffline} className="tactile-btn min-h-[44px] px-5 bg-[var(--accent)] text-[var(--accent-ink)] text-sm font-bold">
+            <button
+              type="button"
+              onClick={handleClaimOffline}
+              className="tactile-btn min-h-[44px] touch-manipulation px-5 bg-[var(--accent)] text-[var(--accent-ink)] text-sm font-bold transition-[transform,background-color] duration-150 ease-[var(--ease-out-expo)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--accent-hover)]"
+            >
               Klaim Hasil Offline
             </button>
           </div>
         </div>
       )}
+      <p role="status" aria-live="polite" aria-atomic="true" className="sr-only">{announcement}</p>
     </GameShell>
   );
 }
