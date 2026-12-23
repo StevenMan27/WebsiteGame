@@ -149,13 +149,13 @@ export default function LifeInWeeks() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-end justify-between gap-3 rounded-xl border-2 border-[var(--border)] bg-[var(--surface)] px-4 py-3 shadow-[4px_4px_0px_var(--shadow)]">
+      <div className="flex flex-wrap items-end justify-between gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 shadow-[var(--shadow-sm)]">
         <div className="flex flex-wrap items-end gap-3">
           <label className="text-xs font-bold text-[var(--muted)]">
             Tanggal Lahir
             <input type="date" value={birthStr} max={new Date().toISOString().slice(0, 10)}
               onChange={(e) => setBirthStr(e.target.value)}
-              className="mt-1 block min-h-[38px] rounded-lg border-2 border-[var(--border)] bg-[var(--bg)] px-2.5 font-mono text-xs text-[var(--ink)]" />
+              className="mt-1 block min-h-[38px] rounded-xl border border-[var(--border)] bg-[var(--bg)] px-2.5 font-mono text-xs text-[var(--ink)]" />
           </label>
           <label className="text-xs font-bold text-[var(--muted)]">
             Target Usia: <span className="font-mono text-[var(--accent)]">{targetAge} thn</span>
@@ -166,7 +166,7 @@ export default function LifeInWeeks() {
         </div>
 
         <button type="button" onClick={() => void handleExportPng()}
-          className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-lg border-2 border-[var(--border)] bg-[var(--accent)] px-4 py-2 text-xs font-bold text-[var(--accent-ink)] shadow-[3px_3px_0px_var(--shadow)] hover:bg-[var(--accent-hover)]">
+          className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-xl bg-[var(--accent)] px-4 py-2 text-xs font-bold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:bg-[var(--accent-hover)] hover:shadow-[var(--shadow-md)]">
           <DownloadIcon className="h-4 w-4" />
           Export PNG
         </button>
@@ -175,21 +175,21 @@ export default function LifeInWeeks() {
       {exportStatus && <p className="text-xs font-semibold text-[#10B981]">{exportStatus}</p>}
 
       <div className="grid grid-cols-3 gap-2.5">
-        <div className="rounded-xl border-2 border-[var(--border)] bg-[var(--surface)] p-3 shadow-[3px_3px_0px_var(--shadow)]">
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-[var(--shadow-sm)]">
           <span className="block text-[10px] font-bold uppercase text-[var(--muted)]">Terlewat</span>
           <span className="font-mono text-lg font-bold tabular-nums text-[var(--accent)]">{weeksLived.toLocaleString('id-ID')}</span>
         </div>
-        <div className="rounded-xl border-2 border-[var(--border)] bg-[var(--surface)] p-3 shadow-[3px_3px_0px_var(--shadow)]">
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-[var(--shadow-sm)]">
           <span className="block text-[10px] font-bold uppercase text-[var(--muted)]">Tersisa</span>
           <span className="font-mono text-lg font-bold tabular-nums">{remaining.toLocaleString('id-ID')}</span>
         </div>
-        <div className="rounded-xl border-2 border-[var(--border)] bg-[var(--surface)] p-3 shadow-[3px_3px_0px_var(--shadow)]">
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-[var(--shadow-sm)]">
           <span className="block text-[10px] font-bold uppercase text-[var(--muted)]">Persentase</span>
           <span className="font-mono text-lg font-bold tabular-nums">{pct.toFixed(1)}%</span>
         </div>
       </div>
 
-      <div className="rounded-2xl border-2 border-[var(--border)] bg-[var(--surface)] p-3 shadow-[4px_4px_0px_var(--shadow)] sm:p-4">
+      <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-[var(--shadow-md)] sm:p-4">
         <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold">
           {LIFE_PHASES.map((p) => (
             <span key={p.id} className="inline-flex items-center gap-1.5">
@@ -215,7 +215,7 @@ export default function LifeInWeeks() {
       </div>
 
       {selectedWeek !== null && (
-        <div className="rounded-xl border-2 border-[var(--accent)] bg-[var(--surface)] p-4 shadow-[4px_4px_0px_var(--shadow)]">
+        <div className="rounded-2xl border border-[var(--accent)]/60 bg-[var(--surface)] p-4 shadow-[var(--shadow-md)]">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 className="font-display text-sm font-bold text-[var(--ink)]">
@@ -236,10 +236,10 @@ export default function LifeInWeeks() {
               maxLength={MILESTONE_MAX_LEN}
               placeholder="Contoh: Lulus kuliah, kerja pertama..."
               onChange={(e) => setNoteInput(e.target.value)}
-              className="min-h-[40px] flex-1 rounded-lg border-2 border-[var(--border)] bg-[var(--bg)] px-3 text-sm text-[var(--ink)]"
+              className="min-h-[40px] flex-1 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 text-sm text-[var(--ink)]"
             />
             <button type="button" onClick={handleSaveMilestone}
-              className="min-h-[40px] cursor-pointer rounded-lg border-2 border-[var(--border)] bg-[var(--accent)] px-4 text-xs font-bold text-[var(--accent-ink)]">
+              className="min-h-[40px] cursor-pointer rounded-xl bg-[var(--accent)] px-4 text-xs font-bold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] hover:bg-[var(--accent-hover)]">
               Simpan
             </button>
           </div>
@@ -247,7 +247,7 @@ export default function LifeInWeeks() {
       )}
 
       {milestoneEntries.length > 0 && (
-        <div className="rounded-xl border-2 border-[var(--border)] bg-[var(--surface)] p-4 shadow-[4px_4px_0px_var(--shadow)]">
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[var(--shadow-md)]">
           <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--muted)]">Daftar Milestone ({milestoneEntries.length})</h3>
           <ul className="mt-2 space-y-1.5">
             {milestoneEntries.map((item) => (
