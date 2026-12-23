@@ -1,5 +1,13 @@
 import { motion } from 'framer-motion';
+import type { Transition } from 'framer-motion';
+import { EASE_OUT_EXPO, resolveTransition } from '../../engine/motionPresets';
 import type { CreatureShape } from './data';
+
+const FLOAT_PRESET: Transition = {
+  duration: 4.2,
+  repeat: Infinity,
+  ease: EASE_OUT_EXPO,
+};
 
 interface Props {
   shape: CreatureShape;
@@ -16,7 +24,7 @@ export function CreatureSvg({ shape, color, reducedMotion }: Props) {
       className="h-16 w-28 shrink-0 drop-shadow-[0_6px_14px_rgba(0,0,0,0.45)]"
       aria-hidden
       animate={reducedMotion ? undefined : { y: [0, -5, 0], rotate: [0, 1.4, -1.2, 0] }}
-      transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
+      transition={resolveTransition(FLOAT_PRESET, reducedMotion)}
     >
       <defs>
         <radialGradient id={`${gid}-b`} cx="35%" cy="30%" r="72%">
