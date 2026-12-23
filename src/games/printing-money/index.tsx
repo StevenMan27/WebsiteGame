@@ -86,6 +86,9 @@ export default function PrintingMoney() {
 
   return (
     <div className="space-y-4">
+      <p className="sr-only" role="status" aria-live="polite">
+        {paused ? 'Simulasi dijeda.' : 'Simulasi berjalan.'} Total {formatIdrCompact(totalIdr)} untuk {profile.name}.
+      </p>
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-3 shadow-[var(--shadow-sm)]">
         <div>
           <span className="block text-[11px] font-semibold uppercase tracking-wide text-[var(--text-secondary)]">
@@ -102,20 +105,21 @@ export default function PrintingMoney() {
         <div className="flex items-center gap-2">
           <button
             type="button"
+            aria-pressed={paused}
             onClick={() => {
               sound.click();
               setPaused((p) => !p);
             }}
-            className="min-h-[44px] cursor-pointer rounded-xl border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] shadow-[var(--shadow-sm)] transition-[transform,background-color] duration-150 ease-[var(--ease-out-expo)] active:scale-[0.97] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--bg-surface)]"
+            className="min-h-[44px] min-w-[44px] touch-manipulation cursor-pointer rounded-xl border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] shadow-[var(--shadow-sm)] transition-[transform,background-color] duration-150 ease-[var(--ease-out-expo)] active:scale-[0.97] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--bg-surface)]"
           >
             {paused ? 'Lanjutkan' : 'Jeda'}
           </button>
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-xl border border-transparent bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] transition-[transform,background-color,box-shadow] duration-150 ease-[var(--ease-out-expo)] active:scale-[0.97] [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-px [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--accent-hover)] [@media(hover:hover)_and_(pointer:fine)]:hover:shadow-[var(--shadow-md)]"
+            className="inline-flex min-h-[44px] min-w-[44px] touch-manipulation cursor-pointer items-center gap-1.5 rounded-xl border border-transparent bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] transition-[transform,background-color,box-shadow] duration-150 ease-[var(--ease-out-expo)] active:scale-[0.97] [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-px [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--accent-hover)] [@media(hover:hover)_and_(pointer:fine)]:hover:shadow-[var(--shadow-md)]"
           >
-            <ResetIcon className="h-3.5 w-3.5" />
+            <ResetIcon className="h-3.5 w-3.5" aria-hidden="true" />
             Reset
           </button>
         </div>
@@ -130,7 +134,7 @@ export default function PrintingMoney() {
               type="button"
               aria-pressed={active}
               onClick={() => handleSelectProfile(item.id)}
-              className={`min-h-[44px] cursor-pointer rounded-xl border px-3 py-2 text-left transition-[transform,background-color,border-color,box-shadow] duration-150 ease-[var(--ease-out-expo)] active:scale-[0.98] ${
+              className={`min-h-[44px] min-w-[44px] touch-manipulation cursor-pointer rounded-xl border px-3 py-2 text-left transition-[transform,background-color,border-color,box-shadow] duration-150 ease-[var(--ease-out-expo)] active:scale-[0.98] ${
                 active
                   ? 'border-transparent bg-[var(--accent)] text-[var(--accent-ink)] shadow-[var(--shadow-sm)]'
                   : 'border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-0.5 [@media(hover:hover)_and_(pointer:fine)]:hover:shadow-[var(--shadow-sm)]'
@@ -169,14 +173,14 @@ export default function PrintingMoney() {
                   <span className="truncate text-[var(--text-primary)]">{item.name}</span>
                   <span className="font-mono text-[11px] tabular-nums text-[var(--text-secondary)]">{formatIdrCompact(item.priceIdr)}</span>
                 </div>
-                <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-[var(--bg-surface)]">
+                  <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-[var(--bg-surface)]" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pct)} aria-label={`Progres ${item.name}`}>
                   <div
-                    className={`h-full origin-left rounded-full transition-transform duration-100 ease-[var(--ease-out-expo)] ${bought ? 'bg-[#10B981]' : 'bg-[var(--accent)]'}`}
+                    className={`h-full origin-left rounded-full transition-transform duration-100 ease-[var(--ease-out-expo)] motion-reduce:transition-none ${bought ? 'bg-[#047857]' : 'bg-[var(--accent)]'}`}
                     style={{ transform: `scaleX(${pct / 100})` }}
                   />
                 </div>
                 <div className="mt-1 flex items-center justify-between font-mono text-[10px] tabular-nums">
-                  <span className={bought ? 'font-bold text-[#10B981]' : 'text-[var(--text-secondary)]'}>
+                  <span className={bought ? 'font-bold text-[#047857]' : 'text-[var(--text-secondary)]'}>
                     {bought ? 'Terbeli' : `${pct.toFixed(pct < 1 ? 2 : 1)}%`}
                   </span>
                   <span className="text-[var(--text-secondary)]">Est. {formatDurationNeeded(neededSec)}</span>
