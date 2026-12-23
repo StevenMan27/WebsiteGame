@@ -7,6 +7,7 @@ import {
   type SortOption,
 } from '../registry/types';
 import { searchGames } from '../engine/fuzzySearch';
+import { sanitizeUserText } from '../engine/security';
 import { useAppContext } from './components/AppContext';
 import { GameCard } from './components/GameCard';
 import { HeroCarousel } from './components/HeroCarousel';
@@ -30,6 +31,12 @@ const ALL_CATEGORIES: readonly (GameCategory | 'all')[] = [
   'sandbox',
   'marathon',
 ];
+
+const SORT_OPTIONS: readonly SortOption[] = ['featured', 'id-asc', 'id-desc', 'title-asc'];
+
+function isSortOption(value: string): value is SortOption {
+  return (SORT_OPTIONS as readonly string[]).includes(value);
+}
 
 export function HubPage() {
   const {
@@ -106,10 +113,11 @@ export function HubPage() {
             <input
               type="search"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => setQuery(sanitizeUserText(e.target.value, 80))}
               placeholder="Cari game..."
               aria-label="Cari game"
-              className="w-full h-10 pl-10 pr-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-strong)] text-sm font-medium text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] shadow-[var(--shadow-sm)]"
+              maxLength={80}
+              className="w-full h-11 pl-10 pr-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-strong)] text-sm font-medium text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] shadow-[var(--shadow-sm)]"
             />
           </label>
 
@@ -119,7 +127,7 @@ export function HubPage() {
               onClick={toggleSound}
               aria-label={soundMuted ? 'Aktifkan suara' : 'Bisukan suara'}
               aria-pressed={!soundMuted}
-              className="tactile-btn-flat min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full bg-[var(--bg-surface)] text-[var(--text-primary)]"
+              className="tactile-btn-flat min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-[var(--bg-surface)] text-[var(--text-primary)]"
             >
               {soundMuted ? <VolumeOffIcon className="w-4 h-4" /> : <VolumeOnIcon className="w-4 h-4" />}
             </button>
@@ -128,7 +136,7 @@ export function HubPage() {
               onClick={toggleReducedMotion}
               aria-label={reducedMotion ? 'Aktifkan animasi' : 'Kurangi animasi'}
               aria-pressed={reducedMotion}
-              className={`tactile-btn-flat min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full ${
+              className={`tactile-btn-flat min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full ${
                 reducedMotion
                   ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
                   : 'bg-[var(--bg-surface)] text-[var(--text-primary)]'
@@ -141,7 +149,7 @@ export function HubPage() {
               onClick={toggleTheme}
               aria-label={theme === 'dark' ? 'Ganti ke tema terang' : 'Ganti ke tema gelap'}
               aria-pressed={theme === 'dark'}
-              className="tactile-btn-flat min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full bg-[var(--bg-surface)] text-[var(--text-primary)]"
+              className="tactile-btn-flat min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-[var(--bg-surface)] text-[var(--text-primary)]"
             >
               {theme === 'dark' ? <SunIcon className="w-4 h-4" /> : <MoonIcon className="w-4 h-4" />}
             </button>
@@ -165,10 +173,10 @@ export function HubPage() {
                   type="button"
                   onClick={() => setSelectedCategory(cat)}
                   aria-pressed={active}
-                  className={`h-9 px-3.5 rounded-full text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+                  className={`min-h-[44px] px-3.5 rounded-full text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer touch-manipulation transition-colors ${
                     active
                       ? 'bg-[var(--accent)] text-[var(--accent-ink)] shadow-[var(--shadow-sm)]'
-                      : 'bg-[var(--bg-surface)] border border-[var(--border-strong)] text-[var(--text-primary)] hover:border-[var(--accent)]'
+                      : 'bg-[var(--bg-surface)] border border-[var(--border-strong)] text-[var(--text-primary)] [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--accent)]'
                   }`}
                 >
                   {label}
@@ -182,9 +190,9 @@ export function HubPage() {
               type="button"
               onClick={() => setFavoritesOnly((prev) => !prev)}
               aria-pressed={favoritesOnly}
-              className={`h-9 px-3.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+              className={`min-h-[44px] px-3.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer touch-manipulation transition-colors ${
                 favoritesOnly
-                  ? 'bg-[#FEF3C7] text-[#B45309] border border-[#F59E0B]'
+                  ? 'bg-[var(--status-warning)] text-[var(--status-solid-ink)] border border-transparent'
                   : 'bg-[var(--bg-surface)] border border-[var(--border-strong)] text-[var(--text-primary)]'
               }`}
             >
@@ -194,9 +202,11 @@ export function HubPage() {
 
             <select
               value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as SortOption)}
+              onChange={(e) => {
+                if (isSortOption(e.target.value)) setSortBy(e.target.value);
+              }}
               aria-label="Urutkan game"
-              className="h-9 px-3 rounded-full bg-[var(--bg-surface)] border border-[var(--border-strong)] text-xs font-bold text-[var(--text-primary)] cursor-pointer"
+              className="min-h-[44px] px-3 rounded-full bg-[var(--bg-surface)] border border-[var(--border-strong)] text-xs font-bold text-[var(--text-primary)] cursor-pointer"
             >
               <option value="featured">Unggulan</option>
               <option value="id-asc">Nomor #</option>
@@ -206,6 +216,9 @@ export function HubPage() {
         </section>
 
         <section aria-label="Daftar game">
+          <p className="sr-only" role="status" aria-live="polite">
+            Menampilkan {filteredGames.length} dari {GAMES_REGISTRY.length} game
+          </p>
           {filteredGames.length === 0 ? (
             <div className="tactile-card p-8 text-center space-y-3">
               <p className="text-sm font-bold text-[var(--text-primary)]">
@@ -214,7 +227,7 @@ export function HubPage() {
               <button
                 type="button"
                 onClick={handleResetFilters}
-                className="h-9 px-4 rounded-full bg-[var(--accent)] text-[var(--accent-ink)] text-xs font-bold cursor-pointer"
+                className="min-h-[44px] px-4 rounded-full bg-[var(--accent)] text-[var(--accent-ink)] text-xs font-bold cursor-pointer"
               >
                 Reset Filter
               </button>
