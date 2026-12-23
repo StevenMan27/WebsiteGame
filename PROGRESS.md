@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 4 - Multi-Agent Fix-All + Migrasi Console Shelf x Soft Modern + Re-Audit UI/UX Internasional (Tahap 0 Foundation)
 - **Total Game Selesai:** `70/70` (Tahap 1 migrasi per game berjalan)
-- **File Terakhir Di-Push:** `src/games/pixel-canvas-animator/index.tsx` (target 44px + touch-manipulation, sanitizeUserText hex, preview paused saat hidden/reducedMotion, aria-live status, hard shadow -> token)
+- **File Terakhir Di-Push:** `src/games/draw-a-perfect-circle/useCircleAudio.ts` (baru: hook audio + cleanup visibility/mute)
 - **Status Build & Security Audit:** typecheck 0 error, build lulus, npm audit --omit=dev 0 vuln (QA final `synthmon-league`)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Commit `draw-a-perfect-circle` per file
+- **TUGAS PERSIS BERIKUTNYA:** Commit sisa `draw-a-perfect-circle`
 
 ---
 
