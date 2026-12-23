@@ -2,12 +2,12 @@
 
 ## Live Status Header
 
-- **Fase Aktif:** SELURUH FASE 0, FASE 1, DAN FASE 2 (#01-#70) TUNTAS 100%!
+- **Fase Aktif:** FASE 3 — Visual Polish, Foto Asli & Soft Modern Overhaul (Fase 0–2 / `70/70` game selesai!)
 - **Total Game Selesai:** `70/70`
-- **File Terakhir Di-Push:** `src/registry/gamesRegistry.ts` (`#70` terdaftar — FINAL)
-- **Status Build & Security Audit:** `70/70` lulus typecheck + build + audit
+- **File Terakhir Di-Push:** `src/games/rhythm-pulse-tapper/index.tsx` (`e7c906a`)
+- **Status Build & Security Audit:** `typecheck` + `build` (`339ms`) + `npm audit --omit=dev` (`0 vulnerabilities`)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Seluruh 70 game selesai dan terverifikasi. Siap rilis produksi!
+- **TUGAS PERSIS BERIKUTNYA:** Lanjutkan pembersihan sisa `38 file / 88 titik` hard-offset shadow neobrutalism & polish `47 banner.svg` tersisa.
 
 ---
 
@@ -134,20 +134,31 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ---
 
+## Fase 3 — Visual Polish, Foto Asli & Soft Modern Overhaul
+
+- [x] **Landing Page (`Console Shelf × Soft Modern`)**: `src/index.css`, `GameCard.tsx`, `HeroCarousel.tsx` (auto-rotate 5s, swipe/drag/wheel scroll), `HubPage.tsx`
+- [x] **Media Asli & Painted Cover (Self-Hosted)**: 36 foto NASA/ESA/JWST/EHT (`public/images/space/`), 17 foto NOAA/Wikimedia (`public/images/ocean/`), 14 painted cover (`public/images/banners/`), terdaftar di `gamesRegistry.ts` (`51f398a`) & diprioritaskan di `HeroCarousel.tsx` (`e708e4a`)
+- [x] **Shared Modal & Shell**: `GameShell.tsx`, `ImmersiveShell.tsx`, `InstructionModal.tsx` (`da6f1a9`), `SaveSlotModal.tsx` (`d293e22`)
+- [x] **Redesain SVG In-Game**: `SpaceSvgCosmic.tsx` (`fe25a58`), `CreatureSvg.tsx`, `CabinSvg.tsx`, `PaperStackSvg.tsx`, `MonsterSvg.tsx`, `TrackSceneSvg.tsx` (`ce5619e`), `WorldMapSvg.tsx` (`0771466`), `ArtworkFrame` (`c9b7887`), `ItemSvg.tsx` (`f2fc65f`), `HexBoardSvg.tsx` (`a777fa0`), `circuit-flow-connect` (`12155fc`), `laser-mirror-labyrinth` (`7311ba5`), `im-not-a-robot` Stages 01–15 (`96114f7`, `d4df4d6`, `54716df`), `PhoneCanvas.tsx` (`3c8aed0`), `networkMap.tsx` (`5a7b2ac`)
+- [x] **Soft Modern UI Overhaul (Batch 1–2)**: hard-offset shadow turun dari `60 file / 210 titik` → `38 file / 88 titik` (**-122 titik dihapus**)
+- [ ] **Sisa**: `38 file / 88 titik` shadow minor & `47 banner.svg` tersisa
+
+---
+
 ## Recent Activity Log (Max 15 Entries)
 
-- `2026-12-23` — Mendaftarkan `#70 kingdom-chronicles-rpg` di `src/registry/gamesRegistry.ts` (FINAL 70/70, typecheck + build + npm audit lulus).
-- `2026-12-23` — Menambahkan `src/games/kingdom-chronicles-rpg/index.tsx` (palet 4 musim, 5 pilar kritis, SaveSlotBridge, ending gallery).
-- `2026-12-23` — Menambahkan `src/games/kingdom-chronicles-rpg/KingdomTabs.tsx` (peta SVG 12 provinsi, ekspor Kronik, galeri 10 ending).
-- `2026-12-23` — Menambahkan `src/games/kingdom-chronicles-rpg/dynastyEngine.ts` (400 musim, suksesi pewaris, 10 ending rahasia, ekspor Kronik aman).
-- `2026-12-23` — Menambahkan `src/games/kingdom-chronicles-rpg/mapProvinces.ts` (12 provinsi peta SVG, pajak & pembangunan).
-- `2026-12-23` — Menambahkan `src/games/kingdom-chronicles-rpg/events.ts` (90 event berantai lintas 6 kategori dinasti).
-- `2026-12-23` — Menambahkan `src/games/kingdom-chronicles-rpg/banner.svg` (mahkota emas di atas peta 12 provinsi & panji berkibar).
-- `2026-12-23` — Menambahkan `src/games/kingdom-chronicles-rpg/meta.ts` (metadata Marathon 100-Year Dynasty Finale).
-- `2026-12-23` — Mendaftarkan `#69 synthmon-league` di `src/registry/gamesRegistry.ts` (typecheck + build + audit lulus).
-- `2026-12-23` — Merampingkan `src/games/synthmon-league/index.tsx` (<300 baris) dengan `SynthBattleView`.
-- `2026-12-23` — Menambahkan `src/games/synthmon-league/SynthBattleView.tsx` (arena duel & lempar Capture Core).
-- `2026-12-23` — Menambahkan `src/games/synthmon-league/index.tsx` (starter, 6 bioma, tangkap Core, evolusi, auto-heal Pusat Medis, SaveSlotBridge).
-- `2026-12-23` — Menambahkan `src/games/synthmon-league/SynthTabs.tsx` (tim aktif, kotak PC, 8 Gym + Liga, SynthDex 48).
-- `2026-12-23` — Menambahkan `src/games/synthmon-league/battleEngine.ts` (matriks 6 elemen, rumus tangkap, evolusi, save validator).
-- `2026-12-23` — Menambahkan `src/games/galactic-merchant-odyssey/galaxy.ts` (20 sistem bintang, 4 faksi, jarak bahan bakar).
+- `2026-12-23` — `e7c906a` `style(rhythm-pulse-tapper)`: upgrade track cards, grade badge, dan Soft Modern UI (`typecheck` + `build` lulus).
+- `2026-12-23` — `01af826` `style(tower-of-hanoi-speedrun)`: upgrade metallic pegs, glossy disks, dan Soft Modern UI.
+- `2026-12-23` — `78b75ce` `style(mastermind-codebreaker)`: upgrade glossy pegs dan Soft Modern UI.
+- `2026-12-23` — `ce66406` `style(mini-market-panic)`: upgrade trading cards dan action pills ke Soft Modern.
+- `2026-12-23` — `a972c3d` `style(lights-out-grid)`: upgrade glowing tiles dan Soft Modern UI.
+- `2026-12-23` — `5a7b2ac` `feat(netrunner-cyber-campaign)`: upgrade `networkMap.tsx` neon glow dan node halos.
+- `2026-12-23` — `8c52cad` `style(minesweeper-tactical)`: polish `FlagSvg`/`MineSvg` dan Soft Modern UI.
+- `2026-12-23` — `3c8aed0` `feat(design-next-phone)`: upgrade `PhoneCanvas.tsx` optics, fan, solar, dan chassis.
+- `2026-12-23` — `54716df` `d4df4d6` `96114f7` `feat(im-not-a-robot)`: redesain visual Stages 01–15 (traffic, bike, cat, triangle, faces).
+- `2026-12-23` — `7311ba5` `12155fc` `a777fa0` `f2fc65f`: upgrade SVG glow/shading di `laser-mirror-labyrinth`, `circuit-flow-connect`, `hex-territory-capture`, `spend-one-trillion`.
+- `2026-12-23` — `c9b7887` `0771466` `ce5619e` `5e2b4c7`: upgrade `auction-bluff-duel`, `WorldMapSvg.tsx`, `TrackSceneSvg.tsx`, dan UI/PNG card `absurd-trolley-problems`.
+- `2026-12-23` — `fa53e9e` `4da68b4` `540ed4b` `a29ec5c` `6c662f5` `3e08aa9`: Soft Modern UI di `sudoku-smart-grid`, `life-in-weeks`, `peripheral-vision-radar`, `dark-patterns-museum`, `mental-math-blitz`, `chimp-memory-grid`.
+- `2026-12-23` — `d293e22` `da6f1a9` `fe25a58`: soften `SaveSlotModal.tsx` & `InstructionModal.tsx`, upgrade `SpaceSvgCosmic.tsx`.
+- `2026-12-23` — `e708e4a` `51f398a`: wire 14 painted cover + 9 foto asli di `gamesRegistry.ts` & prioritaskan di `HeroCarousel.tsx`.
+- `2026-12-23` — `70/70` game selesai dan terdaftar di `src/registry/gamesRegistry.ts`.
