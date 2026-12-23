@@ -8,6 +8,7 @@ import { useGameLoop } from '../../engine/useGameLoop';
 import { useSound } from '../../engine/useSound';
 import { updateBestScore, useStorageState } from '../../engine/useStorage';
 import { SLINGSHOT_LEVELS, WORLD_H, WORLD_W } from './levels';
+import LevelPills from './LevelPills';
 import { predictTrajectory, starsForAttempts, stepProbe } from './physics';
 import type { ProbeState } from './physics';
 
@@ -29,7 +30,7 @@ function validateStars(raw: unknown): Record<string, number> | null {
 export default function GravitySlingshot() {
   const { reducedMotion } = useAppContext();
   const sound = useSound();
-  const { canvasRef, metrics, getContext, clear } = useCanvas();
+  const { canvasRef, metrics, getContext, clear } = useCanvas({ touchNone: true });
   const [starsMap, setStarsMap] = useStorageState<Record<string, number>>('gsling_stars', {}, validateStars);
 
   const [levelIdx, setLevelIdx] = useState<number>(0);
@@ -232,12 +233,16 @@ export default function GravitySlingshot() {
   return (
     <div className="mx-auto max-w-4xl space-y-3 p-4">
       <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs font-bold tabular-nums text-[var(--text-primary)]">
-        <span className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5">Level {level.id}/15 · {level.name}</span>
+        <span className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5">Level {level.id}/15 - {level.name}</span>
         <span className="flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5">
-          <TrophyIcon className="h-3.5 w-3.5 text-[#EAB308]" /> {totalStars}/45
+          <TrophyIcon className="h-3.5 w-3.5 text-[#B45309]" aria-hidden="true" /> {totalStars}/45
         </span>
-        <button type="button" onClick={() => selectLevel(levelIdx)} className="flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 cursor-pointer">
-          <ResetIcon className="h-3.5 w-3.5" /> Reset
+        <button
+          type="button"
+          onClick={() => selectLevel(levelIdx)}
+          className="flex min-h-[44px] min-w-[44px] touch-manipulation cursor-pointer items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 transition-colors duration-150 ease-[var(--ease-out-expo)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--bg-subtle)]"
+        >
+          <ResetIcon className="h-3.5 w-3.5" aria-hidden="true" /> Reset
         </button>
       </div>
 
@@ -254,8 +259,8 @@ export default function GravitySlingshot() {
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
           onPointerCancel={onPointerUp}
-          className="relative z-10 block h-full w-full cursor-crosshair touch-none select-none"
-          aria-label="Arena gravitasi"
+          className="relative z-10 block h-full w-full min-h-[44px] touch-manipulation cursor-crosshair touch-none select-none"
+          aria-label="Arena gravitasi: tarik mundur dari wahana untuk meluncur"
         />
         {phase === 'win' && (
           <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-[#070B14]/75 text-white backdrop-blur-[2px]">
@@ -266,8 +271,8 @@ export default function GravitySlingshot() {
               ))}
             </div>
             <div className="flex gap-2">
-              <button type="button" onClick={() => selectLevel(levelIdx)} className="rounded-full border border-white/40 px-5 py-2 font-bold cursor-pointer">Ulangi</button>
-              <button type="button" onClick={() => selectLevel((levelIdx + 1) % SLINGSHOT_LEVELS.length)} className="rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] px-5 py-2 font-bold cursor-pointer">
+              <button type="button" onClick={() => selectLevel(levelIdx)} className="min-h-[44px] min-w-[44px] touch-manipulation rounded-full border border-white/40 px-5 py-2 font-bold cursor-pointer transition-colors duration-150 ease-[var(--ease-out-expo)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/10">Ulangi</button>
+              <button type="button" onClick={() => selectLevel((levelIdx + 1) % SLINGSHOT_LEVELS.length)} className="min-h-[44px] min-w-[44px] touch-manipulation rounded-full bg-[#2563EB] px-5 py-2 font-bold text-white cursor-pointer transition-colors duration-150 ease-[var(--ease-out-expo)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#1D4ED8]">
                 {levelIdx + 1 < SLINGSHOT_LEVELS.length ? 'Level Berikutnya' : 'Kembali ke Level 1'}
               </button>
             </div>
@@ -275,22 +280,16 @@ export default function GravitySlingshot() {
         )}
       </div>
 
-      <p className="text-center font-mono text-xs text-[var(--text-secondary)]">{statusMsg} (Percobaan: {attempts})</p>
+      <p className="text-center font-mono text-xs text-[var(--text-secondary)]" role="status" aria-live="polite">
+        {statusMsg} (Percobaan: {attempts})
+      </p>
 
-      <div className="flex flex-wrap gap-1.5">
-        {SLINGSHOT_LEVELS.map((lv, idx) => (
-          <button
-            key={lv.id}
-            type="button"
-            onClick={() => selectLevel(idx)}
-            className={`rounded-lg border px-2.5 py-1 font-mono text-xs font-bold cursor-pointer ${
-              idx === levelIdx ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]' : (starsMap[String(lv.id)] ?? 0) > 0 ? 'border-[#16A34A] bg-[#DCFCE7] text-[#14532D]' : 'border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)]'
-            }`}
-          >
-            {lv.id}
-          </button>
-        ))}
-      </div>
+      <LevelPills
+        levelIdx={levelIdx}
+        starsMap={starsMap}
+        reducedMotion={reducedMotion}
+        onSelect={selectLevel}
+      />
     </div>
   );
 }

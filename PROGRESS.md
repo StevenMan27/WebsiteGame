@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 4 - Multi-Agent Fix-All + Migrasi Console Shelf x Soft Modern + Re-Audit UI/UX Internasional (Tahap 0 Foundation)
 - **Total Game Selesai:** `70/70` (Tahap 1 migrasi per game berjalan)
-- **File Terakhir Di-Push:** `src/games/gravity-slingshot/LevelPills.tsx` (baru: ekstrak baris level, 44px + touch-manipulation, aria-pressed + aria-label, hover media query)
+- **File Terakhir Di-Push:** `src/games/gravity-slingshot/index.tsx` (canvas touch-none + 44px, pointer capture/cancel, tombol 44px, hover media query, status aria-live, glyph bintang non-warna)
 - **Status Build & Security Audit:** typecheck 0 error, build lulus, npm audit --omit=dev 0 vuln (QA final `synthmon-league`)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Commit `gravity-slingshot` index.tsx
+- **TUGAS PERSIS BERIKUTNYA:** Review a11y sisa game: zero-g-lander, universe-forecast, micro-drift-circuit.
 
 ---
 
