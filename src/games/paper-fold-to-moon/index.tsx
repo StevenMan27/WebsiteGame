@@ -75,20 +75,20 @@ export default function PaperFoldToMoonGame() {
   return (
     <div className="max-w-3xl mx-auto space-y-5">
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="rounded-[var(--radius-control)] border-2 border-[var(--border-strong)] bg-[var(--bg-surface)] p-3">
+        <div className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[var(--shadow-sm)] p-3">
           <p className="text-[11px] font-semibold text-[var(--text-secondary)]">Jumlah Lipatan</p>
           <p className="font-mono text-2xl font-bold tabular-nums">
             {fold}
             <span className="text-sm text-[var(--text-secondary)]">/{maxFold}</span>
           </p>
         </div>
-        <div className="col-span-2 rounded-[var(--radius-control)] border-2 border-[var(--border-strong)] bg-[var(--bg-surface)] p-3">
+        <div className="col-span-2 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[var(--shadow-sm)] p-3">
           <p className="text-[11px] font-semibold text-[var(--text-secondary)]">Ketebalan Total</p>
           <p className="font-mono text-2xl font-bold text-[var(--accent)] tabular-nums truncate">
             {formatThickness(thicknessMm)}
           </p>
         </div>
-        <div className="rounded-[var(--radius-control)] border-2 border-[var(--border-strong)] bg-[var(--bg-surface)] p-3">
+        <div className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[var(--shadow-sm)] p-3">
           <p className="text-[11px] font-semibold text-[var(--text-secondary)]">Menuju Bulan</p>
           <p className="font-mono text-2xl font-bold text-[var(--status-success)] tabular-nums">
             {moonRatioPercent < 0.01 && fold > 0
@@ -98,6 +98,21 @@ export default function PaperFoldToMoonGame() {
         </div>
       </div>
 
+      {/* Real Earth -> Moon / Universe visual scale bridge */}
+      <div className="rounded-2xl bg-[#0B1120] border border-white/10 p-4 flex items-center gap-3">
+        <img src="./images/space/earth.jpg" alt="Bumi" width={48} height={48} className="w-12 h-12 rounded-full object-cover mix-blend-screen shrink-0" />
+        <div className="flex-1 h-2 rounded-full bg-white/15 overflow-hidden">
+          <div className="h-full bg-[#38BDF8] rounded-full transition-all duration-300" style={{ width: `${Math.min(100, (fold / maxFold) * 100)}%` }} />
+        </div>
+        <img
+          src={cosmicUnlocked ? './images/space/universe.jpg' : './images/space/moon.jpg'}
+          alt={cosmicUnlocked ? 'Observable Universe' : 'Bulan'}
+          width={48}
+          height={48}
+          className="w-12 h-12 rounded-full object-cover mix-blend-screen shrink-0"
+        />
+      </div>
+
       <PaperStackSvg fold={fold} milestone={milestone} reducedMotion={reducedMotion} />
 
       <motion.div
@@ -105,7 +120,7 @@ export default function PaperFoldToMoonGame() {
         initial={{ opacity: 0.5, y: 6 }}
         animate={{ opacity: 1, y: 0 }}
         transition={resolveTransition(SPRING_BOUNCY, reducedMotion)}
-        className="rounded-[var(--radius-card)] border-2 border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[var(--shadow-md)] p-4 sm:p-5 space-y-2"
+        className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[var(--shadow-md)] p-4 sm:p-5 space-y-2"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-xl font-bold">{milestone.name}</h2>
