@@ -1,4 +1,5 @@
 import type { SwipeDirection } from '../../engine/usePointer';
+import { isRecord } from '../../engine/security';
 
 export type Size = 4 | 5;
 export const WIN_VALUE = 2048;
@@ -117,9 +118,11 @@ export function move(state: BoardState, dir: SwipeDirection): MoveResult {
     const present = src.filter((t): t is Tile => t !== undefined);
     let slot = 0;
     for (let i = 0; i < present.length; i++) {
-      const a = present[i] as Tile;
+      const a = present[i];
+      if (!a) continue;
       const b = present[i + 1];
-      const dest = cells[slot] as [number, number];
+      const dest = cells[slot];
+      if (!dest) break;
       if (b && b.value === a.value) {
         const value = a.value * 2;
         const t = makeTile(value, dest[0], dest[1], false);
@@ -194,20 +197,25 @@ export function serialize(s: BoardState): SavedBoard {
 }
 
 export function validateSaved(raw: unknown): SavedBoard | null {
-  if (typeof raw !== 'object' || raw === null) return null;
-  const o = raw as Record<string, unknown>;
+  if (!isRecord(raw)) return null;
+  const o = raw;
   const size = o.size;
   if (size !== 4 && size !== 5) return null;
   const cells = o.cells;
   if (!Array.isArray(cells) || cells.length !== size * size) return null;
-  if (!cells.every((v) => typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= 1 << 20 && (v === 0 || (v & (v - 1)) === 0))) return null;
+  const nums: number[] = [];
+  for (const v of cells) {
+    if (typeof v !== 'number' || !Number.isInteger(v) || v < 0 || v > 1 << 20) return null;
+    if (v !== 0 && (v & (v - 1)) !== 0) return null;
+    nums.push(v);
+  }
   const score = o.score;
   const undoLeft = o.undoLeft;
   if (typeof score !== 'number' || !Number.isFinite(score) || score < 0) return null;
   if (typeof undoLeft !== 'number' || !Number.isInteger(undoLeft) || undoLeft < 0 || undoLeft > UNDO_QUOTA) return null;
   return {
     size,
-    cells: cells as number[],
+    cells: nums,
     score,
     won: o.won === true,
     keepPlaying: o.keepPlaying === true,
