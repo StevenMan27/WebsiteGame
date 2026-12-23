@@ -1,8 +1,10 @@
+import { clampFinite } from '../../engine/security';
 import { STEPS } from './presets';
 import type { BeatGrid, InstrumentId } from './presets';
 
 const LOOKAHEAD_SEC = 0.1;
 const TIMER_MS = 25;
+const MASTER_GAIN = 0.7;
 const BASS_NOTES = [65.41, 65.41, 73.42, 82.41, 55.0, 55.0, 61.74, 65.41];
 const CHORDS = [
   [261.63, 311.13, 392.0, 466.16],
@@ -14,8 +16,10 @@ const CHORDS = [
  */
 export class BeatSequencerEngine {
   private ctx: AudioContext | null = null;
+  private master: GainNode | null = null;
   private noiseBuf: AudioBuffer | null = null;
   private timerId: number | null = null;
+  private stepTimers = new Set<number>();
   private nextNoteTime = 0;
   private currentStep = 0;
   private playing = false;
@@ -37,8 +41,17 @@ export class BeatSequencerEngine {
     const buf = ctx.createBuffer(1, len, ctx.sampleRate);
     const data = buf.getChannelData(0);
     for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+    const master = ctx.createGain();
+    master.gain.setValueAtTime(MASTER_GAIN, ctx.currentTime);
+    master.connect(ctx.destination);
     this.ctx = ctx;
+    this.master = master;
     this.noiseBuf = buf;
+  }
+
+  private clearStepTimers(): void {
+    this.stepTimers.forEach((id) => window.clearTimeout(id));
+    this.stepTimers.clear();
   }
 
   configure(opts: {
@@ -48,8 +61,8 @@ export class BeatSequencerEngine {
     mutes: Record<InstrumentId, boolean>;
     volumes: Record<InstrumentId, number>;
   }): void {
-    this.bpm = Math.max(60, Math.min(150, opts.bpm));
-    this.swing = Math.max(0, Math.min(35, opts.swing));
+    this.bpm = clampFinite(opts.bpm, 60, 180, 82);
+    this.swing = clampFinite(opts.swing, 0, 35, 18);
     this.grid = opts.grid;
     this.mutes = opts.mutes;
     this.volumes = opts.volumes;
@@ -73,7 +86,19 @@ export class BeatSequencerEngine {
       window.clearInterval(this.timerId);
       this.timerId = null;
     }
+    this.clearStepTimers();
     this.onStep?.(-1);
+    if (this.ctx && this.ctx.state === 'running') {
+      void this.ctx.suspend().catch(() => {});
+    }
+  }
+
+  private scheduleStepCallback(step: number, delayMs: number): void {
+    const id = window.setTimeout(() => {
+      this.stepTimers.delete(id);
+      if (this.playing) this.onStep?.(step);
+    }, delayMs);
+    this.stepTimers.add(id);
   }
 
   private scheduler(): void {
@@ -85,12 +110,14 @@ export class BeatSequencerEngine {
       const when = this.nextNoteTime + swingOffset;
       this.triggerStep(ctx, step, when);
       const delayMs = Math.max(0, (when - ctx.currentTime) * 1000);
-      window.setTimeout(() => {
-        if (this.playing) this.onStep?.(step);
-      }, delayMs);
+      this.scheduleStepCallback(step, delayMs);
       this.nextNoteTime += (60 / this.bpm) / 4;
       this.currentStep = (this.currentStep + 1) % STEPS;
     }
+  }
+
+  private out(ctx: AudioContext): AudioNode {
+    return this.master ?? ctx.destination;
   }
 
   private triggerStep(ctx: AudioContext, step: number, when: number): void {
@@ -112,7 +139,7 @@ export class BeatSequencerEngine {
     osc.frequency.exponentialRampToValueAtTime(42, t + 0.14);
     g.gain.setValueAtTime(0.45 * vol, t);
     g.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
-    osc.connect(g); g.connect(ctx.destination);
+    osc.connect(g); g.connect(this.out(ctx));
     osc.start(t); osc.stop(t + 0.2);
   }
 
@@ -123,7 +150,7 @@ export class BeatSequencerEngine {
       const g = ctx.createGain();
       g.gain.setValueAtTime(0.25 * vol, t);
       g.gain.exponentialRampToValueAtTime(0.001, t + 0.13);
-      src.connect(f); f.connect(g); g.connect(ctx.destination);
+      src.connect(f); f.connect(g); g.connect(this.out(ctx));
       src.start(t); src.stop(t + 0.15);
     }
     const osc = ctx.createOscillator();
@@ -131,7 +158,7 @@ export class BeatSequencerEngine {
     osc.type = 'triangle'; osc.frequency.setValueAtTime(190, t);
     og.gain.setValueAtTime(0.18 * vol, t);
     og.gain.exponentialRampToValueAtTime(0.001, t + 0.08);
-    osc.connect(og); og.connect(ctx.destination);
+    osc.connect(og); og.connect(this.out(ctx));
     osc.start(t); osc.stop(t + 0.09);
   }
 
@@ -142,7 +169,7 @@ export class BeatSequencerEngine {
     const g = ctx.createGain();
     g.gain.setValueAtTime(0.12 * vol, t);
     g.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
-    src.connect(f); f.connect(g); g.connect(ctx.destination);
+    src.connect(f); f.connect(g); g.connect(this.out(ctx));
     src.start(t); src.stop(t + 0.05);
   }
 
@@ -154,7 +181,7 @@ export class BeatSequencerEngine {
       const g = ctx.createGain();
       g.gain.setValueAtTime(0.16 * vol, t + offset);
       g.gain.exponentialRampToValueAtTime(0.001, t + offset + 0.09);
-      src.connect(f); f.connect(g); g.connect(ctx.destination);
+      src.connect(f); f.connect(g); g.connect(this.out(ctx));
       src.start(t + offset); src.stop(t + offset + 0.1);
     });
   }
@@ -167,7 +194,7 @@ export class BeatSequencerEngine {
     osc.frequency.setValueAtTime(BASS_NOTES[Math.floor(step / 2) % BASS_NOTES.length] ?? 65.4, t);
     g.gain.setValueAtTime(0.28 * vol, t);
     g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
-    osc.connect(f); f.connect(g); g.connect(ctx.destination);
+    osc.connect(f); f.connect(g); g.connect(this.out(ctx));
     osc.start(t); osc.stop(t + 0.24);
   }
 
@@ -182,13 +209,18 @@ export class BeatSequencerEngine {
       g.gain.setValueAtTime(0.001, t);
       g.gain.linearRampToValueAtTime(0.07 * vol, t + 0.04);
       g.gain.exponentialRampToValueAtTime(0.001, t + 0.65);
-      osc.connect(f); f.connect(g); g.connect(ctx.destination);
+      osc.connect(f); f.connect(g); g.connect(this.out(ctx));
       osc.start(t); osc.stop(t + 0.68);
     });
   }
 
   dispose(): void {
     this.stop();
+    this.clearStepTimers();
+    if (this.master) {
+      this.master.disconnect();
+      this.master = null;
+    }
     if (this.ctx) {
       void this.ctx.close().catch(() => {});
       this.ctx = null;
