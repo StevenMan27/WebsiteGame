@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 4 - Multi-Agent Fix-All + Migrasi Console Shelf x Soft Modern + Re-Audit UI/UX Internasional (Tahap 0 Foundation)
 - **Total Game Selesai:** `70/70` (Tahap 1 migrasi per game berjalan)
-- **File Terakhir Di-Push:** `src/games/the-deep-sea/banner.svg` (em dash -> titik dua)
+- **File Terakhir Di-Push:** `src/games/the-deep-sea/index.tsx` (target 44px + touch-manipulation, shadow token, hover media query, rAF coordinate clamp hidden-safe, announcer aria-live, non-warna zona aktif)
 - **Status Build & Security Audit:** typecheck 0 error, build lulus, npm audit --omit=dev 0 vuln (QA final `synthmon-league`)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Commit `the-deep-sea` index.tsx
+- **TUGAS PERSIS BERIKUTNYA:** Commit `paper-fold-to-moon` per file
 
 ---
 
