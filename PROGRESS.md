@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 4 - Multi-Agent Fix-All + Migrasi Console Shelf x Soft Modern + Re-Audit UI/UX Internasional (Tahap 0 Foundation)
 - **Total Game Selesai:** `70/70` (Tahap 1 migrasi per game berjalan)
-- **File Terakhir Di-Push:** `src/games/sudoku-smart-grid/logic.ts` (re-export logicHelpers, ganti cast dengan type guard, < 300 baris)
+- **File Terakhir Di-Push:** `src/games/sudoku-smart-grid/index.tsx` (transition-all -> eksplisit, shake via `resolveTransition`, status aria-live, < 300 baris)
 - **Status Build & Security Audit:** typecheck 0 error, build lulus, npm audit --omit=dev 0 vuln (QA final `synthmon-league`)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Commit `sudoku-smart-grid` index.tsx
+- **TUGAS PERSIS BERIKUTNYA:** Commit `orbital-factory-idle` per file lalu tunggu `the-password-game`.
 
 ---
 
