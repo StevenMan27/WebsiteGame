@@ -185,7 +185,7 @@ export default function MentalMathBlitz() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border-2 border-[var(--border)] bg-[var(--surface)] px-4 py-3 shadow-[4px_4px_0px_var(--shadow)]">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 shadow-[var(--shadow-sm)]">
         <div className="flex flex-wrap items-center gap-4">
           <div>
             <span className="block text-[11px] font-semibold uppercase text-[var(--muted)]">Skor</span>
@@ -209,16 +209,16 @@ export default function MentalMathBlitz() {
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <div className="inline-flex rounded-lg border-2 border-[var(--border)] bg-[var(--bg)] p-0.5">
+          <div className="inline-flex rounded-xl border border-[var(--border)] bg-[var(--bg)] p-0.5">
             {(['sprint', 'endless'] as const).map((m) => (
               <button key={m} type="button" onClick={() => { sound.click(); setMode(m); setPhase('idle'); }}
-                className={`min-h-[34px] cursor-pointer rounded-md px-3 text-xs font-bold ${mode === m ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'text-[var(--ink)]'}`}>
+                className={`min-h-[34px] cursor-pointer rounded-lg px-3 text-xs font-bold transition-colors ${mode === m ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'text-[var(--ink)] hover:bg-[var(--surface)]'}`}>
                 {m === 'sprint' ? 'Sprint 60s' : 'Endless'}
               </button>
             ))}
           </div>
           <button type="button" onClick={() => startGame(mode)}
-            className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-lg border-2 border-[var(--border)] bg-[var(--accent)] px-4 py-1.5 text-sm font-bold text-[var(--accent-ink)] shadow-[3px_3px_0px_var(--shadow)] hover:bg-[var(--accent-hover)]">
+            className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-xl bg-[var(--accent)] px-4 py-1.5 text-sm font-bold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:bg-[var(--accent-hover)] hover:shadow-[var(--shadow-md)] active:translate-y-0">
             <ResetIcon className="h-4 w-4" />
             {phase === 'idle' ? 'Mulai' : 'Ulangi'}
           </button>
@@ -226,42 +226,42 @@ export default function MentalMathBlitz() {
       </div>
 
       {phase === 'idle' && (
-        <div className="rounded-2xl border-2 border-[var(--border)] bg-[var(--surface)] p-6 text-center shadow-[4px_4px_0px_var(--shadow)] sm:p-8">
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 text-center shadow-[var(--shadow-md)] sm:p-8">
           <h2 className="font-display text-2xl font-bold text-[var(--ink)]">Aritmatika Kilat 5 Tier</h2>
           <p className="mx-auto mt-2 max-w-lg text-sm text-[var(--muted)]">
             Jawaban dinilai otomatis begitu digit tepat. Setiap 5 streak beruntun memberi bonus{' '}
             <strong>+{STREAK_BONUS_SEC} detik</strong> di mode Sprint!
           </p>
           <button type="button" onClick={() => startGame(mode)}
-            className="mt-5 inline-flex min-h-[48px] cursor-pointer items-center rounded-xl border-2 border-[var(--border)] bg-[var(--accent)] px-7 py-3 font-display text-base font-bold text-[var(--accent-ink)] shadow-[4px_4px_0px_var(--shadow)] hover:bg-[var(--accent-hover)]">
+            className="mt-5 inline-flex min-h-[48px] cursor-pointer items-center rounded-xl bg-[var(--accent)] px-7 py-3 font-display text-base font-bold text-[var(--accent-ink)] shadow-[var(--shadow-md)] transition-all hover:-translate-y-0.5 hover:bg-[var(--accent-hover)] hover:shadow-[var(--shadow-lg)] active:translate-y-0">
             Mulai {mode === 'sprint' ? 'Sprint 60s' : 'Endless 3 Nyawa'}
           </button>
         </div>
       )}
 
       {phase === 'playing' && (
-        <div className="mx-auto max-w-md space-y-3 rounded-2xl border-2 border-[var(--border)] bg-[var(--surface)] p-4 shadow-[4px_4px_0px_var(--shadow)] sm:p-5">
+        <div className="mx-auto max-w-md space-y-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[var(--shadow-md)] sm:p-5">
           <div className="flex items-center justify-between text-xs font-semibold">
-            <span className="rounded-md border border-[var(--border)] bg-[var(--bg)] px-2 py-0.5 text-[var(--ink)]">{getTierLabel(activeTier)}</span>
+            <span className="rounded-full bg-[var(--bg)] px-2.5 py-0.5 text-[var(--ink)]">{getTierLabel(activeTier)}</span>
             {bonusFlash && <span className="font-mono font-bold text-[#10B981]">+{STREAK_BONUS_SEC}s BONUS!</span>}
           </div>
           <motion.div key={`${solved}-${question.prompt}`} initial={reducedMotion ? false : { x: 18, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={spring}
-            className="rounded-xl border-2 border-[var(--border)] bg-[var(--bg)] py-5 text-center font-mono text-3xl font-bold tabular-nums text-[var(--ink)] sm:text-4xl">
+            className="rounded-xl border border-[var(--border)] bg-[var(--bg)] py-5 text-center font-mono text-3xl font-bold tabular-nums text-[var(--ink)] sm:text-4xl">
             {question.prompt}
           </motion.div>
           <div className="flex items-center gap-2">
-            <div className="flex min-h-[52px] flex-1 items-center justify-center rounded-xl border-2 border-[var(--border)] bg-[var(--surface)] font-mono text-2xl font-bold tabular-nums text-[var(--accent)]" aria-live="polite">
+            <div className="flex min-h-[52px] flex-1 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] font-mono text-2xl font-bold tabular-nums text-[var(--accent)] shadow-inner" aria-live="polite">
               {input || <span className="text-[var(--muted)]/50">...</span>}
             </div>
             <button type="button" onClick={handleSkipOrWrong}
-              className="min-h-[52px] cursor-pointer rounded-xl border-2 border-[var(--border)] bg-[var(--bg)] px-4 text-xs font-bold text-[var(--ink)] shadow-[2px_2px_0px_var(--shadow)] hover:bg-[var(--surface)]">
+              className="min-h-[52px] cursor-pointer rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 text-xs font-bold text-[var(--ink)] shadow-[var(--shadow-sm)] transition-all hover:bg-[var(--surface)] active:scale-95">
               Lewati
             </button>
           </div>
           <div className="grid grid-cols-3 gap-2">
             {NUMPAD_KEYS.map((key) => (
               <button key={key} type="button" onClick={() => handlePadKey(key)}
-                className="min-h-[52px] cursor-pointer rounded-xl border-2 border-[var(--border)] bg-[var(--bg)] font-mono text-xl font-bold text-[var(--ink)] shadow-[2px_2px_0px_var(--shadow)] transition-transform active:translate-x-0.5 active:translate-y-0.5">
+                className="min-h-[52px] cursor-pointer rounded-xl border border-[var(--border)] bg-[var(--bg)] font-mono text-xl font-bold text-[var(--ink)] shadow-[var(--shadow-sm)] transition-all hover:bg-[var(--surface)] hover:shadow-[var(--shadow-md)] active:scale-95">
                 {key}
               </button>
             ))}
@@ -271,7 +271,7 @@ export default function MentalMathBlitz() {
 
       {phase === 'gameover' && (
         <motion.div initial={reducedMotion ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={spring}
-          className="rounded-2xl border-2 border-[var(--border)] bg-[var(--surface)] p-6 text-center shadow-[4px_4px_0px_var(--shadow)]">
+          className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 text-center shadow-[var(--shadow-md)]">
           <TrophyIcon className="mx-auto h-10 w-10 text-[var(--accent)]" />
           <h2 className="mt-3 font-display text-2xl font-bold text-[var(--ink)]">{isNewBest ? 'Rekor Skor Baru!' : 'Waktu Habis'}</h2>
           <p className="mt-1 font-mono text-4xl font-bold tabular-nums text-[var(--accent)]">{score} poin</p>
@@ -279,7 +279,7 @@ export default function MentalMathBlitz() {
             Terjawab <strong className="font-mono">{solved}</strong> soal · Streak maks <strong className="font-mono">{maxStreak}</strong>
           </p>
           <button type="button" onClick={() => startGame(mode)}
-            className="mt-5 inline-flex min-h-[46px] cursor-pointer items-center gap-2 rounded-xl border-2 border-[var(--border)] bg-[var(--accent)] px-6 py-2.5 font-display text-base font-bold text-[var(--accent-ink)] shadow-[4px_4px_0px_var(--shadow)] hover:bg-[var(--accent-hover)]">
+            className="mt-5 inline-flex min-h-[46px] cursor-pointer items-center gap-2 rounded-xl bg-[var(--accent)] px-6 py-2.5 font-display text-base font-bold text-[var(--accent-ink)] shadow-[var(--shadow-md)] transition-all hover:-translate-y-0.5 hover:bg-[var(--accent-hover)] hover:shadow-[var(--shadow-lg)] active:translate-y-0">
             <ResetIcon className="h-4 w-4" />
             Main Lagi
           </button>
