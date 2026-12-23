@@ -24,7 +24,7 @@ export function SpaceObjectVisual({
 
   if (!spec || failed) {
     return (
-      <div className={`${className} ${reducedMotion ? '' : 'space-anim-float'}`}>
+      <div aria-hidden="true" className={`${className} ${reducedMotion ? '' : 'space-anim-float'}`}>
         <SpaceObjectSvg object={object} className="w-full h-full" />
       </div>
     );
@@ -44,7 +44,7 @@ export function SpaceObjectVisual({
   // Museum exhibition plate for real NASA/ESA photography with horizon or deep-field framing.
   if (spec.mode === 'plate' || spec.mode === 'portal') {
     return (
-      <div className={`relative flex items-center justify-center ${className} ${animClass}`}>
+      <div aria-hidden="true" className={`relative flex items-center justify-center ${className} ${animClass}`}>
         <div
           className="relative w-full h-[76%] overflow-hidden rounded-2xl border border-white/15 bg-[#05070E]"
           style={{
@@ -53,7 +53,10 @@ export function SpaceObjectVisual({
         >
           <img
             src={spec.src}
-            alt={object.name}
+            alt=""
+            width={512}
+            height={512}
+            loading="lazy"
             draggable={false}
             decoding="async"
             onError={() => setFailed(true)}
@@ -74,7 +77,7 @@ export function SpaceObjectVisual({
   // Wide spacecraft/ringed subjects (Voyager 1, Saturn) with opaque backing plate.
   if (spec.mode === 'wide') {
     return (
-      <div className={`relative flex items-center justify-center ${className} ${animClass}`}>
+      <div aria-hidden="true" className={`relative flex items-center justify-center ${className} ${animClass}`}>
         <div
           aria-hidden="true"
           className="absolute inset-[16%] rounded-full pointer-events-none opacity-25 blur-2xl"
@@ -94,7 +97,10 @@ export function SpaceObjectVisual({
         >
           <img
             src={spec.src}
-            alt={object.name}
+            alt=""
+            width={512}
+            height={512}
+            loading="lazy"
             draggable={false}
             decoding="async"
             onError={() => setFailed(true)}
@@ -115,7 +121,7 @@ export function SpaceObjectVisual({
   };
 
   return (
-    <div className={`relative flex items-center justify-center ${className}`}>
+    <div aria-hidden="true" className={`relative flex items-center justify-center ${className}`}>
       <div
         aria-hidden="true"
         className={`absolute inset-[-3%] rounded-full pointer-events-none blur-2xl ${
@@ -132,7 +138,10 @@ export function SpaceObjectVisual({
       )}
       <img
         src={spec.src}
-        alt={object.name}
+        alt=""
+        width={512}
+        height={512}
+        loading="lazy"
         draggable={false}
         decoding="async"
         onError={() => setFailed(true)}
