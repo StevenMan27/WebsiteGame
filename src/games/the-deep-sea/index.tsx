@@ -121,7 +121,7 @@ export default function TheDeepSea() {
 
   return (
     <div
-      className="relative h-screen w-full overflow-hidden text-white"
+      className="relative h-[100dvh] w-full overflow-hidden text-white"
       style={{
         backgroundColor: oceanBgColor(depthM),
         transition: reducedMotion ? 'none' : 'background-color 350ms var(--ease-out-expo)',
@@ -158,10 +158,10 @@ export default function TheDeepSea() {
                 onClick={() =>
                   jumpToDepth(z.minM, `Menuju zona ${z.label}, mulai ${formatMeters(z.minM)}.`)
                 }
-                className={`min-h-[44px] min-w-[44px] touch-manipulation cursor-pointer rounded-full border px-3 py-1 font-mono text-[11px] font-bold backdrop-blur-md transition-colors duration-200 ease-[var(--ease-out-expo)] ${
+                className={`min-h-[44px] min-w-[44px] touch-manipulation cursor-pointer rounded-full border px-3 py-1 font-mono text-[11px] font-bold transition-colors duration-200 ease-[var(--ease-out-expo)] ${
                   active
                     ? 'border-[#38BDF8] bg-[#2563EB] text-white underline underline-offset-2'
-                    : `border-white/20 bg-[#020617]/65 text-[#CBD5E1] ${HOVER}hover:bg-[#0F172A]/85`
+                    : `border-white/20 bg-[#020617]/82 text-[#CBD5E1] ${HOVER}hover:bg-[#0F172A]/95`
                 }`}
               >
                 {z.label}
@@ -203,6 +203,7 @@ export default function TheDeepSea() {
                     width={168}
                     height={112}
                     loading="lazy"
+                    decoding="async"
                     className={`w-36 sm:w-44 aspect-[3/2] shrink-0 object-cover transition-transform duration-500 ease-[var(--ease-out-expo)] ${
                       blendScreen
                         ? 'mix-blend-screen rounded-full'
@@ -212,7 +213,7 @@ export default function TheDeepSea() {
                 ) : (
                   <CreatureSvg shape={entry.shape} color={entry.color} reducedMotion={reducedMotion} />
                 )}
-                <div className="rounded-2xl border border-white/15 bg-[#020617]/60 px-4 py-3 backdrop-blur-md">
+                <div className="rounded-2xl border border-white/15 bg-[#020617]/82 px-4 py-3">
                   <p className="font-mono text-[11px] font-bold text-[#38BDF8]">{formatMeters(entry.depthM)}</p>
                   <h2 className="font-display text-base sm:text-lg font-extrabold text-white">{entry.name}</h2>
                   <p className="text-xs text-[#CBD5E1] leading-relaxed">{entry.fact}</p>
@@ -228,7 +229,7 @@ export default function TheDeepSea() {
             </p>
             <h2 className="font-display text-3xl font-extrabold">Challenger Deep (Trieste, 1960)</h2>
             <p className="max-w-md text-xs text-[#94A3B8]">
-              Tekanan mencapai 1.093 ATM. Anda telah menjelajahi seluruh 5 zona samudra Bumi.
+              Tekanan mencapai {Math.round(pressureAtm(MAX_DEPTH_M)).toLocaleString('id-ID')} ATM (estimasi hidrostatik air laut). Anda telah menjelajahi seluruh 5 zona samudra Bumi.
             </p>
             <button
               type="button"
