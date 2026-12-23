@@ -224,7 +224,7 @@ export default function SudokuSmartGrid() {
   return (
     <div className="mx-auto flex w-full max-w-xl flex-col gap-3">
       {/* Top toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border-2 border-[var(--border)] bg-[var(--surface)] p-2.5 shadow-[3px_3px_0_var(--shadow)]">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-2.5 shadow-[var(--shadow-sm)]">
         <div className="flex items-center gap-1.5">
           {DIFFS.map((d) => {
             const active = state.difficulty === d;
@@ -233,10 +233,10 @@ export default function SudokuSmartGrid() {
                 key={d}
                 type="button"
                 onClick={() => startNew(d)}
-                className={`rounded-md border-2 px-2.5 py-1 text-xs font-bold transition-transform active:translate-y-0.5 ${
+                className={`cursor-pointer rounded-xl px-3 py-1.5 text-xs font-bold transition-all active:scale-95 ${
                   active
-                    ? 'border-[var(--border)] bg-[var(--accent)] text-[var(--accent-ink)]'
-                    : 'border-transparent bg-transparent text-[var(--ink)] hover:border-[var(--border)]'
+                    ? 'bg-[var(--accent)] text-[var(--accent-ink)] shadow-[var(--shadow-sm)]'
+                    : 'bg-transparent text-[var(--ink)] hover:bg-[var(--bg)]'
                 }`}
               >
                 {DIFFICULTY_LABEL[d]}
@@ -260,7 +260,7 @@ export default function SudokuSmartGrid() {
 
       {/* Sudoku 9x9 Grid */}
       <div
-        className="relative grid aspect-square w-full grid-cols-9 overflow-hidden rounded-lg border-[3px] border-[var(--border)] bg-[var(--surface)] shadow-[4px_4px_0_var(--shadow)] select-none"
+        className="relative grid aspect-square w-full grid-cols-9 overflow-hidden rounded-2xl border-2 border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-md)] select-none"
         role="grid"
         aria-label="Papan Sudoku 9x9"
       >
@@ -335,7 +335,7 @@ export default function SudokuSmartGrid() {
             <button
               type="button"
               onClick={() => startNew(state.difficulty)}
-              className="mt-1 rounded-lg border-2 border-[var(--border)] bg-[var(--accent)] px-5 py-2 text-sm font-bold text-[var(--accent-ink)] shadow-[3px_3px_0_var(--shadow)] active:translate-y-0.5"
+              className="mt-1 cursor-pointer rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-bold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] transition-all hover:bg-[var(--accent-hover)] active:scale-95"
             >
               Main Lagi
             </button>
@@ -349,7 +349,7 @@ export default function SudokuSmartGrid() {
           type="button"
           onClick={handleUndo}
           disabled={state.history.length === 0 || state.won}
-          className="rounded-lg border-2 border-[var(--border)] bg-[var(--surface)] py-2 text-xs font-bold shadow-[2px_2px_0_var(--shadow)] disabled:opacity-40"
+          className="cursor-pointer rounded-xl border border-[var(--border)] bg-[var(--surface)] py-2.5 text-xs font-bold shadow-[var(--shadow-sm)] transition-all hover:bg-[var(--bg)] active:scale-95 disabled:opacity-40"
         >
           Undo
         </button>
@@ -357,15 +357,15 @@ export default function SudokuSmartGrid() {
           type="button"
           onClick={handleErase}
           disabled={selected === null || state.won}
-          className="rounded-lg border-2 border-[var(--border)] bg-[var(--surface)] py-2 text-xs font-bold shadow-[2px_2px_0_var(--shadow)] disabled:opacity-40"
+          className="cursor-pointer rounded-xl border border-[var(--border)] bg-[var(--surface)] py-2.5 text-xs font-bold shadow-[var(--shadow-sm)] transition-all hover:bg-[var(--bg)] active:scale-95 disabled:opacity-40"
         >
           Hapus
         </button>
         <button
           type="button"
           onClick={() => setNoteMode((m) => !m)}
-          className={`rounded-lg border-2 border-[var(--border)] py-2 text-xs font-bold shadow-[2px_2px_0_var(--shadow)] ${
-            noteMode ? 'bg-amber-300 text-slate-950' : 'bg-[var(--surface)] text-[var(--ink)]'
+          className={`cursor-pointer rounded-xl border py-2.5 text-xs font-bold shadow-[var(--shadow-sm)] transition-all active:scale-95 ${
+            noteMode ? 'border-[#F59E0B] bg-[#FEF3C7] text-[#78350F]' : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] hover:bg-[var(--bg)]'
           }`}
         >
           Catatan: {noteMode ? 'ON' : 'OFF'}
@@ -374,7 +374,7 @@ export default function SudokuSmartGrid() {
           type="button"
           onClick={handleHint}
           disabled={state.hintsLeft <= 0 || state.won}
-          className="rounded-lg border-2 border-[var(--border)] bg-[var(--surface)] py-2 text-xs font-bold shadow-[2px_2px_0_var(--shadow)] disabled:opacity-40"
+          className="cursor-pointer rounded-xl border border-[var(--border)] bg-[var(--surface)] py-2.5 text-xs font-bold shadow-[var(--shadow-sm)] transition-all hover:bg-[var(--bg)] active:scale-95 disabled:opacity-40"
         >
           Hint ({state.hintsLeft}/{MAX_HINTS})
         </button>
@@ -390,8 +390,8 @@ export default function SudokuSmartGrid() {
               type="button"
               onClick={() => handleDigit(d)}
               disabled={state.won || (left === 0 && !noteMode)}
-              className={`flex flex-col items-center justify-center rounded-lg border-2 border-[var(--border)] py-2 font-mono shadow-[2px_2px_0_var(--shadow)] transition-transform active:translate-y-0.5 ${
-                left === 0 ? 'bg-slate-200 opacity-45 dark:bg-slate-800' : 'bg-[var(--surface)] hover:bg-blue-50 dark:hover:bg-slate-800'
+              className={`flex cursor-pointer flex-col items-center justify-center rounded-xl border border-[var(--border)] py-2 font-mono shadow-[var(--shadow-sm)] transition-all active:scale-95 ${
+                left === 0 ? 'bg-slate-200/70 opacity-45 dark:bg-slate-800' : 'bg-[var(--surface)] hover:-translate-y-0.5 hover:bg-blue-50 hover:shadow-[var(--shadow-md)] dark:hover:bg-slate-800'
               }`}
             >
               <span className="text-base font-extrabold">{d}</span>
