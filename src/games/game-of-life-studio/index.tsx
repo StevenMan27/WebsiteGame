@@ -10,6 +10,9 @@ import type { LifePreset } from './presets';
 
 const SLUG = 'game-of-life-studio';
 
+const BTN_BASE =
+  'inline-flex min-h-[44px] cursor-pointer touch-manipulation items-center justify-center gap-1 border border-[var(--border)] px-3 py-1 font-bold transition-colors duration-150 ease-[var(--ease-out-expo)]';
+
 function ageColor(age: number): string {
   if (age <= 2) return '#38BDF8';
   if (age <= 6) return '#2563EB';
@@ -19,7 +22,7 @@ function ageColor(age: number): string {
 }
 
 export default function GameOfLifeStudio() {
-  const { canvasRef, metrics, getContext, clear } = useCanvas();
+  const { canvasRef, metrics, getContext, clear } = useCanvas({ touchNone: true });
   const engineRef = useRef<LifeEngine>(new LifeEngine());
   const [running, setRunning] = useState<boolean>(true);
   const [speed, setSpeed] = useState<number>(10);
@@ -105,8 +108,11 @@ export default function GameOfLifeStudio() {
     setStats({ gen: engineRef.current.generation, pop: engineRef.current.population });
   };
 
-  const onUp = (): void => {
+  const onUp = (e: PointerEvent<HTMLCanvasElement>): void => {
     drawModeRef.current = null;
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      try { e.currentTarget.releasePointerCapture(e.pointerId); } catch { /* noop */ }
+    }
   };
 
   const loadPreset = (preset: LifePreset): void => {
@@ -125,31 +131,44 @@ export default function GameOfLifeStudio() {
   return (
     <div className="mx-auto max-w-5xl space-y-3 p-4">
       <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs font-bold tabular-nums text-[var(--ink)]">
-        <div className="flex gap-2">
-          <span className="border-2 border-[var(--border)] bg-[var(--surface)] px-3 py-1">Gen: {stats.gen}</span>
-          <span className="border-2 border-[var(--border)] bg-[var(--surface)] px-3 py-1">Populasi: {stats.pop}</span>
+        <div className="flex flex-wrap gap-2" role="status" aria-live="polite" aria-atomic="true">
+          <span className="border border-[var(--border)] bg-[var(--surface)] px-3 py-1">Gen: {stats.gen}</span>
+          <span className="border border-[var(--border)] bg-[var(--surface)] px-3 py-1">Populasi: {stats.pop}</span>
         </div>
         <div className="flex flex-wrap gap-1.5">
           <button
             type="button"
+            aria-pressed={running}
             onClick={() => setRunning((v) => !v)}
-            className="border-2 border-[var(--border)] bg-[var(--accent)] px-3 py-1 font-bold text-[var(--accent-ink)]"
+            className={`${BTN_BASE} bg-[var(--accent)] text-[var(--accent-ink)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--accent-hover)]`}
           >
             {running ? 'Pause' : 'Play'}
           </button>
-          <button type="button" onClick={stepOnce} className="border-2 border-[var(--border)] bg-[var(--surface)] px-3 py-1 font-bold">
+          <button
+            type="button"
+            onClick={stepOnce}
+            className={`${BTN_BASE} bg-[var(--surface)] text-[var(--ink)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--bg-subtle)]`}
+          >
             Step +1
           </button>
-          <button type="button" onClick={() => { engineRef.current.randomize(); setStats({ gen: 0, pop: engineRef.current.population }); }} className="border-2 border-[var(--border)] bg-[var(--surface)] px-3 py-1 font-bold">
+          <button
+            type="button"
+            onClick={() => { engineRef.current.randomize(); setStats({ gen: 0, pop: engineRef.current.population }); }}
+            className={`${BTN_BASE} bg-[var(--surface)] text-[var(--ink)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--bg-subtle)]`}
+          >
             Random
           </button>
-          <button type="button" onClick={() => { engineRef.current.clear(); setStats({ gen: 0, pop: 0 }); }} className="flex items-center gap-1 border-2 border-[var(--border)] bg-[#FEE2E2] px-3 py-1 font-bold text-[#991B1B]">
+          <button
+            type="button"
+            onClick={() => { engineRef.current.clear(); setStats({ gen: 0, pop: 0 }); }}
+            className={`${BTN_BASE} bg-[#FEE2E2] text-[#991B1B] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#FECACA]`}
+          >
             <ResetIcon className="h-3.5 w-3.5" /> Clear
           </button>
         </div>
       </div>
 
-      <div className="overflow-hidden border-2 border-[var(--border)] bg-[#070B14] shadow-[4px_4px_0px_var(--shadow)]" style={{ aspectRatio: `${COLS} / ${ROWS}` }}>
+      <div className="overflow-hidden border border-[var(--border)] bg-[#070B14] shadow-[var(--shadow-md)]" style={{ aspectRatio: `${COLS} / ${ROWS}` }}>
         <canvas
           ref={canvasRef}
           onPointerDown={onDown}
@@ -157,20 +176,27 @@ export default function GameOfLifeStudio() {
           onPointerUp={onUp}
           onPointerCancel={onUp}
           className="block h-full w-full cursor-crosshair touch-none select-none"
-          aria-label="Grid Conway's Game of Life 80x50"
+          aria-label="Grid Conway's Game of Life 80x50. Seret untuk menggambar sel hidup atau mati."
         />
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 border-2 border-[var(--border)] bg-[var(--surface)] p-3 font-mono text-xs text-[var(--ink)]">
-        <label className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-3 border border-[var(--border)] bg-[var(--surface)] p-3 font-mono text-xs text-[var(--ink)]">
+        <label className="flex min-h-[44px] items-center gap-2">
           <span>Kecepatan: <strong>{speed} gen/s</strong></span>
-          <input type="range" min={1} max={30} value={speed} onChange={(e) => setSpeed(Number(e.target.value))} className="accent-[#2563EB]" />
+          <input
+            type="range"
+            min={1}
+            max={30}
+            value={speed}
+            onChange={(e) => setSpeed(Number(e.target.value))}
+            className="min-h-[44px] touch-manipulation accent-[#2563EB]"
+          />
         </label>
         <button
           type="button"
           aria-pressed={wrap}
           onClick={() => setWrap((w) => !w)}
-          className={`border-2 border-[var(--border)] px-3 py-1 font-bold ${wrap ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'bg-[var(--bg)]'}`}
+          className={`${BTN_BASE} ${wrap ? 'bg-[var(--accent)] text-[var(--accent-ink)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--accent-hover)]' : 'bg-[var(--bg)] text-[var(--ink)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--bg-subtle)]'}`}
         >
           Wrap-Around: {wrap ? 'ON' : 'OFF'}
         </button>
@@ -182,7 +208,7 @@ export default function GameOfLifeStudio() {
             key={preset.id}
             type="button"
             onClick={() => loadPreset(preset)}
-            className="border-2 border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-xs font-bold text-[var(--ink)] hover:bg-[var(--accent)] hover:text-[var(--accent-ink)]"
+            className={`${BTN_BASE} bg-[var(--surface)] px-3 text-xs text-[var(--ink)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--accent)] [@media(hover:hover)_and_(pointer:fine)]:hover:text-[var(--accent-ink)]`}
           >
             {preset.label}
           </button>
