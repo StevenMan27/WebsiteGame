@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 4 - Multi-Agent Fix-All + Migrasi Console Shelf x Soft Modern + Re-Audit UI/UX Internasional (Tahap 0 Foundation)
 - **Total Game Selesai:** `70/70` (Tahap 1 migrasi per game berjalan)
-- **File Terakhir Di-Push:** `src/games/size-of-space/SpaceObjectVisual.tsx` (width/height eksplisit, loading lazy + decoding async, visual aria-hidden di dalam tombol berlabel)
+- **File Terakhir Di-Push:** `src/games/size-of-space/components/ComparisonHud.tsx` (min-w 44px + touch-manipulation, transition ease eksplisit, motion-reduce)
 - **Status Build & Security Audit:** typecheck 0 error, build lulus, npm audit --omit=dev 0 vuln (QA final `synthmon-league`)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Commit `size-of-space` components
+- **TUGAS PERSIS BERIKUTNYA:** Commit `size-of-space` TimelineScrubber.tsx
 
 ---
 

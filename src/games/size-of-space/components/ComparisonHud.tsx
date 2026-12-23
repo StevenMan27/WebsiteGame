@@ -61,7 +61,7 @@ export function ComparisonHud({
             <button
               type="button"
               onClick={onRestart}
-              className="min-h-[44px] touch-manipulation rounded-xl bg-[#2563EB] px-5 text-xs sm:text-sm font-semibold text-white transition-colors [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#1D4ED8]"
+              className="min-h-[44px] min-w-[44px] touch-manipulation rounded-xl bg-[#2563EB] px-5 text-xs sm:text-sm font-semibold text-white shadow-[var(--shadow-md)] transition-colors ease-[var(--ease-out-expo)] motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#1D4ED8]"
             >
               Jelajahi Ulang dari Astronaut
             </button>
