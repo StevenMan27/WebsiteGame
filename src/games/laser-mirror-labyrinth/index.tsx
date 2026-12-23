@@ -63,23 +63,33 @@ export default function LaserMirrorLabyrinth() {
   return (
     <div className="mx-auto max-w-2xl space-y-3 p-4">
       <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs font-bold tabular-nums text-[var(--ink)]">
-        <span className="border-2 border-[var(--border)] bg-[var(--surface)] px-3 py-1">
+        <span className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 shadow-[var(--shadow-sm)]">
           Lv {level.id}/20 — {level.name}
         </span>
-        <span className="border-2 border-[var(--border)] bg-[var(--surface)] px-3 py-1">Klik: {clicks}</span>
-        <span className="flex items-center gap-1 border-2 border-[var(--border)] bg-[var(--surface)] px-3 py-1">
+        <span className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 shadow-[var(--shadow-sm)]">Klik: {clicks}</span>
+        <span className="flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 shadow-[var(--shadow-sm)]">
           <TrophyIcon className="h-3.5 w-3.5 text-[#EAB308]" /> {cleared.length}/20
         </span>
-        <button type="button" onClick={() => loadLevel(levelIdx)} className="flex items-center gap-1 border-2 border-[var(--border)] bg-[var(--surface)] px-3 py-1">
+        <button type="button" onClick={() => loadLevel(levelIdx)} className="flex cursor-pointer items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 shadow-[var(--shadow-sm)] hover:bg-[var(--bg)]">
           <ResetIcon className="h-3.5 w-3.5" /> Reset
         </button>
       </div>
 
-      <div className="relative mx-auto w-full max-w-[460px] overflow-hidden border-2 border-[var(--border)] bg-[#070B14] shadow-[4px_4px_0px_var(--shadow)]">
+      <div className="relative mx-auto w-full max-w-[460px] overflow-hidden rounded-2xl border border-slate-700/70 bg-gradient-to-b from-[#0C1426] to-[#050911] shadow-[0_16px_36px_rgba(2,6,23,0.5)]">
         <svg viewBox={`0 0 ${BOARD_PX} ${BOARD_PX}`} className="block w-full select-none" role="img" aria-label={`Labirin laser ${level.name}`}>
-          {/* Grid lines */}
+          <defs>
+            <filter id="lml-glow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="4" result="b" />
+              <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+            </filter>
+            <linearGradient id="lml-wall" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#475569" />
+              <stop offset="100%" stopColor="#1E293B" />
+            </linearGradient>
+          </defs>
+          {/* Subtle optical bench grid */}
           {Array.from({ length: GRID_SIZE + 1 }, (_, i) => (
-            <g key={i} stroke="#1E293B" strokeWidth="1">
+            <g key={i} stroke="rgba(148,163,184,0.12)" strokeWidth="1">
               <line x1={i * CELL} y1={0} x2={i * CELL} y2={BOARD_PX} />
               <line x1={0} y1={i * CELL} x2={BOARD_PX} y2={i * CELL} />
             </g>
@@ -87,16 +97,21 @@ export default function LaserMirrorLabyrinth() {
 
           {/* Laser beam glow + core */}
           {trace.segments.map((seg, i) => (
-            <g key={i} pointerEvents="none">
+            <g key={i} pointerEvents="none" filter="url(#lml-glow)">
               <line
                 x1={center(seg.x1)} y1={center(seg.y1)}
                 x2={center(seg.x2)} y2={center(seg.y2)}
-                stroke="rgba(239,68,68,0.35)" strokeWidth="9" strokeLinecap="round"
+                stroke="rgba(239,68,68,0.42)" strokeWidth="10" strokeLinecap="round"
               />
               <line
                 x1={center(seg.x1)} y1={center(seg.y1)}
                 x2={center(seg.x2)} y2={center(seg.y2)}
-                stroke="#F87171" strokeWidth="3.5" strokeLinecap="round"
+                stroke="#FCA5A5" strokeWidth="3.2" strokeLinecap="round"
+              />
+              <line
+                x1={center(seg.x1)} y1={center(seg.y1)}
+                x2={center(seg.x2)} y2={center(seg.y2)}
+                stroke="#FFFFFF" strokeWidth="1.2" strokeLinecap="round" opacity="0.85"
               />
             </g>
           ))}
@@ -116,40 +131,48 @@ export default function LaserMirrorLabyrinth() {
                 >
                   <rect x={x * CELL + 1} y={y * CELL + 1} width={CELL - 2} height={CELL - 2} fill="transparent" />
                   {cell.kind === 'wall' && (
-                    <rect x={x * CELL + 5} y={y * CELL + 5} width={CELL - 10} height={CELL - 10} rx="4" fill="#334155" stroke="#64748B" strokeWidth="2" />
+                    <rect x={x * CELL + 5} y={y * CELL + 5} width={CELL - 10} height={CELL - 10} rx="7" fill="url(#lml-wall)" stroke="rgba(148,163,184,0.3)" strokeWidth="1.2" />
                   )}
                   {cell.kind === 'emitter' && (
-                    <g>
-                      <rect x={x * CELL + 12} y={y * CELL + 12} width={CELL - 24} height={CELL - 24} rx="6" fill="#DC2626" stroke="#FFFFFF" strokeWidth="2" />
-                      <circle cx={cx} cy={cy} r="5" fill="#FEF08A" />
+                    <g filter="url(#lml-glow)">
+                      <rect x={x * CELL + 11} y={y * CELL + 11} width={CELL - 22} height={CELL - 22} rx="9" fill="#DC2626" stroke="#FCA5A5" strokeWidth="1.6" />
+                      <circle cx={cx} cy={cy} r="5.5" fill="#FEF08A" />
                     </g>
                   )}
                   {cell.kind === 'target' && (
-                    <g>
-                      <circle cx={cx} cy={cy} r={lit ? 17 : 14} fill={lit ? '#4ADE80' : '#0F172A'} stroke={lit ? '#FFFFFF' : '#4ADE80'} strokeWidth="3" />
+                    <g filter={lit ? 'url(#lml-glow)' : undefined}>
+                      {lit && <circle cx={cx} cy={cy} r="20" fill="#4ADE80" opacity="0.24" />}
+                      <circle cx={cx} cy={cy} r={lit ? 15 : 13.5} fill={lit ? '#22C55E' : '#0F172A'} stroke={lit ? '#DCFCE7' : '#4ADE80'} strokeWidth="2.4" />
                       <circle cx={cx} cy={cy} r="5" fill={lit ? '#FFFFFF' : '#166534'} />
                     </g>
                   )}
                   {cell.kind === 'mirror' && (
-                    <g>
+                    <g filter="url(#lml-glow)">
                       <line
-                        x1={cell.angle === 'slash' ? cx - 17 : cx - 17}
+                        x1={cx - 17}
                         y1={cell.angle === 'slash' ? cy + 17 : cy - 17}
-                        x2={cell.angle === 'slash' ? cx + 17 : cx + 17}
+                        x2={cx + 17}
                         y2={cell.angle === 'slash' ? cy - 17 : cy + 17}
-                        stroke="#38BDF8" strokeWidth="6" strokeLinecap="round"
+                        stroke="#0284C7" strokeWidth="7.5" strokeLinecap="round" opacity="0.48"
+                      />
+                      <line
+                        x1={cx - 17}
+                        y1={cell.angle === 'slash' ? cy + 17 : cy - 17}
+                        x2={cx + 17}
+                        y2={cell.angle === 'slash' ? cy - 17 : cy + 17}
+                        stroke="#7DD3FC" strokeWidth="4" strokeLinecap="round"
                       />
                     </g>
                   )}
                   {cell.kind === 'splitter' && (
                     <g>
-                      <rect x={cx - 18} y={cy - 18} width="36" height="36" rx="4" fill="rgba(250,204,21,0.12)" stroke="#FACC15" strokeWidth="1.5" strokeDasharray="4 3" />
+                      <rect x={cx - 18} y={cy - 18} width="36" height="36" rx="8" fill="rgba(250,204,21,0.1)" stroke="#FDE047" strokeWidth="1.2" strokeDasharray="4 3" />
                       <line
                         x1={cx - 15}
                         y1={cell.angle === 'slash' ? cy + 15 : cy - 15}
                         x2={cx + 15}
                         y2={cell.angle === 'slash' ? cy - 15 : cy + 15}
-                        stroke="#FACC15" strokeWidth="5" strokeLinecap="round" strokeDasharray="6 4"
+                        stroke="#FACC15" strokeWidth="4.5" strokeLinecap="round" strokeDasharray="6 4"
                       />
                     </g>
                   )}
@@ -160,13 +183,13 @@ export default function LaserMirrorLabyrinth() {
         </svg>
 
         {trace.allLit && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#070B14]/75 text-white">
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#070B14]/78 backdrop-blur-xs text-white">
             <h2 className="font-display text-3xl font-extrabold text-[#4ADE80]">Semua Sensor Aktif!</h2>
             <p className="font-mono text-sm">Selesai dalam {clicks} klik.</p>
             <button
               type="button"
               onClick={() => loadLevel((levelIdx + 1) % LASER_LEVELS.length)}
-              className="border-2 border-white bg-[#2563EB] px-6 py-2.5 font-bold text-white shadow-[4px_4px_0px_#FFFFFF]"
+              className="cursor-pointer rounded-xl bg-[#2563EB] px-6 py-2.5 font-bold text-white shadow-[0_8px_20px_rgba(37,99,235,0.45)] hover:bg-[#1D4ED8]"
             >
               {levelIdx + 1 < LASER_LEVELS.length ? 'Level Berikutnya' : 'Kembali ke Level 1'}
             </button>
@@ -184,8 +207,8 @@ export default function LaserMirrorLabyrinth() {
             key={lv.id}
             type="button"
             onClick={() => loadLevel(idx)}
-            className={`border-2 border-[var(--border)] px-2.5 py-1 font-mono text-xs font-bold ${
-              idx === levelIdx ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : cleared.includes(lv.id) ? 'bg-[#DCFCE7] text-[#14532D]' : 'bg-[var(--surface)] text-[var(--ink)]'
+            className={`cursor-pointer rounded-lg border px-2.5 py-1 font-mono text-xs font-bold transition-colors ${
+              idx === levelIdx ? 'border-transparent bg-[var(--accent)] text-[var(--accent-ink)] shadow-[var(--shadow-sm)]' : cleared.includes(lv.id) ? 'border-[#86EFAC] bg-[#DCFCE7] text-[#14532D]' : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] hover:bg-[var(--bg)]'
             }`}
           >
             {lv.id}
