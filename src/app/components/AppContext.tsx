@@ -2,7 +2,11 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import type { ReactNode } from 'react';
 import { MotionConfig } from 'framer-motion';
 import type { ThemeMode } from '../../registry/types';
-import { prefersSystemReducedMotion } from '../../engine/motionPresets';
+import {
+  prefersHighContrast,
+  prefersReducedTransparency,
+  prefersSystemReducedMotion,
+} from '../../engine/motionPresets';
 import { getGlobalSoundMuted, setGlobalSoundMuted } from '../../engine/useSound';
 import {
   readStorageJson,
@@ -22,6 +26,8 @@ interface AppContextValue {
   toggleSound: () => void;
   reducedMotion: boolean;
   toggleReducedMotion: () => void;
+  reducedTransparency: boolean;
+  highContrast: boolean;
   favorites: ReadonlySet<string>;
   toggleFavorite: (slug: string) => void;
   isFavorite: (slug: string) => boolean;
@@ -56,6 +62,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<ThemeMode>(readInitialTheme);
   const [soundMuted, setSoundMuted] = useState<boolean>(getGlobalSoundMuted);
   const [reducedMotion, setReducedMotion] = useState<boolean>(readInitialReducedMotion);
+  const [reducedTransparency, setReducedTransparency] = useState<boolean>(prefersReducedTransparency);
+  const [highContrast, setHighContrast] = useState<boolean>(prefersHighContrast);
   const [favoriteList, setFavoriteList] = useState<string[]>(() => {
     return readStorageJson<string[]>(FAVORITES_KEY, [], validateStringArray);
   });
@@ -67,6 +75,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
     } else {
       root.removeAttribute('data-theme');
     }
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', theme === 'dark' ? '#0B1120' : '#F8FAFC');
+    }
     writeStorageRaw(THEME_KEY, theme);
   }, [theme]);
 
@@ -77,8 +89,31 @@ export function AppProvider({ children }: { children: ReactNode }) {
     } else {
       root.removeAttribute('data-reduced-motion');
     }
-    writeStorageRaw(REDUCED_MOTION_KEY, reducedMotion ? '1' : '0');
   }, [reducedMotion]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const motionMq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const transMq = window.matchMedia('(prefers-reduced-transparency: reduce)');
+    const contrastMq = window.matchMedia('(prefers-contrast: more)');
+
+    const onMotionChange = (event: MediaQueryListEvent) => {
+      if (readStorageRaw(REDUCED_MOTION_KEY) === null) {
+        setReducedMotion(event.matches);
+      }
+    };
+    const onTransChange = (event: MediaQueryListEvent) => setReducedTransparency(event.matches);
+    const onContrastChange = (event: MediaQueryListEvent) => setHighContrast(event.matches);
+
+    motionMq.addEventListener('change', onMotionChange);
+    transMq.addEventListener('change', onTransChange);
+    contrastMq.addEventListener('change', onContrastChange);
+    return () => {
+      motionMq.removeEventListener('change', onMotionChange);
+      transMq.removeEventListener('change', onTransChange);
+      contrastMq.removeEventListener('change', onContrastChange);
+    };
+  }, []);
 
   const toggleTheme = useCallback(() => {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
@@ -93,7 +128,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const toggleReducedMotion = useCallback(() => {
-    setReducedMotion((prev) => !prev);
+    setReducedMotion((prev) => {
+      const next = !prev;
+      writeStorageRaw(REDUCED_MOTION_KEY, next ? '1' : '0');
+      return next;
+    });
   }, []);
 
   const toggleFavorite = useCallback((slug: string) => {
@@ -116,6 +155,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       toggleSound,
       reducedMotion,
       toggleReducedMotion,
+      reducedTransparency,
+      highContrast,
       favorites,
       toggleFavorite,
       isFavorite,
@@ -127,6 +168,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       toggleSound,
       reducedMotion,
       toggleReducedMotion,
+      reducedTransparency,
+      highContrast,
       favorites,
       toggleFavorite,
       isFavorite,
