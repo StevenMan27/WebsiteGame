@@ -5,9 +5,13 @@ import { useGameLoop } from '../../engine/useGameLoop';
 interface Props {
   getAnalyser: () => AnalyserNode | null;
   activeCount: number;
+  reducedMotion: boolean;
 }
 
-export function VisualizerCanvas({ getAnalyser, activeCount }: Props) {
+const BARS = 32;
+const STATIC_HEIGHTS = [0.18, 0.3, 0.24, 0.42, 0.36, 0.5, 0.44, 0.62, 0.54, 0.7, 0.6, 0.78, 0.66, 0.72, 0.58, 0.64, 0.5, 0.56, 0.44, 0.5, 0.38, 0.46, 0.34, 0.42, 0.3, 0.36, 0.24, 0.3, 0.22, 0.2, 0.16, 0.14];
+
+export function VisualizerCanvas({ getAnalyser, activeCount, reducedMotion }: Props) {
   const { canvasRef, metrics, getContext, clear } = useCanvas();
   const dataRef = useRef<Uint8Array<ArrayBuffer> | null>(null);
 
@@ -18,9 +22,20 @@ export function VisualizerCanvas({ getAnalyser, activeCount }: Props) {
     const h = metrics.height;
     clear('#0B1120');
 
-    const analyser = getAnalyser();
-    const bars = 32;
+    const bars = BARS;
     const bw = (w - 32) / bars;
+
+    if (reducedMotion) {
+      for (let i = 0; i < bars; i++) {
+        const active = activeCount > 0;
+        ctx.fillStyle = active ? '#2563EB' : '#1E293B';
+        const bh = active ? Math.max(6, (STATIC_HEIGHTS[i] ?? 0.2) * (h - 24)) : 6;
+        ctx.fillRect(16 + i * bw + 1, h - 10 - bh, Math.max(2, bw - 3), bh);
+      }
+      return;
+    }
+
+    const analyser = getAnalyser();
 
     if (analyser && activeCount > 0) {
       if (!dataRef.current || dataRef.current.length !== analyser.frequencyBinCount) {
@@ -44,7 +59,7 @@ export function VisualizerCanvas({ getAnalyser, activeCount }: Props) {
   return (
     <canvas
       ref={canvasRef}
-      className="block h-28 w-full border-2 border-[var(--border)] bg-[#0B1120] shadow-[4px_4px_0px_var(--shadow)]"
+      className="block h-28 w-full border border-[var(--border)] bg-[#0B1120] shadow-[var(--shadow-md)]"
       aria-label="Visualisasi spektrum audio"
     />
   );
