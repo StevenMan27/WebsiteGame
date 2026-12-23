@@ -7,6 +7,8 @@ import { RHYTHM_TRACKS, gradeForAccuracy } from './tracks';
 import type { RhythmTrack } from './tracks';
 
 const SLUG = 'rhythm-pulse-tapper';
+const HOVER = '[@media(hover:hover)_and_(pointer:fine)]:';
+const CONTROL = 'min-h-[44px] min-w-[44px] touch-manipulation';
 
 export default function RhythmPulseTapper() {
   const [phase, setPhase] = useState<'menu' | 'playing' | 'done'>('menu');
@@ -48,7 +50,7 @@ export default function RhythmPulseTapper() {
                   key={tr.id}
                   type="button"
                   onClick={() => startTrack(tr)}
-                  className="flex cursor-pointer items-center justify-between rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-4 text-left shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:border-transparent hover:bg-[var(--accent)] hover:text-[var(--accent-ink)] hover:shadow-[var(--shadow-md)]"
+                  className={`flex ${CONTROL} cursor-pointer items-center justify-between rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-4 text-left shadow-[var(--shadow-sm)] transition-[transform,border-color,background-color,color,box-shadow] duration-200 ease-[var(--ease-out-expo)] ${HOVER}hover:-translate-y-0.5 ${HOVER}hover:border-transparent ${HOVER}hover:bg-[var(--accent)] ${HOVER}hover:text-[var(--accent-ink)] ${HOVER}hover:shadow-[var(--shadow-md)]`}
                 >
                   <div>
                     <div className="font-display text-lg font-extrabold">{tr.label}</div>
@@ -68,14 +70,17 @@ export default function RhythmPulseTapper() {
       {phase === 'playing' && (
         <>
           <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs font-bold tabular-nums text-[var(--ink)]">
-            <span className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 shadow-[var(--shadow-sm)]">{track.label}</span>
-            <span className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 shadow-[var(--shadow-sm)]">Skor: {hud.score}</span>
-            <span className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-[#2563EB] shadow-[var(--shadow-sm)]">Kombo: {hud.combo}x</span>
-            <button type="button" onClick={() => setPhase('menu')} className="cursor-pointer rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 shadow-[var(--shadow-sm)] hover:bg-[var(--bg)]">Batal</button>
+            <span className="inline-flex min-h-[32px] items-center rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 shadow-[var(--shadow-sm)]">{track.label}</span>
+            <span className="inline-flex min-h-[32px] items-center rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 shadow-[var(--shadow-sm)]">Skor: {hud.score}</span>
+            <span className="inline-flex min-h-[32px] items-center rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-[#1D4ED8] shadow-[var(--shadow-sm)]">Kombo: {hud.combo}x</span>
+            <button type="button" onClick={() => setPhase('menu')} className={`inline-flex ${CONTROL} cursor-pointer items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 shadow-[var(--shadow-sm)] transition-colors duration-200 ease-[var(--ease-out-expo)] ${HOVER}hover:bg-[var(--bg)]`}>Batal</button>
           </div>
           <div className="h-2.5 w-full overflow-hidden rounded-full border border-[var(--border)] bg-[var(--surface)]">
             <div className="h-full rounded-full bg-[var(--accent)]" style={{ width: `${Math.round(hud.progress * 100)}%` }} />
           </div>
+          <p role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+            Skor {hud.score}, kombo {hud.combo}x
+          </p>
           <RhythmCanvas track={track} onHud={onHud} onFinish={onFinish} />
         </>
       )}
@@ -86,11 +91,11 @@ export default function RhythmPulseTapper() {
             <div>
               <p className="font-mono text-xs font-bold uppercase text-[var(--muted)]">{track.label}</p>
               <h2 className="flex items-center gap-2 font-display text-3xl font-extrabold text-[var(--ink)]">
-                <TrophyIcon className="h-7 w-7 text-[#EAB308]" /> Skor {summary.score}
+                <TrophyIcon className="h-7 w-7 text-[#A16207]" aria-hidden="true" /> Skor {summary.score}
               </h2>
               {isNewBest && <span className="mt-1 inline-block rounded-full bg-[#FACC15] px-2.5 py-0.5 font-mono text-xs font-extrabold text-[#0F172A]">REKOR BARU!</span>}
             </div>
-            <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br from-[#3B82F6] to-[#1D4ED8] font-display text-5xl font-black text-white shadow-[0_10px_24px_rgba(37,99,235,0.4)]">
+            <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br from-[#1D4ED8] to-[#1E3A8A] font-display text-5xl font-black text-white shadow-[var(--shadow-md)]">
               {gradeForAccuracy(summary.accuracy)}
             </div>
           </div>
@@ -103,11 +108,15 @@ export default function RhythmPulseTapper() {
             <div className="rounded-xl border border-[#FCA5A5] bg-[#FEE2E2] p-2.5 text-[#991B1B]">Miss<div className="text-lg font-bold">{summary.miss}</div></div>
           </div>
 
-          <div className="flex gap-2">
-            <button type="button" onClick={() => startTrack(track)} className="flex cursor-pointer items-center gap-1.5 rounded-xl bg-[var(--accent)] px-5 py-2.5 font-bold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] hover:bg-[var(--accent-hover)]">
-              <ResetIcon className="h-4 w-4" /> Ulangi
+          <p role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+            Selesai. Skor {summary.score}, akurasi {summary.accuracy} persen, kombo maksimal {summary.maxCombo}x.
+          </p>
+
+          <div className="flex flex-wrap gap-2">
+            <button type="button" onClick={() => startTrack(track)} className={`flex ${CONTROL} cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[var(--accent)] px-5 py-2.5 font-bold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] transition-colors duration-200 ease-[var(--ease-out-expo)] ${HOVER}hover:bg-[var(--accent-hover)]`}>
+              <ResetIcon className="h-4 w-4" aria-hidden="true" /> Ulangi
             </button>
-            <button type="button" onClick={() => setPhase('menu')} className="cursor-pointer rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 py-2.5 font-bold text-[var(--ink)] shadow-[var(--shadow-sm)] hover:bg-[var(--bg)]">
+            <button type="button" onClick={() => setPhase('menu')} className={`inline-flex ${CONTROL} cursor-pointer items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 py-2.5 font-bold text-[var(--ink)] shadow-[var(--shadow-sm)] transition-colors duration-200 ease-[var(--ease-out-expo)] ${HOVER}hover:bg-[var(--bg)]`}>
               Pilih Track Lain
             </button>
           </div>
