@@ -20,7 +20,7 @@ export interface TowerDef {
   tiers: readonly [TowerTierStat, TowerTierStat, TowerTierStat];
 }
 
-export const TOWERS: readonly TowerDef[] = [
+export const TOWERS: readonly [TowerDef, ...TowerDef[]] = [
   {
     id: 'arrow',
     name: 'Panah',
@@ -103,5 +103,5 @@ export const TARGET_PRIORITIES: readonly { id: TargetPriority; label: string }[]
 ];
 
 export function getTowerDef(id: TowerTypeId): TowerDef {
-  return TOWERS.find((t) => t.id === id) ?? (TOWERS[0] as TowerDef);
+  return TOWERS.find((t) => t.id === id) ?? TOWERS[0];
 }
