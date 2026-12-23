@@ -23,6 +23,10 @@
   --status-success: #15803D;
   --status-warning: #B45309;
   --status-danger: #DC2626;
+  --status-success-solid: #047857;
+  --status-warning-solid: #B45309;
+  --status-danger-solid: #B91C1C;
+  --status-solid-ink: #FFFFFF;
   --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
   --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.06);
   --shadow-lg: 0 14px 30px rgba(37, 99, 235, 0.14);
@@ -60,6 +64,10 @@
   --status-success: #4ADE80;
   --status-warning: #FBBF24;
   --status-danger: #F87171;
+  --status-success-solid: #4ADE80;
+  --status-warning-solid: #FBBF24;
+  --status-danger-solid: #F87171;
+  --status-solid-ink: #0F172A;
   --shadow-sm: 0 2px 8px rgba(2, 6, 23, 0.32);
   --shadow-md: 0 8px 22px rgba(2, 6, 23, 0.42);
   --shadow-lg: 0 16px 34px rgba(2, 6, 23, 0.56);
@@ -209,13 +217,37 @@
   background-color: var(--accent);
   color: var(--accent-ink);
   font-weight: 600;
-  border: 2px solid var(--border-strong);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-control);
 }
 
 .skip-link:focus {
   left: 1rem;
   top: 1rem;
+}
+
+html[data-reduced-transparency="true"] [class*="backdrop-blur"] {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  [class*="backdrop-blur"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --text-secondary: #334155;
+    --border-strong: #475569;
+  }
+
+  [data-theme="dark"] {
+    --text-secondary: #CBD5E1;
+    --border-strong: #94A3B8;
+  }
 }
 
 html[data-reduced-motion="true"] .tactile-card,
@@ -225,7 +257,28 @@ html[data-reduced-motion="true"] .tactile-btn-flat {
   transform: none !important;
 }
 
+html[data-reduced-motion="true"] *,
+html[data-reduced-motion="true"] *::before,
+html[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
   .tactile-card,
   .tactile-btn,
   .tactile-btn-flat {

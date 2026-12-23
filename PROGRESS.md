@@ -2,12 +2,12 @@
 
 ## Live Status Header
 
-- **Fase Aktif:** FASE 3 — Visual Polish, Foto Asli & Soft Modern Overhaul (Fase 0–2 / `70/70` game selesai!)
-- **Total Game Selesai:** `70/70`
-- **File Terakhir Di-Push:** `src/games/size-of-space/index.tsx` (zero React re-render per frame via DOM refs, preload `Map` + `decode()`, pause hidden tab, `setPointerCapture`, hapus `Flagship #01`, preview kanan & marker kiri berlabel)
-- **Status Build & Security Audit:** `typecheck` + `build` (`339ms`) + `npm audit --omit=dev` (`0 vulnerabilities`)
+- **Fase Aktif:** FASE 4 — Multi-Agent Fix-All + Migrasi Console Shelf x Soft Modern + Re-Audit UI/UX Internasional (Tahap 0 Foundation)
+- **Total Game Selesai:** `70/70` (Tahap 1 migrasi per game berjalan)
+- **File Terakhir Di-Push:** `src/index.css` (token badge solid status, reduced-transparency, prefers-contrast, reduced-motion global `html[data-reduced-motion]` + `@media`)
+- **Status Build & Security Audit:** `typecheck` lulus (`0` error) setelah edit `src/index.css`
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Verifikasi build & audit penuh `size-of-space`, lalu lanjutkan sisa `25 file / 36 titik` hard-offset shadow di `src/games/`.
+- **TUGAS PERSIS BERIKUTNYA:** Lanjutkan Tahap 0: sinkronkan `AppContext.tsx` (`data-reduced-transparency`, `data-contrast`, `theme-color` Light `#F8FAFC`), lalu `index.html` (`theme-color` + `.dark` tidak dipakai), `motionPresets.ts`, `particles.ts` (MAX 280 sesuai spec), `GameShell.tsx`, `ImmersiveShell.tsx`, `PlayPage.tsx` (dedupe shell game yang merender `GameShell` sendiri), `HubPage.tsx`, `GameCard.tsx`, `HeroCarousel.tsx`, `FuzzySearchBar.tsx`, `CategoryFilterBar.tsx`, `SaveSlotModal.tsx`, `InstructionModal.tsx`, `DESIGN_SYSTEM.md`, `MOTION_SYSTEM.md`.
 
 ---
 
@@ -148,6 +148,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
+- `2026-12-23` — `style(css)`: token badge solid status (`--status-*-solid` + `--status-solid-ink`), `data-reduced-transparency`, `prefers-contrast: more`, aturan global reduced-motion (`html[data-reduced-motion]` & `@media`), hapus border `2px` pada skip-link.
 - `2026-12-23` — `114eb14` `docs(rules)`: tautkan `ANTI_AI_SLOP.md` & arah visual Soft Modern di `RULES.md`.
 - `2026-12-23` — `d7be0bf` `docs`: tambahkan `ANTI_AI_SLOP.md` (filter gambar Nano Banana, foto asli, SVG, UI, copywriting, a11y, mobile, motion, kode).
 - `2026-12-23` — `f58ecec` `docs(progress)`: catat log lengkap Fase 3 di `PROGRESS.md`.
