@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 3 — Visual Polish, Foto Asli & Soft Modern Overhaul (Fase 0–2 / `70/70` game selesai!)
 - **Total Game Selesai:** `70/70`
-- **File Terakhir Di-Push:** `src/games/micro-drift-circuit/index.tsx` (Soft Modern, racing kerbs, rounded car body + contact shadow, `>= 44px` pedals)
+- **File Terakhir Di-Push:** `src/engine/floatingText.ts` (ekstrak `FloatingTextPool`, exponential drag, dark stroke outline, pop-in scale)
 - **Status Build & Security Audit:** `typecheck` + `build` (`339ms`) + `npm audit --omit=dev` (`0 vulnerabilities`)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Baca `ANTI_AI_SLOP.md`; lanjutkan pembersihan sisa `35 file / 73 titik` hard-offset shadow (berikutnya: `src/games/sokoban-warehouse/index.tsx`).
+- **TUGAS PERSIS BERIKUTNYA:** Upgrade `src/engine/particles.ts` (`MAX_PARTICLES = 280`, `debris`/`bubble`/`ember`, exponential drag, `groundY` bounce, velocity streak sparks, re-export `FloatingTextPool`).
 
 ---
 
