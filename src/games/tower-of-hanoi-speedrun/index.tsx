@@ -209,7 +209,7 @@ export default function TowerOfHanoiSpeedrun() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border-2 border-[var(--border)] bg-[var(--surface)] px-4 py-3 shadow-[4px_4px_0px_var(--shadow)]">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 shadow-[var(--shadow-sm)]">
         <div className="flex flex-wrap items-center gap-4">
           <div>
             <span className="block text-[11px] font-semibold uppercase text-[var(--muted)]">Timer</span>
@@ -225,29 +225,29 @@ export default function TowerOfHanoiSpeedrun() {
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-lg border-2 border-[var(--border)] bg-[var(--bg)] p-0.5">
+          <div className="inline-flex rounded-xl border border-[var(--border)] bg-[var(--bg)] p-0.5">
             {DISK_COUNTS.map((count) => (
               <button key={count} type="button" onClick={() => { sound.click(); resetGame(count); }}
-                className={`min-h-[34px] cursor-pointer rounded-md px-2 font-mono text-xs font-bold ${
-                  diskCount === count ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'text-[var(--ink)]'
+                className={`min-h-[34px] cursor-pointer rounded-lg px-2.5 font-mono text-xs font-bold transition-colors ${
+                  diskCount === count ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'text-[var(--ink)] hover:bg-[var(--surface)]'
                 }`}>
                 {count}
               </button>
             ))}
           </div>
           <button type="button" onClick={startAutoSolve} disabled={isAutoSolving}
-            className="min-h-[38px] cursor-pointer rounded-lg border-2 border-[var(--border)] bg-[#F59E0B] px-3 py-1.5 text-xs font-bold text-[#0F172A] shadow-[3px_3px_0px_var(--shadow)] disabled:opacity-50">
+            className="min-h-[38px] cursor-pointer rounded-xl bg-[#F59E0B] px-3.5 py-1.5 text-xs font-bold text-[#0F172A] shadow-[var(--shadow-sm)] transition-all hover:bg-[#D97706] disabled:opacity-50">
             Auto-Solve
           </button>
           <button type="button" onClick={() => { sound.click(); resetGame(diskCount); }}
-            className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-lg border-2 border-[var(--border)] bg-[var(--accent)] px-3.5 py-1.5 text-xs font-bold text-[var(--accent-ink)] shadow-[3px_3px_0px_var(--shadow)] hover:bg-[var(--accent-hover)]">
+            className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-xl bg-[var(--accent)] px-3.5 py-1.5 text-xs font-bold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] transition-all hover:bg-[var(--accent-hover)]">
             <ResetIcon className="h-3.5 w-3.5" />
             Reset
           </button>
         </div>
       </div>
 
-      <div className="rounded-2xl border-2 border-[var(--border)] bg-[var(--surface)] p-4 shadow-[4px_4px_0px_var(--shadow)] sm:p-6">
+      <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[var(--shadow-md)] sm:p-6">
         <div className="mb-3 flex min-h-[20px] items-center justify-between text-xs font-semibold">
           <span className={shakePeg !== null ? 'text-[#EF4444]' : 'text-[var(--muted)]'}>
             {notice || 'Pindahkan semua cakram ke Tiang 3 (Tujuan).'}
@@ -264,13 +264,13 @@ export default function TowerOfHanoiSpeedrun() {
                 animate={shakePeg === pegIdx && !reducedMotion ? { x: [-6, 6, -4, 4, 0] } : { x: 0 }}
                 transition={{ duration: 0.25 }}
                 aria-label={`Tiang ${pegIdx + 1}, berisi ${stack.length} cakram`}
-                className={`relative flex h-[240px] cursor-pointer flex-col items-center justify-end rounded-xl border-2 pb-4 pt-8 transition-colors sm:h-[268px] ${
-                  isSelected ? 'border-[var(--accent)] bg-[var(--accent)]/10' : 'border-[var(--border)] bg-[var(--bg)] hover:bg-[var(--bg)]/80'
+                className={`relative flex h-[240px] cursor-pointer flex-col items-center justify-end rounded-2xl border pb-4 pt-8 transition-all sm:h-[268px] ${
+                  isSelected ? 'border-[var(--accent)] bg-[var(--accent)]/8 shadow-[var(--shadow-md)]' : 'border-[var(--border)] bg-[var(--bg)] hover:bg-[var(--surface)]'
                 } disabled:cursor-default`}>
-                <span className="absolute top-2 font-mono text-[11px] font-bold text-[var(--muted)]">
+                <span className="absolute top-2.5 font-mono text-[11px] font-bold text-[var(--muted)]">
                   [{pegIdx + 1}] {pegIdx === 2 ? 'Tujuan' : pegIdx === 0 ? 'Asal' : 'Bantu'}
                 </span>
-                <div className="absolute bottom-4 top-9 w-2.5 rounded-full bg-slate-600/80" aria-hidden="true" />
+                <div className="absolute bottom-3.5 top-9 w-2.5 rounded-full bg-gradient-to-r from-slate-400 via-slate-300 to-slate-500 shadow-inner dark:from-slate-600 dark:via-slate-500 dark:to-slate-700" aria-hidden="true" />
                 <div className="relative z-10 flex w-full flex-col-reverse items-center gap-1 px-2">
                   {stack.map((diskSize, idx) => {
                     const isLifted = isSelected && idx === stack.length - 1;
@@ -280,13 +280,13 @@ export default function TowerOfHanoiSpeedrun() {
                       <motion.div key={diskSize} layout transition={spring}
                         style={{ width: `${widthPct}%`, backgroundColor: color }}
                         animate={{ y: isLifted ? -20 : 0 }}
-                        className="flex h-5 items-center justify-center rounded-md border-2 border-[#0F172A] font-mono text-[10px] font-bold text-white shadow-[1px_2px_0px_rgba(15,23,42,0.5)] sm:h-6">
+                        className="flex h-5 items-center justify-center rounded-full border border-white/40 font-mono text-[10px] font-bold text-white shadow-[inset_0_2px_4px_rgba(255,255,255,0.4),0_3px_8px_rgba(15,23,42,0.28)] sm:h-6">
                         {diskSize}
                       </motion.div>
                     );
                   })}
                 </div>
-                <div className="absolute bottom-0 left-0 right-0 h-3 rounded-b-lg bg-[#0F172A]" aria-hidden="true" />
+                <div className="absolute bottom-0 left-0 right-0 h-3 rounded-b-2xl bg-gradient-to-b from-slate-600 to-slate-800" aria-hidden="true" />
               </motion.button>
             );
           })}
@@ -294,14 +294,14 @@ export default function TowerOfHanoiSpeedrun() {
 
         {solved && (
           <motion.div initial={reducedMotion ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={spring}
-            className="mx-auto mt-5 max-w-md rounded-xl border-2 border-[var(--border)] bg-[var(--bg)] p-4 text-center">
+            className="mx-auto mt-5 max-w-md rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-4 text-center shadow-[var(--shadow-sm)]">
             <div className="inline-flex items-center gap-2 font-display text-lg font-bold text-[var(--ink)]">
               <TrophyIcon className="h-5 w-5 text-[var(--accent)]" />
               {usedDemo ? 'Demo Auto-Solve Selesai' : `Selesai dalam ${formatSpeedrunMs(elapsedMs)}!`}
             </div>
             <p className="mt-1 font-mono text-sm text-[var(--muted)]">{moves} / {optimal} langkah</p>
             <button type="button" onClick={() => resetGame(diskCount)}
-              className="mt-3 inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-lg border-2 border-[var(--border)] bg-[var(--accent)] px-5 py-2 text-sm font-bold text-[var(--accent-ink)] shadow-[3px_3px_0px_var(--shadow)] hover:bg-[var(--accent-hover)]">
+              className="mt-3 inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-2 text-sm font-bold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] hover:bg-[var(--accent-hover)]">
               <ResetIcon className="h-4 w-4" />
               Main Manual
             </button>
