@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ChangeEvent, ClipboardEvent } from 'react';
 import { useAppContext } from '../../app/components/AppContext';
-import { damp } from '../../engine/juice';
+import { damp } from '../../engine/physics';
 import { useGameLoop } from '../../engine/useGameLoop';
 import { useSound } from '../../engine/useSound';
 import { readBestScore, updateBestScore } from '../../engine/useStorage';
@@ -23,8 +23,10 @@ type Phase = 'menu' | 'ready' | 'running' | 'done';
 const LINE_H = 40;
 
 const chip = (on: boolean): string =>
-  `border-2 border-[var(--border)] px-4 py-2 font-mono font-bold tabular-nums shadow-[3px_3px_0px_var(--shadow)] active:translate-x-[1px] active:translate-y-[1px] ${
-    on ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'bg-[var(--surface)] text-[var(--ink)]'
+  `min-h-[44px] touch-manipulation rounded-xl border px-4 py-2 font-mono text-sm font-semibold tabular-nums shadow-[var(--shadow-sm)] transition-[transform,background-color,box-shadow] duration-150 ease-[var(--ease-out-expo)] active:scale-[0.97] ${
+    on
+      ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]'
+      : 'border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-primary)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--bg-surface)]'
   }`;
 
 export default function SpeedTypingTerminal() {
@@ -151,7 +153,8 @@ export default function SpeedTypingTerminal() {
         const ch = v.charAt(i);
         t = recordKey(t, ch, target[i], elapsed);
         const ok = ch === target[i];
-        sound.tone({ frequency: ok ? 900 : 180, durationSec: 0.025, volume: 0.03, type: 'square' });
+        const jitter = 0.97 + Math.random() * 0.06;
+        sound.tone({ frequency: (ok ? 900 : 180) * jitter, durationSec: 0.025, volume: 0.03, type: 'triangle' });
       }
       trackerRef.current = t;
     }
@@ -165,11 +168,11 @@ export default function SpeedTypingTerminal() {
   return (
     <div className="mx-auto max-w-3xl space-y-5 p-4">
       {phase === 'menu' && (
-        <section className="space-y-5 border-2 border-[var(--border)] bg-[var(--surface)] p-5 shadow-[4px_4px_0px_var(--shadow)]">
-          <h2 className="font-display text-2xl font-bold text-[var(--ink)]">Siapkan terminal</h2>
+        <section className="space-y-5 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-md)]">
+          <h2 className="font-display text-2xl font-bold text-[var(--text-primary)]">Siapkan terminal</h2>
           <div>
-            <p className="mb-2 text-sm text-[var(--muted)]">Bahasa</p>
-            <div className="flex flex-wrap gap-3">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-[var(--text-secondary)]">Bahasa</p>
+            <div className="flex flex-wrap gap-2.5">
               {LANGS.map((l) => (
                 <button key={l.id} type="button" aria-pressed={lang === l.id} onClick={() => setLang(l.id)} className={chip(lang === l.id)}>
                   {l.label}
@@ -178,8 +181,8 @@ export default function SpeedTypingTerminal() {
             </div>
           </div>
           <div>
-            <p className="mb-2 text-sm text-[var(--muted)]">Durasi</p>
-            <div className="flex flex-wrap gap-3">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-[var(--text-secondary)]">Durasi</p>
+            <div className="flex flex-wrap gap-2.5">
               {DURATIONS.map((d) => (
                 <button key={d} type="button" aria-pressed={duration === d} onClick={() => setDuration(d)} className={chip(duration === d)}>
                   {d}s
@@ -187,10 +190,14 @@ export default function SpeedTypingTerminal() {
               ))}
             </div>
           </div>
-          <p className="font-mono text-sm tabular-nums text-[var(--ink)]">
-            Best WPM: {(readBestScore(`${SLUG}-${modeKey(lang, duration)}`)?.value ?? 0).toFixed(1)}
+          <p className="font-mono text-sm tabular-nums text-[var(--text-secondary)]">
+            Best WPM: <strong className="text-[var(--text-primary)]">{(readBestScore(`${SLUG}-${modeKey(lang, duration)}`)?.value ?? 0).toFixed(1)}</strong>
           </p>
-          <button type="button" onClick={begin} className="border-2 border-[var(--border)] bg-[var(--accent)] px-6 py-3 font-bold text-[var(--accent-ink)] shadow-[4px_4px_0px_var(--shadow)] hover:bg-[var(--accent-hover)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_var(--shadow)]">
+          <button
+            type="button"
+            onClick={begin}
+            className="min-h-[44px] touch-manipulation rounded-xl bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] transition-[transform,background-color,box-shadow] duration-150 ease-[var(--ease-out-expo)] active:scale-[0.97] [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-px [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--accent-hover)] [@media(hover:hover)_and_(pointer:fine)]:hover:shadow-[var(--shadow-md)]"
+          >
             Mulai Mengetik
           </button>
         </section>
@@ -198,12 +205,12 @@ export default function SpeedTypingTerminal() {
 
       {(phase === 'ready' || phase === 'running') && (
         <section className="space-y-3">
-          <div className="flex items-center justify-between font-mono tabular-nums text-[var(--ink)]">
-            <span className="text-sm text-[var(--muted)]">{phase === 'ready' ? 'Ketik huruf pertama untuk memulai' : 'Mengetik...'}</span>
-            <span className="border-2 border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-xl font-bold">{timeLeft}s</span>
+          <div className="flex items-center justify-between font-mono tabular-nums text-[var(--text-primary)]">
+            <span className="text-sm text-[var(--text-secondary)]">{phase === 'ready' ? 'Ketik huruf pertama untuk memulai' : 'Mengetik...'}</span>
+            <span className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1 text-xl font-bold shadow-[var(--shadow-sm)]">{timeLeft}s</span>
           </div>
           <div
-            className="relative cursor-text overflow-hidden border-2 border-[var(--border)] bg-[#0F172A] p-4 shadow-[4px_4px_0px_var(--shadow)]"
+            className="relative cursor-text overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[#0F172A] p-5 shadow-[var(--shadow-md)]"
             style={{ height: LINE_H * 3 + 32 }}
             onClick={() => inputRef.current?.focus()}
           >
@@ -260,7 +267,11 @@ export default function SpeedTypingTerminal() {
               className="absolute -left-[9999px] top-0 h-px w-px opacity-0"
             />
           </div>
-          <button type="button" onClick={() => setPhase('menu')} className="border-2 border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-sm font-bold text-[var(--ink)]">
+          <button
+            type="button"
+            onClick={() => setPhase('menu')}
+            className="min-h-[44px] touch-manipulation rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 text-sm font-semibold text-[var(--text-primary)] shadow-[var(--shadow-sm)] transition-colors [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--bg-subtle)]"
+          >
             Batal
           </button>
         </section>
