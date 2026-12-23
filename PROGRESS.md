@@ -7,7 +7,7 @@
 - **File Terakhir Di-Push:** `src/engine/useSound.ts` (unlock AudioContext pada gesture pertama, auto-suspend saat `document.hidden`, anti-pop ramp `playExplosion`, guard `Number.isFinite`, cap harmonik +-12 semitone)
 - **Status Build & Security Audit:** `typecheck` lulus (`0` error) setelah edit Tahap 0
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Lanjutkan Tahap 0 satu file per commit: `src/engine/particles.ts` (tambah velocity streak pada spark + `update`/`render` utama), `src/engine/useCanvas.ts` (ResizeObserver DPR + `touch-action: none` pada canvas drag), `src/engine/useGameLoop.ts` (freeze saat hidden, bukan cancel), `src/engine/floatingText.ts` (guard overwrite round-robin + pop-in 0.85->1.12->1.0), `GameShell.tsx` (target 44px), `ImmersiveShell.tsx` (target 44px), `PlayPage.tsx` (dedupe shell ganda untuk 8 game non-immersive yang merender `GameShell` sendiri), `HubPage.tsx`, `GameCard.tsx`, `HeroCarousel.tsx`, `FuzzySearchBar.tsx` (`border-2` -> `border`, `role=combobox` `aria-activedescendant`, target 44px), `CategoryFilterBar.tsx`, `SaveSlotModal.tsx`, `InstructionModal.tsx`, `DESIGN_SYSTEM.md`, `MOTION_SYSTEM.md`.
+- **TUGAS PERSIS BERIKUTNYA:** Lanjutkan Tahap 0 satu file per commit: `src/engine/floatingText.ts` (guard overwrite round-robin + clamp size), `GameShell.tsx`, `ImmersiveShell.tsx`, `PlayPage.tsx` (dedupe shell ganda), `HubPage.tsx`, `GameCard.tsx`, `HeroCarousel.tsx`, `FuzzySearchBar.tsx`, `CategoryFilterBar.tsx`, `SaveSlotModal.tsx`, `InstructionModal.tsx`, `DESIGN_SYSTEM.md`, `MOTION_SYSTEM.md`, lalu aktifkan `touchNone: true` di 19 kanvas interaktif game.
 
 ---
 

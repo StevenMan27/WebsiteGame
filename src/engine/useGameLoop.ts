@@ -35,9 +35,11 @@ export function useGameLoop(
     let lastTime: number | null = null;
     let elapsedSec = 0;
     let hidden = typeof document !== 'undefined' ? document.hidden : false;
+    let disposed = false;
 
     const tick = (now: number): void => {
-      if (hidden) {
+      rafId = 0;
+      if (disposed || hidden) {
         lastTime = null;
         return;
       }
@@ -49,28 +51,37 @@ export function useGameLoop(
       const dt = rawDt > 0 ? Math.min(rawDt, maxDt) : 0;
       elapsedSec += dt;
       callbackRef.current(dt, elapsedSec);
-      rafId = window.requestAnimationFrame(tick);
-    };
-
-    const handleVisibilityChange = (): void => {
-      hidden = document.hidden;
-      visibilityCbRef.current?.(hidden);
-      if (hidden) {
-        window.cancelAnimationFrame(rafId);
-        rafId = 0;
-        lastTime = null;
-      } else if (rafId === 0) {
-        lastTime = null;
+      if (!disposed && !hidden && rafId === 0) {
         rafId = window.requestAnimationFrame(tick);
       }
     };
 
+    const schedule = (): void => {
+      if (rafId === 0 && !hidden && !disposed) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    const handleVisibilityChange = (): void => {
+      if (disposed) return;
+      hidden = document.hidden;
+      lastTime = null;
+      visibilityCbRef.current?.(hidden);
+      if (hidden) {
+        if (rafId !== 0) {
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      } else {
+        schedule();
+      }
+    };
+
     document.addEventListener('visibilitychange', handleVisibilityChange);
-    if (!hidden) {
-      rafId = window.requestAnimationFrame(tick);
-    }
+    schedule();
 
     return () => {
+      disposed = true;
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       if (rafId !== 0) {
         window.cancelAnimationFrame(rafId);
