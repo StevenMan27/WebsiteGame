@@ -16,7 +16,7 @@ interface RuleCardProps {
 function FlagSvg({ flag }: { flag: FlagItem }) {
   const [c1, c2, c3] = flag.colors;
   return (
-    <svg viewBox="0 0 90 60" className="w-24 h-16 rounded-[6px] border-2 border-[var(--border-strong)] shrink-0" aria-label={`Bendera ${flag.country}`}>
+    <svg viewBox="0 0 90 60" className="w-24 h-16 rounded-[6px] border border-[var(--border-strong)] shrink-0" aria-label={`Bendera ${flag.country}`}>
       {flag.pattern === 'h2' && (
         <>
           <rect x="0" y="0" width="90" height="30" fill={c1} />
@@ -69,7 +69,7 @@ function FlagSvg({ flag }: { flag: FlagItem }) {
 
 function CaptchaSvg({ code }: { code: string }) {
   return (
-    <svg viewBox="0 0 180 56" className="w-[180px] h-[56px] rounded-[8px] border-2 border-[var(--border-strong)] bg-[#F8FAFC]" aria-label={`CAPTCHA ${code}`}>
+    <svg viewBox="0 0 180 56" className="w-[180px] h-[56px] rounded-[8px] border border-[var(--border-strong)] bg-[#F8FAFC]" aria-label={`CAPTCHA ${code}`}>
       <line x1="0" y1="18" x2="180" y2="34" stroke="#94A3B8" strokeWidth="1.5" />
       <line x1="0" y1="42" x2="180" y2="14" stroke="#CBD5E1" strokeWidth="2" />
       {code.split('').map((ch, idx) => (
@@ -103,12 +103,12 @@ export function RuleCard({
     <motion.article
       layout={!reducedMotion}
       transition={resolveTransition(SPRING_SNAPPY, reducedMotion)}
-      className={`rounded-[10px] border-2 border-[var(--border-strong)] overflow-hidden shadow-[var(--shadow-sm)] ${
+      className={`rounded-[10px] border border-[var(--border-strong)] overflow-hidden shadow-[var(--shadow-sm)] ${
         rule.passed ? 'bg-[#F0FDF4] text-[#14532D]' : 'bg-[#FEF2F2] text-[#7F1D1D]'
       }`}
     >
       <div
-        className={`px-3.5 py-2 border-b-2 border-[var(--border-strong)] flex items-center justify-between gap-2 text-xs font-bold ${
+        className={`px-3.5 py-2 border-b border-[var(--border-strong)] flex items-center justify-between gap-2 text-xs font-bold ${
           rule.passed ? 'bg-[#DCFCE7]' : 'bg-[#FEE2E2]'
         }`}
       >
@@ -139,7 +139,7 @@ export function RuleCard({
                 type="button"
                 onClick={() => onInsertText(s.name)}
                 style={{ backgroundColor: s.bg, color: s.accent }}
-                className="min-h-[48px] px-2 py-1.5 rounded-[8px] border-2 border-[var(--border-strong)] text-center flex flex-col items-center justify-center hover:opacity-90"
+                className="min-h-[48px] min-w-[44px] touch-manipulation px-2 py-1.5 rounded-[8px] border border-[var(--border-strong)] text-center flex flex-col items-center justify-center transition-[opacity,background-color] duration-150 ease-[var(--ease-out-expo)] [@media(hover:hover)_and_(pointer:fine)]:hover:opacity-90"
               >
                 <span className="text-[11px] font-bold leading-tight">{s.name}</span>
                 <span className="text-[10px] opacity-80 leading-tight">{s.tagline}</span>
@@ -154,7 +154,7 @@ export function RuleCard({
             <button
               type="button"
               onClick={onRefreshCaptcha}
-              className="tactile-btn-flat min-h-[44px] px-3 bg-white text-[#0F172A] text-xs font-bold"
+              className="tactile-btn-flat touch-manipulation min-h-[44px] px-3 bg-white text-[#0F172A] text-xs font-bold"
             >
               Ganti CAPTCHA
             </button>
@@ -164,7 +164,7 @@ export function RuleCard({
         {rule.id === 11 && (
           <div className="flex items-center gap-3 pt-1">
             <span
-              className="w-12 h-12 rounded-[8px] border-2 border-[var(--border-strong)] shrink-0"
+              className="w-12 h-12 rounded-[8px] border border-[var(--border-strong)] shrink-0"
               style={{ backgroundColor: color.hex }}
               aria-hidden="true"
             />
