@@ -101,7 +101,7 @@ export function ElementTile({
       onClick={() => onSelect?.(element.id)}
       aria-pressed={selected}
       title={`${element.name} (${meta.label})`}
-      className={`tactile-btn-flat relative min-h-[44px] w-full flex items-center gap-2 text-left select-none ${
+      className={`tactile-btn-flat relative min-h-[44px] w-full flex items-center gap-2 text-left select-none touch-manipulation ${
         compact ? 'px-2.5 py-2' : 'px-3 py-2.5'
       } ${
         selected
