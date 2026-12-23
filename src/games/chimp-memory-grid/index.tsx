@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
 import { useAppContext } from '../../app/components/AppContext';
-import { ResetIcon, TrophyIcon } from '../../app/components/Icons';
+import { ResetIcon } from '../../app/components/Icons';
 import { SPRING_SNAPPY, resolveTransition } from '../../engine/motionPresets';
 import { useSound } from '../../engine/useSound';
 import { readBestScore, updateBestScore } from '../../engine/useStorage';
+import { MemoryGrid } from './MemoryGrid';
+import { ResultPanel } from './ResultPanel';
 import {
   CHIMP_BENCHMARK,
   GRID_TOTAL_CELLS,
@@ -14,10 +15,32 @@ import {
   START_COUNT,
   type ChimpPhase,
   generateChimpBoard,
-  getChimpComparison,
 } from './logic';
 
 const SLUG = 'chimp-memory-grid';
+const HOVER = '[@media(hover:hover)_and_(pointer:fine)]:';
+
+function describePhase(
+  phase: ChimpPhase,
+  levelCount: number,
+  nextExpected: number,
+  highestCleared: number,
+): string {
+  switch (phase) {
+    case 'idle':
+      return 'Siap dimulai. Tekan Mulai Tes.';
+    case 'showing':
+      return `Level ${levelCount}. Klik angka 1 untuk menyembunyikan angka lain.`;
+    case 'hidden':
+      return `Level ${levelCount}. Cari angka ${nextExpected}.`;
+    case 'reveal':
+      return 'Salah langkah. Mengingat ulang posisi.';
+    case 'cleared':
+      return `Level ${levelCount} lulus. Bersiap ke level berikutnya.`;
+    case 'gameover':
+      return `Sesi selesai. Skor ${highestCleared} angka.`;
+  }
+}
 
 export default function ChimpMemoryGrid() {
   const { reducedMotion } = useAppContext();
@@ -74,18 +97,15 @@ export default function ChimpMemoryGrid() {
     startLevel(START_COUNT, MAX_LIVES);
   }, [sound, startLevel]);
 
-  const finalizeGame = useCallback(
-    (cleared: number) => {
-      const savedNewBest = updateBestScore(SLUG, cleared, {
-        mode: 'higher',
-        label: `${cleared} angka`,
-      });
-      setBestScore(readBestScore(SLUG)?.value ?? cleared);
-      setIsNewBest(savedNewBest && cleared > 0);
-      setPhase('gameover');
-    },
-    [],
-  );
+  const finalizeGame = useCallback((cleared: number) => {
+    const savedNewBest = updateBestScore(SLUG, cleared, {
+      mode: 'higher',
+      label: `${cleared} angka`,
+    });
+    setBestScore(readBestScore(SLUG)?.value ?? cleared);
+    setIsNewBest(savedNewBest && cleared > 0);
+    setPhase('gameover');
+  }, []);
 
   const handleCellClick = useCallback(
     (cellIdx: number) => {
@@ -157,7 +177,7 @@ export default function ChimpMemoryGrid() {
     [],
   );
 
-  const isBoardInteractive = phase === 'showing' || phase === 'hidden';
+  const statusMessage = describePhase(phase, levelCount, nextExpected, highestCleared);
 
   return (
     <div className="space-y-4">
@@ -187,12 +207,13 @@ export default function ChimpMemoryGrid() {
               {Array.from({ length: MAX_LIVES }, (_, idx) => (
                 <span
                   key={idx}
-                  className={`h-3.5 w-3.5 rounded-full border border-[var(--border)] transition-colors ${
-                    idx < lives ? 'bg-[#EF4444]' : 'bg-[var(--bg)] opacity-40'
+                  className={`h-3.5 w-3.5 rounded-full border border-[var(--border)] transition-colors duration-150 ease-[var(--ease-out-expo)] ${
+                    idx < lives ? 'bg-[#DC2626]' : 'bg-[var(--bg)] opacity-40'
                   }`}
                 />
               ))}
             </div>
+            <span className="sr-only">{lives} dari {MAX_LIVES} nyawa tersisa</span>
           </div>
           <div>
             <span className="block text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
@@ -207,12 +228,16 @@ export default function ChimpMemoryGrid() {
         <button
           type="button"
           onClick={startGame}
-          className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2 text-sm font-bold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:bg-[var(--accent-hover)] hover:shadow-[var(--shadow-md)] active:translate-y-0"
+          className={`inline-flex min-h-[44px] touch-manipulation cursor-pointer items-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2 text-sm font-bold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] transition-[transform,background-color,box-shadow] duration-200 ease-[var(--ease-out-expo)] ${HOVER}hover:-translate-y-0.5 ${HOVER}hover:bg-[var(--accent-hover)] ${HOVER}hover:shadow-[var(--shadow-md)] active:translate-y-0`}
         >
-          <ResetIcon className="h-4 w-4" />
+          <ResetIcon className="h-4 w-4" aria-hidden="true" />
           {phase === 'idle' ? 'Mulai Tes' : 'Ulangi'}
         </button>
       </div>
+
+      <p role="status" aria-live="polite" className="sr-only">
+        {statusMessage}
+      </p>
 
       {phase === 'idle' && (
         <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 text-center shadow-[var(--shadow-md)] sm:p-8">
@@ -227,7 +252,7 @@ export default function ChimpMemoryGrid() {
           <button
             type="button"
             onClick={startGame}
-            className="mt-5 inline-flex min-h-[48px] cursor-pointer items-center justify-center rounded-xl bg-[var(--accent)] px-7 py-3 font-display text-base font-bold text-[var(--accent-ink)] shadow-[var(--shadow-md)] transition-all hover:-translate-y-0.5 hover:bg-[var(--accent-hover)] hover:shadow-[var(--shadow-lg)] active:translate-y-0"
+            className={`mt-5 inline-flex min-h-[48px] touch-manipulation cursor-pointer items-center justify-center rounded-xl bg-[var(--accent)] px-7 py-3 font-display text-base font-bold text-[var(--accent-ink)] shadow-[var(--shadow-md)] transition-[transform,background-color,box-shadow] duration-200 ease-[var(--ease-out-expo)] ${HOVER}hover:-translate-y-0.5 ${HOVER}hover:bg-[var(--accent-hover)] ${HOVER}hover:shadow-[var(--shadow-md)] active:translate-y-0`}
           >
             Mulai dari {START_COUNT} Angka
           </button>
@@ -235,113 +260,29 @@ export default function ChimpMemoryGrid() {
       )}
 
       {phase !== 'idle' && phase !== 'gameover' && (
-        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-[var(--shadow-md)] sm:p-4">
-          <div className="mb-3 flex items-center justify-between text-xs font-semibold text-[var(--muted)]">
-            <span>
-              {phase === 'showing' && 'Klik angka 1 untuk mulai menyembunyikan angka lain.'}
-              {phase === 'hidden' && `Lanjutkan ke angka ${nextExpected} dari ${levelCount}.`}
-              {phase === 'reveal' && 'Salah langkah! Mengingat ulang posisi selama 1,2 detik...'}
-              {phase === 'cleared' && `Lulus level ${levelCount}! Menyiapkan ${levelCount + 1} angka...`}
-            </span>
-            <span className="font-mono tabular-nums">
-              {clearedCells.size}/{levelCount}
-            </span>
-          </div>
-
-          <div
-            className="mx-auto grid max-w-[680px] grid-cols-5 gap-2 sm:grid-cols-8 sm:gap-2.5"
-            role="grid"
-            aria-label="Papan memori angka"
-          >
-            {cellIndices.map((cellIdx) => {
-              const value = board.get(cellIdx);
-              const isActive = value !== undefined && !clearedCells.has(cellIdx);
-              const isWrong = wrongCell === cellIdx;
-              const showNumber = isActive && (phase === 'showing' || phase === 'reveal');
-              const isHiddenCover = isActive && phase === 'hidden';
-
-              if (!isActive) {
-                return (
-                  <div
-                    key={cellIdx}
-                    className="aspect-square min-h-[46px] rounded-lg border border-dashed border-[var(--border)]/15 bg-[var(--bg)]/40"
-                    aria-hidden="true"
-                  />
-                );
-              }
-
-              return (
-                <motion.button
-                  key={`${levelCount}-${cellIdx}`}
-                  type="button"
-                  disabled={!isBoardInteractive}
-                  onClick={() => handleCellClick(cellIdx)}
-                  initial={reducedMotion ? false : { scale: 0.9, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  transition={spring}
-                  aria-label={showNumber ? `Angka ${value}` : 'Kotak tersembunyi'}
-                  className={`flex aspect-square min-h-[46px] cursor-pointer items-center justify-center rounded-xl border font-mono text-lg font-bold tabular-nums transition-all sm:text-xl ${
-                    isWrong
-                      ? 'border-[#DC2626] bg-[#EF4444] text-white shadow-[0_6px_14px_rgba(239,68,68,0.3)]'
-                      : isHiddenCover
-                        ? 'border-transparent bg-[var(--accent)] text-transparent shadow-[var(--shadow-sm)] hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)]'
-                        : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] shadow-[var(--shadow-sm)] hover:-translate-y-0.5 hover:bg-[var(--bg)] hover:shadow-[var(--shadow-md)]'
-                  } disabled:cursor-default`}
-                >
-                  {showNumber ? value : isWrong ? value : '?'}
-                </motion.button>
-              );
-            })}
-          </div>
-        </div>
+        <MemoryGrid
+          phase={phase}
+          levelCount={levelCount}
+          nextExpected={nextExpected}
+          board={board}
+          clearedCells={clearedCells}
+          wrongCell={wrongCell}
+          reducedMotion={reducedMotion}
+          spring={spring}
+          cellIndices={cellIndices}
+          onCellClick={handleCellClick}
+        />
       )}
 
       {phase === 'gameover' && (
-        <motion.div
-          initial={reducedMotion ? false : { opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={spring}
-          className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 text-center shadow-[var(--shadow-md)] sm:p-8"
-        >
-          <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--accent)] text-[var(--accent-ink)] shadow-[var(--shadow-md)]">
-            <TrophyIcon className="h-6 w-6" />
-          </div>
-          <h2 className="mt-4 font-display text-2xl font-bold text-[var(--ink)]">
-            {isNewBest ? 'Rekor Baru Tercapai!' : 'Sesi Selesai'}
-          </h2>
-          <p className="mt-2 font-mono text-4xl font-bold tabular-nums text-[var(--accent)]">
-            {highestCleared} angka
-          </p>
-          <p className="mx-auto mt-2 max-w-md text-sm text-[var(--muted)]">
-            {getChimpComparison(highestCleared)}
-          </p>
-          <div className="mx-auto mt-5 grid max-w-sm grid-cols-2 gap-3 text-left">
-            <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3">
-              <span className="block text-[11px] font-semibold uppercase text-[var(--muted)]">
-                Patokan Ayumu
-              </span>
-              <span className="font-mono text-lg font-bold tabular-nums text-[var(--ink)]">
-                {CHIMP_BENCHMARK} angka
-              </span>
-            </div>
-            <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3">
-              <span className="block text-[11px] font-semibold uppercase text-[var(--muted)]">
-                Rekor Anda
-              </span>
-              <span className="font-mono text-lg font-bold tabular-nums text-[var(--ink)]">
-                {bestScore} angka
-              </span>
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={startGame}
-            className="mt-6 inline-flex min-h-[48px] cursor-pointer items-center gap-2 rounded-xl bg-[var(--accent)] px-6 py-3 font-display text-base font-bold text-[var(--accent-ink)] shadow-[var(--shadow-md)] transition-all hover:-translate-y-0.5 hover:bg-[var(--accent-hover)] hover:shadow-[var(--shadow-lg)] active:translate-y-0"
-          >
-            <ResetIcon className="h-4 w-4" />
-            Main Lagi
-          </button>
-        </motion.div>
+        <ResultPanel
+          reducedMotion={reducedMotion}
+          spring={spring}
+          isNewBest={isNewBest}
+          highestCleared={highestCleared}
+          bestScore={bestScore}
+          onRestart={startGame}
+        />
       )}
     </div>
   );
