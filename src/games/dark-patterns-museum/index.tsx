@@ -30,7 +30,7 @@ export default function DarkPatternsMuseum() {
 
   const startMsRef = useRef<number>(0);
   const trapTimerRef = useRef<number | null>(null);
-  const currentLevel = DARK_PATTERN_LEVELS[levelIdx] ?? DARK_PATTERN_LEVELS[0]!;
+  const currentLevel = DARK_PATTERN_LEVELS[levelIdx] ?? DARK_PATTERN_LEVELS[0];
 
   useEffect(() => {
     return () => {
@@ -84,6 +84,7 @@ export default function DarkPatternsMuseum() {
   }, [levelIdx, sound, traps]);
 
   const finalScore = calculateResistanceScore(traps);
+  if (!currentLevel) return null;
 
   return (
     <div className="space-y-4">
@@ -95,7 +96,7 @@ export default function DarkPatternsMuseum() {
           </div>
           <div>
             <span className="block text-[11px] font-semibold uppercase text-[var(--muted)]">Jebakan</span>
-            <span className={`font-mono text-xl font-bold tabular-nums ${traps > 0 ? 'text-[#EF4444]' : 'text-[#10B981]'}`}>{traps}</span>
+            <span className={`font-mono text-xl font-bold tabular-nums ${traps > 0 ? 'text-[#B91C1C] dark:text-[#F87171]' : 'text-[#047857] dark:text-[#4ADE80]'}`}>{traps}</span>
           </div>
           <div>
             <span className="block text-[11px] font-semibold uppercase text-[var(--muted)]">Terbaik</span>
@@ -143,8 +144,8 @@ export default function DarkPatternsMuseum() {
 
       {phase === 'education' && (
         <motion.div initial={reducedMotion ? false : { opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} transition={spring}
-          className="rounded-2xl border border-[#10B981]/50 bg-[var(--surface)] p-6 shadow-[var(--shadow-md)]">
-          <div className="inline-flex items-center gap-2 rounded-full bg-[#10B981]/20 px-3 py-1 text-xs font-bold text-[#059669] dark:text-[#34D399]">
+          className="rounded-2xl border border-[#047857]/45 bg-[var(--surface)] p-6 shadow-[var(--shadow-md)]">
+          <div className="inline-flex items-center gap-2 rounded-full bg-[#047857] px-3 py-1 text-xs font-bold text-white">
             <CheckIcon className="h-3.5 w-3.5" />
             Lolos Level {currentLevel.id}!
           </div>
