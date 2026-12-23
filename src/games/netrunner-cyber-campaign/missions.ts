@@ -82,5 +82,19 @@ export const MISSIONS: readonly MissionDef[] = TARGET_NAMES.map((name, idx) => {
 });
 
 export function getMissionById(id: number): MissionDef {
-  return MISSIONS.find((m) => m.id === id) ?? (MISSIONS[0] as MissionDef);
+  const found = MISSIONS.find((m) => m.id === id);
+  const fallback = MISSIONS[0];
+  if (found) return found;
+  if (fallback) return fallback;
+  return {
+    id: 1,
+    code: 'NR-01',
+    name: 'Router Kafe Neon',
+    sector: 'Pinggiran Kota',
+    difficulty: 1,
+    reward: 223,
+    traceRate: 11,
+    puzzleType: 'hex',
+    nodes: buildNodes(1),
+  };
 }
