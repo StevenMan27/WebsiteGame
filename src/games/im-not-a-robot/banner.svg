@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" width="400" height="225" role="img" aria-label="Escape the CAPTCHA">
   <defs>
     <style>
-      .scan { animation: scanMove 3.6s ease-in-out infinite; }
+      .scan { transform-box: fill-box; transform-origin: center; animation: scanMove 3.6s ease-in-out infinite; }
       .blink { animation: eyeBlink 2.8s ease-in-out infinite; }
       .check { stroke-dasharray: 42; stroke-dashoffset: 42; animation: drawCheck 3.6s ease-in-out infinite; }
       @keyframes scanMove {
