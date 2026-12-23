@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" role="img" aria-label="Aim Trainer Micro">
   <style>
-    .pulse{animation:pulse 2.4s ease-in-out infinite;transform-origin:200px 112px}
+    .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out infinite;}
     .ch{animation:drift 4s ease-in-out infinite alternate}
     @keyframes pulse{50%{transform:scale(1.07)}}
     @keyframes drift{from{transform:translate(-8px,6px)}to{transform:translate(0,0)}}
