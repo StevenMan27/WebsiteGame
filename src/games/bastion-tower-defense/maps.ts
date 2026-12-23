@@ -14,7 +14,7 @@ export interface TdMapDef {
   waypoints: readonly Waypoint[];
 }
 
-export const TD_MAPS: readonly TdMapDef[] = [
+export const TD_MAPS: readonly [TdMapDef, ...TdMapDef[]] = [
   {
     id: 'serpent',
     name: 'Lembah Ular',
@@ -76,5 +76,5 @@ export function buildPathTileSet(map: TdMapDef): ReadonlySet<string> {
 }
 
 export function getTdMap(id: string): TdMapDef {
-  return TD_MAPS.find((m) => m.id === id) ?? (TD_MAPS[0] as TdMapDef);
+  return TD_MAPS.find((m) => m.id === id) ?? TD_MAPS[0];
 }
