@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 3 — Visual Polish, Foto Asli & Soft Modern Overhaul (Fase 0–2 / `70/70` game selesai!)
 - **Total Game Selesai:** `70/70`
-- **File Terakhir Di-Push:** `src/games/size-of-space/components/ComparisonHud.tsx` (header 3 baris tanpa pill soup, nol `0% Bumi`, garis ukur arsitektural bawah hero)
+- **File Terakhir Di-Push:** `src/games/size-of-space/components/TimelineScrubber.tsx` (1 dock kompak, `‹ Auto-Tour/Jeda ›`, hapus scrollbar putih, aksen `#2563EB`/`#3B82F6`)
 - **Status Build & Security Audit:** `typecheck` + `build` (`339ms`) + `npm audit --omit=dev` (`0 vulnerabilities`)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Rombak `src/games/size-of-space/components/TimelineScrubber.tsx` (1 dock bawah kompak, `‹ Auto-Tour/Jeda ›`, hapus scrollbar putih, aksen `#2563EB`/`#3B82F6`, `>=44px`).
+- **TUGAS PERSIS BERIKUTNYA:** Upgrade `src/games/size-of-space/index.tsx` (zero React re-render per frame via DOM refs, preload `Map` + `img.decode()`, pause hidden tab, `setPointerCapture`, hapus `Flagship #01`).
 
 ---
 
