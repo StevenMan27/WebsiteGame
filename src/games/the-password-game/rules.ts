@@ -207,8 +207,8 @@ export function evaluatePasswordRules(password: string, ctx: RuleContext): reado
 
   return [
     { id: 1, title: 'Panjang Minimal', description: 'Password wajib memiliki minimal 5 karakter.', passed: len >= 5, detail: `${len}/5` },
-    { id: 2, title: 'Angka', description: 'Harus mengandung minimal 1 digit angka (0–9).', passed: hasDigit(password) },
-    { id: 3, title: 'Huruf Kapital', description: 'Harus mengandung minimal 1 huruf besar (A–Z).', passed: hasUppercase(password) },
+    { id: 2, title: 'Angka', description: 'Harus mengandung minimal 1 digit angka (0-9).', passed: hasDigit(password) },
+    { id: 3, title: 'Huruf Kapital', description: 'Harus mengandung minimal 1 huruf besar (A-Z).', passed: hasUppercase(password) },
     { id: 4, title: 'Simbol Spesial', description: 'Harus mengandung minimal 1 simbol spesial (!@#$%^&*...).', passed: hasSpecialChar(password) },
     { id: 5, title: 'Jumlah Digit = 25', description: 'Total penjumlahan seluruh digit angka wajib tepat 25.', passed: digitSum === 25, detail: `Total: ${digitSum}/25` },
     { id: 6, title: 'Nama Bulan', description: 'Sertakan nama bulan (ID/EN). Tips: huruf kecil agar tak terbaca angka Romawi.', passed: hasMonth },
@@ -224,7 +224,7 @@ export function evaluatePasswordRules(password: string, ctx: RuleContext): reado
       id: 15,
       title: ctx.chickHatched ? 'Jaga Anak Ayam' : 'Jaga Telur',
       description: ctx.chickHatched
-        ? `Anak ayam (${CHICK_SYMBOL}) sudah menetas — jangan sampai terhapus!`
+        ? `Anak ayam (${CHICK_SYMBOL}) sudah menetas: jangan sampai terhapus!`
         : `Masukkan dan jaga telur (${EGG_SYMBOL}) agar tidak terhapus atau terbakar!`,
       passed: ctx.chickHatched ? chickCount > 0 : eggCount > 0,
     },
@@ -234,7 +234,7 @@ export function evaluatePasswordRules(password: string, ctx: RuleContext): reado
       title: 'Beri Makan Anak Ayam',
       description: `Anak ayam (${CHICK_SYMBOL}) memakan 1 cacing (${WORM_SYMBOL}) tiap 18 detik. Jaga jumlah cacing antara 1 s.d. 3.`,
       passed: ctx.chickHatched && chickCount > 0 && wormCount >= 1 && wormCount <= 3,
-      detail: `Cacing: ${wormCount}/1–3`,
+      detail: `Cacing: ${wormCount}/1-3`,
     },
     { id: 18, title: 'Panjang Karakter', description: `Sertakan angka panjang password saat ini (${len}) di dalam password.`, passed: password.includes(String(len)), detail: `Panjang: ${len}` },
     { id: 19, title: 'Panjang Bilangan Prima', description: `Panjang password saat ini (${len}) wajib berupa bilangan prima.`, passed: isPrime(len), detail: isPrime(len) ? `${len} prima` : `${len} bukan prima` },
