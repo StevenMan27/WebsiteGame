@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ResetIcon } from '../../app/components/Icons';
+import { clampFinite } from '../../engine/security';
 import { updateBestScore } from '../../engine/useStorage';
 import { BEAT_PRESETS, INSTRUMENTS, STEPS, emptyGrid } from './presets';
 import type { BeatGrid, BeatPreset, InstrumentId } from './presets';
+import { SequencerRow } from './SequencerRow';
 import { BeatSequencerEngine } from './synthEngine';
 
 const SLUG = 'lofi-beat-sequencer';
@@ -34,6 +36,15 @@ export default function LofiBeatSequencer() {
   const [volumes, setVolumes] = useState<Record<InstrumentId, number>>({
     kick: 0.9, snare: 0.7, hihat: 0.55, clap: 0.65, bass: 0.75, chord: 0.5,
   });
+  const [announcement, setAnnouncement] = useState<string>('');
+
+  const toggleMute = useCallback((id: InstrumentId): void => {
+    setMutes((m) => ({ ...m, [id]: !m[id] }));
+  }, []);
+
+  const setVolume = useCallback((id: InstrumentId, value: number): void => {
+    setVolumes((v) => ({ ...v, [id]: clampFinite(value, 0, 1, v[id] ?? 0.5) }));
+  }, []);
 
   useEffect(() => {
     const engine = new BeatSequencerEngine();
@@ -43,6 +54,7 @@ export default function LofiBeatSequencer() {
         engine.stop();
         setPlaying(false);
         setStep(-1);
+        setAnnouncement('Pemutar berhenti.');
       }
     };
     document.addEventListener('visibilitychange', onVis);
@@ -64,19 +76,30 @@ export default function LofiBeatSequencer() {
       engine.stop();
       setPlaying(false);
       setStep(-1);
+      setAnnouncement('Pemutar berhenti.');
     } else {
       engine.configure({ bpm, swing, grid, mutes, volumes });
       engine.start((s) => setStep(s));
       setPlaying(true);
+      setAnnouncement('Pemutar berjalan.');
     }
   }, [bpm, grid, mutes, playing, swing, volumes]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent): void => {
-      if (e.code === 'Space' && !(e.target instanceof HTMLInputElement)) {
-        e.preventDefault();
-        togglePlay();
+      if (e.code !== 'Space' || e.repeat) return;
+      const target = e.target;
+      if (
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLButtonElement ||
+        target instanceof HTMLTextAreaElement ||
+        target instanceof HTMLSelectElement ||
+        (target instanceof HTMLElement && target.isContentEditable)
+      ) {
+        return;
       }
+      e.preventDefault();
+      togglePlay();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -94,8 +117,9 @@ export default function LofiBeatSequencer() {
 
   const applyPreset = (p: BeatPreset): void => {
     setGrid(cloneGrid(p.grid));
-    setBpm(p.bpm);
-    setSwing(p.swing);
+    setBpm(clampFinite(p.bpm, 60, 180, 82));
+    setSwing(clampFinite(p.swing, 0, 35, 0));
+    setAnnouncement(`Preset ${p.label} diterapkan.`);
   };
 
   const randomize = (): void => {
@@ -111,14 +135,18 @@ export default function LofiBeatSequencer() {
     setGrid(next);
   };
 
+  const safeBpm = clampFinite(bpm, 60, 180, DEFAULT_PRESET.bpm);
+  const safeSwing = clampFinite(swing, 0, 35, DEFAULT_PRESET.swing);
+
   return (
     <div className="mx-auto max-w-5xl space-y-4 p-4">
+      <div role="status" aria-live="polite" className="sr-only">{announcement}</div>
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-3.5 shadow-[var(--shadow-sm)]">
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={togglePlay}
-            className={`min-h-[44px] touch-manipulation rounded-xl px-5 py-2 font-mono text-sm font-bold shadow-[var(--shadow-sm)] transition-[transform,background-color] duration-150 active:scale-[0.97] ${
+            className={`min-h-[44px] min-w-[44px] touch-manipulation rounded-xl px-5 py-2 font-mono text-sm font-bold shadow-[var(--shadow-sm)] transition-[transform,background-color] duration-150 ease-[var(--ease-out-expo)] motion-reduce:transition-none active:scale-[0.97] ${
               playing
                 ? 'bg-[#B91C1C] text-white [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#991B1B]'
                 : 'bg-[var(--accent)] text-[var(--accent-ink)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--accent-hover)]'
@@ -129,27 +157,45 @@ export default function LofiBeatSequencer() {
           <button
             type="button"
             onClick={randomize}
-            className="min-h-[44px] touch-manipulation rounded-xl border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3.5 text-xs font-semibold text-[var(--text-primary)] transition-colors [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--bg-surface)]"
+            className="min-h-[44px] min-w-[44px] touch-manipulation rounded-xl border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3.5 text-xs font-semibold text-[var(--text-primary)] transition-colors duration-150 ease-[var(--ease-out-expo)] motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--bg-surface)]"
           >
             Randomize
           </button>
           <button
             type="button"
             onClick={() => setGrid(emptyGrid())}
-            className="inline-flex min-h-[44px] touch-manipulation items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3.5 text-xs font-semibold text-[var(--text-primary)] transition-colors [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--bg-surface)]"
+            className="inline-flex min-h-[44px] min-w-[44px] touch-manipulation items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3.5 text-xs font-semibold text-[var(--text-primary)] transition-colors duration-150 ease-[var(--ease-out-expo)] motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--bg-surface)]"
           >
-            <ResetIcon className="h-3.5 w-3.5" /> Clear
+            <ResetIcon aria-hidden="true" className="h-3.5 w-3.5" /> Clear
           </button>
         </div>
 
         <div className="flex flex-wrap items-center gap-4 font-mono text-xs text-[var(--text-primary)]">
           <label className="flex min-h-[44px] items-center gap-2">
-            <span>BPM <strong className="tabular-nums">{bpm}</strong></span>
-            <input type="range" min={60} max={180} value={bpm} onChange={(e) => setBpm(Number(e.target.value))} className="w-24 accent-[#2563EB]" />
+            <span>BPM <strong className="tabular-nums">{safeBpm}</strong></span>
+            <input
+              type="range"
+              min={60}
+              max={180}
+              value={safeBpm}
+              aria-label="Tempo BPM"
+              aria-valuetext={`${safeBpm} BPM`}
+              onChange={(e) => setBpm(clampFinite(Number(e.target.value), 60, 180, safeBpm))}
+              className="min-h-[44px] w-24 touch-manipulation accent-[#2563EB]"
+            />
           </label>
           <label className="flex min-h-[44px] items-center gap-2">
-            <span>Swing <strong className="tabular-nums">{swing}%</strong></span>
-            <input type="range" min={0} max={35} value={swing} onChange={(e) => setSwing(Number(e.target.value))} className="w-20 accent-[#2563EB]" />
+            <span>Swing <strong className="tabular-nums">{safeSwing}%</strong></span>
+            <input
+              type="range"
+              min={0}
+              max={35}
+              value={safeSwing}
+              aria-label="Swing"
+              aria-valuetext={`${safeSwing} persen`}
+              onChange={(e) => setSwing(clampFinite(Number(e.target.value), 0, 35, safeSwing))}
+              className="min-h-[44px] w-20 touch-manipulation accent-[#2563EB]"
+            />
           </label>
         </div>
       </div>
@@ -160,7 +206,7 @@ export default function LofiBeatSequencer() {
             key={p.id}
             type="button"
             onClick={() => applyPreset(p)}
-            className="min-h-[44px] touch-manipulation rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 text-xs font-semibold text-[var(--text-primary)] shadow-[var(--shadow-sm)] transition-colors [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--accent)] [@media(hover:hover)_and_(pointer:fine)]:hover:text-[var(--accent-ink)]"
+            className="min-h-[44px] min-w-[44px] touch-manipulation rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 text-xs font-semibold text-[var(--text-primary)] shadow-[var(--shadow-sm)] transition-colors duration-150 ease-[var(--ease-out-expo)] motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--accent)] [@media(hover:hover)_and_(pointer:fine)]:hover:text-[var(--accent-ink)]"
           >
             {p.label}
           </button>
@@ -168,55 +214,19 @@ export default function LofiBeatSequencer() {
       </div>
 
       <div className="overflow-x-auto pb-2">
-        <div className="min-w-[680px] space-y-2 rounded-2xl border border-[#2C3A52] bg-[#0B1120] p-4 shadow-[var(--shadow-md)]">
+        <div className="min-w-[800px] space-y-2 rounded-2xl border border-[#2C3A52] bg-[#0B1120] p-4 shadow-[var(--shadow-md)]">
           {INSTRUMENTS.map((inst) => (
-            <div key={inst.id} className="flex items-center gap-2">
-              <div className="flex w-44 shrink-0 items-center justify-between gap-2 text-white">
-                <span className="font-mono text-xs font-bold">{inst.label}</span>
-                <button
-                  type="button"
-                  aria-pressed={mutes[inst.id]}
-                  aria-label={mutes[inst.id] ? `Aktifkan ${inst.label}` : `Bisukan ${inst.label}`}
-                  onClick={() => setMutes((m) => ({ ...m, [inst.id]: !m[inst.id] }))}
-                  className={`min-h-[32px] min-w-[36px] touch-manipulation rounded-lg border px-1.5 font-mono text-[10px] font-bold transition-colors ${
-                    mutes[inst.id] ? 'border-[#EF4444] bg-[#B91C1C] text-white' : 'border-white/25 bg-[#1E293B] text-[#E2E8F0]'
-                  }`}
-                >
-                  {mutes[inst.id] ? 'M' : 'ON'}
-                </button>
-                <input
-                  type="range"
-                  min={0}
-                  max={1}
-                  step={0.1}
-                  value={volumes[inst.id]}
-                  aria-label={`Volume ${inst.label}`}
-                  onChange={(e) => setVolumes((v) => ({ ...v, [inst.id]: Number(e.target.value) }))}
-                  className="w-12 accent-[#38BDF8]"
-                />
-              </div>
-
-              <div className="grid flex-1 grid-cols-16 gap-1">
-                {Array.from({ length: STEPS }, (_, i) => {
-                  const active = grid[inst.id][i] ?? false;
-                  const isPlayhead = step === i;
-                  const beatBreak = i % 4 === 0 && i > 0 ? 'ml-1' : '';
-                  return (
-                    <button
-                      key={i}
-                      type="button"
-                      aria-label={`${inst.label} langkah ${i + 1}${active ? ' aktif' : ''}`}
-                      aria-pressed={active}
-                      onClick={() => toggleCell(inst.id, i)}
-                      style={active ? { backgroundColor: inst.color } : undefined}
-                      className={`h-10 touch-manipulation rounded-md border transition-[transform,opacity,border-color] duration-100 ${beatBreak} ${
-                        isPlayhead ? 'scale-[1.06] border-white ring-1 ring-white/80' : 'border-[#334155]'
-                      } ${active ? 'opacity-100' : i % 4 === 0 ? 'bg-[#1E293B]' : 'bg-[#0F172A]'}`}
-                    />
-                  );
-                })}
-              </div>
-            </div>
+            <SequencerRow
+              key={inst.id}
+              inst={inst}
+              cells={grid[inst.id]}
+              step={step}
+              muted={mutes[inst.id]}
+              volume={volumes[inst.id]}
+              onToggleMute={toggleMute}
+              onVolume={setVolume}
+              onToggleCell={toggleCell}
+            />
           ))}
         </div>
       </div>
