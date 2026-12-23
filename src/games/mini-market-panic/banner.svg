@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" role="img" aria-label="Mini Market Panic">
   <style>
-    .line{stroke-dasharray:460;stroke-dashoffset:460;animation:draw 2.6s ease-out infinite}
+    .line{stroke-dasharray:460;stroke-dashoffset:460;animation:draw 2.6s cubic-bezier(0.22,1,0.36,1) infinite}
     .zap{transform-box:fill-box;transform-origin:center;animation:pulse 1.5s ease-in-out infinite}
     @keyframes draw{0%{stroke-dashoffset:460}75%,100%{stroke-dashoffset:0}}
     @keyframes pulse{50%{transform:scale(1.12)}}
-    @media (prefers-reduced-motion:reduce){.line,.zap{animation:none}.line{stroke-dashoffset:0}}
+    @media (prefers-reduced-motion: reduce){.line,.zap{animation:none}.line{stroke-dashoffset:0}.zap{transform:none}}
   </style>
   <rect width="400" height="225" fill="#0F172A"/>
   <path d="M0 45H400M0 90H400M0 135H400M0 180H400M80 0V225M160 0V225M240 0V225M320 0V225" stroke="#1E293B" stroke-width="1"/>
