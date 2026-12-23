@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 4 - Multi-Agent Fix-All + Migrasi Console Shelf x Soft Modern + Re-Audit UI/UX Internasional (Tahap 0 Foundation)
 - **Total Game Selesai:** `70/70` (Tahap 1 migrasi per game berjalan)
-- **File Terakhir Di-Push:** `src/games/tower-of-hanoi-speedrun/logic.ts` (helper warna teks disk AA)
+- **File Terakhir Di-Push:** `src/games/tower-of-hanoi-speedrun/index.tsx` (transition-all -> eksplisit, hover media query, 44px + touch-manipulation, isRecord guard, em dash dihapus)
 - **Status Build & Security Audit:** typecheck 0 error, build lulus, npm audit --omit=dev 0 vuln (QA final `synthmon-league`)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Commit sisa `tower-of-hanoi-speedrun`
+- **TUGAS PERSIS BERIKUTNYA:** Commit `minesweeper-tactical` per file
 
 ---
 
