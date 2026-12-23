@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 3 — Visual Polish, Foto Asli & Soft Modern Overhaul (Fase 0–2 / `70/70` game selesai!)
 - **Total Game Selesai:** `70/70`
-- **File Terakhir Di-Push:** `src/engine/floatingText.ts` (ekstrak `FloatingTextPool`, exponential drag, dark stroke outline, pop-in scale)
+- **File Terakhir Di-Push:** `src/engine/particles.ts` (`MAX_PARTICLES = 280`, `debris`/`bubble`/`ember`, exponential drag, `groundY` bounce, velocity streak sparks, re-export `FloatingTextPool`)
 - **Status Build & Security Audit:** `typecheck` + `build` (`339ms`) + `npm audit --omit=dev` (`0 vulnerabilities`)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Upgrade `src/engine/particles.ts` (`MAX_PARTICLES = 280`, `debris`/`bubble`/`ember`, exponential drag, `groundY` bounce, velocity streak sparks, re-export `FloatingTextPool`).
+- **TUGAS PERSIS BERIKUTNYA:** Upgrade `src/engine/motionPresets.ts` (`SPRING_TACTILE_PAD`, `SPRING_DETENT`, `EASE_OUT_QUINT`, `prefersReducedTransparency`, `prefersHighContrast`).
 
 ---
 
