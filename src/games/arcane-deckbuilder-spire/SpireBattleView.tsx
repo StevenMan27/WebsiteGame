@@ -29,8 +29,16 @@ export function SpireBattleView({
             <span>Pemain</span>
             <span className="font-mono text-xs tabular-nums">HP {playerHp}/{playerMaxHp}</span>
           </div>
-          <div className="h-3 rounded-full border-2 border-[var(--border-strong)] bg-[var(--bg-subtle)] overflow-hidden">
-            <div className="h-full bg-[#16A34A] origin-left transition-transform duration-200" style={{ transform: `scaleX(${pPct / 100})` }} />
+          <div
+            role="progressbar"
+            aria-label="HP Pemain"
+            aria-valuemin={0}
+            aria-valuemax={playerMaxHp}
+            aria-valuenow={playerHp}
+            aria-valuetext={`HP ${playerHp} dari ${playerMaxHp}`}
+            className="h-3 rounded-full border border-[var(--border-strong)] bg-[var(--bg-subtle)] overflow-hidden"
+          >
+            <div className="h-full bg-[#16A34A] origin-left transition-transform duration-200 ease-[var(--ease-out-expo)] motion-reduce:transition-none" style={{ transform: `scaleX(${pPct / 100})` }} />
           </div>
           <div className="flex flex-wrap gap-1.5 font-mono text-[11px]">
             <span className="px-2 py-0.5 rounded bg-[var(--accent-soft)] text-[var(--accent-soft-ink)] font-bold">Block {battle.playerBlock}</span>
@@ -50,8 +58,16 @@ export function SpireBattleView({
               {intent?.label ?? 'Siap'}
             </span>
           </div>
-          <div className="h-3 rounded-full border-2 border-[var(--border-strong)] bg-[var(--bg-subtle)] overflow-hidden">
-            <div className="h-full bg-[#DC2626] origin-left transition-transform duration-200" style={{ transform: `scaleX(${ePct / 100})` }} />
+          <div
+            role="progressbar"
+            aria-label={`HP ${battle.enemyDef.name}`}
+            aria-valuemin={0}
+            aria-valuemax={battle.enemyMaxHp}
+            aria-valuenow={battle.enemyHp}
+            aria-valuetext={`HP ${battle.enemyHp} dari ${battle.enemyMaxHp}`}
+            className="h-3 rounded-full border border-[var(--border-strong)] bg-[var(--bg-subtle)] overflow-hidden"
+          >
+            <div className="h-full bg-[#DC2626] origin-left transition-transform duration-200 ease-[var(--ease-out-expo)] motion-reduce:transition-none" style={{ transform: `scaleX(${ePct / 100})` }} />
           </div>
           <div className="flex flex-wrap items-center justify-between gap-1.5 font-mono text-[11px]">
             <span className="tabular-nums font-bold">HP {battle.enemyHp}/{battle.enemyMaxHp}</span>
@@ -66,20 +82,20 @@ export function SpireBattleView({
         </div>
       </div>
 
-      <p className="text-xs font-semibold text-center text-[var(--text-secondary)]">{battle.lastMsg}</p>
+      <p role="status" aria-live="polite" className="text-xs font-semibold text-center text-[var(--text-secondary)]">{battle.lastMsg}</p>
 
       <div className="tactile-card p-3.5 flex flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 font-mono text-xs font-bold tabular-nums">
-            <span className="px-2.5 py-1 rounded-[6px] border-2 border-[var(--border-strong)] bg-[#FEF08A] text-[#713F12]">
+            <span className="px-2.5 py-1 rounded-[6px] border border-[var(--border-strong)] bg-[#FEF08A] text-[#713F12]">
               Energi {battle.energy}/{battle.maxEnergy}
             </span>
-            <span className="text-[var(--text-secondary)]">Draw {battle.drawPile.length} · Discard {battle.discardPile.length} · Exhaust {battle.exhaustPile.length}</span>
+            <span className="text-[var(--text-secondary)]">Draw {battle.drawPile.length} | Discard {battle.discardPile.length} | Exhaust {battle.exhaustPile.length}</span>
           </div>
           <button
             type="button"
             onClick={onEndTurn}
-            className="tactile-btn min-h-[44px] px-4 bg-[#EA580C] text-white text-xs font-bold"
+            className="tactile-btn min-h-[44px] touch-manipulation px-4 bg-[#EA580C] text-white text-xs font-bold"
           >
             Akhiri Giliran
           </button>
@@ -92,7 +108,7 @@ export function SpireBattleView({
             const bg = def.kind === 'attack' ? '#FEE2E2' : def.kind === 'skill' ? '#DBEAFE' : '#F3E8FF';
             const ink = def.kind === 'attack' ? '#7F1D1D' : def.kind === 'skill' ? '#1E3A8A' : '#581C87';
             const lines: string[] = [];
-            if (def.dmg) lines.push(`${def.dmg}${def.hits ? `×${def.hits}` : ''} DMG`);
+            if (def.dmg) lines.push(`${def.dmg}${def.hits ? `x${def.hits}` : ''} DMG`);
             if (def.block) lines.push(`+${def.block} Blk`);
             if (def.poison) lines.push(`${def.poison} Psn`);
             if (def.vuln) lines.push(`${def.vuln} Vln`);
@@ -111,7 +127,7 @@ export function SpireBattleView({
                 disabled={!playable}
                 onClick={() => onPlayCard(c.uid)}
                 style={{ backgroundColor: bg, color: ink }}
-                className="tactile-btn-flat min-h-[112px] p-2.5 text-left flex flex-col justify-between disabled:opacity-45 hover:-translate-y-1 transition-transform"
+                className="tactile-btn-flat min-h-[112px] touch-manipulation p-2.5 text-left flex flex-col justify-between disabled:opacity-45 transition-transform duration-150 ease-[var(--ease-out-expo)] [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-1"
               >
                 <div className="flex items-start justify-between gap-1">
                   <span className="text-xs font-bold leading-tight">{def.name}</span>
@@ -120,7 +136,7 @@ export function SpireBattleView({
                   </span>
                 </div>
                 <div className="text-[11px] font-mono font-semibold leading-snug">
-                  {lines.join(' · ')}
+                  {lines.join(' | ')}
                 </div>
               </button>
             );
