@@ -72,8 +72,10 @@ export function FactoryTabs({
               role="tab"
               aria-selected={active}
               onClick={() => { setTab(item.id); setConfirmPrestige(false); }}
-              className={`tactile-btn-flat min-h-[42px] px-3 text-xs font-bold whitespace-nowrap ${
-                active ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'bg-[var(--bg-subtle)] text-[var(--text-primary)]'
+              className={`tactile-btn-flat min-h-[44px] touch-manipulation px-3 text-xs font-bold whitespace-nowrap transition-colors duration-150 ease-[var(--ease-out-expo)] ${
+                active
+                  ? 'bg-[var(--accent)] text-[var(--accent-ink)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--accent-hover)]'
+                  : 'bg-[var(--bg-subtle)] text-[var(--text-primary)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--bg-surface)]'
               }`}
             >
               {item.label}
@@ -88,14 +90,17 @@ export function FactoryTabs({
             <span className="text-xs font-semibold text-[var(--text-secondary)]">
               Mesin terbuka mengikuti Era ({state.era}/5).
             </span>
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-1" role="group" aria-label="Jumlah pembelian mesin">
               {(['1', '10', 'max'] as const).map((m) => (
                 <button
                   key={m}
                   type="button"
+                  aria-pressed={buyMode === m}
                   onClick={() => setBuyMode(m)}
-                  className={`tactile-btn-flat min-h-[34px] px-2.5 text-xs font-mono font-bold ${
-                    buyMode === m ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'bg-[var(--bg-subtle)]'
+                  className={`tactile-btn-flat min-h-[44px] min-w-[44px] touch-manipulation px-2.5 text-xs font-mono font-bold transition-colors duration-150 ease-[var(--ease-out-expo)] ${
+                    buyMode === m
+                      ? 'bg-[var(--accent)] text-[var(--accent-ink)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--accent-hover)]'
+                      : 'bg-[var(--bg-subtle)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--bg-surface)]'
                   }`}
                 >
                   {m === 'max' ? 'MAX' : `×${m}`}
@@ -117,7 +122,7 @@ export function FactoryTabs({
               return (
                 <div
                   key={m.id}
-                  className={`rounded-[10px] border-2 border-[var(--border-strong)] p-3 flex flex-col gap-2 ${
+                  className={`rounded-[10px] border border-[var(--border-strong)] p-3 flex flex-col gap-2 ${
                     locked ? 'bg-[var(--bg-subtle)] opacity-60' : 'bg-[var(--bg-surface)]'
                   }`}
                 >
@@ -140,7 +145,7 @@ export function FactoryTabs({
                       type="button"
                       disabled={!affordable}
                       onClick={() => onBuyMachine(m, qty)}
-                      className="tactile-btn-flat min-h-[38px] px-3 text-xs font-bold bg-[var(--accent)] text-[var(--accent-ink)] disabled:opacity-40 whitespace-nowrap"
+                      className="tactile-btn-flat min-h-[44px] touch-manipulation px-3 text-xs font-bold bg-[var(--accent)] text-[var(--accent-ink)] disabled:opacity-40 whitespace-nowrap transition-[transform,background-color] duration-150 ease-[var(--ease-out-expo)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--accent-hover)]"
                     >
                       Beli ×{qty}
                     </button>
@@ -160,7 +165,7 @@ export function FactoryTabs({
             return (
               <div
                 key={r.id}
-                className={`rounded-[10px] border-2 border-[var(--border-strong)] p-3 flex items-center justify-between gap-2 ${
+                className={`rounded-[10px] border border-[var(--border-strong)] p-3 flex items-center justify-between gap-2 ${
                   done ? 'bg-[#DCFCE7] text-[#14532D]' : 'bg-[var(--bg-surface)]'
                 }`}
               >
@@ -180,7 +185,7 @@ export function FactoryTabs({
                     type="button"
                     disabled={!affordable}
                     onClick={() => onBuyResearch(r.id)}
-                    className="tactile-btn-flat min-h-[40px] px-3 text-xs font-bold bg-[var(--accent)] text-[var(--accent-ink)] disabled:opacity-40 whitespace-nowrap"
+                    className="tactile-btn-flat min-h-[44px] touch-manipulation px-3 text-xs font-bold bg-[var(--accent)] text-[var(--accent-ink)] disabled:opacity-40 whitespace-nowrap transition-[transform,background-color] duration-150 ease-[var(--ease-out-expo)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--accent-hover)]"
                   >
                     Riset
                   </button>
@@ -198,7 +203,7 @@ export function FactoryTabs({
             return (
               <div
                 key={a.id}
-                className={`rounded-[8px] border-2 border-[var(--border-strong)] p-2.5 text-xs ${
+                className={`rounded-[8px] border border-[var(--border-strong)] p-2.5 text-xs ${
                   done ? 'bg-[#FEF9C3] text-[#713F12]' : 'bg-[var(--bg-subtle)] text-[var(--text-secondary)] opacity-70'
                 }`}
               >
@@ -211,21 +216,21 @@ export function FactoryTabs({
       )}
 
       {tab === 'prestige' && (
-        <div className="rounded-[10px] border-2 border-[var(--border-strong)] bg-[var(--bg-subtle)] p-5 flex flex-col gap-3 items-center text-center">
+        <div className="rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg-subtle)] p-5 flex flex-col gap-3 items-center text-center">
           <h3 className="text-lg font-bold">Prestige Quantum Reset</h3>
           <p className="text-sm text-[var(--text-secondary)] max-w-[460px]">
             Reset mesin, resource, dan riset saat ini untuk mengklaim <strong>Dark Matter</strong> sebagai pengali permanen <span className="font-mono">+25%</span> per Dark Matter pada seluruh produksi.
           </p>
           <div className="grid grid-cols-3 gap-2.5 w-full max-w-[420px] font-mono text-xs tabular-nums">
-            <div className="p-2.5 rounded-[8px] border-2 border-[var(--border-strong)] bg-[var(--bg-surface)]">
+            <div className="p-2.5 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface)]">
               <div className="text-[var(--text-secondary)]">DM DIMILIKI</div>
               <div className="text-lg font-bold">{state.darkMatter}</div>
             </div>
-            <div className="p-2.5 rounded-[8px] border-2 border-[var(--border-strong)] bg-[var(--bg-surface)]">
+            <div className="p-2.5 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface)]">
               <div className="text-[var(--text-secondary)]">PENGALI</div>
               <div className="text-lg font-bold">{econ.darkMatterMult.toFixed(2)}×</div>
             </div>
-            <div className="p-2.5 rounded-[8px] border-2 border-[var(--border-strong)] bg-[var(--bg-surface)]">
+            <div className="p-2.5 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface)]">
               <div className="text-[var(--text-secondary)]">KLAIM BARU</div>
               <div className="text-lg font-bold text-[var(--accent)]">+{econ.pendingDarkMatter}</div>
             </div>
@@ -235,14 +240,14 @@ export function FactoryTabs({
               <button
                 type="button"
                 onClick={() => { setConfirmPrestige(false); onPrestige(); }}
-                className="tactile-btn min-h-[44px] px-4 bg-[#7C3AED] text-white text-xs font-bold"
+                className="tactile-btn min-h-[44px] touch-manipulation px-4 bg-[#7C3AED] text-white text-xs font-bold transition-[transform,background-color] duration-150 ease-[var(--ease-out-expo)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#6D28D9]"
               >
                 Konfirmasi Reset (+{econ.pendingDarkMatter} DM)
               </button>
               <button
                 type="button"
                 onClick={() => setConfirmPrestige(false)}
-                className="tactile-btn-flat min-h-[44px] px-4 bg-[var(--bg-surface)] text-xs font-bold"
+                className="tactile-btn-flat min-h-[44px] touch-manipulation px-4 bg-[var(--bg-surface)] text-xs font-bold transition-colors duration-150 ease-[var(--ease-out-expo)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--bg-subtle)]"
               >
                 Batal
               </button>
@@ -252,7 +257,7 @@ export function FactoryTabs({
               type="button"
               disabled={econ.pendingDarkMatter <= 0}
               onClick={() => setConfirmPrestige(true)}
-              className="tactile-btn min-h-[44px] px-5 bg-[var(--accent)] text-[var(--accent-ink)] text-sm font-bold disabled:opacity-40"
+              className="tactile-btn min-h-[44px] touch-manipulation px-5 bg-[var(--accent)] text-[var(--accent-ink)] text-sm font-bold disabled:opacity-40 transition-[transform,background-color] duration-150 ease-[var(--ease-out-expo)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--accent-hover)]"
             >
               Quantum Reset
             </button>
