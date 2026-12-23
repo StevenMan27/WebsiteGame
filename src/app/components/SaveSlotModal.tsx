@@ -137,7 +137,7 @@ export function SaveSlotModal({
           exit={{ opacity: 0 }}
           transition={resolveTransition(TRANSITION_PANEL, reducedMotion)}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B1120]/70 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B1120]/55 backdrop-blur-sm"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.96, y: 10 }}
@@ -145,7 +145,7 @@ export function SaveSlotModal({
             exit={{ opacity: 0, scale: 0.96, y: 10 }}
             transition={resolveTransition(TRANSITION_PANEL, reducedMotion)}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl bg-[var(--bg-surface)] text-[var(--text-primary)] border-2 border-[var(--border-strong)] rounded-[var(--radius-card)] shadow-[var(--shadow-lg)] p-5 sm:p-6 space-y-4 max-h-[88dvh] overflow-y-auto"
+            className="w-full max-w-xl bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-strong)] rounded-[22px] shadow-[var(--shadow-lg)] p-5 sm:p-6 space-y-4 max-h-[88dvh] overflow-y-auto"
           >
             <div className="flex items-start justify-between gap-3">
               <div>
@@ -205,7 +205,7 @@ export function SaveSlotModal({
                       readOnly
                       value={exportText}
                       rows={5}
-                      className="w-full p-3 text-xs font-mono rounded-[var(--radius-control)] border-2 border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-primary)] resize-none break-all"
+                      className="w-full p-3 text-xs font-mono rounded-[14px] border border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-primary)] resize-none break-all"
                     />
                     <div className="flex flex-wrap gap-2">
                       <button
@@ -238,7 +238,7 @@ export function SaveSlotModal({
                       onChange={(e) => setImportText(e.target.value)}
                       placeholder="Tempel kode save Base64 di sini..."
                       rows={5}
-                      className="w-full p-3 text-xs font-mono rounded-[var(--radius-control)] border-2 border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-primary)] resize-none break-all"
+                      className="w-full p-3 text-xs font-mono rounded-[14px] border border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-primary)] resize-none break-all"
                     />
                     <button
                       type="button"
@@ -253,7 +253,7 @@ export function SaveSlotModal({
                 {statusMessage && (
                   <p
                     role="status"
-                    className={`text-xs font-semibold px-3 py-2 rounded-[var(--radius-control)] border-2 ${
+                    className={`text-xs font-semibold px-3 py-2 rounded-[12px] border ${
                       statusMessage.kind === 'ok'
                         ? 'border-[var(--status-success)] text-[var(--status-success)] bg-[var(--bg-subtle)]'
                         : 'border-[var(--status-danger)] text-[var(--status-danger)] bg-[var(--bg-subtle)]'
