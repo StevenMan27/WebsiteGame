@@ -5,29 +5,24 @@ import { damp } from '../../engine/physics';
 import { useGameLoop } from '../../engine/useGameLoop';
 import { useSound } from '../../engine/useSound';
 import { readBestScore, updateBestScore } from '../../engine/useStorage';
+import { MenuPanel } from './MenuPanel';
 import { ResultsPanel } from './ResultsPanel';
+import { WordStream } from './WordStream';
 import {
-  DURATIONS,
-  LANGS,
   buildStream,
   commitWord,
   computeResult,
   modeKey,
   newTracker,
   recordKey,
+  sanitizeTyped,
 } from './logic';
 import type { Duration, Lang, Result, Tracker } from './logic';
 
 const SLUG = 'speed-typing-terminal';
 type Phase = 'menu' | 'ready' | 'running' | 'done';
 const LINE_H = 40;
-
-const chip = (on: boolean): string =>
-  `min-h-[44px] touch-manipulation rounded-xl border px-4 py-2 font-mono text-sm font-semibold tabular-nums shadow-[var(--shadow-sm)] transition-[transform,background-color,box-shadow] duration-150 ease-[var(--ease-out-expo)] active:scale-[0.97] ${
-    on
-      ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]'
-      : 'border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-primary)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--bg-surface)]'
-  }`;
+const LEFT_ANNOUNCE = new Set<number>([10, 5, 3, 2, 1]);
 
 export default function SpeedTypingTerminal() {
   const { reducedMotion } = useAppContext();
@@ -43,6 +38,7 @@ export default function SpeedTypingTerminal() {
   const [result, setResult] = useState<Result | null>(null);
   const [best, setBest] = useState<number>(0);
   const [isNewBest, setIsNewBest] = useState<boolean>(false);
+  const [announce, setAnnounce] = useState<string>('');
 
   const inputRef = useRef<HTMLInputElement>(null);
   const caretRef = useRef<HTMLDivElement>(null);
@@ -52,10 +48,22 @@ export default function SpeedTypingTerminal() {
   const startRef = useRef<number>(0);
   const posRef = useRef({ x: 0, y: 0, sy: 0, init: false });
   const lastShownRef = useRef<number>(-1);
+  const finishedRef = useRef<boolean>(false);
+  const focusTimerRef = useRef<number | null>(null);
 
   const idx = committed.length;
 
+  const clearFocusTimer = useCallback(() => {
+    if (focusTimerRef.current !== null) {
+      window.clearTimeout(focusTimerRef.current);
+      focusTimerRef.current = null;
+    }
+  }, []);
+
   const finish = useCallback(() => {
+    if (finishedRef.current) return;
+    finishedRef.current = true;
+    clearFocusTimer();
     const res = computeResult(trackerRef.current, duration);
     const slug = `${SLUG}-${modeKey(lang, duration)}`;
     const isNew = updateBestScore(slug, res.wpm);
@@ -66,9 +74,11 @@ export default function SpeedTypingTerminal() {
     setPhase('done');
     if (isNew) sound.milestone();
     else sound.success();
-  }, [duration, lang, sound]);
+  }, [duration, lang, sound, clearFocusTimer]);
 
   const begin = useCallback(() => {
+    clearFocusTimer();
+    finishedRef.current = false;
     trackerRef.current = newTracker();
     posRef.current.init = false;
     lastShownRef.current = -1;
@@ -79,8 +89,17 @@ export default function SpeedTypingTerminal() {
     setTimeLeft(duration);
     setPhase('ready');
     sound.click();
-    window.setTimeout(() => inputRef.current?.focus(), 0);
-  }, [lang, duration, sound]);
+    focusTimerRef.current = window.setTimeout(() => {
+      focusTimerRef.current = null;
+      inputRef.current?.focus();
+    }, 0);
+  }, [lang, duration, sound, clearFocusTimer]);
+
+  const backToMenu = useCallback(() => {
+    clearFocusTimer();
+    finishedRef.current = true;
+    setPhase('menu');
+  }, [clearFocusTimer]);
 
   useGameLoop(
     (dt) => {
@@ -105,12 +124,13 @@ export default function SpeedTypingTerminal() {
         caret.style.transform = `translate(${p.x}px, ${p.y}px)`;
         scroller.style.transform = `translateY(${-p.sy}px)`;
       }
-      if (phase === 'running') {
+      if (phase === 'running' && !finishedRef.current) {
         const elapsed = (performance.now() - startRef.current) / 1000;
         const left = Math.max(0, Math.ceil(duration - elapsed));
         if (left !== lastShownRef.current) {
           lastShownRef.current = left;
           setTimeLeft(left);
+          if (LEFT_ANNOUNCE.has(left)) setAnnounce(`Waktu tersisa ${left} detik.`);
         }
         if (elapsed >= duration) finish();
       }
@@ -122,9 +142,19 @@ export default function SpeedTypingTerminal() {
     if (phase === 'ready' || phase === 'running') inputRef.current?.focus();
   }, [phase]);
 
+  useEffect(() => {
+    if (phase === 'menu') setAnnounce(`Mode menu. Bahasa ${lang}, durasi ${duration} detik.`);
+    else if (phase === 'ready') setAnnounce('Siap. Ketik huruf pertama untuk memulai.');
+    else if (phase === 'done' && result) {
+      setAnnounce(`Selesai. ${result.wpm} WPM, akurasi ${Math.round(result.accuracy)} persen.`);
+    }
+  }, [phase, lang, duration, result]);
+
+  useEffect(() => clearFocusTimer, [clearFocusTimer]);
+
   const onChange = (e: ChangeEvent<HTMLInputElement>): void => {
     if (phase !== 'ready' && phase !== 'running') return;
-    const v = e.target.value;
+    const v = sanitizeTyped(e.target.value);
     const target = words[idx] ?? '';
     const elapsed = phase === 'running' ? (performance.now() - startRef.current) / 1000 : 0;
     if (v.endsWith(' ')) {
@@ -164,43 +194,23 @@ export default function SpeedTypingTerminal() {
   const onPaste = (e: ClipboardEvent<HTMLInputElement>): void => e.preventDefault();
 
   const visible = useMemo(() => words.slice(0, idx + 90), [words, idx]);
+  const modeBest = readBestScore(`${SLUG}-${modeKey(lang, duration)}`)?.value ?? 0;
 
   return (
     <div className="mx-auto max-w-3xl space-y-5 p-4">
+      <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+        {announce}
+      </p>
+
       {phase === 'menu' && (
-        <section className="space-y-5 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-md)]">
-          <h2 className="font-display text-2xl font-bold text-[var(--text-primary)]">Siapkan terminal</h2>
-          <div>
-            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-[var(--text-secondary)]">Bahasa</p>
-            <div className="flex flex-wrap gap-2.5">
-              {LANGS.map((l) => (
-                <button key={l.id} type="button" aria-pressed={lang === l.id} onClick={() => setLang(l.id)} className={chip(lang === l.id)}>
-                  {l.label}
-                </button>
-              ))}
-            </div>
-          </div>
-          <div>
-            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-[var(--text-secondary)]">Durasi</p>
-            <div className="flex flex-wrap gap-2.5">
-              {DURATIONS.map((d) => (
-                <button key={d} type="button" aria-pressed={duration === d} onClick={() => setDuration(d)} className={chip(duration === d)}>
-                  {d}s
-                </button>
-              ))}
-            </div>
-          </div>
-          <p className="font-mono text-sm tabular-nums text-[var(--text-secondary)]">
-            Best WPM: <strong className="text-[var(--text-primary)]">{(readBestScore(`${SLUG}-${modeKey(lang, duration)}`)?.value ?? 0).toFixed(1)}</strong>
-          </p>
-          <button
-            type="button"
-            onClick={begin}
-            className="min-h-[44px] touch-manipulation rounded-xl bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] transition-[transform,background-color,box-shadow] duration-150 ease-[var(--ease-out-expo)] active:scale-[0.97] [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-px [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--accent-hover)] [@media(hover:hover)_and_(pointer:fine)]:hover:shadow-[var(--shadow-md)]"
-          >
-            Mulai Mengetik
-          </button>
-        </section>
+        <MenuPanel
+          lang={lang}
+          duration={duration}
+          best={modeBest}
+          onLang={setLang}
+          onDuration={setDuration}
+          onBegin={begin}
+        />
       )}
 
       {(phase === 'ready' || phase === 'running') && (
@@ -214,52 +224,27 @@ export default function SpeedTypingTerminal() {
             style={{ height: LINE_H * 3 + 32 }}
             onClick={() => inputRef.current?.focus()}
           >
-            <div className="relative h-full overflow-hidden">
-              <div ref={scrollRef} className="relative font-mono text-xl leading-[40px] text-[#64748B] will-change-transform">
-                <div ref={caretRef} aria-hidden className="pointer-events-none absolute left-0 top-0 h-[40px] w-[2px] bg-[#4ADE80]" />
-                {visible.map((w, i) => {
-                  const done = committed[i];
-                  if (i < idx) {
-                    return (
-                      <span key={i} className={`mr-[1ch] inline-block ${done === w ? 'text-[#4ADE80]' : 'text-[#F87171] underline'}`}>
-                        {w}
-                      </span>
-                    );
-                  }
-                  if (i === idx) {
-                    const chars = Array.from(w);
-                    const extra = typed.length > w.length ? typed.slice(w.length) : '';
-                    return (
-                      <span key={i} className="mr-[1ch] inline-block text-[#E2E8F0]">
-                        {chars.map((c, ci) => {
-                          const t = typed[ci];
-                          const cls = t === undefined ? '' : t === c ? 'text-[#4ADE80]' : 'text-[#F87171]';
-                          return (
-                            <span key={ci} ref={ci === typed.length ? activeElRef : undefined} className={cls}>
-                              {c}
-                            </span>
-                          );
-                        })}
-                        {extra.length > 0 && <span className="text-[#F87171]">{extra}</span>}
-                        <span ref={typed.length >= w.length ? activeElRef : undefined} />
-                      </span>
-                    );
-                  }
-                  return (
-                    <span key={i} className="mr-[1ch] inline-block">
-                      {w}
-                    </span>
-                  );
-                })}
-              </div>
-            </div>
+            <WordStream
+              visible={visible}
+              committed={committed}
+              typed={typed}
+              idx={idx}
+              scrollRef={scrollRef}
+              caretRef={caretRef}
+              activeElRef={activeElRef}
+            />
+            <p id="typing-instructions" className="sr-only">
+              Ketik kata yang disorot. Tekan spasi untuk pindah kata, Backspace untuk menghapus. Tekan tombol Batal untuk kembali ke menu.
+            </p>
             <input
               ref={inputRef}
               value={typed}
               onChange={onChange}
               onPaste={onPaste}
               onDrop={(e) => e.preventDefault()}
+              maxLength={40}
               aria-label="Area mengetik"
+              aria-describedby="typing-instructions"
               autoCapitalize="off"
               autoComplete="off"
               autoCorrect="off"
@@ -269,8 +254,8 @@ export default function SpeedTypingTerminal() {
           </div>
           <button
             type="button"
-            onClick={() => setPhase('menu')}
-            className="min-h-[44px] touch-manipulation rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 text-sm font-semibold text-[var(--text-primary)] shadow-[var(--shadow-sm)] transition-colors [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--bg-subtle)]"
+            onClick={backToMenu}
+            className="min-h-[44px] min-w-[44px] touch-manipulation rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 text-sm font-semibold text-[var(--text-primary)] shadow-[var(--shadow-sm)] transition-colors duration-150 ease-[var(--ease-out-expo)] motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--bg-subtle)]"
           >
             Batal
           </button>
@@ -278,7 +263,7 @@ export default function SpeedTypingTerminal() {
       )}
 
       {phase === 'done' && result && (
-        <ResultsPanel result={result} best={best} isNewBest={isNewBest} onRetry={begin} onMenu={() => setPhase('menu')} />
+        <ResultsPanel result={result} best={best} isNewBest={isNewBest} onRetry={begin} onMenu={backToMenu} />
       )}
     </div>
   );
