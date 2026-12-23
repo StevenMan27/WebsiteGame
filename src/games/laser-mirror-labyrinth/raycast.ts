@@ -25,13 +25,19 @@ export interface TraceResult {
   allLit: boolean;
 }
 
+function opposite(v: 1 | -1 | 0): 1 | -1 | 0 {
+  if (v === 1) return -1;
+  if (v === -1) return 1;
+  return 0;
+}
+
 function reflect(dir: Dir, angle: MirrorAngle): Dir {
   // '/' mirror: (1,0)->(0,-1), (-1,0)->(0,1), (0,1)->(-1,0), (0,-1)->(1,0)
   // '\' mirror: (1,0)->(0,1),  (-1,0)->(0,-1), (0,1)->(1,0), (0,-1)->(-1,0)
   if (angle === 'slash') {
-    return { dx: (-dir.dy) as 1 | -1 | 0, dy: (-dir.dx) as 1 | -1 | 0 };
+    return { dx: opposite(dir.dy), dy: opposite(dir.dx) };
   }
-  return { dx: dir.dy as 1 | -1 | 0, dy: dir.dx as 1 | -1 | 0 };
+  return { dx: dir.dy, dy: dir.dx };
 }
 
 /**
