@@ -14,7 +14,23 @@ export const SPRING_BOUNCY: Transition = {
   mass: 0.9,
 };
 
+export const SPRING_TACTILE_PAD: Transition = {
+  type: 'spring',
+  stiffness: 540,
+  damping: 28,
+  mass: 0.65,
+};
+
+export const SPRING_DETENT: Transition = {
+  type: 'spring',
+  stiffness: 600,
+  damping: 40,
+  mass: 0.5,
+};
+
 export const EASE_OUT_EXPO: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
+export const EASE_OUT_QUINT: [number, number, number, number] = [0.23, 1, 0.32, 1];
 
 export const TRANSITION_FAST: Transition = {
   duration: 0.2,
@@ -39,4 +55,18 @@ export function prefersSystemReducedMotion(): boolean {
     return false;
   }
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+export function prefersReducedTransparency(): boolean {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+    return false;
+  }
+  return window.matchMedia('(prefers-reduced-transparency: reduce)').matches;
+}
+
+export function prefersHighContrast(): boolean {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+    return false;
+  }
+  return window.matchMedia('(prefers-contrast: more)').matches;
 }
