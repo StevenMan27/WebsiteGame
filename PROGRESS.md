@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 4 - Multi-Agent Fix-All + Migrasi Console Shelf x Soft Modern + Re-Audit UI/UX Internasional (Tahap 0 Foundation)
 - **Total Game Selesai:** `70/70` (Tahap 1 migrasi per game berjalan)
-- **File Terakhir Di-Push:** `src/games/boids-flock-simulator/boidsEngine.ts` (clampFinite dt 0..0.05, params, jumlah agen 60..250, guard non-finite w/h)
+- **File Terakhir Di-Push:** `src/games/boids-flock-simulator/BoidsCanvas.tsx` (var --border-strong/--bg-surface, freeze saat reducedMotion, role img + aria-describedby, dt clamp)
 - **Status Build & Security Audit:** typecheck 0 error, build lulus, npm audit --omit=dev 0 vuln (QA final `synthmon-league`)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Commit `boids-flock-simulator` BoidsCanvas.tsx
+- **TUGAS PERSIS BERIKUTNYA:** Commit `boids-flock-simulator` index.tsx
 
 ---
 

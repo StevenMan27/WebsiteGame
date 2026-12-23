@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import type { PointerEvent } from 'react';
+import { useAppContext } from '../../app/components/AppContext';
 import { useCanvas } from '../../engine/useCanvas';
 import { useGameLoop } from '../../engine/useGameLoop';
 import { createBoids, stepBoids } from './boidsEngine';
@@ -13,6 +14,7 @@ interface Props {
 }
 
 export function BoidsCanvas({ params, mode, obstacles, onAddObstacle }: Props) {
+  const { reducedMotion } = useAppContext();
   const { canvasRef, metrics, getContext } = useCanvas({ touchNone: true });
   const boidsRef = useRef<Boid[]>([]);
   const paramsRef = useRef<BoidsParams>(params);
@@ -37,13 +39,17 @@ export function BoidsCanvas({ params, mode, obstacles, onAddObstacle }: Props) {
     const w = metrics.width;
     const h = metrics.height;
 
-    stepBoids(boidsRef.current, paramsRef.current, w, h, dt, {
-      ...pointerRef.current,
-      mode: modeRef.current,
-    }, obsRef.current);
-
-    // Subtle trail alpha fade
-    ctx.fillStyle = 'rgba(248,250,252,0.34)';
+    const dtSafe = Math.max(0, Math.min(0.05, dt));
+    if (!reducedMotion) {
+      stepBoids(boidsRef.current, paramsRef.current, w, h, dtSafe, {
+        ...pointerRef.current,
+        mode: modeRef.current,
+      }, obsRef.current);
+      // Subtle trail alpha fade
+      ctx.fillStyle = 'rgba(248,250,252,0.34)';
+    } else {
+      ctx.fillStyle = '#F8FAFC';
+    }
     ctx.fillRect(0, 0, w, h);
 
     // Obstacles
@@ -130,8 +136,10 @@ export function BoidsCanvas({ params, mode, obstacles, onAddObstacle }: Props) {
       onPointerUp={endPointer}
       onPointerCancel={endPointer}
       onLostPointerCapture={endPointer}
-      className="block h-[420px] w-full cursor-crosshair touch-none select-none border border-[var(--border)] bg-[#F8FAFC] shadow-[var(--shadow-md)]"
+      className="block h-[420px] w-full cursor-crosshair touch-none select-none border border-[var(--border-strong)] bg-[#F8FAFC] shadow-[var(--shadow-md)]"
+      role="img"
       aria-label="Arena simulasi Boids"
+      aria-describedby="boids-help"
     />
   );
 }
