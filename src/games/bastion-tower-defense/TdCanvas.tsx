@@ -10,6 +10,7 @@ interface TdCanvasProps {
   selectedTowerId: number | null;
   buildType: TowerTypeId;
   onTileClick: (x: number, y: number) => void;
+  reducedMotion?: boolean;
 }
 
 export function TdCanvas({
@@ -18,11 +19,12 @@ export function TdCanvas({
   selectedTowerId,
   buildType,
   onTileClick,
+  reducedMotion = false,
 }: TdCanvasProps) {
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const uiRef = useRef({ previewTile, selectedTowerId, buildType });
-  uiRef.current = { previewTile, selectedTowerId, buildType };
+  const uiRef = useRef({ previewTile, selectedTowerId, buildType, reducedMotion });
+  uiRef.current = { previewTile, selectedTowerId, buildType, reducedMotion };
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -48,8 +50,12 @@ export function TdCanvas({
 
     let rafId = 0;
     const draw = (): void => {
+      if (document.hidden) {
+        rafId = 0;
+        return;
+      }
       const sim = simRef.current;
-      const { previewTile: prev, selectedTowerId: selId, buildType: bType } = uiRef.current;
+      const { previewTile: prev, selectedTowerId: selId, buildType: bType, reducedMotion: reduce } = uiRef.current;
       const map = getTdMap(sim.save.mapId);
       const cell = width / TD_COLS;
 
@@ -175,10 +181,12 @@ export function TdCanvas({
       }
 
       // Particles
-      for (const p of sim.particles) {
-        ctx.globalAlpha = Math.max(0, p.ttl / p.maxTtl);
-        ctx.fillStyle = p.color;
-        ctx.fillRect((p.x + 0.5) * cell - 2, (p.y + 0.5) * cell - 2, 4, 4);
+      if (!reduce) {
+        for (const p of sim.particles) {
+          ctx.globalAlpha = Math.max(0, p.ttl / p.maxTtl);
+          ctx.fillStyle = p.color;
+          ctx.fillRect((p.x + 0.5) * cell - 2, (p.y + 0.5) * cell - 2, 4, 4);
+        }
       }
       ctx.globalAlpha = 1;
 
@@ -186,8 +194,21 @@ export function TdCanvas({
     };
 
     rafId = window.requestAnimationFrame(draw);
+    const onVisibility = (): void => {
+      if (document.hidden) {
+        if (rafId !== 0) {
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      } else if (rafId === 0) {
+        rafId = window.requestAnimationFrame(draw);
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibility);
     return () => {
+      document.removeEventListener('visibilitychange', onVisibility);
       window.cancelAnimationFrame(rafId);
+      rafId = 0;
       ro.disconnect();
     };
   }, [simRef]);
@@ -196,14 +217,20 @@ export function TdCanvas({
     const canvas = canvasRef.current;
     if (!canvas) return;
     const rect = canvas.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
     const x = Math.floor(((e.clientX - rect.left) / rect.width) * TD_COLS);
     const y = Math.floor(((e.clientY - rect.top) / rect.height) * TD_ROWS);
     if (x >= 0 && x < TD_COLS && y >= 0 && y < TD_ROWS) onTileClick(x, y);
   };
 
   return (
-    <div ref={wrapRef} className="w-full rounded-[10px] border-2 border-[var(--border-strong)] overflow-hidden bg-[#0F172A]">
-      <canvas ref={canvasRef} onClick={handleClick} aria-label="Arena Bastion Tower Defense" className="w-full block cursor-pointer aspect-[16/10]" />
+    <div ref={wrapRef} className="w-full rounded-[10px] border border-[var(--border-strong)] overflow-hidden bg-[#0F172A] shadow-[var(--shadow-sm)]">
+      <canvas
+        ref={canvasRef}
+        onClick={handleClick}
+        aria-label="Arena Bastion Tower Defense, ketuk petak untuk meninjau dan membangun menara"
+        className="w-full block cursor-pointer touch-manipulation aspect-[16/10]"
+      />
     </div>
   );
 }
