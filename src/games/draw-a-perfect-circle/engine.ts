@@ -1,3 +1,5 @@
+import { clampFinite } from '../../engine/security';
+
 export interface CirclePoint {
   x: number;
   y: number;
@@ -15,8 +17,10 @@ export interface CircleEvaluation {
 
 export const MIN_RADIUS_PX = 35;
 export const MIN_POINTS = 18;
+export const MAX_POINTS = 5000;
 export const MIN_TOTAL_ANGLE_RAD = (325 * Math.PI) / 180;
 const REVERSE_TOLERANCE_RAD = (35 * Math.PI) / 180;
+const COORD_LIMIT = 100000;
 
 export function normalizeAngleDelta(delta: number): number {
   let d = delta;
@@ -64,7 +68,24 @@ export class CircleStroke {
     this.errorSum = 0;
   }
 
-  addPoint(x: number, y: number, cx: number, cy: number): CirclePoint | null {
+  private pushPoint(point: CirclePoint): void {
+    if (this.points.length >= MAX_POINTS) {
+      // Resample by keeping every other point to keep memory bounded.
+      const thinned: CirclePoint[] = [];
+      for (let i = 0; i < this.points.length; i += 2) {
+        const kept = this.points[i];
+        if (kept) thinned.push(kept);
+      }
+      this.points = thinned;
+    }
+    this.points.push(point);
+  }
+
+  addPoint(rawX: number, rawY: number, rawCx: number, rawCy: number): CirclePoint | null {
+    const cx = clampFinite(rawCx, -COORD_LIMIT, COORD_LIMIT, 0);
+    const cy = clampFinite(rawCy, -COORD_LIMIT, COORD_LIMIT, 0);
+    const x = clampFinite(rawX, -COORD_LIMIT, COORD_LIMIT, cx);
+    const y = clampFinite(rawY, -COORD_LIMIT, COORD_LIMIT, cy);
     const dx = x - cx;
     const dy = y - cy;
     const r = Math.hypot(dx, dy);
@@ -81,7 +102,8 @@ export class CircleStroke {
       return p;
     }
 
-    const prev = this.points[this.points.length - 1]!;
+    const prev = this.points[this.points.length - 1];
+    if (!prev) return null;
     if (Math.hypot(x - prev.x, y - prev.y) < 3) return null;
 
     const delta = normalizeAngleDelta(angle - this.lastAngle);
@@ -104,7 +126,7 @@ export class CircleStroke {
     const errorRatio = this.targetRadius > 0 ? Math.abs(r - this.targetRadius) / this.targetRadius : 1;
     this.errorSum += errorRatio;
     const p: CirclePoint = { x, y, r, angle, errorRatio };
-    this.points.push(p);
+    this.pushPoint(p);
     return p;
   }
 
@@ -126,7 +148,7 @@ export class CircleStroke {
       return { valid: false, score: 0, reason: 'Arah putaran berbalik drastis (wrong way).', avgRadius };
     }
     if (this.points.length < MIN_POINTS) {
-      return { valid: false, score: 0, reason: 'Goresan terlalu pendek — coba buat lingkaran penuh.', avgRadius };
+      return { valid: false, score: 0, reason: 'Goresan terlalu pendek: coba buat lingkaran penuh.', avgRadius };
     }
     if (Math.abs(this.totalAngle) < MIN_TOTAL_ANGLE_RAD) {
       return { valid: false, score: 0, reason: 'Lingkaran belum menutup (minimal 325 derajat).', avgRadius };
