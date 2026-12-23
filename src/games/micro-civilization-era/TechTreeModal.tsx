@@ -42,7 +42,7 @@ export function TechTreeModal({
         onClick={(e) => e.stopPropagation()}
         className="tactile-card w-full max-w-3xl max-h-[86dvh] flex flex-col overflow-hidden"
       >
-        <div className="px-5 py-3.5 border-b-2 border-[var(--border-strong)] bg-[var(--bg-subtle)] flex items-center justify-between gap-3">
+        <div className="px-5 py-3.5 border-b border-[var(--border-strong)] bg-[var(--bg-subtle)] flex items-center justify-between gap-3">
           <div>
             <h2 className="text-lg font-bold">Pohon Teknologi ({unlockedTechs.length}/{TECHS.length})</h2>
             <p className="font-mono text-xs text-[var(--text-secondary)] tabular-nums">
@@ -52,7 +52,8 @@ export function TechTreeModal({
           <button
             type="button"
             onClick={onClose}
-            className="tactile-btn-flat min-h-[40px] px-3 bg-[var(--bg-surface)] text-xs font-bold"
+            aria-label="Tutup pohon teknologi"
+            className="tactile-btn-flat min-h-[44px] touch-manipulation px-3 bg-[var(--bg-surface)] text-xs font-bold transition-colors duration-150 ease-[var(--ease-out-expo)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--bg-subtle)]"
           >
             Tutup
           </button>
@@ -79,11 +80,12 @@ export function TechTreeModal({
                         type="button"
                         disabled={!canBuy}
                         onClick={() => onUnlock(tech.id)}
-                        className={`tactile-btn-flat p-2.5 text-left text-xs flex flex-col gap-0.5 ${
+                        aria-pressed={done}
+                        className={`tactile-btn-flat min-h-[44px] touch-manipulation p-2.5 text-left text-xs flex flex-col gap-0.5 transition-colors duration-150 ease-[var(--ease-out-expo)] ${
                           done
                             ? 'bg-[#DCFCE7] text-[#14532D]'
                             : canBuy
-                              ? 'bg-[var(--accent-soft)] text-[var(--accent-soft-ink)] border-[var(--accent)]'
+                              ? 'bg-[var(--accent-soft)] text-[var(--accent-soft-ink)] border-[var(--accent)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--bg-surface)]'
                               : 'bg-[var(--bg-subtle)] text-[var(--text-secondary)] opacity-70'
                         }`}
                       >

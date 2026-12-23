@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 4 - Multi-Agent Fix-All + Migrasi Console Shelf x Soft Modern + Re-Audit UI/UX Internasional (Tahap 0 Foundation)
 - **Total Game Selesai:** `70/70` (Tahap 1 migrasi per game berjalan)
-- **File Terakhir Di-Push:** `src/games/micro-civilization-era/MapGridCanvas.tsx` (border-2 -> border)
+- **File Terakhir Di-Push:** `src/games/micro-civilization-era/TechTreeModal.tsx` (border-2 -> border, transisi eksplisit, hover media query, target 44px + touch-manipulation, aria-pressed)
 - **Status Build & Security Audit:** typecheck 0 error, build lulus, npm audit --omit=dev 0 vuln (QA final `synthmon-league`)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Commit `micro-civilization-era` TechTreeModal.tsx & index.tsx
+- **TUGAS PERSIS BERIKUTNYA:** Commit `micro-civilization-era` index.tsx
 
 ---
 
