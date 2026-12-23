@@ -55,14 +55,13 @@ export interface BattleState {
 }
 
 export function shuffleCards<T>(items: readonly T[]): T[] {
-  const arr = [...items];
-  for (let i = arr.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
-    const tmp = arr[i];
-    arr[i] = arr[j] as T;
-    arr[j] = tmp as T;
+  const pool = [...items];
+  const out: T[] = [];
+  while (pool.length > 0) {
+    const j = Math.floor(Math.random() * pool.length);
+    out.push(...pool.splice(j, 1));
   }
-  return arr;
+  return out;
 }
 
 export function createInitialSpireSave(ascension = 1, seed: number = Date.now() & 0x7fffffff): SpireSaveState {
