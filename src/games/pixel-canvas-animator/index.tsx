@@ -4,19 +4,13 @@ import { useSound } from '../../engine/useSound';
 import { updateBestScore } from '../../engine/useStorage';
 import { PixelGridCanvas } from './PixelGridCanvas';
 import {
-  MAX_FRAMES,
-  MAX_HISTORY,
-  PALETTE_24,
-  cloneFrame,
-  createBlankFrame,
-  exportSingleFramePng,
-  exportSpritesheetPng,
-  floodFillIterative,
-  resizeFrame,
+  MAX_FRAMES, MAX_HISTORY, PALETTE_24, cloneFrame, createBlankFrame,
+  exportSingleFramePng, exportSpritesheetPng, floodFillIterative, resizeFrame,
 } from './logic';
 import type { GridDim, PixelFrame, PixelTool } from './logic';
 
 const SLUG = 'pixel-canvas-animator';
+const TOOL_BTN = 'min-h-[44px] touch-manipulation rounded-xl border px-3 text-xs font-semibold shadow-[var(--shadow-sm)] transition-colors disabled:opacity-45';
 
 export default function PixelCanvasAnimator() {
   const sound = useSound();
@@ -31,6 +25,7 @@ export default function PixelCanvasAnimator() {
   const [previewIdx, setPreviewIdx] = useState<number>(0);
   const [undoStack, setUndoStack] = useState<PixelFrame[]>([]);
   const [redoStack, setRedoStack] = useState<PixelFrame[]>([]);
+  const [tabHidden, setTabHidden] = useState<boolean>(() => (typeof document !== 'undefined' ? document.hidden : false));
   const previewCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const strokeSavedRef = useRef<boolean>(false);
 
@@ -38,11 +33,18 @@ export default function PixelCanvasAnimator() {
   const prevFrame = activeIdx > 0 ? (frames[activeIdx - 1] ?? null) : null;
 
   useEffect(() => {
+    const onVis = () => setTabHidden(document.hidden);
+    document.addEventListener('visibilitychange', onVis);
+    return () => document.removeEventListener('visibilitychange', onVis);
+  }, []);
+
+  useEffect(() => {
+    if (tabHidden) return;
     const id = window.setInterval(() => {
       setPreviewIdx((i) => (i + 1) % Math.max(1, frames.length));
     }, Math.round(1000 / Math.max(2, Math.min(15, fps))));
     return () => window.clearInterval(id);
-  }, [fps, frames.length]);
+  }, [fps, frames.length, tabHidden]);
 
   useEffect(() => {
     const canvas = previewCanvasRef.current;
@@ -55,8 +57,8 @@ export default function PixelCanvasAnimator() {
     canvas.height = px;
     ctx.clearRect(0, 0, px, px);
     const cell = px / size;
-    for (let r = 0; r < size; r++) {
-      for (let c = 0; c < size; c++) {
+    for (let r = 0; r < size; r += 1) {
+      for (let c = 0; c < size; c += 1) {
         const col = frame[r * size + c];
         if (!col) continue;
         ctx.fillStyle = col;
@@ -73,11 +75,7 @@ export default function PixelCanvasAnimator() {
   const paintCell = useCallback((r: number, c: number, isStart: boolean) => {
     if (tool === 'dropper') {
       const picked = activeFrame[r * size + c];
-      if (picked) {
-        setColor(picked);
-        setTool('pencil');
-        sound.click();
-      }
+      if (picked) { setColor(picked); setTool('pencil'); sound.click(); }
       return;
     }
     if (tool === 'fill' && isStart) {
@@ -97,9 +95,7 @@ export default function PixelCanvasAnimator() {
         if (i !== activeIdx) return f;
         const copy = cloneFrame(f);
         copy[r * size + c] = nextColor;
-        if (mirrorX) {
-          copy[r * size + (size - 1 - c)] = nextColor;
-        }
+        if (mirrorX) copy[r * size + (size - 1 - c)] = nextColor;
         return copy;
       }),
     );
@@ -135,8 +131,7 @@ export default function PixelCanvasAnimator() {
 
   const deleteFrame = (): void => {
     if (frames.length <= 1) return;
-    const next = frames.filter((_, i) => i !== activeIdx);
-    setFrames(next);
+    setFrames(frames.filter((_, i) => i !== activeIdx));
     setActiveIdx(Math.max(0, activeIdx - 1));
     sound.click();
   };
@@ -158,41 +153,44 @@ export default function PixelCanvasAnimator() {
 
   return (
     <div className="mx-auto max-w-5xl space-y-4 p-4">
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-3 shadow-[var(--shadow-sm)]">
         {([16, 32] as const).map((dim) => (
           <button
             key={dim}
             type="button"
             aria-pressed={size === dim}
             onClick={() => changeSize(dim)}
-            className={`border-2 border-[var(--border)] px-3 py-1.5 font-mono text-xs font-bold ${
-              size === dim ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'bg-[var(--surface)] text-[var(--ink)]'
+            className={`${TOOL_BTN} font-mono ${
+              size === dim ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]' : 'border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-primary)]'
             }`}
           >
             {dim}x{dim}
           </button>
         ))}
-        {([
-          ['pencil', 'Pensil'], ['eraser', 'Hapus'], ['fill', 'Ember'], ['dropper', 'Pipet'],
-        ] as const).map(([id, label]) => (
+        {([['pencil', 'Pensil'], ['eraser', 'Hapus'], ['fill', 'Ember'], ['dropper', 'Pipet']] as const).map(([id, label]) => (
           <button
             key={id}
             type="button"
             aria-pressed={tool === id}
             onClick={() => setTool(id)}
-            className={`border-2 border-[var(--border)] px-3 py-1.5 text-xs font-bold ${
-              tool === id ? 'bg-[#0F172A] text-white' : 'bg-[var(--surface)] text-[var(--ink)]'
+            className={`${TOOL_BTN} ${
+              tool === id ? 'border-[#0F172A] bg-[#0F172A] text-white' : 'border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-primary)]'
             }`}
           >
             {label}
           </button>
         ))}
-        <button type="button" aria-pressed={mirrorX} onClick={() => setMirrorX((v) => !v)} className={`border-2 border-[var(--border)] px-3 py-1.5 text-xs font-bold ${mirrorX ? 'bg-[#16A34A] text-white' : 'bg-[var(--surface)] text-[var(--ink)]'}`}>
+        <button
+          type="button"
+          aria-pressed={mirrorX}
+          onClick={() => setMirrorX((v) => !v)}
+          className={`${TOOL_BTN} ${mirrorX ? 'border-[#047857] bg-[#047857] text-white' : 'border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-primary)]'}`}
+        >
           Mirror X
         </button>
-        <button type="button" disabled={undoStack.length === 0} onClick={undo} className="border-2 border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-xs font-bold text-[var(--ink)] disabled:opacity-40">Undo</button>
-        <button type="button" disabled={redoStack.length === 0} onClick={redo} className="border-2 border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-xs font-bold text-[var(--ink)] disabled:opacity-40">Redo</button>
-        <button type="button" onClick={clearFrame} className="flex items-center gap-1 border-2 border-[var(--border)] bg-[#FEE2E2] px-2.5 py-1.5 text-xs font-bold text-[#991B1B]">
+        <button type="button" disabled={undoStack.length === 0} onClick={undo} className={`${TOOL_BTN} border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)]`}>Undo</button>
+        <button type="button" disabled={redoStack.length === 0} onClick={redo} className={`${TOOL_BTN} border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)]`}>Redo</button>
+        <button type="button" onClick={clearFrame} className={`${TOOL_BTN} inline-flex items-center gap-1 border-[#DC2626]/30 bg-[#FEE2E2] text-[#991B1B]`}>
           <ResetIcon className="h-3.5 w-3.5" /> Bersihkan
         </button>
       </div>
@@ -209,10 +207,10 @@ export default function PixelCanvasAnimator() {
         />
 
         <div className="space-y-4">
-          <section className="space-y-2 border-2 border-[var(--border)] bg-[var(--surface)] p-3 shadow-[4px_4px_0px_var(--shadow)]">
+          <section className="space-y-2.5 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-sm)]">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-xs font-bold uppercase text-[var(--muted)]">Palet 24 Warna</span>
-              <input type="color" value={color} onChange={(e) => { setColor(e.target.value); setTool('pencil'); }} aria-label="Pilih warna bebas" className="h-7 w-10 cursor-pointer border-2 border-[var(--border)]" />
+              <span className="font-mono text-xs font-semibold uppercase text-[var(--text-secondary)]">Palet 24 Warna</span>
+              <input type="color" value={color} onChange={(e) => { setColor(e.target.value); setTool('pencil'); }} aria-label="Pilih warna bebas" className="h-9 w-12 cursor-pointer rounded-lg border border-[var(--border-strong)] bg-transparent p-0.5" />
             </div>
             <div className="grid grid-cols-8 gap-1.5">
               {PALETTE_24.map((hex) => (
@@ -220,43 +218,44 @@ export default function PixelCanvasAnimator() {
                   key={hex}
                   type="button"
                   aria-label={`Warna ${hex}`}
+                  aria-pressed={color === hex}
                   onClick={() => { setColor(hex); setTool('pencil'); }}
-                  className={`h-7 border-2 ${color === hex ? 'border-[#FACC15] ring-2 ring-[#0F172A]' : 'border-[#0F172A]'}`}
+                  className={`h-8 touch-manipulation rounded-lg border transition-transform active:scale-95 ${color === hex ? 'border-white ring-2 ring-[var(--accent)]' : 'border-black/20'}`}
                   style={{ backgroundColor: hex }}
                 />
               ))}
             </div>
           </section>
 
-          <section className="flex flex-wrap items-center gap-4 border-2 border-[var(--border)] bg-[var(--surface)] p-3 shadow-[4px_4px_0px_var(--shadow)]">
-            <canvas ref={previewCanvasRef} className="h-24 w-24 border-2 border-[var(--border)] bg-white" style={{ imageRendering: 'pixelated' }} aria-label="Preview animasi" />
-            <div className="flex-1 space-y-2 font-mono text-xs text-[var(--ink)]">
+          <section className="flex flex-wrap items-center gap-4 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-sm)]">
+            <canvas ref={previewCanvasRef} className="h-24 w-24 rounded-xl border border-[var(--border-strong)] bg-white" style={{ imageRendering: 'pixelated' }} aria-label="Preview animasi" />
+            <div className="flex-1 space-y-2.5 font-mono text-xs text-[var(--text-primary)]">
               <label className="block">
-                <div className="flex justify-between"><span>FPS Preview</span><strong>{fps} FPS</strong></div>
+                <div className="mb-1 flex justify-between"><span>FPS Preview</span><strong>{fps} FPS</strong></div>
                 <input type="range" min={2} max={15} value={fps} onChange={(e) => setFps(Number(e.target.value))} className="w-full accent-[#2563EB]" />
               </label>
-              <button type="button" aria-pressed={onionSkin} onClick={() => setOnionSkin((v) => !v)} className={`border-2 border-[var(--border)] px-3 py-1 text-xs font-bold ${onionSkin ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'bg-[var(--bg)]'}`}>
+              <button type="button" aria-pressed={onionSkin} onClick={() => setOnionSkin((v) => !v)} className={`${TOOL_BTN} ${onionSkin ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]' : 'border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-primary)]'}`}>
                 Onion Skin: {onionSkin ? 'ON' : 'OFF'}
               </button>
-              <div className="flex flex-wrap gap-2 pt-1">
-                <button type="button" onClick={() => { void exportSingleFramePng(activeFrame, size); sound.success(); }} className="flex items-center gap-1 border-2 border-[var(--border)] bg-[var(--accent)] px-2.5 py-1 text-xs font-bold text-[var(--accent-ink)]">
+              <div className="flex flex-wrap gap-2">
+                <button type="button" onClick={() => { void exportSingleFramePng(activeFrame, size); sound.success(); }} className={`${TOOL_BTN} inline-flex items-center gap-1.5 border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]`}>
                   <DownloadIcon className="h-3.5 w-3.5" /> Frame PNG
                 </button>
-                <button type="button" onClick={() => { void exportSpritesheetPng(frames, size); sound.success(); }} className="flex items-center gap-1 border-2 border-[var(--border)] bg-[#0F172A] px-2.5 py-1 text-xs font-bold text-white">
+                <button type="button" onClick={() => { void exportSpritesheetPng(frames, size); sound.success(); }} className={`${TOOL_BTN} inline-flex items-center gap-1.5 border-[#0F172A] bg-[#0F172A] text-white`}>
                   <DownloadIcon className="h-3.5 w-3.5" /> Spritesheet
                 </button>
               </div>
             </div>
           </section>
 
-          <section className="space-y-2 border-2 border-[var(--border)] bg-[var(--surface)] p-3 shadow-[4px_4px_0px_var(--shadow)]">
+          <section className="space-y-2.5 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-sm)]">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-mono text-xs font-bold uppercase text-[var(--muted)]">Timeline ({frames.length}/{MAX_FRAMES})</span>
+              <span className="font-mono text-xs font-semibold uppercase text-[var(--text-secondary)]">Timeline ({frames.length}/{MAX_FRAMES})</span>
               <div className="flex gap-1.5">
-                <button type="button" disabled={frames.length >= MAX_FRAMES} onClick={() => addFrame(false)} className="border-2 border-[var(--border)] bg-[var(--bg)] px-2 py-1 text-xs font-bold text-[var(--ink)] disabled:opacity-40">+ Baru</button>
-                <button type="button" disabled={frames.length >= MAX_FRAMES} onClick={() => addFrame(true)} className="border-2 border-[var(--border)] bg-[var(--bg)] px-2 py-1 text-xs font-bold text-[var(--ink)] disabled:opacity-40">Duplikat</button>
-                <button type="button" disabled={frames.length <= 1} onClick={deleteFrame} aria-label="Hapus frame" className="border-2 border-[var(--border)] bg-[#FEE2E2] px-2 py-1 text-xs font-bold text-[#991B1B] disabled:opacity-40">
-                  <TrashIcon className="h-3.5 w-3.5" />
+                <button type="button" disabled={frames.length >= MAX_FRAMES} onClick={() => addFrame(false)} className={`${TOOL_BTN} border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-primary)]`}>+ Baru</button>
+                <button type="button" disabled={frames.length >= MAX_FRAMES} onClick={() => addFrame(true)} className={`${TOOL_BTN} border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-primary)]`}>Duplikat</button>
+                <button type="button" disabled={frames.length <= 1} onClick={deleteFrame} aria-label="Hapus frame" className={`${TOOL_BTN} inline-flex min-w-[44px] items-center justify-center border-[#DC2626]/30 bg-[#FEE2E2] text-[#991B1B]`}>
+                  <TrashIcon className="h-4 w-4" />
                 </button>
               </div>
             </div>
@@ -265,9 +264,10 @@ export default function PixelCanvasAnimator() {
                 <button
                   key={i}
                   type="button"
+                  aria-pressed={i === activeIdx}
                   onClick={() => setActiveIdx(i)}
-                  className={`border-2 border-[var(--border)] px-3 py-1.5 font-mono text-xs font-bold ${
-                    i === activeIdx ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'bg-[var(--bg)] text-[var(--ink)]'
+                  className={`${TOOL_BTN} min-w-[44px] font-mono ${
+                    i === activeIdx ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]' : 'border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-primary)]'
                   }`}
                 >
                   F{i + 1}

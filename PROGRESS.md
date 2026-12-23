@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 3 — Visual Polish, Foto Asli & Soft Modern Overhaul (Fase 0–2 / `70/70` game selesai!)
 - **Total Game Selesai:** `70/70`
-- **File Terakhir Di-Push:** `src/games/aim-trainer-micro/index.tsx` (hapus 3 shadow & `border-2`, Soft Modern mode picker & HUD, `>=44px`)
+- **File Terakhir Di-Push:** `src/games/pixel-canvas-animator/index.tsx` (hapus 3 shadow & `border-2`, pause preview hidden tab, Soft Modern studio & `>=44px`)
 - **Status Build & Security Audit:** `typecheck` + `build` (`339ms`) + `npm audit --omit=dev` (`0 vulnerabilities`)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Upgrade `src/games/pixel-canvas-animator/index.tsx` (hapus 3 shadow & `border-2`, pause preview saat hidden, `>=44px`).
+- **TUGAS PERSIS BERIKUTNYA:** Lanjutkan sisa `25 file / 36 titik` hard-offset shadow (prioritas 2-hit & 1-hit), lalu verifikasi milestone build & audit.
 
 ---
 
