@@ -19,22 +19,22 @@ export interface SpaceObject {
 }
 
 export const COSMIC_ERAS: readonly CosmicEra[] = [
-  { id: 1, name: 'Era 1: Buatan Manusia & Asteroid', shortName: 'Manusia', startIndex: 0, endIndex: 8, accent: '#38BDF8' },
+  { id: 1, name: 'Era 1: Buatan Manusia & Asteroid', shortName: 'Manusia', startIndex: 0, endIndex: 8, accent: '#60A5FA' },
   { id: 2, name: 'Era 2: Bulan & Planet Kerdil', shortName: 'Bulan', startIndex: 9, endIndex: 13, accent: '#94A3B8' },
-  { id: 3, name: 'Era 3: Planet Tata Surya', shortName: 'Planet', startIndex: 14, endIndex: 21, accent: '#60A5FA' },
+  { id: 3, name: 'Era 3: Planet Tata Surya', shortName: 'Planet', startIndex: 14, endIndex: 21, accent: '#3B82F6' },
   { id: 4, name: 'Era 4: Bintang', shortName: 'Bintang', startIndex: 22, endIndex: 30, accent: '#FBBF24' },
   { id: 5, name: 'Era 5: Bintang Raksasa & Orbit', shortName: 'Raksasa', startIndex: 31, endIndex: 37, accent: '#F97316' },
-  { id: 6, name: 'Era 6: Lubang Hitam & Awan Oort', shortName: 'Oort', startIndex: 38, endIndex: 41, accent: '#A78BFA' },
-  { id: 7, name: 'Era 7: Nebula & Galaksi', shortName: 'Galaksi', startIndex: 42, endIndex: 49, accent: '#EC4899' },
-  { id: 8, name: 'Era 8: Gugus & Alam Semesta', shortName: 'Semesta', startIndex: 50, endIndex: 55, accent: '#22D3EE' },
+  { id: 6, name: 'Era 6: Lubang Hitam & Awan Oort', shortName: 'Oort', startIndex: 38, endIndex: 41, accent: '#93C5FD' },
+  { id: 7, name: 'Era 7: Nebula & Galaksi', shortName: 'Galaksi', startIndex: 42, endIndex: 49, accent: '#F472B6' },
+  { id: 8, name: 'Era 8: Gugus & Alam Semesta', shortName: 'Semesta', startIndex: 50, endIndex: 55, accent: '#60A5FA' },
 ];
 
 type RawObj = readonly [key: string, name: string, eraId: number, sizeMeters: number, color: string, secondary: string, fact: string];
 
 const RAW_OBJECTS: readonly RawObj[] = [
-  ['astronaut', 'Astronaut', 1, 1.8, '#E2E8F0', '#38BDF8', 'Skala titik awal seluruh perjalanan kosmik kita: satu manusia lengkap dengan pakaian luar angkasa.'],
-  ['voyager1', 'Voyager 1', 1, 3.7, '#CBD5E1', '#FACC15', 'Wahana antariksa terjauh buatan manusia yang diluncurkan pada 1977 dan kini menembus ruang antar-bintang.'],
-  ['hubble', 'Teleskop Hubble', 1, 13.2, '#94A3B8', '#3B82F6', 'Observatorium orbit sepanjang bus sekolah yang telah memotret galaksi berusia lebih dari 13 miliar tahun.'],
+  ['astronaut', 'Astronaut', 1, 1.8, '#E2E8F0', '#3B82F6', 'Skala titik awal perjalanan kosmik kita: satu manusia lengkap dengan pakaian luar angkasa (1,8 m).'],
+  ['voyager1', 'Voyager 1', 1, 3.7, '#CBD5E1', '#FACC15', 'Wahana antariksa terjauh buatan manusia (diameter antena utama 3,7 m) yang kini menembus ruang antarbintang.'],
+  ['hubble', 'Teleskop Hubble', 1, 13.2, '#94A3B8', '#3B82F6', 'Observatorium orbit sepanjang bus sekolah (panjang 13,2 m) yang memotret galaksi berusia lebih dari 13 miliar tahun.'],
   ['iss', 'ISS (Stasiun Antariksa)', 1, 109, '#E2E8F0', '#60A5FA', 'Laboratorium terbesar di orbit Bumi rendah dengan rentang panel surya sepanjang lapangan sepak bola.'],
   ['bennu', 'Asteroid Bennu', 1, 490, '#64748B', '#334155', 'Asteroid karbon purba berbentuk berlian yang sampel tanahnya berhasil dibawa pulang oleh misi OSIRIS-REx.'],
   ['comet67p', 'Komet 67P', 1, 4e3, '#475569', '#94A3B8', 'Komet dua lobus yang menjadi lokasi pendaratan bersejarah modul Philae milik ESA pada 2014.'],
@@ -63,7 +63,7 @@ const RAW_OBJECTS: readonly RawObj[] = [
   ['arcturus', 'Arcturus', 4, 3.537e10, '#EA580C', '#FDBA74', 'Raksasa merah terang di rasi Boötes yang merupakan bintang paling bercahaya di belahan langit utara.'],
   ['aldebaran', 'Aldebaran', 4, 6.14e10, '#DC2626', '#FDBA74', 'Mata merah rasi Taurus yang volumenya sanggup menelan lebih dari 80.000 Matahari sekaligus.'],
   ['rigel', 'Rigel', 4, 1.099e11, '#38BDF8', '#E0F2FE', 'Superraksasa biru di rasi Orion dengan luminositas sekitar 120.000 kali lebih kuat daripada Matahari.'],
-  ['earth_orbit', 'Orbit Bumi (2 AU)', 5, 2.992e11, '#60A5FA', '#FBBF24', 'Diameter lintasan tahunan Bumi mengelilingi Matahari — setara dua Satuan Astronomi (AU).'],
+  ['earth_orbit', 'Orbit Bumi (2 AU)', 5, 2.992e11, '#60A5FA', '#FBBF24', 'Diameter lintasan tahunan Bumi mengelilingi Matahari, setara dua Satuan Astronomi (AU).'],
   ['pistol', 'Pistol Star', 5, 4.26e11, '#7DD3FC', '#FFFFFF', 'Salah satu bintang paling terang di Bima Sakti yang dikelilingi nebula gas hasil lontarannya sendiri.'],
   ['antares', 'Antares', 5, 9.46e11, '#B91C1C', '#FCA5A5', 'Superraksasa merah di rasi Scorpius; jika diletakkan di pusat Tata Surya, tepinya melampaui orbit Mars.'],
   ['betelgeuse', 'Betelgeuse', 5, 1.064e12, '#DC2626', '#F59E0B', 'Bintang tua raksasa di bahu Orion yang suatu hari akan meledak menjadi supernova terang terlihat di siang hari.'],
@@ -87,7 +87,7 @@ const RAW_OBJECTS: readonly RawObj[] = [
   ['virgo', 'Virgo Supercluster', 8, 1.041e24, '#818CF8', '#22D3EE', 'Gugus super besar yang menaungi ribuan galaksi termasuk seluruh isi Grup Lokal di pinggirannya.'],
   ['laniakea', 'Laniakea Supercluster', 8, 4.92e24, '#22D3EE', '#F472B6', 'Rumah galaksi raksasa kita ("Surga Tak Terukur") berisi sekitar 100.000 galaksi yang mengalir ke Great Attractor.'],
   ['sloan', 'Sloan Great Wall', 8, 1.306e25, '#A78BFA', '#FDE68A', 'Filamen galaksi kolosal sepanjang 1,38 miliar tahun cahaya yang membentuk tulang punggung jaring kosmik.'],
-  ['universe', 'Observable Universe', 8, 8.8e26, '#22D3EE', '#818CF8', 'Batas terjauh cahaya yang sempat mencapai Bumi sejak Big Bang — lebih dari 4,88 × 10²⁶ kali Astronaut!'],
+  ['universe', 'Observable Universe', 8, 8.8e26, '#3B82F6', '#93C5FD', 'Batas terjauh cahaya yang sempat mencapai Bumi sejak Big Bang, lebih dari 4,88 × 10²⁶ kali tinggi Astronaut.'],
 ];
 
 export const SPACE_OBJECTS: readonly SpaceObject[] = RAW_OBJECTS.map(
