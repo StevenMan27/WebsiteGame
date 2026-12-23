@@ -25,5 +25,5 @@
     <circle class="lure" cx="-62" cy="-16" r="8" fill="#FACC15"/>
     <circle cx="-16" cy="-4" r="3.5" fill="#F8FAFC"/>
   </g>
-  <text x="20" y="206" font-family="monospace" font-size="13" font-weight="700" fill="#93C5FD">10.924 m — CHALLENGER DEEP</text>
+  <text x="20" y="206" font-family="monospace" font-size="13" font-weight="700" fill="#93C5FD">10.924 m: CHALLENGER DEEP</text>
 </svg>
