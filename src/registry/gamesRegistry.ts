@@ -8,9 +8,7 @@ import blindTenBanner from '../games/blind-ten-seconds/banner.svg';
 import { meta as reflexMeta } from '../games/millisecond-reflex/meta';
 import reflexBanner from '../games/millisecond-reflex/banner.svg';
 import { meta as paperFoldMeta } from '../games/paper-fold-to-moon/meta';
-import paperFoldBanner from '../games/paper-fold-to-moon/banner.svg';
 import { meta as earthSpeedMeta } from '../games/earth-speed/meta';
-import earthSpeedBanner from '../games/earth-speed/banner.svg';
 import { meta as dayGoMeta } from '../games/where-does-the-day-go/meta';
 import dayGoBanner from '../games/where-does-the-day-go/banner.svg';
 import { meta as lifeStatsMeta } from '../games/life-stats/meta';
@@ -50,7 +48,6 @@ import minesweeperBanner from '../games/minesweeper-tactical/banner.svg';
 import { meta as kataLimaMeta } from '../games/kata-lima-huruf/meta';
 import kataLimaBanner from '../games/kata-lima-huruf/banner.svg';
 import { meta as trolleyMeta } from '../games/absurd-trolley-problems/meta';
-import trolleyBanner from '../games/absurd-trolley-problems/banner.svg';
 import { meta as spendMeta } from '../games/spend-one-trillion/meta';
 import spendBanner from '../games/spend-one-trillion/banner.svg';
 import { meta as phoneMeta } from '../games/design-next-phone/meta';
@@ -68,9 +65,7 @@ import stackerBanner from '../games/pendulum-stacker/banner.svg';
 import { meta as brickMeta } from '../games/brick-breaker-overdrive/meta';
 import brickBanner from '../games/brick-breaker-overdrive/banner.svg';
 import { meta as slingMeta } from '../games/gravity-slingshot/meta';
-import slingBanner from '../games/gravity-slingshot/banner.svg';
 import { meta as landerMeta } from '../games/zero-g-lander/meta';
-import landerBanner from '../games/zero-g-lander/banner.svg';
 import { meta as laserMeta } from '../games/laser-mirror-labyrinth/meta';
 import laserBanner from '../games/laser-mirror-labyrinth/banner.svg';
 import { meta as nonoMeta } from '../games/nonogram-matrix/meta';
@@ -82,7 +77,6 @@ import sokoBanner from '../games/sokoban-warehouse/banner.svg';
 import { meta as hexMeta } from '../games/hex-territory-capture/meta';
 import hexBanner from '../games/hex-territory-capture/banner.svg';
 import { meta as asteroidMeta } from '../games/asteroid-impact-lab/meta';
-import asteroidBanner from '../games/asteroid-impact-lab/banner.svg';
 import { meta as ambientMeta } from '../games/ambient-chaos/meta';
 import ambientBanner from '../games/ambient-chaos/banner.svg';
 import { meta as synthMeta } from '../games/sound-wave-lab/meta';
@@ -94,15 +88,11 @@ import lifeBanner from '../games/game-of-life-studio/banner.svg';
 import { meta as boidsMeta } from '../games/boids-flock-simulator/meta';
 import boidsBanner from '../games/boids-flock-simulator/banner.svg';
 import { meta as deepSeaMeta } from '../games/the-deep-sea/meta';
-import deepSeaBanner from '../games/the-deep-sea/banner.svg';
 import { meta as elevatorMeta } from '../games/space-elevator/meta';
-import elevatorBanner from '../games/space-elevator/banner.svg';
 import { meta as universeMeta } from '../games/universe-forecast/meta';
-import universeBanner from '../games/universe-forecast/banner.svg';
 import { meta as pendulumMeta } from '../games/double-pendulum-chaos/meta';
 import pendulumBanner from '../games/double-pendulum-chaos/banner.svg';
 import { meta as sandMeta } from '../games/kinetic-sand-sandbox/meta';
-import sandBanner from '../games/kinetic-sand-sandbox/banner.svg';
 import { meta as driftMeta } from '../games/micro-drift-circuit/meta';
 import driftBanner from '../games/micro-drift-circuit/banner.svg';
 import { meta as rhythmMeta } from '../games/rhythm-pulse-tapper/meta';
@@ -112,33 +102,20 @@ import lofiBanner from '../games/lofi-beat-sequencer/banner.svg';
 import { meta as sudokuMeta } from '../games/sudoku-smart-grid/meta';
 import sudokuBanner from '../games/sudoku-smart-grid/banner.svg';
 import { meta as alchemyMeta } from '../games/static-alchemy-lab/meta';
-import alchemyBanner from '../games/static-alchemy-lab/banner.svg';
 import { meta as captchaMeta } from '../games/im-not-a-robot/meta';
-import captchaBanner from '../games/im-not-a-robot/banner.svg';
 import { meta as passwordMeta } from '../games/the-password-game/meta';
 import passwordBanner from '../games/the-password-game/banner.svg';
 import { meta as sizeOfSpaceMeta } from '../games/size-of-space/meta';
-import sizeOfSpaceBanner from '../games/size-of-space/banner.svg';
 import { meta as orbitalFactoryMeta } from '../games/orbital-factory-idle/meta';
-import orbitalFactoryBanner from '../games/orbital-factory-idle/banner.svg';
 import { meta as abyssalMeta } from '../games/abyssal-rogue-crawler/meta';
-import abyssalBanner from '../games/abyssal-rogue-crawler/banner.svg';
 import { meta as microCivMeta } from '../games/micro-civilization-era/meta';
-import microCivBanner from '../games/micro-civilization-era/banner.svg';
 import { meta as bastionMeta } from '../games/bastion-tower-defense/meta';
-import bastionBanner from '../games/bastion-tower-defense/banner.svg';
 import { meta as spireMeta } from '../games/arcane-deckbuilder-spire/meta';
-import spireBanner from '../games/arcane-deckbuilder-spire/banner.svg';
 import { meta as merchantMeta } from '../games/galactic-merchant-odyssey/meta';
-import merchantBanner from '../games/galactic-merchant-odyssey/banner.svg';
 import { meta as pixelValleyMeta } from '../games/pixel-valley-sim/meta';
-import pixelValleyBanner from '../games/pixel-valley-sim/banner.svg';
 import { meta as netRunnerMeta } from '../games/netrunner-cyber-campaign/meta';
-import netRunnerBanner from '../games/netrunner-cyber-campaign/banner.svg';
 import { meta as synthMonMeta } from '../games/synthmon-league/meta';
-import synthMonBanner from '../games/synthmon-league/banner.svg';
 import { meta as kingdomMeta } from '../games/kingdom-chronicles-rpg/meta';
-import kingdomBanner from '../games/kingdom-chronicles-rpg/banner.svg';
 
 // Each completed game (#01..#70) is appended here with a lazy component import.
 export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
@@ -164,12 +141,12 @@ export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
   },
   {
     meta: paperFoldMeta,
-    bannerUrl: paperFoldBanner,
+    bannerUrl: './images/space/moon.jpg',
     load: () => import('../games/paper-fold-to-moon/index'),
   },
   {
     meta: earthSpeedMeta,
-    bannerUrl: earthSpeedBanner,
+    bannerUrl: './images/space/earth.jpg',
     load: () => import('../games/earth-speed/index'),
   },
   {
@@ -269,7 +246,7 @@ export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
   },
   {
     meta: trolleyMeta,
-    bannerUrl: trolleyBanner,
+    bannerUrl: './images/banners/absurd-trolley-problems.jpg',
     load: () => import('../games/absurd-trolley-problems/index'),
   },
   {
@@ -314,12 +291,12 @@ export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
   },
   {
     meta: slingMeta,
-    bannerUrl: slingBanner,
+    bannerUrl: './images/space/saturn.jpg',
     load: () => import('../games/gravity-slingshot/index'),
   },
   {
     meta: landerMeta,
-    bannerUrl: landerBanner,
+    bannerUrl: './images/space/astronaut.jpg',
     load: () => import('../games/zero-g-lander/index'),
   },
   {
@@ -349,7 +326,7 @@ export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
   },
   {
     meta: asteroidMeta,
-    bannerUrl: asteroidBanner,
+    bannerUrl: './images/space/bennu.jpg',
     load: () => import('../games/asteroid-impact-lab/index'),
   },
   {
@@ -379,17 +356,17 @@ export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
   },
   {
     meta: deepSeaMeta,
-    bannerUrl: deepSeaBanner,
+    bannerUrl: './images/ocean/s25.jpg',
     load: () => import('../games/the-deep-sea/index'),
   },
   {
     meta: elevatorMeta,
-    bannerUrl: elevatorBanner,
+    bannerUrl: './images/space/iss.jpg',
     load: () => import('../games/space-elevator/index'),
   },
   {
     meta: universeMeta,
-    bannerUrl: universeBanner,
+    bannerUrl: './images/space/universe.jpg',
     load: () => import('../games/universe-forecast/index'),
   },
   {
@@ -399,7 +376,7 @@ export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
   },
   {
     meta: sandMeta,
-    bannerUrl: sandBanner,
+    bannerUrl: './images/banners/kinetic-sand-sandbox.jpg',
     load: () => import('../games/kinetic-sand-sandbox/index'),
   },
   {
@@ -424,12 +401,12 @@ export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
   },
   {
     meta: alchemyMeta,
-    bannerUrl: alchemyBanner,
+    bannerUrl: './images/banners/static-alchemy-lab.jpg',
     load: () => import('../games/static-alchemy-lab/index'),
   },
   {
     meta: captchaMeta,
-    bannerUrl: captchaBanner,
+    bannerUrl: './images/banners/im-not-a-robot.jpg',
     load: () => import('../games/im-not-a-robot/index'),
   },
   {
@@ -439,57 +416,57 @@ export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
   },
   {
     meta: sizeOfSpaceMeta,
-    bannerUrl: sizeOfSpaceBanner,
+    bannerUrl: './images/space/andromeda.jpg',
     load: () => import('../games/size-of-space/index'),
   },
   {
     meta: orbitalFactoryMeta,
-    bannerUrl: orbitalFactoryBanner,
+    bannerUrl: './images/banners/orbital-factory-idle.jpg',
     load: () => import('../games/orbital-factory-idle/index'),
   },
   {
     meta: abyssalMeta,
-    bannerUrl: abyssalBanner,
+    bannerUrl: './images/banners/abyssal-rogue-crawler.jpg',
     load: () => import('../games/abyssal-rogue-crawler/index'),
   },
   {
     meta: microCivMeta,
-    bannerUrl: microCivBanner,
+    bannerUrl: './images/banners/micro-civilization-era.jpg',
     load: () => import('../games/micro-civilization-era/index'),
   },
   {
     meta: bastionMeta,
-    bannerUrl: bastionBanner,
+    bannerUrl: './images/banners/bastion-tower-defense.jpg',
     load: () => import('../games/bastion-tower-defense/index'),
   },
   {
     meta: spireMeta,
-    bannerUrl: spireBanner,
+    bannerUrl: './images/banners/arcane-deckbuilder-spire.jpg',
     load: () => import('../games/arcane-deckbuilder-spire/index'),
   },
   {
     meta: merchantMeta,
-    bannerUrl: merchantBanner,
+    bannerUrl: './images/banners/galactic-merchant-odyssey.jpg',
     load: () => import('../games/galactic-merchant-odyssey/index'),
   },
   {
     meta: pixelValleyMeta,
-    bannerUrl: pixelValleyBanner,
+    bannerUrl: './images/banners/pixel-valley-sim.jpg',
     load: () => import('../games/pixel-valley-sim/index'),
   },
   {
     meta: netRunnerMeta,
-    bannerUrl: netRunnerBanner,
+    bannerUrl: './images/banners/netrunner-cyber-campaign.jpg',
     load: () => import('../games/netrunner-cyber-campaign/index'),
   },
   {
     meta: synthMonMeta,
-    bannerUrl: synthMonBanner,
+    bannerUrl: './images/banners/synthmon-league.jpg',
     load: () => import('../games/synthmon-league/index'),
   },
   {
     meta: kingdomMeta,
-    bannerUrl: kingdomBanner,
+    bannerUrl: './images/banners/kingdom-chronicles-rpg.jpg',
     load: () => import('../games/kingdom-chronicles-rpg/index'),
   },
 ];
