@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 4 - Multi-Agent Fix-All + Migrasi Console Shelf x Soft Modern + Re-Audit UI/UX Internasional (Tahap 0 Foundation)
 - **Total Game Selesai:** `70/70` (Tahap 1 migrasi per game berjalan)
-- **File Terakhir Di-Push:** `src/games/synthmon-league/monsters.ts` (hapus cast `as SpeciesDef`, lookup aman + fallback)
+- **File Terakhir Di-Push:** `src/games/synthmon-league/SynthBattleView.tsx` (border-2 -> border, HP bar `scaleX` + progressbar ARIA, target 44px, aria-live log)
 - **Status Build & Security Audit:** `typecheck` lulus (`0` error) setelah edit Tahap 0
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Commit `synthmon-league` SynthBattleView.tsx, SynthTabs.tsx, index.tsx
+- **TUGAS PERSIS BERIKUTNYA:** Commit `synthmon-league` SynthTabs.tsx
 
 ---
 
