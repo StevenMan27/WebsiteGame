@@ -81,7 +81,7 @@ export function formatScientific(value: number, decimals = 2): string {
   if (!Number.isFinite(value) || value === 0) return '0';
   const exp = Math.floor(Math.log10(Math.abs(value)));
   const mantissa = value / Math.pow(10, exp);
-  return `${mantissa.toFixed(decimals)}×10^${exp}`;
+  return `${mantissa.toFixed(decimals)}x10^${exp}`;
 }
 
 export function formatIdr(amount: number, compact = false): string {
@@ -143,11 +143,11 @@ export function formatDurationMs(ms: number, showMillis = true): string {
 }
 
 export function formatRatio(ratio: number): string {
-  if (!Number.isFinite(ratio) || ratio <= 0) return '0×';
-  if (ratio >= 1e9) return `${formatScientific(ratio, 2)}×`;
-  if (ratio >= 1000) return `${formatCompactNumber(ratio, 2)}×`;
-  if (ratio >= 10) return `${ratio.toFixed(1).replace(/\.0$/, '')}×`;
-  if (ratio >= 1) return `${ratio.toFixed(2).replace(/\.?0+$/, '')}×`;
+  if (!Number.isFinite(ratio) || ratio <= 0) return '0x';
+  if (ratio >= 1e9) return `${formatScientific(ratio, 2)}x`;
+  if (ratio >= 1000) return `${formatCompactNumber(ratio, 2)}x`;
+  if (ratio >= 10) return `${ratio.toFixed(1).replace(/\.0$/, '')}x`;
+  if (ratio >= 1) return `${ratio.toFixed(2).replace(/\.?0+$/, '')}x`;
   return `${(ratio * 100).toFixed(ratio < 0.01 ? 3 : 1).replace(/\.?0+$/, '')}%`;
 }
 

@@ -4,7 +4,7 @@
 
 - **Fase Aktif:** FASE 4 - Multi-Agent Fix-All + Migrasi Console Shelf x Soft Modern + Re-Audit UI/UX Internasional (Tahap 0 Foundation)
 - **Total Game Selesai:** `70/70` (Tahap 1 migrasi per game berjalan)
-- **File Terakhir Di-Push:** `SECURITY.md` (MAX_PARTICLES 280, exclude `/images/*`, tabel input `HubPage` 80, hapus em dash, hapus Lucide)
+- **File Terakhir Di-Push:** `src/engine/mathUtils.ts` (ganti karakter `×` U+00D7 menjadi `x` ASCII agar format angka konsisten dan bebas non-ASCII)
 - **Status Build & Security Audit:** `typecheck` lulus (`0` error) setelah edit Tahap 0
 - **Daftar Blocked:** Tidak ada
 - **TUGAS PERSIS BERIKUTNYA:** Tahap 0 sisa: cek tombol Jeda/Putar `aria-pressed` di `HeroCarousel.tsx`, sinkron `SECURITY.md` + `public/staticwebapp.config.json`, lalu Tahap 1: sapu `src/games/*` per folder (hard-offset shadow, `border-2`, `transition-all`, em dash, rAF manual, input tanpa `sanitizeUserText`, `touchNone: true` di 19 kanvas).
