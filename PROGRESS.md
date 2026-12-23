@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 3 — Visual Polish, Foto Asli & Soft Modern Overhaul (Fase 0–2 / `70/70` game selesai!)
 - **Total Game Selesai:** `70/70`
-- **File Terakhir Di-Push:** `src/games/size-of-space/engine.ts` (hard-cap tetangga, nol raksasa buram, format `1 : N Bumi` Indonesia, hapus `!`)
+- **File Terakhir Di-Push:** `src/games/size-of-space/photoMap.ts` (tambah `blend: 'opaque' | 'screen'` dan mode `plate` museum untuk foto horizon/deep-field)
 - **Status Build & Security Audit:** `typecheck` + `build` (`339ms`) + `npm audit --omit=dev` (`0 vulnerabilities`)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Upgrade `src/games/size-of-space/photoMap.ts` (`blend: 'opaque' | 'screen'`, mode `plate` untuk spacecraft/horizon fotos).
+- **TUGAS PERSIS BERIKUTNYA:** Upgrade `src/games/size-of-space/SpaceObjectVisual.tsx` (bintang berhenti di belakang objek padat, frame museum `plate`, rim light halus).
 
 ---
 
