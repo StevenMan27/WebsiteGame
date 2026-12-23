@@ -56,6 +56,10 @@ export function DungeonCanvas({
 
     let rafId = 0;
     const draw = (now: number): void => {
+      if (document.hidden) {
+        rafId = window.requestAnimationFrame(draw);
+        return;
+      }
       const { floor: fl, playerPos: pp, playerColor: pc, popups: pps, shakeUntil: sh, reducedMotion: rm } = dataRef.current;
       const cellW = width / MAP_W;
       const cellH = height / MAP_H;
@@ -171,18 +175,20 @@ export function DungeonCanvas({
       ctx.font = `bold ${Math.max(9, fontSize - 1)}px monospace`;
       ctx.fillText('@', hcx, hcy + 1);
 
-      // Floating combat popups
+      // Floating combat popups (skipped when reduced motion is enabled)
       ctx.font = `bold ${Math.max(11, fontSize)}px monospace`;
-      for (const pop of pps) {
-        const age = (now - pop.bornAt) / 750;
-        if (age >= 1) continue;
-        const px = (pop.x + 0.5) * cellW;
-        const py = (pop.y + 0.1) * cellH - age * 22;
-        ctx.globalAlpha = Math.max(0, 1 - age);
-        ctx.fillStyle = '#020617';
-        ctx.fillText(pop.text, px + 1, py + 1);
-        ctx.fillStyle = pop.color;
-        ctx.fillText(pop.text, px, py);
+      if (!rm) {
+        for (const pop of pps) {
+          const age = (now - pop.bornAt) / 750;
+          if (age >= 1) continue;
+          const px = (pop.x + 0.5) * cellW;
+          const py = (pop.y + 0.1) * cellH - age * 22;
+          ctx.globalAlpha = Math.max(0, 1 - age);
+          ctx.fillStyle = '#020617';
+          ctx.fillText(pop.text, px + 1, py + 1);
+          ctx.fillStyle = pop.color;
+          ctx.fillText(pop.text, px, py);
+        }
       }
       ctx.globalAlpha = 1;
       ctx.restore();
@@ -197,7 +203,7 @@ export function DungeonCanvas({
   }, []);
 
   return (
-    <div ref={wrapRef} className="w-full rounded-[10px] border-2 border-[var(--border-strong)] overflow-hidden bg-[#020617]">
+    <div ref={wrapRef} className="w-full rounded-[10px] border border-[var(--border-strong)] overflow-hidden bg-[#020617]">
       <canvas ref={canvasRef} className="w-full block aspect-[4/3]" aria-label={`Peta dungeon lantai ${floor.floor}`} />
     </div>
   );
