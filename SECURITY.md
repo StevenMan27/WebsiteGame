@@ -40,7 +40,7 @@ Titik input wajib disanitasi beserta batas panjang keras:
 
 | Lokasi / Game | Field Input | `maxLength` |
 | :--- | :--- | :---: |
-| `FuzzySearchBar.tsx` | Kueri pencarian Hub | `80` |
+| `FuzzySearchBar.tsx` / `HubPage.tsx` | Kueri pencarian Hub | `80` |
 | `#01 progress-bars` | Nama target countdown pribadi | `48` |
 | `#18 life-in-weeks` | Label milestone minggu | `64` |
 | `#28 design-next-phone` | Nama produk saat Keynote Launch | `40` |
@@ -110,7 +110,7 @@ Seluruh game Marathon (`#61`-`#70`) dan game dengan fitur export/import save waj
 - Pada `fuzzySearch.ts`, Damerau-Levenshtein dibatasi pada token pendek hasil pemotongan kueri maks 80 karakter dengan batas lebar matriks tetap.
 
 ### 4.2 Bounded Computation & Loop Caps
-- `MAX_PARTICLES = 150` pada `src/engine/particles.ts`.
+- `MAX_PARTICLES = 280` pada `src/engine/particles.ts`.
 - `#19 printing-money`: maks `80` objek lembar uang aktif bersamaan.
 - `#29 stimulation-clicker`: maks `60` partikel chaos aktif bersamaan.
 - `#37 laser-mirror-labyrinth`: raycast BFS maks `64` segmen per frame + `Set<string>` dengan kunci `"x,y,dx,dy"` untuk memutus siklus pantulan cermin tak hingga.
@@ -125,7 +125,7 @@ Seluruh game Marathon (`#61`-`#70`) dan game dengan fitur export/import save waj
    - Semua kunci `localStorage` wajib diawali prefix `pg70_` (misal `pg70_best_<slug>`, `pg70_save_<slug>`, `pg70_theme`, `pg70_sound_muted`, `pg70_reduced_motion`).
    - Dilarang memanggil `localStorage.getItem` / `setItem` langsung di dalam komponen game; wajib melalui `useStorage.ts` yang menangani `SecurityError` (Incognito/sandboxed iframe) dan `QuotaExceededError`.
 2. **Supply Chain Hygiene:**
-   - Jaga daftar `dependencies` tetap seminimal mungkin (React, React DOM, React Router, Framer Motion, Lucide Icons — bila dipakai).
+   - Jaga daftar `dependencies` tetap seminimal mungkin (React, React DOM, React Router, Framer Motion).
    - Jalankan `npm audit --omit=dev` pada akhir Fase 1 dan sebelum rilis besar; zero vulnerability tingkat `high` atau `critical`.
 3. **Zero Secrets & Zero PII:**
    - Tidak ada API key, token, password, atau data pribadi di repositori.
@@ -139,7 +139,7 @@ Seluruh game Marathon (`#61`-`#70`) dan game dengan fitur export/import save waj
 {
   "navigationFallback": {
     "rewrite": "/index.html",
-    "exclude": ["/assets/*", "/*.svg", "/*.ico", "/*.png", "/manifest.json"]
+    "exclude": ["/assets/*", "/images/*", "/*.svg", "/*.ico", "/*.png", "/manifest.json"]
   },
   "globalHeaders": {
     "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
