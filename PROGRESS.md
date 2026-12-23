@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 4 - Multi-Agent Fix-All + Migrasi Console Shelf x Soft Modern + Re-Audit UI/UX Internasional (Tahap 0 Foundation)
 - **Total Game Selesai:** `70/70` (Tahap 1 migrasi per game berjalan)
-- **File Terakhir Di-Push:** `src/games/absurd-trolley-problems/banner.svg` (ease-in-out -> ease-out, hapus BOM)
+- **File Terakhir Di-Push:** `src/games/absurd-trolley-problems/index.tsx` (hapus transition-all, hover di media query, target 44px + touch-manipulation, progressbar ARIA + scaleX, panel hasil aria-live, em dash dihapus)
 - **Status Build & Security Audit:** `typecheck` lulus (`0` error) setelah edit Tahap 0
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Commit per file sisa `absurd-trolley-problems` (TrackSceneSvg.tsx, data.ts, index.tsx), lalu `dark-patterns-museum` (index.tsx, LevelStage.tsx), lalu lanjut game berikutnya dengan 1 sub-agen per game.
+- **TUGAS PERSIS BERIKUTNYA:** Commit per file sisa `absurd-trolley-problems` (TrackSceneSvg.tsx, data.ts), lalu `dark-patterns-museum` (index.tsx, LevelStage.tsx), lalu lanjut game berikutnya dengan 1 sub-agen per game.
 
 ---
 
