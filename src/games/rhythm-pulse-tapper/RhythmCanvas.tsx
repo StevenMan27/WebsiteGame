@@ -27,16 +27,21 @@ const APPROACH_SEC = 1.1;
 const PERFECT_MS = 45;
 const GOOD_MS = 105;
 
+function emptyStats() {
+  return { score: 0, combo: 0, maxCombo: 0, perfect: 0, good: 0, miss: 0, pulse: 0 };
+}
+
 export function RhythmCanvas({ track, onHud, onFinish }: Props) {
   const { reducedMotion, soundMuted } = useAppContext();
-  const { canvasRef, metrics, getContext, clear } = useCanvas();
+  const { canvasRef, metrics, getContext, clear } = useCanvas({ touchNone: true });
   const schedRef = useRef<RhythmAudioScheduler>(new RhythmAudioScheduler());
   const poolRef = useRef<ParticlePool>(new ParticlePool());
   const floatRef = useRef<FloatingTextPool>(new FloatingTextPool());
   const judgedRef = useRef<Set<number>>(new Set());
-  const statsRef = useRef({ score: 0, combo: 0, maxCombo: 0, perfect: 0, good: 0, miss: 0, pulse: 0 });
+  const statsRef = useRef(emptyStats());
   const finishedRef = useRef<boolean>(false);
   const hudTickRef = useRef<number>(0);
+  const activePointerRef = useRef<number | null>(null);
 
   useEffect(() => {
     schedRef.current.setMuted(soundMuted);
@@ -44,7 +49,7 @@ export function RhythmCanvas({ track, onHud, onFinish }: Props) {
 
   useEffect(() => {
     judgedRef.current = new Set();
-    statsRef.current = { score: 0, combo: 0, maxCombo: 0, perfect: 0, good: 0, miss: 0, pulse: 0 };
+    statsRef.current = emptyStats();
     finishedRef.current = false;
     poolRef.current.clear();
     floatRef.current.clear();
@@ -120,12 +125,28 @@ export function RhythmCanvas({ track, onHud, onFinish }: Props) {
   }, [triggerLane]);
 
   const onPointerDown = (e: PointerEvent<HTMLCanvasElement>): void => {
+    if (activePointerRef.current !== null) return;
+    activePointerRef.current = e.pointerId;
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      // Pointer capture can fail if the pointer already ended.
+    }
     const rect = e.currentTarget.getBoundingClientRect();
     const lane = Math.max(0, Math.min(3, Math.floor(((e.clientX - rect.left) / Math.max(1, rect.width)) * 4)));
     triggerLane(lane);
   };
 
+  const releasePointer = (e: PointerEvent<HTMLCanvasElement>): void => {
+    if (activePointerRef.current !== e.pointerId) return;
+    activePointerRef.current = null;
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
+  };
+
   useGameLoop((dt) => {
+    if (typeof document !== 'undefined' && document.hidden) return;
     const ctx = getContext();
     if (!ctx || metrics.width === 0) return;
     const w = metrics.width;
@@ -155,7 +176,7 @@ export function RhythmCanvas({ track, onHud, onFinish }: Props) {
     }
 
     hudTickRef.current += dt;
-    if (hudTickRef.current >= 0.08) {
+    if (hudTickRef.current >= 0.1) {
       hudTickRef.current = 0;
       onHud(st.score, st.combo, Math.max(0, Math.min(1, songTime / track.durationSec)));
     }
@@ -214,8 +235,13 @@ export function RhythmCanvas({ track, onHud, onFinish }: Props) {
     <canvas
       ref={canvasRef}
       onPointerDown={onPointerDown}
-      className="block h-[360px] w-full cursor-pointer touch-none select-none border-2 border-[var(--border)] bg-[#070B14] shadow-[4px_4px_0px_var(--shadow)]"
-      aria-label="Arena ketukan ritme"
+      onPointerUp={releasePointer}
+      onPointerCancel={releasePointer}
+      onLostPointerCapture={() => { activePointerRef.current = null; }}
+      className="block h-[360px] min-h-[44px] w-full min-w-[44px] cursor-pointer touch-manipulation select-none border border-[var(--border)] bg-[#070B14] shadow-[var(--shadow-md)]"
+      style={{ touchAction: 'none' }}
+      aria-label="Arena ketukan ritme. Ketuk salah satu dari 4 jalur atau tekan tombol D, F, J, K."
+      role="application"
     />
   );
 }
