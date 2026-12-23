@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 4 — Multi-Agent Fix-All + Migrasi Console Shelf x Soft Modern + Re-Audit UI/UX Internasional (Tahap 0 Foundation)
 - **Total Game Selesai:** `70/70` (Tahap 1 migrasi per game berjalan)
-- **File Terakhir Di-Push:** `src/engine/useSound.ts` (unlock AudioContext pada gesture pertama, auto-suspend saat `document.hidden`, anti-pop ramp `playExplosion`, guard `Number.isFinite`, cap harmonik +-12 semitone)
+- **File Terakhir Di-Push:** `src/engine/floatingText.ts` (acquire slot idle dulu, guard NaN + clamp `size`/`duration`/teks 48 char, cache `ctx.font`)
 - **Status Build & Security Audit:** `typecheck` lulus (`0` error) setelah edit Tahap 0
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Lanjutkan Tahap 0 satu file per commit: `src/engine/floatingText.ts` (guard overwrite round-robin + clamp size), `GameShell.tsx`, `ImmersiveShell.tsx`, `PlayPage.tsx` (dedupe shell ganda), `HubPage.tsx`, `GameCard.tsx`, `HeroCarousel.tsx`, `FuzzySearchBar.tsx`, `CategoryFilterBar.tsx`, `SaveSlotModal.tsx`, `InstructionModal.tsx`, `DESIGN_SYSTEM.md`, `MOTION_SYSTEM.md`, lalu aktifkan `touchNone: true` di 19 kanvas interaktif game.
+- **TUGAS PERSIS BERIKUTNYA:** Lanjutkan Tahap 0 satu file per commit: `GameShell.tsx` (target 44px), `ImmersiveShell.tsx` (target 44px, tanpa `#38BDF8`), `PlayPage.tsx` (dedupe shell ganda untuk 8 game non-immersive yang merender `GameShell` sendiri), `HubPage.tsx`, `GameCard.tsx`, `HeroCarousel.tsx`, `FuzzySearchBar.tsx` (`border-2` -> `border`, `role=combobox` `aria-activedescendant`, target 44px), `CategoryFilterBar.tsx`, `SaveSlotModal.tsx`, `InstructionModal.tsx`, `DESIGN_SYSTEM.md`, `MOTION_SYSTEM.md`, lalu aktifkan `touchNone: true` di 19 kanvas interaktif game.
 
 ---
 
@@ -148,6 +148,8 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
+- `2026-12-23` — `fix(engine)`: `floatingText.ts` acquire slot idle dulu, guard NaN, clamp teks 48 char, cache `ctx.font`.
+- `2026-12-23` — `fix(engine)`: `useCanvas.ts` (DPR change listener, skip redundant reset, opt-in `touchNone`) dan `useGameLoop.ts` (freeze saat hidden + guard disposed).
 - `2026-12-23` — `fix(audio)`: `useSound.ts` unlock AudioContext pada gesture pertama + auto-suspend saat tab hidden, anti-pop ramp `playExplosion`, guard `Number.isFinite`, cap harmonik +-12 semitone.
 - `2026-12-23` — `style(ui)`: sinkron `data-contrast` & `data-reduced-transparency` di `AppContext.tsx`, tambah `<meta name="color-scheme">`, rapikan aturan kontras/reduced-motion di `src/index.css`.
 - `2026-12-23` — `style(css)`: token badge solid status (`--status-*-solid` + `--status-solid-ink`), `data-reduced-transparency`, `prefers-contrast: more`, aturan global reduced-motion (`html[data-reduced-motion]` & `@media`), hapus border `2px` pada skip-link.

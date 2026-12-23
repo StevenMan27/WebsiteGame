@@ -39,19 +39,38 @@ export class FloatingTextPool {
     }));
   }
 
+  private acquire(): FloatingTextSlot | null {
+    const len = this.slots.length;
+    for (let i = 0; i < len; i += 1) {
+      const idx = (this.cursor + i) % len;
+      const slot = this.slots[idx];
+      if (slot && !slot.active) {
+        this.cursor = (idx + 1) % len;
+        return slot;
+      }
+    }
+    const fallback = this.slots[this.cursor];
+    this.cursor = (this.cursor + 1) % len;
+    return fallback ?? null;
+  }
+
   spawn(text: string, x: number, y: number, color = '#FBBF24', size = 16, duration = 0.65): void {
-    const slot = this.slots[this.cursor];
-    this.cursor = (this.cursor + 1) % this.slots.length;
+    const slot = this.acquire();
     if (!slot) return;
+    const safeX = Number.isFinite(x) ? x : 0;
+    const safeY = Number.isFinite(y) ? y : 0;
+    const safeSize = Number.isFinite(size) ? Math.max(8, Math.min(72, size)) : 16;
+    const safeDuration = Number.isFinite(duration) ? duration : 0.65;
+    const safeText = text.length > 48 ? `${text.slice(0, 47)}…` : text;
     slot.active = true;
-    slot.text = text;
-    slot.x = x;
-    slot.y = y;
+    slot.text = safeText;
+    slot.x = safeX;
+    slot.y = safeY;
     slot.vy = -56;
-    slot.maxLife = Math.max(0.25, Math.min(2, duration));
+    slot.maxLife = Math.max(0.25, Math.min(2, safeDuration));
     slot.life = slot.maxLife;
     slot.color = color;
-    slot.size = size;
+    slot.size = safeSize;
   }
 
   update(dt: number): void {
@@ -77,6 +96,7 @@ export class FloatingTextPool {
     ctx.lineJoin = 'round';
     ctx.strokeStyle = OUTLINE_COLOR;
     ctx.lineWidth = 3;
+    let lastFontSize = -1;
 
     for (let i = 0; i < this.slots.length; i += 1) {
       const t = this.slots[i];
@@ -95,7 +115,10 @@ export class FloatingTextPool {
       ctx.globalAlpha = ratio;
       ctx.translate(t.x, t.y);
       ctx.scale(scale, scale);
-      ctx.font = `700 ${t.size}px "JetBrains Mono", ui-monospace, monospace`;
+      if (t.size !== lastFontSize) {
+        lastFontSize = t.size;
+        ctx.font = `700 ${t.size}px "JetBrains Mono", ui-monospace, monospace`;
+      }
       ctx.strokeText(t.text, 0, 0);
       ctx.fillStyle = t.color;
       ctx.fillText(t.text, 0, 0);
