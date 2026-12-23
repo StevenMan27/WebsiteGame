@@ -96,8 +96,10 @@ export const CARDS: readonly CardDef[] = RAW_CARDS.map(([id, name, kind, rarity,
   id, name, kind, rarity, cost, ...fx,
 }));
 
+const FALLBACK_CARD: CardDef = { id: 'c01', name: 'Tebas', kind: 'attack', rarity: 'starter', cost: 1, dmg: 6 };
+
 export function getCardDef(id: string): CardDef {
-  return CARDS.find((c) => c.id === id) ?? (CARDS[0] as CardDef);
+  return CARDS.find((c) => c.id === id) ?? FALLBACK_CARD;
 }
 
 export function resolveCardStats(def: CardDef, upgraded: boolean): CardDef {
