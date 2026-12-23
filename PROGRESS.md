@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 3 — Visual Polish, Foto Asli & Soft Modern Overhaul (Fase 0–2 / `70/70` game selesai!)
 - **Total Game Selesai:** `70/70`
-- **File Terakhir Di-Push:** `src/app/components/AppContext.tsx` (sync `meta theme-color`, listener OS `prefers-reduced-motion`, ekspos `reducedTransparency`/`highContrast`)
+- **File Terakhir Di-Push:** `src/app/components/GameCard.tsx` (target `>=44px`, hover gate, `decoding="async"`, badge `#0F172A/90`, refresh best score saat fokus)
 - **Status Build & Security Audit:** `typecheck` + `build` (`339ms`) + `npm audit --omit=dev` (`0 vulnerabilities`)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Upgrade `src/app/components/GameCard.tsx` (target `>=44px`, hover gate, `decoding="async"`, badge `#0F172A/90`, refresh best score saat fokus).
+- **TUGAS PERSIS BERIKUTNYA:** Upgrade `src/app/components/HeroCarousel.tsx` (WCAG 2.2.2 Jeda/Putar + `document.hidden`/`focusin` pause, 1 `<h1>`, hapus `transition-all`, `setPointerCapture`).
 
 ---
 

@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   CATEGORY_LABELS,
@@ -17,7 +17,20 @@ interface GameCardProps {
 export function GameCard({ entry, isFavorite, onToggleFavorite }: GameCardProps) {
   const { meta, bannerUrl } = entry;
   const isFeatured = meta.featuredOrder === 1;
-  const best = useMemo(() => readBestScore(meta.slug), [meta.slug]);
+  const [best, setBest] = useState(() => readBestScore(meta.slug));
+
+  useEffect(() => {
+    setBest(readBestScore(meta.slug));
+    const refresh = () => {
+      if (!document.hidden) setBest(readBestScore(meta.slug));
+    };
+    window.addEventListener('focus', refresh);
+    document.addEventListener('visibilitychange', refresh);
+    return () => {
+      window.removeEventListener('focus', refresh);
+      document.removeEventListener('visibilitychange', refresh);
+    };
+  }, [meta.slug]);
 
   return (
     <article className="tactile-card group flex flex-col overflow-hidden min-w-0">
@@ -31,12 +44,13 @@ export function GameCard({ entry, isFavorite, onToggleFavorite }: GameCardProps)
           width={400}
           height={225}
           loading={isFeatured ? 'eager' : 'lazy'}
+          decoding={isFeatured ? 'sync' : 'async'}
           fetchPriority={isFeatured ? 'high' : 'auto'}
-          className="w-full h-full object-cover block transition-transform duration-300 group-hover:scale-[1.03]"
+          className="w-full h-full object-cover block transition-transform duration-300 ease-[var(--ease-out-expo)] motion-reduce:transform-none motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.03]"
         />
         {best !== null && (
           <span
-            className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-mono font-bold rounded-full bg-[#0F172A]/80 text-[#4ADE80] tabular-nums backdrop-blur-sm"
+            className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-mono font-bold rounded-full bg-[#0F172A]/90 text-[#4ADE80] tabular-nums"
             title={meta.bestScoreLabel ?? 'Rekor terbaik'}
           >
             <TrophyIcon className="w-3 h-3" />
@@ -64,10 +78,10 @@ export function GameCard({ entry, isFavorite, onToggleFavorite }: GameCardProps)
           }
           aria-pressed={isFavorite}
           onClick={() => onToggleFavorite(meta.slug)}
-          className={`shrink-0 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-full transition-colors ${
+          className={`shrink-0 min-w-[44px] min-h-[44px] touch-manipulation flex items-center justify-center rounded-full transition-colors ${
             isFavorite
               ? 'bg-[#FEF3C7] text-[#B45309]'
-              : 'text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]'
+              : 'text-[var(--text-secondary)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--bg-subtle)] [@media(hover:hover)_and_(pointer:fine)]:hover:text-[var(--text-primary)]'
           }`}
         >
           <StarIcon className="w-4 h-4" filled={isFavorite} />
