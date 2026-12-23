@@ -7,6 +7,8 @@ import {
 } from './security';
 
 export const MAX_SAVE_BYTES = 65536;
+const MAX_FUTURE_SKEW_MS = 86_400_000;
+const UTF8_ENCODER = new TextEncoder();
 
 // Flat character-class pattern keeps Base64 validation strictly linear-time.
 const BASE64_PATTERN = /^[A-Za-z0-9+/]*={0,2}$/;
@@ -84,8 +86,7 @@ export function exportSaveCode<T>(
 ): string {
   const envelope = createSaveEnvelope(gameSlug, schemaVersion, data);
   const json = JSON.stringify(envelope);
-  const encoder = new TextEncoder();
-  const bytes = encoder.encode(json);
+  const bytes = UTF8_ENCODER.encode(json);
   return bytesToBase64(bytes);
 }
 
@@ -94,8 +95,9 @@ export function estimateSaveBytes<T>(
   schemaVersion: number,
   data: T,
 ): number {
-  const encoder = new TextEncoder();
-  return encoder.encode(exportSaveCode(gameSlug, schemaVersion, data)).length;
+  const envelope = createSaveEnvelope(gameSlug, schemaVersion, data);
+  const rawBytes = UTF8_ENCODER.encode(JSON.stringify(envelope)).byteLength;
+  return rawBytes === 0 ? 0 : Math.ceil(rawBytes / 3) * 4;
 }
 
 export function importSaveCode<T>(
@@ -141,7 +143,12 @@ export function importSaveCode<T>(
   }
   const savedAt = parsed['savedAt'];
   const checksum = parsed['checksum'];
-  if (typeof savedAt !== 'number' || !Number.isFinite(savedAt) || savedAt < 0) {
+  if (
+    typeof savedAt !== 'number' ||
+    !Number.isFinite(savedAt) ||
+    savedAt < 0 ||
+    savedAt > Date.now() + MAX_FUTURE_SKEW_MS
+  ) {
     return { ok: false, reason: 'Timestamp simpanan tidak valid.' };
   }
   if (typeof checksum !== 'string' || checksum.length === 0) {

@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 3 — Visual Polish, Foto Asli & Soft Modern Overhaul (Fase 0–2 / `70/70` game selesai!)
 - **Total Game Selesai:** `70/70`
-- **File Terakhir Di-Push:** `src/engine/motionPresets.ts` (`SPRING_TACTILE_PAD`, `SPRING_DETENT`, `EASE_OUT_QUINT`, `prefersReducedTransparency`, `prefersHighContrast`)
+- **File Terakhir Di-Push:** `src/engine/saveManager.ts` (validasi `savedAt <= now + 86_400_000`, shared `UTF8_ENCODER`, hindari Base64 re-encode di `estimateSaveBytes`)
 - **Status Build & Security Audit:** `typecheck` + `build` (`339ms`) + `npm audit --omit=dev` (`0 vulnerabilities`)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Upgrade `src/engine/saveManager.ts` (validasi `savedAt <= Date.now() + 86_400_000` & cache/skip re-encode berlebihan).
+- **TUGAS PERSIS BERIKUTNYA:** Upgrade `src/app/components/AppContext.tsx` (sync `<meta name="theme-color">`, listener `prefers-reduced-motion`, ekspos `reducedTransparency`/`highContrast`).
 
 ---
 
