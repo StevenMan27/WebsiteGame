@@ -115,13 +115,16 @@ export default function GalacticMerchantOdyssey() {
 
   const handleTrade = useCallback((comId: string, price: number, delta: number) => {
     const held = save.cargo[comId] ?? 0;
+    const comName = COMMODITIES.find((c) => c.id === comId)?.name ?? comId;
     if (delta > 0) {
       if (save.credits < price || stats.cargoUsed >= stats.cargoCap) { sound.error(); return; }
       persist({ ...save, credits: save.credits - price, cargo: { ...save.cargo, [comId]: held + 1 } });
+      setMsg(`Beli 1 ${comName} seharga -${price} Kredit.`);
       sound.click();
     } else {
       if (held <= 0) return;
       persist({ ...save, credits: save.credits + price, cargo: { ...save.cargo, [comId]: held - 1 } });
+      setMsg(`Jual 1 ${comName} seharga +${price} Kredit.`);
       sound.success();
     }
   }, [persist, save, sound, stats.cargoCap, stats.cargoUsed]);
@@ -148,9 +151,9 @@ export default function GalacticMerchantOdyssey() {
   const nextStationCost = STATION_STAGE_COSTS[save.stationStage];
   const hud = (
     <>
-      <span className="px-2.5 py-1 rounded-[6px] border-2 border-[var(--border-strong)] bg-[#FEF3C7] text-[#92400E] font-bold">{save.credits} Cr</span>
-      <span className="px-2.5 py-1 rounded-[6px] border-2 border-[var(--border-strong)] bg-[var(--accent-soft)] text-[var(--accent-soft-ink)] font-bold">BBM {Math.floor(save.fuel)}/{stats.maxFuel}</span>
-      <span className="hidden sm:inline px-2.5 py-1 rounded-[6px] border-2 border-[var(--border-strong)] bg-[var(--bg-subtle)]">Hull {save.hull}/{stats.maxHull}</span>
+      <span aria-live="polite" aria-atomic="true" className="px-2.5 py-1 rounded-[6px] border border-[var(--border-strong)] bg-[#FEF3C7] text-[#92400E] font-bold">{save.credits} Cr</span>
+      <span className="px-2.5 py-1 rounded-[6px] border border-[var(--border-strong)] bg-[var(--accent-soft)] text-[var(--accent-soft-ink)] font-bold">BBM {Math.floor(save.fuel)}/{stats.maxFuel}</span>
+      <span className="hidden sm:inline px-2.5 py-1 rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-subtle)]">Hull {save.hull}/{stats.maxHull}</span>
     </>
   );
 
@@ -160,37 +163,37 @@ export default function GalacticMerchantOdyssey() {
         <div className="flex flex-col gap-2.5">
           <StarMapCanvas currentSystemId={save.systemId} contractSystemId={save.contract?.targetSystemId ?? null} fuel={save.fuel} fuelDiscount={stats.fuelDiscount} onJump={handleJump} />
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span className="font-semibold text-[var(--text-secondary)]">{msg}</span>
-            <div className="flex items-center gap-1.5">
-              <button type="button" onClick={() => { if (save.credits >= 25 && save.fuel < stats.maxFuel) { persist({ ...save, credits: save.credits - 25, fuel: Math.min(stats.maxFuel, save.fuel + 25) }); sound.click(); } }} className="tactile-btn-flat min-h-[38px] px-2.5 bg-[var(--bg-subtle)] font-bold">+25 BBM (25 Cr)</button>
-              <button type="button" onClick={() => { if (save.credits >= 30 && save.hull < stats.maxHull) { persist({ ...save, credits: save.credits - 30, hull: stats.maxHull }); sound.success(); } }} className="tactile-btn-flat min-h-[38px] px-2.5 bg-[var(--bg-subtle)] font-bold">Repair (30 Cr)</button>
-              <button type="button" onClick={handleEmergencyTow} className="tactile-btn-flat min-h-[38px] px-2.5 bg-[#FEE2E2] text-[#7F1D1D] font-bold">Derek Darurat</button>
+            <span role="status" aria-live="polite" className="font-semibold text-[var(--text-secondary)]">{msg}</span>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <button type="button" onClick={() => { if (save.credits >= 25 && save.fuel < stats.maxFuel) { persist({ ...save, credits: save.credits - 25, fuel: Math.min(stats.maxFuel, save.fuel + 25) }); sound.click(); } }} className="tactile-btn-flat touch-manipulation min-h-[44px] px-2.5 bg-[var(--bg-subtle)] font-bold">+25 BBM (25 Cr)</button>
+              <button type="button" onClick={() => { if (save.credits >= 30 && save.hull < stats.maxHull) { persist({ ...save, credits: save.credits - 30, hull: stats.maxHull }); sound.success(); } }} className="tactile-btn-flat touch-manipulation min-h-[44px] px-2.5 bg-[var(--bg-subtle)] font-bold">Repair (30 Cr)</button>
+              <button type="button" onClick={handleEmergencyTow} className="tactile-btn-flat touch-manipulation min-h-[44px] px-2.5 bg-[#FEE2E2] text-[#7F1D1D] font-bold">Derek Darurat</button>
             </div>
           </div>
           {pirate && (
-            <div className="tactile-card p-4 bg-[#FEF2F2] text-[#7F1D1D] flex flex-col gap-2.5">
+            <div className="tactile-card p-4 bg-[#FEF2F2] text-[#7F1D1D] flex flex-col gap-2.5" role="region" aria-label="Duel bajak laut">
               <div className="flex justify-between font-bold text-sm"><span>Duel: {pirate.name}</span><span className="font-mono">HP {pirate.hp}/{pirate.maxHp}</span></div>
-              <p className="text-xs font-semibold">{pirate.log}</p>
+              <p className="text-xs font-semibold" aria-live="polite">{pirate.log}</p>
               <div className="grid grid-cols-3 gap-2">
-                <button type="button" onClick={() => handlePirateAction('fire')} className="tactile-btn min-h-[42px] bg-[#DC2626] text-white text-xs font-bold">Tembak ({stats.atk})</button>
-                <button type="button" onClick={() => handlePirateAction('repair')} className="tactile-btn-flat min-h-[42px] bg-white text-[#0F172A] text-xs font-bold">Perisai</button>
-                <button type="button" onClick={() => handlePirateAction('flee')} className="tactile-btn-flat min-h-[42px] bg-white text-[#0F172A] text-xs font-bold">Kabur</button>
+                <button type="button" onClick={() => handlePirateAction('fire')} className="tactile-btn touch-manipulation min-h-[44px] bg-[#DC2626] text-white text-xs font-bold">Tembak ({stats.atk})</button>
+                <button type="button" onClick={() => handlePirateAction('repair')} className="tactile-btn-flat touch-manipulation min-h-[44px] bg-white text-[#0F172A] text-xs font-bold">Perisai</button>
+                <button type="button" onClick={() => handlePirateAction('flee')} className="tactile-btn-flat touch-manipulation min-h-[44px] bg-white text-[#0F172A] text-xs font-bold">Kabur</button>
               </div>
             </div>
           )}
         </div>
 
         <section className="tactile-card p-4 flex flex-col gap-3">
-          <div className="flex items-center gap-1.5" role="tablist">
+          <div className="flex items-center gap-1.5" role="tablist" aria-label="Menu stasiun">
             {([['market', `Pasar (${stats.cargoUsed}/${stats.cargoCap})`], ['ship', `Kapal (${getShipClass(save.shipId).name})`], ['station', `Stasiun (${save.stationStage}/5)`]] as const).map(([id, lbl]) => (
-              <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className={`tactile-btn-flat min-h-[40px] px-3 text-xs font-bold whitespace-nowrap ${tab === id ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'bg-[var(--bg-subtle)]'}`}>{lbl}</button>
+              <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className={`tactile-btn-flat touch-manipulation min-h-[44px] px-3 text-xs font-bold whitespace-nowrap ${tab === id ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'bg-[var(--bg-subtle)]'}`}>{lbl}</button>
             ))}
           </div>
 
           {tab === 'market' && (
             <div className="flex flex-col gap-2">
               {!save.contract ? (
-                <button type="button" onClick={() => { persist({ ...save, contract: generateContract(save.systemId, save.day) }); sound.click(); }} className="tactile-btn-flat min-h-[38px] px-3 bg-[var(--accent-soft)] text-[var(--accent-soft-ink)] text-xs font-bold">Ambil Kontrak Pengiriman</button>
+                <button type="button" onClick={() => { persist({ ...save, contract: generateContract(save.systemId, save.day) }); sound.click(); }} className="tactile-btn-flat touch-manipulation min-h-[44px] px-3 bg-[var(--accent-soft)] text-[var(--accent-soft-ink)] text-xs font-bold">Ambil Kontrak Pengiriman</button>
               ) : (
                 <div className="p-2 rounded border border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-soft-ink)] text-xs font-semibold">
                   Kontrak: kirim {save.contract.qty} {COMMODITIES.find((c) => c.id === save.contract?.commodityId)?.name} ke {getStarSystem(save.contract.targetSystemId).name} ({save.contract.reward} Cr)
@@ -205,11 +208,15 @@ export default function GalacticMerchantOdyssey() {
                     <div key={q.id} className="rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-2.5 py-2 flex items-center justify-between gap-2 text-xs">
                       <div className="min-w-0">
                         <div className="font-bold truncate">{def.name} <span className="font-mono text-[10px] text-[var(--text-secondary)]">({held})</span></div>
-                        <div className={`font-mono text-[11px] font-bold ${q.trend === 'down' ? 'text-[#15803D]' : q.trend === 'up' ? 'text-[var(--status-danger)]' : ''}`}>{q.price} Cr {q.trend === 'down' ? '↓ Murah' : q.trend === 'up' ? '↑ Mahal' : ''}</div>
+                        <div className={`font-mono text-[11px] font-bold ${q.trend === 'down' ? 'text-[#15803D]' : q.trend === 'up' ? 'text-[var(--status-danger)]' : ''}`}>
+                          {q.price} Cr
+                          {q.trend === 'down' && <span className="ml-1"><span aria-hidden="true">↓</span> - Murah</span>}
+                          {q.trend === 'up' && <span className="ml-1"><span aria-hidden="true">↑</span> + Mahal</span>}
+                        </div>
                       </div>
                       <div className="flex gap-1">
-                        <button type="button" disabled={save.credits < q.price || stats.cargoUsed >= stats.cargoCap} onClick={() => handleTrade(q.id, q.price, 1)} className="tactile-btn-flat min-h-[34px] px-2.5 bg-[var(--accent)] text-[var(--accent-ink)] font-bold disabled:opacity-35">Beli</button>
-                        <button type="button" disabled={held <= 0} onClick={() => handleTrade(q.id, q.price, -1)} className="tactile-btn-flat min-h-[34px] px-2.5 bg-[#16A34A] text-white font-bold disabled:opacity-35">Jual</button>
+                        <button type="button" disabled={save.credits < q.price || stats.cargoUsed >= stats.cargoCap} onClick={() => handleTrade(q.id, q.price, 1)} className="tactile-btn-flat touch-manipulation min-h-[44px] px-2.5 bg-[var(--accent)] text-[var(--accent-ink)] font-bold disabled:opacity-35">Beli</button>
+                        <button type="button" disabled={held <= 0} onClick={() => handleTrade(q.id, q.price, -1)} className="tactile-btn-flat touch-manipulation min-h-[44px] px-2.5 bg-[#16A34A] text-white font-bold disabled:opacity-35">Jual</button>
                       </div>
                     </div>
                   );
@@ -225,7 +232,7 @@ export default function GalacticMerchantOdyssey() {
                 return (
                   <div key={sc.id} className="rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-subtle)] p-2.5 flex items-center justify-between gap-2">
                     <div><div className="font-bold">{sc.name}</div><div className="font-mono text-[10px] text-[var(--text-secondary)]">Kargo {sc.cargo} · BBM {sc.maxFuel} · Hull {sc.maxHull} · ATK {sc.atk}</div></div>
-                    <button type="button" disabled={owned || save.credits < sc.cost} onClick={() => { persist({ ...save, credits: save.credits - sc.cost, shipId: sc.id, hull: sc.maxHull, fuel: sc.maxFuel }); sound.milestone(); }} className="tactile-btn-flat min-h-[36px] px-2.5 bg-[var(--accent)] text-[var(--accent-ink)] font-bold disabled:opacity-40">{owned ? 'Aktif' : `${sc.cost} Cr`}</button>
+                    <button type="button" disabled={owned || save.credits < sc.cost} onClick={() => { persist({ ...save, credits: save.credits - sc.cost, shipId: sc.id, hull: sc.maxHull, fuel: sc.maxFuel }); sound.milestone(); }} className="tactile-btn-flat touch-manipulation min-h-[44px] px-2.5 bg-[var(--accent)] text-[var(--accent-ink)] font-bold disabled:opacity-40">{owned ? 'Aktif' : `${sc.cost} Cr`}</button>
                   </div>
                 );
               })}
@@ -235,7 +242,7 @@ export default function GalacticMerchantOdyssey() {
                 return (
                   <div key={m.id} className="rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-2 flex items-center justify-between gap-2">
                     <div><div className="font-bold">{m.name}</div><div className="text-[10px] text-[var(--text-secondary)]">{m.desc}</div></div>
-                    <button type="button" disabled={owned || save.credits < m.cost} onClick={() => { persist({ ...save, credits: save.credits - m.cost, modules: [...save.modules, m.id] }); sound.success(); }} className="tactile-btn-flat min-h-[34px] px-2.5 bg-[var(--bg-subtle)] font-bold disabled:opacity-40">{owned ? 'OK' : `${m.cost} Cr`}</button>
+                    <button type="button" disabled={owned || save.credits < m.cost} onClick={() => { persist({ ...save, credits: save.credits - m.cost, modules: [...save.modules, m.id] }); sound.success(); }} className="tactile-btn-flat touch-manipulation min-h-[44px] px-2.5 bg-[var(--bg-subtle)] font-bold disabled:opacity-40">{owned ? 'OK' : `${m.cost} Cr`}</button>
                   </div>
                 );
               })}
@@ -245,8 +252,8 @@ export default function GalacticMerchantOdyssey() {
           {tab === 'station' && (
             <div className="flex flex-col gap-3 text-sm">
               <p className="text-xs text-[var(--text-secondary)]">Bangun 5 tahap <strong>Stasiun Dagang Galaksi</strong> untuk menguasai jalur perdagangan antarbintang.</p>
-              <div className="h-3 rounded-full border-2 border-[var(--border-strong)] bg-[var(--bg-subtle)] overflow-hidden">
-                <div className="h-full bg-[#FACC15] origin-left transition-transform duration-300" style={{ transform: `scaleX(${save.stationStage / 5})` }} />
+              <div className="h-3 rounded-full border border-[var(--border-strong)] bg-[var(--bg-subtle)] overflow-hidden" role="progressbar" aria-label="Tahap stasiun" aria-valuemin={0} aria-valuemax={5} aria-valuenow={save.stationStage}>
+                <div className="h-full bg-[#FACC15] origin-left transition-transform duration-300 ease-[var(--ease-out-expo)] motion-reduce:transition-none" style={{ transform: `scaleX(${save.stationStage / 5})` }} />
               </div>
               {nextStationCost !== undefined ? (
                 <button type="button" disabled={save.credits < nextStationCost} onClick={() => {
@@ -255,9 +262,9 @@ export default function GalacticMerchantOdyssey() {
                   updateBestScore(meta.slug, stage, { mode: 'higher', label: `Tahap ${stage}/5` });
                   sound.milestone();
                   setMsg(stage === 5 ? 'VICTORY! Stasiun Dagang Galaksi selesai dibangun!' : `Tahap ${stage}/5 Stasiun selesai!`);
-                }} className="tactile-btn min-h-[44px] px-4 bg-[var(--accent)] text-[var(--accent-ink)] text-xs font-bold disabled:opacity-40">Bangun Tahap {save.stationStage + 1}/5 ({nextStationCost} Cr)</button>
+                }} className="tactile-btn touch-manipulation min-h-[44px] px-4 bg-[var(--accent)] text-[var(--accent-ink)] text-xs font-bold disabled:opacity-40">Bangun Tahap {save.stationStage + 1}/5 ({nextStationCost} Cr)</button>
               ) : (
-                <div className="p-3 rounded-[8px] border-2 border-[var(--border-strong)] bg-[#DCFCE7] text-[#14532D] font-bold text-center text-xs">VICTORY! Stasiun Dagang Galaksi beroperasi penuh!</div>
+                <div className="p-3 rounded-[8px] border border-[var(--border-strong)] bg-[#DCFCE7] text-[#14532D] font-bold text-center text-xs" role="status">VICTORY! Stasiun Dagang Galaksi beroperasi penuh!</div>
               )}
               <div className="grid grid-cols-2 gap-1.5 text-[11px] font-mono">
                 {FACTIONS.map((f) => (
