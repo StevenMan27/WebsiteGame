@@ -157,13 +157,13 @@ export default function ImNotARobot() {
   const gradeInfo = computeHumanGrade(elapsedMs, errors);
   const hud = (
     <>
-      <span className="px-2.5 py-1 rounded-[6px] border-2 border-[var(--border-strong)] bg-[var(--accent-soft)] text-[var(--accent-soft-ink)] font-bold">
+      <span className="px-2.5 py-1 rounded-[6px] border border-[var(--border-strong)] bg-[var(--accent-soft)] text-[var(--accent-soft-ink)] font-bold">
         {phase === 'done' ? '15/15' : `${stageIdx + (phase === 'playing' ? 1 : 0)}/${TOTAL_STAGES}`}
       </span>
-      <span className="px-2.5 py-1 rounded-[6px] border-2 border-[var(--border-strong)] bg-[var(--bg-subtle)] font-bold">
+      <span className="px-2.5 py-1 rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-subtle)] font-bold">
         {formatElapsed(elapsedMs)}
       </span>
-      <span className="hidden sm:inline px-2.5 py-1 rounded-[6px] border-2 border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--status-danger)] font-bold">
+      <span className="hidden sm:inline px-2.5 py-1 rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--status-danger)] font-bold">
         Err {errors}
       </span>
     </>
@@ -184,12 +184,12 @@ export default function ImNotARobot() {
               type="button"
               disabled={phase === 'checking'}
               onClick={handleStartCheck}
-              className="tactile-btn w-full max-w-[320px] min-h-[76px] px-4 bg-[var(--bg-subtle)] flex items-center justify-between gap-4"
+              className="tactile-btn w-full max-w-[320px] min-h-[76px] px-4 bg-[var(--bg-subtle)] flex items-center justify-between gap-4 touch-manipulation"
             >
               <span className="flex items-center gap-3">
-                <span className="w-8 h-8 rounded-[6px] border-[3px] border-[var(--border-strong)] bg-[var(--bg-surface)] flex items-center justify-center">
+                <span className="w-8 h-8 rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-surface)] flex items-center justify-center">
                   {phase === 'checking' && (
-                    <span className="w-4 h-4 rounded-full border-2 border-[var(--accent)] border-t-transparent animate-spin" />
+                    <span className="w-4 h-4 rounded-full border border-[var(--accent)] border-t-transparent animate-spin" />
                   )}
                 </span>
                 <span className="text-base font-bold">
@@ -205,7 +205,7 @@ export default function ImNotARobot() {
 
         {phase === 'playing' && (
           <div className="tactile-card overflow-hidden">
-            <div className="bg-[var(--accent)] text-[var(--accent-ink)] px-5 py-3.5 border-b-2 border-[var(--border-strong)]">
+            <div className="bg-[var(--accent)] text-[var(--accent-ink)] px-5 py-3.5 border-b border-[var(--border-strong)]">
               <div className="flex items-center justify-between text-xs font-mono font-bold opacity-90">
                 <span>TAHAP {stageIdx + 1} / {TOTAL_STAGES}</span>
                 <span>ERROR: {errors}</span>
@@ -213,7 +213,7 @@ export default function ImNotARobot() {
               <h2 className="text-lg font-bold mt-0.5">{STAGE_TITLES[stageIdx]}</h2>
             </div>
 
-            <div className="h-2 w-full bg-[var(--bg-subtle)] border-b-2 border-[var(--border-strong)] overflow-hidden">
+            <div className="h-2 w-full bg-[var(--bg-subtle)] border-b border-[var(--border-strong)] overflow-hidden">
               <div
                 className="h-full bg-[#16A34A] origin-left transition-transform duration-300"
                 style={{ transform: `scaleX(${stageIdx / TOTAL_STAGES})` }}
@@ -231,7 +231,7 @@ export default function ImNotARobot() {
               >
                 {renderStage()}
                 {errorMsg && (
-                  <p role="alert" className="rounded-[8px] border-2 border-[var(--border-strong)] bg-[#FEE2E2] text-[#7F1D1D] px-3 py-2 text-xs font-bold text-center">
+                  <p role="alert" className="rounded-[8px] border border-[var(--border-strong)] bg-[#FEE2E2] text-[#7F1D1D] px-3 py-2 text-xs font-bold text-center">
                     {errorMsg}
                   </p>
                 )}
@@ -248,11 +248,11 @@ export default function ImNotARobot() {
             className="tactile-card p-6 flex flex-col gap-4 items-center text-center"
           >
             {isNewBest && (
-              <span className="px-3 py-1 rounded-[6px] border-2 border-[var(--border-strong)] bg-[#FEF08A] text-[#713F12] text-xs font-bold uppercase tracking-wider">
+              <span className="px-3 py-1 rounded-[6px] border border-[var(--border-strong)] bg-[#FEF08A] text-[#713F12] text-xs font-bold uppercase tracking-wider">
                 NEW BEST!
               </span>
             )}
-            <div className="w-20 h-20 rounded-[14px] border-2 border-[var(--border-strong)] bg-[var(--accent-soft)] text-[var(--accent-soft-ink)] font-display text-5xl font-bold flex items-center justify-center">
+            <div className="w-20 h-20 rounded-[14px] border border-[var(--border-strong)] bg-[var(--accent-soft)] text-[var(--accent-soft-ink)] font-display text-5xl font-bold flex items-center justify-center">
               {gradeInfo.grade}
             </div>
             <div>
@@ -260,24 +260,28 @@ export default function ImNotARobot() {
               <p className="text-sm font-semibold text-[var(--text-secondary)] mt-0.5">{gradeInfo.label}</p>
             </div>
             <div className="grid grid-cols-2 gap-3 w-full max-w-[340px] font-mono text-sm">
-              <div className="p-3 rounded-[8px] border-2 border-[var(--border-strong)] bg-[var(--bg-subtle)]">
+              <div className="p-3 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-subtle)]">
                 <div className="text-[11px] font-bold text-[var(--text-secondary)]">WAKTU</div>
                 <div className="text-lg font-bold tabular-nums">{formatElapsed(elapsedMs)}</div>
               </div>
-              <div className="p-3 rounded-[8px] border-2 border-[var(--border-strong)] bg-[var(--bg-subtle)]">
+              <div className="p-3 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-subtle)]">
                 <div className="text-[11px] font-bold text-[var(--text-secondary)]">ERROR</div>
                 <div className="text-lg font-bold tabular-nums">{errors}</div>
               </div>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
-              <button type="button" onClick={handleExport} className="tactile-btn min-h-[44px] px-5 bg-[var(--accent)] text-[var(--accent-ink)] font-bold text-sm">
+              <button type="button" onClick={handleExport} className="tactile-btn min-h-[44px] px-5 bg-[var(--accent)] text-[var(--accent-ink)] font-bold text-sm touch-manipulation">
                 Export Sertifikat PNG
               </button>
-              <button type="button" onClick={handleReset} className="tactile-btn-flat min-h-[44px] px-5 bg-[var(--bg-subtle)] font-bold text-sm">
+              <button type="button" onClick={handleReset} className="tactile-btn-flat min-h-[44px] px-5 bg-[var(--bg-subtle)] font-bold text-sm touch-manipulation">
                 Ulangi Tes
               </button>
             </div>
-            {exportStatus && <p className="text-xs font-semibold text-[#15803D]">{exportStatus}</p>}
+            {exportStatus && (
+              <p role="status" aria-live="polite" className="text-xs font-semibold text-[var(--status-success)]">
+                {exportStatus}
+              </p>
+            )}
           </motion.div>
         )}
       </div>
