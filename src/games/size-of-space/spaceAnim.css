@@ -1,0 +1,37 @@
+@keyframes space-slow-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes space-gentle-float {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-9px) scale(1.018); }
+}
+
+@keyframes space-corona-pulse {
+  0%, 100% { transform: scale(0.98); opacity: 0.42; }
+  50% { transform: scale(1.06); opacity: 0.68; }
+}
+
+.space-anim-spin {
+  animation: space-slow-spin 96s linear infinite;
+  will-change: transform;
+}
+
+.space-anim-float {
+  animation: space-gentle-float 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.space-anim-pulse {
+  animation: space-corona-pulse 4.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .space-anim-spin,
+  .space-anim-float,
+  .space-anim-pulse {
+    animation: none;
+  }
+}
