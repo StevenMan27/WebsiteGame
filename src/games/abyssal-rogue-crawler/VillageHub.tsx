@@ -13,7 +13,7 @@ export function VillageHub({ save, onSelectClass, onBuyMeta, onEnterDungeon }: V
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
       <section className="tactile-card p-5 flex flex-col gap-4">
         <div>
-          <h2 className="text-xl font-bold">Desa Abyss — Pilih Kelas</h2>
+          <h2 className="text-xl font-bold">Desa Abyss - Pilih Kelas</h2>
           <p className="text-xs text-[var(--text-secondary)] mt-0.5">
             Soul Shards tersimpan permanen walau gugur. Lantai tertinggi: <strong className="font-mono">{save.bestFloor}</strong> · Clear: <strong className="font-mono">{save.clears}</strong>
           </p>
@@ -28,7 +28,7 @@ export function VillageHub({ save, onSelectClass, onBuyMeta, onEnterDungeon }: V
                 type="button"
                 onClick={() => onSelectClass(cls.id)}
                 aria-pressed={active}
-                className={`tactile-btn-flat p-3.5 text-left flex items-center justify-between gap-3 ${
+                className={`tactile-btn-flat min-h-[44px] p-3.5 text-left flex items-center justify-between gap-3 touch-manipulation ${
                   active ? 'bg-[var(--accent-soft)] border-[var(--accent)]' : 'bg-[var(--bg-subtle)]'
                 }`}
               >
@@ -55,7 +55,7 @@ export function VillageHub({ save, onSelectClass, onBuyMeta, onEnterDungeon }: V
         <button
           type="button"
           onClick={onEnterDungeon}
-          className="tactile-btn min-h-[48px] px-5 bg-[var(--accent)] text-[var(--accent-ink)] font-bold text-sm"
+          className="tactile-btn min-h-[44px] px-5 bg-[var(--accent)] text-[var(--accent-ink)] font-bold text-sm touch-manipulation"
         >
           Masuk Lantai 1 (50 Lantai + Abyss+)
         </button>
@@ -67,7 +67,11 @@ export function VillageHub({ save, onSelectClass, onBuyMeta, onEnterDungeon }: V
             <h2 className="text-xl font-bold">Meta-Upgrade Permanen</h2>
             <p className="text-xs text-[var(--text-secondary)]">Belanjakan Soul Shards untuk memperkuat setiap ekspedisi.</p>
           </div>
-          <span className="font-mono text-sm font-bold px-3 py-1 rounded-[8px] border-2 border-[var(--border-strong)] bg-[#F3E8FF] text-[#6B21A8] tabular-nums shrink-0">
+          <span
+            role="status"
+            aria-live="polite"
+            className="font-mono text-sm font-bold px-3 py-1 rounded-[8px] border border-[var(--border-strong)] bg-[#F3E8FF] text-[#6B21A8] tabular-nums shrink-0"
+          >
             {save.soulShards} Shards
           </span>
         </div>
@@ -81,7 +85,7 @@ export function VillageHub({ save, onSelectClass, onBuyMeta, onEnterDungeon }: V
             return (
               <div
                 key={up.id}
-                className="rounded-[10px] border-2 border-[var(--border-strong)] bg-[var(--bg-subtle)] p-3 flex items-center justify-between gap-3"
+                className="rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg-subtle)] p-3 flex items-center justify-between gap-3"
               >
                 <div>
                   <div className="text-sm font-bold">
@@ -93,7 +97,7 @@ export function VillageHub({ save, onSelectClass, onBuyMeta, onEnterDungeon }: V
                   type="button"
                   disabled={!canBuy}
                   onClick={() => onBuyMeta(up)}
-                  className="tactile-btn-flat min-h-[42px] px-3 text-xs font-mono font-bold bg-[var(--accent)] text-[var(--accent-ink)] disabled:opacity-40 whitespace-nowrap"
+                  className="tactile-btn-flat min-h-[44px] px-3 text-xs font-mono font-bold bg-[var(--accent)] text-[var(--accent-ink)] touch-manipulation disabled:opacity-40 whitespace-nowrap"
                 >
                   {maxed ? 'MAX' : `${cost} Shards`}
                 </button>
