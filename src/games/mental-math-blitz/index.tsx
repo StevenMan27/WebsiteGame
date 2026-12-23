@@ -21,6 +21,11 @@ import {
 
 const SLUG = 'mental-math-blitz';
 const NUMPAD_KEYS = ['7', '8', '9', '4', '5', '6', '1', '2', '3', 'C', '0', '⌫'] as const;
+const HOVER = '[@media(hover:hover)_and_(pointer:fine)]:';
+const BTN_TRANSITION =
+  'transition-[transform,background-color,box-shadow] duration-150 ease-[var(--ease-out-expo)] motion-reduce:transition-none';
+const PRIMARY_BTN =
+  `inline-flex min-h-[44px] touch-manipulation cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[var(--accent)] text-[var(--accent-ink)] shadow-[var(--shadow-sm)] ${BTN_TRANSITION} ${HOVER}hover:-translate-y-0.5 ${HOVER}hover:bg-[var(--accent-hover)] ${HOVER}hover:shadow-[var(--shadow-md)] active:translate-y-0`;
 
 export default function MentalMathBlitz() {
   const { reducedMotion } = useAppContext();
@@ -199,7 +204,7 @@ export default function MentalMathBlitz() {
             <span className="block text-[11px] font-semibold uppercase text-[var(--muted)]">
               {mode === 'sprint' ? 'Waktu' : 'Nyawa'}
             </span>
-            <span className={`font-mono text-xl font-bold tabular-nums ${mode === 'sprint' && timeLeft <= 10 ? 'text-[#EF4444]' : 'text-[var(--ink)]'}`}>
+            <span className={`font-mono text-xl font-bold tabular-nums ${mode === 'sprint' && timeLeft <= 10 ? 'text-[#B91C1C]' : 'text-[var(--ink)]'}`}>
               {mode === 'sprint' ? `${Math.ceil(timeLeft)}s` : `${lives}/${ENDLESS_MAX_LIVES}`}
             </span>
           </div>
@@ -209,16 +214,15 @@ export default function MentalMathBlitz() {
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <div className="inline-flex rounded-xl border border-[var(--border)] bg-[var(--bg)] p-0.5">
+          <div className="inline-flex rounded-xl border border-[var(--border)] bg-[var(--bg)] p-0.5" role="group" aria-label="Pilih mode">
             {(['sprint', 'endless'] as const).map((m) => (
-              <button key={m} type="button" onClick={() => { sound.click(); setMode(m); setPhase('idle'); }}
-                className={`min-h-[34px] cursor-pointer rounded-lg px-3 text-xs font-bold transition-colors ${mode === m ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'text-[var(--ink)] hover:bg-[var(--surface)]'}`}>
+              <button key={m} type="button" aria-pressed={mode === m} onClick={() => { sound.click(); setMode(m); setPhase('idle'); }}
+                className={`min-h-[44px] touch-manipulation cursor-pointer rounded-lg px-3 text-xs font-bold transition-colors duration-150 ease-[var(--ease-out-expo)] motion-reduce:transition-none ${mode === m ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : `text-[var(--ink)] ${HOVER}hover:bg-[var(--surface)]`}`}>
                 {m === 'sprint' ? 'Sprint 60s' : 'Endless'}
               </button>
             ))}
           </div>
-          <button type="button" onClick={() => startGame(mode)}
-            className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-xl bg-[var(--accent)] px-4 py-1.5 text-sm font-bold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:bg-[var(--accent-hover)] hover:shadow-[var(--shadow-md)] active:translate-y-0">
+          <button type="button" onClick={() => startGame(mode)} className={`${PRIMARY_BTN} px-4 py-1.5 text-sm font-bold`}>
             <ResetIcon className="h-4 w-4" />
             {phase === 'idle' ? 'Mulai' : 'Ulangi'}
           </button>
@@ -233,7 +237,7 @@ export default function MentalMathBlitz() {
             <strong>+{STREAK_BONUS_SEC} detik</strong> di mode Sprint!
           </p>
           <button type="button" onClick={() => startGame(mode)}
-            className="mt-5 inline-flex min-h-[48px] cursor-pointer items-center rounded-xl bg-[var(--accent)] px-7 py-3 font-display text-base font-bold text-[var(--accent-ink)] shadow-[var(--shadow-md)] transition-all hover:-translate-y-0.5 hover:bg-[var(--accent-hover)] hover:shadow-[var(--shadow-lg)] active:translate-y-0">
+            className={`${PRIMARY_BTN} mt-5 px-7 py-3 font-display text-base font-bold ${HOVER}hover:shadow-[var(--shadow-lg)]`}>
             Mulai {mode === 'sprint' ? 'Sprint 60s' : 'Endless 3 Nyawa'}
           </button>
         </div>
@@ -243,25 +247,26 @@ export default function MentalMathBlitz() {
         <div className="mx-auto max-w-md space-y-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[var(--shadow-md)] sm:p-5">
           <div className="flex items-center justify-between text-xs font-semibold">
             <span className="rounded-full bg-[var(--bg)] px-2.5 py-0.5 text-[var(--ink)]">{getTierLabel(activeTier)}</span>
-            {bonusFlash && <span className="font-mono font-bold text-[#10B981]">+{STREAK_BONUS_SEC}s BONUS!</span>}
+            {bonusFlash && <span aria-live="polite" className="font-mono font-bold text-[var(--accent)]">+{STREAK_BONUS_SEC}s BONUS!</span>}
           </div>
           <motion.div key={`${solved}-${question.prompt}`} initial={reducedMotion ? false : { x: 18, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={spring}
+            aria-live="polite" aria-atomic="true"
             className="rounded-xl border border-[var(--border)] bg-[var(--bg)] py-5 text-center font-mono text-3xl font-bold tabular-nums text-[var(--ink)] sm:text-4xl">
             {question.prompt}
           </motion.div>
           <div className="flex items-center gap-2">
             <div className="flex min-h-[52px] flex-1 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] font-mono text-2xl font-bold tabular-nums text-[var(--accent)] shadow-inner" aria-live="polite">
-              {input || <span className="text-[var(--muted)]/50">...</span>}
+              {input || <span className="text-[var(--muted)]">...</span>}
             </div>
             <button type="button" onClick={handleSkipOrWrong}
-              className="min-h-[52px] cursor-pointer rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 text-xs font-bold text-[var(--ink)] shadow-[var(--shadow-sm)] transition-all hover:bg-[var(--surface)] active:scale-95">
+              className={`min-h-[52px] touch-manipulation cursor-pointer rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 text-xs font-bold text-[var(--ink)] shadow-[var(--shadow-sm)] ${BTN_TRANSITION} ${HOVER}hover:bg-[var(--surface)] active:scale-95`}>
               Lewati
             </button>
           </div>
           <div className="grid grid-cols-3 gap-2">
             {NUMPAD_KEYS.map((key) => (
               <button key={key} type="button" onClick={() => handlePadKey(key)}
-                className="min-h-[52px] cursor-pointer rounded-xl border border-[var(--border)] bg-[var(--bg)] font-mono text-xl font-bold text-[var(--ink)] shadow-[var(--shadow-sm)] transition-all hover:bg-[var(--surface)] hover:shadow-[var(--shadow-md)] active:scale-95">
+                className={`min-h-[52px] touch-manipulation cursor-pointer rounded-xl border border-[var(--border)] bg-[var(--bg)] font-mono text-xl font-bold text-[var(--ink)] shadow-[var(--shadow-sm)] ${BTN_TRANSITION} ${HOVER}hover:bg-[var(--surface)] ${HOVER}hover:shadow-[var(--shadow-md)] active:scale-95`}>
                 {key}
               </button>
             ))}
@@ -279,7 +284,7 @@ export default function MentalMathBlitz() {
             Terjawab <strong className="font-mono">{solved}</strong> soal · Streak maks <strong className="font-mono">{maxStreak}</strong>
           </p>
           <button type="button" onClick={() => startGame(mode)}
-            className="mt-5 inline-flex min-h-[46px] cursor-pointer items-center gap-2 rounded-xl bg-[var(--accent)] px-6 py-2.5 font-display text-base font-bold text-[var(--accent-ink)] shadow-[var(--shadow-md)] transition-all hover:-translate-y-0.5 hover:bg-[var(--accent-hover)] hover:shadow-[var(--shadow-lg)] active:translate-y-0">
+            className={`${PRIMARY_BTN} mt-5 px-6 py-2.5 font-display text-base font-bold ${HOVER}hover:shadow-[var(--shadow-lg)]`}>
             <ResetIcon className="h-4 w-4" />
             Main Lagi
           </button>
