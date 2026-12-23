@@ -61,7 +61,8 @@ export function createInitialFarmSave(): FarmSaveState {
 }
 
 export function getSeasonId(seasonIdx: number): SeasonId {
-  return (SEASONS[seasonIdx % 4] ?? { id: 'spring' as SeasonId }).id;
+  const season = SEASONS[((seasonIdx % 4) + 4) % 4] ?? SEASONS[0];
+  return season ? season.id : 'spring';
 }
 
 export function getSeedDef(id: string | null): SeedDef | undefined {
@@ -101,7 +102,7 @@ export function advanceDay(
     seasonChanged = true;
   }
 
-  const nextSeasonId = (SEASONS[seasonIdx] ?? { id: 'spring' as SeasonId }).id;
+  const nextSeasonId = (SEASONS[seasonIdx] ?? SEASONS[0])?.id ?? 'spring';
   if (seasonChanged) {
     for (const p of plots) {
       if (p.cropId) {
@@ -160,7 +161,7 @@ export function advanceDay(
   if (exhausted) notes.push(`Tidur lelah (-${restFee}g)`);
   if (withered > 0) notes.push(`${withered} tanaman layu ganti musim`);
   if (day === 25) notes.push('PERINGATAN: Musim berganti 3 hari lagi!');
-  return { next, summary: notes.join(' Â· ') };
+  return { next, summary: notes.join(' · ') };
 }
 
 export function validateFarmSave(raw: unknown): FarmSaveState | null {
