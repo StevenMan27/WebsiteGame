@@ -147,7 +147,8 @@ export function readBestScore(slug: string): StoredBestScore | null {
     const label = typeof record['label'] === 'string' ? record['label'].slice(0, 32) : undefined;
     return label ? { value: val, label } : { value: val };
   }
-  const numeric = Number(raw);
+  if (!/^-?\d+(?:\.\d+)?$/.test(raw)) return null;
+  const numeric = clampFinite(Number(raw), Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER, NaN);
   return Number.isFinite(numeric) ? { value: numeric } : null;
 }
 
