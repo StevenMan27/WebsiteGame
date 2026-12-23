@@ -11,7 +11,7 @@ export function ItemSvg({ item }: Props) {
     <svg
       viewBox="0 0 80 60"
       className="h-14 w-20 shrink-0 rounded-xl border border-[var(--border)] bg-white shadow-[var(--shadow-sm)]"
-      aria-hidden
+      aria-hidden="true"
     >
       <defs>
         <linearGradient id={`${gId}-bg`} x1="0" y1="0" x2="1" y2="1">
