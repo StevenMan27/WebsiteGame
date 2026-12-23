@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 4 — Multi-Agent Fix-All + Migrasi Console Shelf x Soft Modern + Re-Audit UI/UX Internasional (Tahap 0 Foundation)
 - **Total Game Selesai:** `70/70` (Tahap 1 migrasi per game berjalan)
-- **File Terakhir Di-Push:** `src/index.css` (token badge solid status, reduced-transparency, prefers-contrast, reduced-motion global `html[data-reduced-motion]` + `@media`)
-- **Status Build & Security Audit:** `typecheck` lulus (`0` error) setelah edit `src/index.css`
+- **File Terakhir Di-Push:** `src/engine/useSound.ts` (unlock AudioContext pada gesture pertama, auto-suspend saat `document.hidden`, anti-pop ramp `playExplosion`, guard `Number.isFinite`, cap harmonik +-12 semitone)
+- **Status Build & Security Audit:** `typecheck` lulus (`0` error) setelah edit Tahap 0
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Lanjutkan Tahap 0: sinkronkan `AppContext.tsx` (`data-reduced-transparency`, `data-contrast`, `theme-color` Light `#F8FAFC`), lalu `index.html` (`theme-color` + `.dark` tidak dipakai), `motionPresets.ts`, `particles.ts` (MAX 280 sesuai spec), `GameShell.tsx`, `ImmersiveShell.tsx`, `PlayPage.tsx` (dedupe shell game yang merender `GameShell` sendiri), `HubPage.tsx`, `GameCard.tsx`, `HeroCarousel.tsx`, `FuzzySearchBar.tsx`, `CategoryFilterBar.tsx`, `SaveSlotModal.tsx`, `InstructionModal.tsx`, `DESIGN_SYSTEM.md`, `MOTION_SYSTEM.md`.
+- **TUGAS PERSIS BERIKUTNYA:** Lanjutkan Tahap 0 satu file per commit: `src/engine/particles.ts` (tambah velocity streak pada spark + `update`/`render` utama), `src/engine/useCanvas.ts` (ResizeObserver DPR + `touch-action: none` pada canvas drag), `src/engine/useGameLoop.ts` (freeze saat hidden, bukan cancel), `src/engine/floatingText.ts` (guard overwrite round-robin + pop-in 0.85->1.12->1.0), `GameShell.tsx` (target 44px), `ImmersiveShell.tsx` (target 44px), `PlayPage.tsx` (dedupe shell ganda untuk 8 game non-immersive yang merender `GameShell` sendiri), `HubPage.tsx`, `GameCard.tsx`, `HeroCarousel.tsx`, `FuzzySearchBar.tsx` (`border-2` -> `border`, `role=combobox` `aria-activedescendant`, target 44px), `CategoryFilterBar.tsx`, `SaveSlotModal.tsx`, `InstructionModal.tsx`, `DESIGN_SYSTEM.md`, `MOTION_SYSTEM.md`.
 
 ---
 
@@ -148,6 +148,8 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
+- `2026-12-23` — `fix(audio)`: `useSound.ts` unlock AudioContext pada gesture pertama + auto-suspend saat tab hidden, anti-pop ramp `playExplosion`, guard `Number.isFinite`, cap harmonik +-12 semitone.
+- `2026-12-23` — `style(ui)`: sinkron `data-contrast` & `data-reduced-transparency` di `AppContext.tsx`, tambah `<meta name="color-scheme">`, rapikan aturan kontras/reduced-motion di `src/index.css`.
 - `2026-12-23` — `style(css)`: token badge solid status (`--status-*-solid` + `--status-solid-ink`), `data-reduced-transparency`, `prefers-contrast: more`, aturan global reduced-motion (`html[data-reduced-motion]` & `@media`), hapus border `2px` pada skip-link.
 - `2026-12-23` — `114eb14` `docs(rules)`: tautkan `ANTI_AI_SLOP.md` & arah visual Soft Modern di `RULES.md`.
 - `2026-12-23` — `d7be0bf` `docs`: tambahkan `ANTI_AI_SLOP.md` (filter gambar Nano Banana, foto asli, SVG, UI, copywriting, a11y, mobile, motion, kode).

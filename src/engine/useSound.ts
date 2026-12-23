@@ -43,8 +43,9 @@ function getAudioContext(): AudioContext | null {
 }
 
 export function harmonicFrequency(baseHz: number, step: number): number {
-  const clampedStep = Math.max(-24, Math.min(24, Math.round(step)));
-  return baseHz * Math.pow(2, clampedStep / 12);
+  const safeBase = Number.isFinite(baseHz) && baseHz > 0 ? baseHz : 330;
+  const clampedStep = Math.max(-12, Math.min(12, Math.round(Number.isFinite(step) ? step : 0)));
+  return safeBase * Math.pow(2, clampedStep / 12);
 }
 
 interface ToneOptions {
@@ -55,6 +56,30 @@ interface ToneOptions {
   type?: OscillatorType;
   delaySec?: number;
 }
+
+let audioLifecycleInstalled = false;
+
+function installAudioLifecycle(): void {
+  if (audioLifecycleInstalled || typeof window === 'undefined' || typeof document === 'undefined') return;
+  audioLifecycleInstalled = true;
+  const unlock = (): void => {
+    if (isSoundMuted()) return;
+    getAudioContext();
+  };
+  window.addEventListener('pointerdown', unlock, { passive: true, once: true });
+  window.addEventListener('keydown', unlock, { once: true });
+  window.addEventListener('touchstart', unlock, { passive: true, once: true });
+  document.addEventListener('visibilitychange', () => {
+    if (!sharedAudioCtx) return;
+    if (document.hidden) {
+      void sharedAudioCtx.suspend().catch(() => undefined);
+    } else if (!isSoundMuted()) {
+      void sharedAudioCtx.resume().catch(() => undefined);
+    }
+  });
+}
+
+installAudioLifecycle();
 
 function scheduleTone(opts: ToneOptions): void {
   if (isSoundMuted()) return;
@@ -70,21 +95,27 @@ function scheduleTone(opts: ToneOptions): void {
     delaySec = 0,
   } = opts;
 
-  const now = ctx.currentTime + Math.max(0, delaySec);
+  const safeFreq = Number.isFinite(frequency) ? Math.max(40, frequency) : 440;
+  const safeEnd = endFrequency !== undefined && Number.isFinite(endFrequency) && endFrequency > 20 ? endFrequency : undefined;
+  const safeDur = Number.isFinite(durationSec) ? Math.max(0.01, Math.min(2, durationSec)) : 0.09;
+  const safeDelay = Number.isFinite(delaySec) ? Math.max(0, delaySec) : 0;
+  const safeVol = Number.isFinite(volume) ? Math.max(0.001, Math.min(0.4, volume)) : 0.14;
+
+  const now = ctx.currentTime + safeDelay;
   const attack = 0.006;
-  const release = Math.max(0.02, durationSec);
+  const release = Math.max(0.02, safeDur);
   const stopAt = now + attack + release + 0.01;
 
   const osc = ctx.createOscillator();
   const gain = ctx.createGain();
   osc.type = type;
-  osc.frequency.setValueAtTime(Math.max(40, frequency), now);
-  if (endFrequency !== undefined && endFrequency > 20) {
-    osc.frequency.exponentialRampToValueAtTime(endFrequency, now + attack + release);
+  osc.frequency.setValueAtTime(safeFreq, now);
+  if (safeEnd !== undefined) {
+    osc.frequency.exponentialRampToValueAtTime(safeEnd, now + attack + release);
   }
 
   gain.gain.setValueAtTime(0.0001, now);
-  gain.gain.linearRampToValueAtTime(Math.max(0.001, Math.min(0.4, volume)), now + attack);
+  gain.gain.linearRampToValueAtTime(safeVol, now + attack);
   gain.gain.exponentialRampToValueAtTime(0.0001, now + attack + release);
 
   osc.connect(gain);
@@ -151,8 +182,10 @@ export function playExplosion(): void {
   filter.frequency.exponentialRampToValueAtTime(90, ctx.currentTime + duration);
 
   const gain = ctx.createGain();
-  gain.gain.setValueAtTime(0.22, ctx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+  const startAt = ctx.currentTime;
+  gain.gain.setValueAtTime(0.0001, startAt);
+  gain.gain.linearRampToValueAtTime(0.22, startAt + 0.008);
+  gain.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
 
   source.connect(filter);
   filter.connect(gain);
