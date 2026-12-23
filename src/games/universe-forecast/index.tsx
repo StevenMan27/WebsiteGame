@@ -8,6 +8,16 @@ import { COSMIC_ERAS } from './data';
 
 const SLUG = 'universe-forecast';
 
+function cosmicPhotoForEra(eraId: number, total: number): string {
+  const ratio = eraId / Math.max(1, total);
+  if (ratio <= 0.16) return './images/space/earth.jpg';
+  if (ratio <= 0.34) return './images/space/sun.jpg';
+  if (ratio <= 0.52) return './images/space/andromeda.jpg';
+  if (ratio <= 0.72) return './images/space/milky_way.jpg';
+  if (ratio <= 0.88) return './images/space/m87.jpg';
+  return './images/space/universe.jpg';
+}
+
 export default function UniverseForecast() {
   const { reducedMotion } = useAppContext();
   const [idx, setIdx] = useState<number>(0);
@@ -54,12 +64,23 @@ export default function UniverseForecast() {
   return (
     <div className="relative flex h-screen w-full flex-col justify-between overflow-hidden bg-[#05070E] text-white">
       <CanvasCosmos visual={era.visual} />
+      <img
+        key={cosmicPhotoForEra(era.id, COSMIC_ERAS.length)}
+        src={cosmicPhotoForEra(era.id, COSMIC_ERAS.length)}
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none fixed left-1/2 top-1/2 w-[58vmin] max-w-[520px] aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full object-cover mix-blend-screen opacity-40 transition-opacity duration-700"
+        style={{
+          maskImage: 'radial-gradient(circle, #000 62%, transparent 98%)',
+          WebkitMaskImage: 'radial-gradient(circle, #000 62%, transparent 98%)',
+        }}
+      />
 
       <div className="relative z-10 mx-auto mt-5 flex w-full max-w-4xl items-center justify-between px-4 pl-28 sm:pl-4">
-        <span className="border border-white/25 bg-[#020617]/75 px-3 py-1 font-mono text-xs font-bold tabular-nums text-[#CBD5E1] backdrop-blur-sm">
+        <span className="rounded-full border border-white/20 bg-[#020617]/70 px-3.5 py-1 font-mono text-xs font-bold tabular-nums text-[#CBD5E1] backdrop-blur-md">
           ERA {era.id} / {COSMIC_ERAS.length}
         </span>
-        <span className="border border-[#FACC15]/40 bg-[#020617]/75 px-3 py-1 font-mono text-xs font-bold tabular-nums text-[#FACC15] backdrop-blur-sm">
+        <span className="rounded-full border border-[#FACC15]/40 bg-[#020617]/70 px-3.5 py-1 font-mono text-xs font-bold tabular-nums text-[#FACC15] backdrop-blur-md">
           log10 = {era.log10Years.toFixed(1)}
         </span>
       </div>
@@ -70,7 +91,7 @@ export default function UniverseForecast() {
           initial={reducedMotion ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35 }}
-          className="space-y-3 border border-white/20 bg-[#020617]/65 p-6 backdrop-blur-sm sm:p-8"
+          className="space-y-3 rounded-3xl border border-white/15 bg-[#020617]/65 p-6 backdrop-blur-md sm:p-8"
         >
           <p className="font-mono text-sm font-extrabold uppercase tracking-widest text-[#38BDF8] sm:text-base">
             {era.yearLabel}
@@ -81,7 +102,7 @@ export default function UniverseForecast() {
             <button
               type="button"
               onClick={() => { setAutoPlay(false); goTo(0); }}
-              className="mt-2 inline-flex items-center gap-2 border-2 border-white bg-[#2563EB] px-5 py-2 font-bold text-white shadow-[3px_3px_0px_#FFFFFF]"
+              className="mt-2 inline-flex items-center gap-2 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] px-6 py-2.5 text-sm font-bold text-white shadow-[0_8px_22px_rgba(37,99,235,0.35)] cursor-pointer transition-colors"
             >
               <ResetIcon className="h-4 w-4" /> Mulai Ulang dari 2026
             </button>
@@ -104,9 +125,9 @@ export default function UniverseForecast() {
             type="button"
             disabled={idx === 0}
             onClick={() => { setAutoPlay(false); goTo(idx - 1); }}
-            className="border-2 border-white/40 bg-[#020617]/80 px-4 py-1.5 font-mono text-xs font-bold disabled:opacity-35"
+            className="rounded-full border border-white/25 bg-[#020617]/75 px-4 py-2 font-mono text-xs font-bold disabled:opacity-35 cursor-pointer"
           >
-            ← Sebelumnya
+            Sebelumnya
           </button>
           <button
             type="button"
@@ -115,19 +136,19 @@ export default function UniverseForecast() {
               if (isEnd) goTo(0);
               setAutoPlay((v) => !v);
             }}
-            className={`border-2 px-5 py-1.5 font-mono text-xs font-bold ${
-              autoPlay ? 'border-[#FACC15] bg-[#FACC15] text-[#0F172A]' : 'border-white bg-[#2563EB] text-white'
+            className={`rounded-full border px-5 py-2 font-mono text-xs font-bold cursor-pointer ${
+              autoPlay ? 'border-[#FACC15] bg-[#FACC15] text-[#0F172A]' : 'border-[#38BDF8] bg-[#2563EB] text-white'
             }`}
           >
-            {autoPlay ? 'Pause Auto-Play' : 'Auto-Play'}
+            {autoPlay ? 'Jeda Auto-Play' : 'Auto-Play'}
           </button>
           <button
             type="button"
             disabled={isEnd}
             onClick={() => { setAutoPlay(false); goTo(idx + 1); }}
-            className="border-2 border-white/40 bg-[#020617]/80 px-4 py-1.5 font-mono text-xs font-bold disabled:opacity-35"
+            className="rounded-full border border-white/25 bg-[#020617]/75 px-4 py-2 font-mono text-xs font-bold disabled:opacity-35 cursor-pointer"
           >
-            Berikutnya →
+            Berikutnya
           </button>
         </div>
       </div>
