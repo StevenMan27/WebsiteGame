@@ -5,6 +5,7 @@ import {
   getEraForIndex,
   getObjectAt,
 } from '../engine';
+import { SPACE_PHOTO_MAP } from '../photoMap';
 
 interface ComparisonHudProps {
   currentIndex: number;
@@ -29,6 +30,7 @@ export function ComparisonHud({
   const isFirst = currentIndex <= 0;
   const isLast = currentIndex >= MAX_OBJECT_INDEX;
   const totalRatio = formatUniverseToAstronautRatio();
+  const photoSpec = SPACE_PHOTO_MAP[object.key];
 
   return (
     <div className="pointer-events-none fixed inset-x-0 top-16 sm:top-20 bottom-[104px] z-20 flex flex-col justify-between px-3 sm:px-6">
@@ -53,9 +55,16 @@ export function ComparisonHud({
             {metrics.earthRatioLabel}
           </span>
         </div>
-        <span className="font-mono text-[11px] sm:text-xs font-semibold text-[#7DD3FC] bg-[#05070E]/65 px-2.5 py-0.5 rounded-full border border-[#38BDF8]/30">
-          {metrics.prevRatioLabel}
-        </span>
+        <div className="flex flex-wrap items-center justify-center gap-1.5">
+          <span className="font-mono text-[11px] sm:text-xs font-semibold text-[#7DD3FC] bg-[#05070E]/65 px-2.5 py-0.5 rounded-full border border-[#38BDF8]/30">
+            {metrics.prevRatioLabel}
+          </span>
+          {photoSpec && (
+            <span className="font-mono text-[10px] sm:text-[11px] font-medium text-white/65 bg-[#05070E]/65 px-2 py-0.5 rounded-full border border-white/15">
+              Sumber: {photoSpec.credit}
+            </span>
+          )}
+        </div>
       </div>
 
       <div className="max-w-[680px] mx-auto w-full flex flex-col items-center gap-2.5 pointer-events-auto">
