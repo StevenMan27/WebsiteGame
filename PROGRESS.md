@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 4 - Multi-Agent Fix-All + Migrasi Console Shelf x Soft Modern + Re-Audit UI/UX Internasional (Tahap 0 Foundation)
 - **Total Game Selesai:** `70/70` (Tahap 1 migrasi per game berjalan)
-- **File Terakhir Di-Push:** `src/games/speed-typing-terminal/MenuPanel.tsx` (baru: menu bahasa/durasi 44px + touch-manipulation)
+- **File Terakhir Di-Push:** `src/games/speed-typing-terminal/WordStream.tsx` (baru: render kata, salah bergaris bawah, aria-hidden caret)
 - **Status Build & Security Audit:** typecheck 0 error, build lulus, npm audit --omit=dev 0 vuln (QA final `synthmon-league`)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Commit `speed-typing-terminal` WordStream.tsx
+- **TUGAS PERSIS BERIKUTNYA:** Commit `speed-typing-terminal` ResultsPanel.tsx
 
 ---
 
