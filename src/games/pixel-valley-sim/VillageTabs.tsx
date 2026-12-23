@@ -8,6 +8,9 @@ interface VillageTabsProps {
   onClaimQuest: (qid: string, targetItem: string, qty: number, reward: number) => void;
 }
 
+const BUY_BTN = 'rounded-[8px] border border-[var(--border-strong)] bg-[#0EA5E9] min-h-[44px] touch-manipulation px-3 py-1.5 text-xs font-extrabold text-white cursor-pointer';
+const CLAIM_BTN = 'rounded-[8px] border border-[var(--border-strong)] bg-[#16A34A] disabled:opacity-45 min-h-[44px] touch-manipulation px-2.5 py-1 text-[11px] font-extrabold text-white cursor-pointer shrink-0';
+
 export function VillageTabs({ tab, state, onBuyLivestock, onClaimQuest }: VillageTabsProps) {
   if (tab === 'barn') {
     return (
@@ -15,7 +18,7 @@ export function VillageTabs({ tab, state, onBuyLivestock, onClaimQuest }: Villag
         {LIVESTOCK.map((lv) => {
           const owned = state.livestock[lv.id] ?? 0;
           return (
-            <div key={lv.id} className="rounded-[12px] border-2 border-[var(--border-strong)] bg-[var(--surface-card)] p-3 flex items-center justify-between gap-2">
+            <div key={lv.id} className="rounded-[12px] border border-[var(--border-strong)] bg-[var(--surface-card)] p-3 flex items-center justify-between gap-2">
               <div>
                 <div className="text-sm font-extrabold">{lv.name} ({owned})</div>
                 <div className="text-xs font-semibold text-[var(--text-muted)]">{lv.product}: +{lv.dailyValue}g/hari</div>
@@ -23,7 +26,7 @@ export function VillageTabs({ tab, state, onBuyLivestock, onClaimQuest }: Villag
               <button
                 type="button"
                 onClick={() => onBuyLivestock(lv.id, lv.cost, lv.name)}
-                className="rounded-[8px] border-2 border-[var(--border-strong)] bg-[#0EA5E9] px-3 py-1.5 text-xs font-extrabold text-white cursor-pointer"
+                className={BUY_BTN}
               >
                 Beli {lv.cost}g
               </button>
@@ -42,7 +45,7 @@ export function VillageTabs({ tab, state, onBuyLivestock, onClaimQuest }: Villag
           const have = state.harvestedCounts[q.targetItem] ?? 0;
           const def = getSeedDef(q.targetItem);
           return (
-            <div key={q.id} className="rounded-[10px] border-2 border-[var(--border-strong)] bg-[var(--surface-card)] p-3 flex items-center justify-between gap-2">
+            <div key={q.id} className="rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-card)] p-3 flex items-center justify-between gap-2">
               <div className="min-w-0">
                 <div className="text-xs font-extrabold truncate">{q.npc}: {q.title}</div>
                 <div className="text-[11px] font-semibold text-[var(--text-muted)]">
@@ -53,7 +56,7 @@ export function VillageTabs({ tab, state, onBuyLivestock, onClaimQuest }: Villag
                 type="button"
                 disabled={done || have < q.qty}
                 onClick={() => onClaimQuest(q.id, q.targetItem, q.qty, q.reward)}
-                className="rounded-[8px] border border-[var(--border-strong)] bg-[#16A34A] disabled:opacity-45 px-2.5 py-1 text-[11px] font-extrabold text-white cursor-pointer shrink-0"
+                className={CLAIM_BTN}
               >
                 {done ? 'Selesai' : 'Serahkan'}
               </button>
@@ -65,7 +68,7 @@ export function VillageTabs({ tab, state, onBuyLivestock, onClaimQuest }: Villag
   }
 
   return (
-    <div className="rounded-[12px] border-2 border-[var(--border-strong)] bg-[var(--surface-card)] p-3">
+    <div className="rounded-[12px] border border-[var(--border-strong)] bg-[var(--surface-card)] p-3">
       <div className="text-sm font-extrabold mb-2">Museum Desa ({state.museum.length}/{MUSEUM_TOTAL})</div>
       <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-1.5 text-[11px] font-bold">
         {[...SEEDS, ...FISH_LIST].map((item) => {
