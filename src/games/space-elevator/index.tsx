@@ -68,6 +68,17 @@ export default function SpaceElevator() {
   }, [soundMuted]);
 
   useEffect(() => {
+    const onVis = (): void => {
+      const ctx = audioCtxRef.current;
+      if (!ctx) return;
+      if (document.hidden && ctx.state === 'running') void ctx.suspend().catch(() => {});
+      else if (!document.hidden && moving && !soundMuted && ctx.state === 'suspended') void ctx.resume().catch(() => {});
+    };
+    document.addEventListener('visibilitychange', onVis);
+    return () => document.removeEventListener('visibilitychange', onVis);
+  }, [moving, soundMuted]);
+
+  useEffect(() => {
     return () => {
       try { noiseSrcRef.current?.stop(); noiseSrcRef.current?.disconnect(); } catch { /* noop */ }
       try { windGainRef.current?.disconnect(); } catch { /* noop */ }
@@ -121,7 +132,7 @@ export default function SpaceElevator() {
 
   return (
     <div
-      className="relative flex h-screen w-full flex-col justify-between overflow-hidden text-white transition-colors duration-500 ease-[var(--ease-out-expo)] motion-reduce:transition-none"
+      className="relative flex h-[100dvh] w-full flex-col justify-between overflow-hidden text-white transition-colors duration-500 ease-[var(--ease-out-expo)] motion-reduce:transition-none"
       style={{ backgroundColor: skyBgForKm(km) }}
     >
       <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
@@ -156,6 +167,9 @@ export default function SpaceElevator() {
         src="./images/space/earth.jpg"
         alt=""
         aria-hidden="true"
+        width={560}
+        height={560}
+        decoding="async"
         className="pointer-events-none absolute -bottom-[68vh] left-1/2 w-[115vmin] min-w-[680px] aspect-square -translate-x-1/2 rounded-full object-cover mix-blend-screen transition-transform duration-300 ease-[var(--ease-out-expo)] motion-reduce:transition-none"
         style={{
           maskImage: 'radial-gradient(circle, #000 66%, transparent 99%)',
@@ -169,6 +183,9 @@ export default function SpaceElevator() {
         <img
           src="./images/space/iss.jpg"
           alt="Stasiun Antariksa Internasional"
+          width={560}
+          height={373}
+          decoding="async"
           className="pointer-events-none absolute right-6 top-24 w-36 sm:w-52 rounded-2xl border border-white/25 object-cover opacity-85 shadow-[var(--shadow-md)]"
         />
       )}
@@ -179,6 +196,9 @@ export default function SpaceElevator() {
           src="./images/space/moon.jpg"
           alt=""
           aria-hidden="true"
+          width={560}
+          height={532}
+          decoding="async"
           className="pointer-events-none absolute right-10 top-20 w-24 sm:w-32 aspect-square rounded-full object-cover mix-blend-screen opacity-80"
           style={{
             maskImage: 'radial-gradient(circle, #000 66%, transparent 99%)',
@@ -199,7 +219,7 @@ export default function SpaceElevator() {
               key={targetKm}
               type="button"
               onClick={() => onSlider(kmToSlider(targetKm))}
-              className={`min-h-[44px] min-w-[44px] touch-manipulation rounded-full border border-white/20 bg-[#020617]/65 px-3 py-1 font-mono text-[11px] font-bold text-[#E2E8F0] ${HOVER}hover:bg-[#2563EB] ${HOVER}hover:text-white cursor-pointer backdrop-blur-md transition-colors duration-200 ease-[var(--ease-out-expo)] motion-reduce:transition-none`}
+              className={`min-h-[44px] min-w-[44px] touch-manipulation rounded-full border border-white/20 bg-[#020617]/82 px-3 py-1 font-mono text-[11px] font-bold text-[#E2E8F0] ${HOVER}hover:bg-[#2563EB] ${HOVER}hover:text-white cursor-pointer transition-colors duration-200 ease-[var(--ease-out-expo)] motion-reduce:transition-none`}
             >
               {label}
             </button>
@@ -210,7 +230,7 @@ export default function SpaceElevator() {
       {/* Center Stage: Cabin + Current Landmark Card */}
       <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center justify-center gap-6 px-4 sm:flex-row">
         <CabinSvg moving={moving} km={km} reducedMotion={reducedMotion} />
-        <div className="max-w-md space-y-2 rounded-3xl border border-white/20 bg-[#020617]/72 p-5 backdrop-blur-md shadow-[var(--shadow-md)]">
+        <div className="max-w-md space-y-2 rounded-3xl border border-white/20 bg-[#020617]/85 p-5 shadow-[var(--shadow-md)]">
           <p className="font-mono text-xs font-bold text-[#7DD3FC]">
             <span aria-hidden="true">▲ </span>{formatAltitude(stop.km)} <span aria-hidden="true">·</span>{' '}
             <span className="sr-only">, </span>{ALTITUDE_STOPS.indexOf(stop) + 1}/{ALTITUDE_STOPS.length} posisi
@@ -245,10 +265,10 @@ export default function SpaceElevator() {
               type="button"
               aria-pressed={rate === sp.rate}
               onClick={() => setSpeed(sp.rate)}
-              className={`min-h-[44px] min-w-[44px] touch-manipulation rounded-full border px-4 py-1.5 font-mono text-xs font-bold cursor-pointer backdrop-blur-md transition-[background-color,color,border-color] duration-200 ease-[var(--ease-out-expo)] motion-reduce:transition-none ${
+              className={`min-h-[44px] min-w-[44px] touch-manipulation rounded-full border px-4 py-1.5 font-mono text-xs font-bold cursor-pointer transition-[background-color,color,border-color] duration-200 ease-[var(--ease-out-expo)] motion-reduce:transition-none ${
                 rate === sp.rate
                   ? 'border-[#FACC15] bg-[#FACC15] text-[#0F172A]'
-                  : `border-white/25 bg-[#020617]/70 text-white ${HOVER}hover:border-white/60 ${HOVER}hover:bg-[#020617]`
+                  : `border-white/25 bg-[#020617]/82 text-white ${HOVER}hover:border-white/60 ${HOVER}hover:bg-[#020617]`
               }`}
             >
               {sp.label}
