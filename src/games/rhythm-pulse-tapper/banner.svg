@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" role="img" aria-label="Rhythm Pulse Tapper">
   <style>
-    .r1{transform-box:fill-box;transform-origin:center;animation:sh 1.2s ease-in infinite}
-    .r2{transform-box:fill-box;transform-origin:center;animation:sh 1.2s ease-in .4s infinite}
+    .r1{transform-box:fill-box;transform-origin:center;animation:sh 1.2s cubic-bezier(0.22,1,0.36,1) infinite}
+    .r2{transform-box:fill-box;transform-origin:center;animation:sh 1.2s cubic-bezier(0.22,1,0.36,1) .4s infinite}
     @keyframes sh{0%{transform:scale(1.65);opacity:.2}100%{transform:scale(.62);opacity:1}}
     @media (prefers-reduced-motion:reduce){.r1,.r2{animation:none}}
   </style>
