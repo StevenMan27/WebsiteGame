@@ -2,7 +2,7 @@
   <style>
     .cur{animation:blink 1s steps(1) infinite}
     .ln{stroke-dasharray:200;stroke-dashoffset:200;animation:draw 3s ease-out infinite alternate}
-    .b{animation:pop 2.4s ease-in-out infinite;transform-origin:318px 52px}
+    .b{transform-box:fill-box;transform-origin:center;animation:pop 2.4s ease-in-out infinite;}
     @keyframes blink{50%{opacity:0}}
     @keyframes draw{to{stroke-dashoffset:0}}
     @keyframes pop{50%{transform:scale(1.06)}}
