@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { DownloadIcon, ResetIcon, TrashIcon } from '../../app/components/Icons';
+import { useAppContext } from '../../app/components/AppContext';
+import { sanitizeUserText } from '../../engine/security';
 import { useSound } from '../../engine/useSound';
 import { updateBestScore } from '../../engine/useStorage';
 import { PixelGridCanvas } from './PixelGridCanvas';
@@ -10,9 +12,14 @@ import {
 import type { GridDim, PixelFrame, PixelTool } from './logic';
 
 const SLUG = 'pixel-canvas-animator';
-const TOOL_BTN = 'min-h-[44px] touch-manipulation rounded-xl border px-3 text-xs font-semibold shadow-[var(--shadow-sm)] transition-colors disabled:opacity-45';
+const HEX_RE = /^#[0-9A-Fa-f]{6}$/;
+const TOOL_BTN = 'min-h-[44px] min-w-[44px] touch-manipulation rounded-xl border px-3 text-xs font-semibold shadow-[var(--shadow-sm)] transition-colors duration-150 ease-[var(--ease-out-expo)] disabled:opacity-45';
+const TOOLS = [['pencil', 'Pensil'], ['eraser', 'Hapus'], ['fill', 'Ember'], ['dropper', 'Pipet']] as const;
+const MODE_BTN = 'border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-primary)]';
+const ACTIVE_BTN = 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]';
 
 export default function PixelCanvasAnimator() {
+  const { reducedMotion } = useAppContext();
   const sound = useSound();
   const [size, setSize] = useState<GridDim>(16);
   const [frames, setFrames] = useState<PixelFrame[]>(() => [createBlankFrame(16)]);
@@ -31,6 +38,8 @@ export default function PixelCanvasAnimator() {
 
   const activeFrame = frames[activeIdx] ?? createBlankFrame(size);
   const prevFrame = activeIdx > 0 ? (frames[activeIdx - 1] ?? null) : null;
+  const previewRunning = !reducedMotion && !tabHidden;
+  const toolLabel = TOOLS.find(([id]) => id === tool)?.[1] ?? tool;
 
   useEffect(() => {
     const onVis = () => setTabHidden(document.hidden);
@@ -39,19 +48,20 @@ export default function PixelCanvasAnimator() {
   }, []);
 
   useEffect(() => {
-    if (tabHidden) return;
+    if (!previewRunning) return;
     const id = window.setInterval(() => {
       setPreviewIdx((i) => (i + 1) % Math.max(1, frames.length));
     }, Math.round(1000 / Math.max(2, Math.min(15, fps))));
     return () => window.clearInterval(id);
-  }, [fps, frames.length, tabHidden]);
+  }, [fps, frames.length, previewRunning]);
 
   useEffect(() => {
     const canvas = previewCanvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
-    const frame = frames[previewIdx % frames.length] ?? activeFrame;
+    const shownIdx = reducedMotion ? activeIdx : previewIdx % frames.length;
+    const frame = frames[shownIdx] ?? activeFrame;
     const px = 96;
     canvas.width = px;
     canvas.height = px;
@@ -65,7 +75,7 @@ export default function PixelCanvasAnimator() {
         ctx.fillRect(c * cell, r * cell, Math.ceil(cell), Math.ceil(cell));
       }
     }
-  }, [activeFrame, frames, previewIdx, size]);
+  }, [activeFrame, activeIdx, frames, previewIdx, reducedMotion, size]);
 
   const pushUndo = useCallback((snapshot: PixelFrame) => {
     setUndoStack((prev) => [...prev.slice(-(MAX_HISTORY - 1)), cloneFrame(snapshot)]);
@@ -151,49 +161,36 @@ export default function PixelCanvasAnimator() {
     sound.click();
   };
 
+  const onColorInput = (raw: string): void => {
+    const next = sanitizeUserText(raw, 7);
+    if (!HEX_RE.test(next)) return;
+    setColor(next);
+    setTool('pencil');
+  };
+
   return (
     <div className="mx-auto max-w-5xl space-y-4 p-4">
       <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-3 shadow-[var(--shadow-sm)]">
         {([16, 32] as const).map((dim) => (
-          <button
-            key={dim}
-            type="button"
-            aria-pressed={size === dim}
-            onClick={() => changeSize(dim)}
-            className={`${TOOL_BTN} font-mono ${
-              size === dim ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]' : 'border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-primary)]'
-            }`}
-          >
-            {dim}x{dim}
-          </button>
+          <button key={dim} type="button" aria-pressed={size === dim} onClick={() => changeSize(dim)}
+            className={`${TOOL_BTN} font-mono ${size === dim ? ACTIVE_BTN : MODE_BTN}`}>{dim}x{dim}</button>
         ))}
-        {([['pencil', 'Pensil'], ['eraser', 'Hapus'], ['fill', 'Ember'], ['dropper', 'Pipet']] as const).map(([id, label]) => (
-          <button
-            key={id}
-            type="button"
-            aria-pressed={tool === id}
-            onClick={() => setTool(id)}
-            className={`${TOOL_BTN} ${
-              tool === id ? 'border-[#0F172A] bg-[#0F172A] text-white' : 'border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-primary)]'
-            }`}
-          >
-            {label}
-          </button>
+        {TOOLS.map(([id, label]) => (
+          <button key={id} type="button" aria-pressed={tool === id} onClick={() => setTool(id)}
+            className={`${TOOL_BTN} ${tool === id ? 'border-[#0F172A] bg-[#0F172A] text-white' : MODE_BTN}`}>{label}</button>
         ))}
-        <button
-          type="button"
-          aria-pressed={mirrorX}
-          onClick={() => setMirrorX((v) => !v)}
-          className={`${TOOL_BTN} ${mirrorX ? 'border-[#047857] bg-[#047857] text-white' : 'border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-primary)]'}`}
-        >
-          Mirror X
-        </button>
+        <button type="button" aria-pressed={mirrorX} onClick={() => setMirrorX((v) => !v)}
+          className={`${TOOL_BTN} ${mirrorX ? 'border-[#047857] bg-[#047857] text-white' : MODE_BTN}`}>Mirror X</button>
         <button type="button" disabled={undoStack.length === 0} onClick={undo} className={`${TOOL_BTN} border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)]`}>Undo</button>
         <button type="button" disabled={redoStack.length === 0} onClick={redo} className={`${TOOL_BTN} border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)]`}>Redo</button>
         <button type="button" onClick={clearFrame} className={`${TOOL_BTN} inline-flex items-center gap-1 border-[#DC2626]/30 bg-[#FEE2E2] text-[#991B1B]`}>
           <ResetIcon className="h-3.5 w-3.5" /> Bersihkan
         </button>
       </div>
+
+      <p role="status" aria-live="polite" className="font-mono text-xs text-[var(--text-secondary)]">
+        Frame F{activeIdx + 1} dari {frames.length}. Alat: {toolLabel}. Preview: {previewRunning ? 'berjalan' : reducedMotion ? 'dijeda karena gerak dikurangi' : 'dijeda saat tab tersembunyi'}.
+      </p>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[auto_1fr]">
         <PixelGridCanvas
@@ -210,17 +207,13 @@ export default function PixelCanvasAnimator() {
           <section className="space-y-2.5 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-sm)]">
             <div className="flex items-center justify-between">
               <span className="font-mono text-xs font-semibold uppercase text-[var(--text-secondary)]">Palet 24 Warna</span>
-              <input type="color" value={color} onChange={(e) => { setColor(e.target.value); setTool('pencil'); }} aria-label="Pilih warna bebas" className="h-9 w-12 cursor-pointer rounded-lg border border-[var(--border-strong)] bg-transparent p-0.5" />
+              <input type="color" value={color} onChange={(e) => onColorInput(e.target.value)} aria-label="Pilih warna bebas" className="h-11 w-12 min-h-[44px] min-w-[44px] touch-manipulation cursor-pointer rounded-lg border border-[var(--border-strong)] bg-transparent p-0.5" />
             </div>
-            <div className="grid grid-cols-8 gap-1.5">
+            <div className="grid grid-cols-6 gap-1.5 sm:grid-cols-8">
               {PALETTE_24.map((hex) => (
-                <button
-                  key={hex}
-                  type="button"
-                  aria-label={`Warna ${hex}`}
-                  aria-pressed={color === hex}
+                <button key={hex} type="button" aria-label={`Warna ${hex}`} aria-pressed={color === hex}
                   onClick={() => { setColor(hex); setTool('pencil'); }}
-                  className={`h-8 touch-manipulation rounded-lg border transition-transform active:scale-95 ${color === hex ? 'border-white ring-2 ring-[var(--accent)]' : 'border-black/20'}`}
+                  className={`min-h-[44px] min-w-[44px] touch-manipulation rounded-lg border transition-transform duration-150 ease-[var(--ease-out-expo)] active:scale-95 ${color === hex ? 'border-white ring-2 ring-[var(--accent)]' : 'border-black/20'}`}
                   style={{ backgroundColor: hex }}
                 />
               ))}
@@ -228,13 +221,13 @@ export default function PixelCanvasAnimator() {
           </section>
 
           <section className="flex flex-wrap items-center gap-4 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-sm)]">
-            <canvas ref={previewCanvasRef} className="h-24 w-24 rounded-xl border border-[var(--border-strong)] bg-white" style={{ imageRendering: 'pixelated' }} aria-label="Preview animasi" />
+            <canvas ref={previewCanvasRef} role="img" className="h-24 w-24 rounded-xl border border-[var(--border-strong)] bg-white" style={{ imageRendering: 'pixelated' }} aria-label="Preview animasi" />
             <div className="flex-1 space-y-2.5 font-mono text-xs text-[var(--text-primary)]">
               <label className="block">
                 <div className="mb-1 flex justify-between"><span>FPS Preview</span><strong>{fps} FPS</strong></div>
-                <input type="range" min={2} max={15} value={fps} onChange={(e) => setFps(Number(e.target.value))} className="w-full accent-[#2563EB]" />
+                <input type="range" min={2} max={15} value={fps} aria-label="Kecepatan FPS preview" onChange={(e) => setFps(Number(e.target.value))} className="min-h-[44px] w-full touch-manipulation cursor-pointer accent-[#2563EB]" />
               </label>
-              <button type="button" aria-pressed={onionSkin} onClick={() => setOnionSkin((v) => !v)} className={`${TOOL_BTN} ${onionSkin ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]' : 'border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-primary)]'}`}>
+              <button type="button" aria-pressed={onionSkin} onClick={() => setOnionSkin((v) => !v)} className={`${TOOL_BTN} ${onionSkin ? ACTIVE_BTN : MODE_BTN}`}>
                 Onion Skin: {onionSkin ? 'ON' : 'OFF'}
               </button>
               <div className="flex flex-wrap gap-2">
@@ -252,26 +245,17 @@ export default function PixelCanvasAnimator() {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-mono text-xs font-semibold uppercase text-[var(--text-secondary)]">Timeline ({frames.length}/{MAX_FRAMES})</span>
               <div className="flex gap-1.5">
-                <button type="button" disabled={frames.length >= MAX_FRAMES} onClick={() => addFrame(false)} className={`${TOOL_BTN} border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-primary)]`}>+ Baru</button>
-                <button type="button" disabled={frames.length >= MAX_FRAMES} onClick={() => addFrame(true)} className={`${TOOL_BTN} border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-primary)]`}>Duplikat</button>
-                <button type="button" disabled={frames.length <= 1} onClick={deleteFrame} aria-label="Hapus frame" className={`${TOOL_BTN} inline-flex min-w-[44px] items-center justify-center border-[#DC2626]/30 bg-[#FEE2E2] text-[#991B1B]`}>
+                <button type="button" disabled={frames.length >= MAX_FRAMES} onClick={() => addFrame(false)} className={`${TOOL_BTN} ${MODE_BTN}`}>+ Baru</button>
+                <button type="button" disabled={frames.length >= MAX_FRAMES} onClick={() => addFrame(true)} className={`${TOOL_BTN} ${MODE_BTN}`}>Duplikat</button>
+                <button type="button" disabled={frames.length <= 1} onClick={deleteFrame} aria-label="Hapus frame" className={`${TOOL_BTN} inline-flex items-center justify-center border-[#DC2626]/30 bg-[#FEE2E2] text-[#991B1B]`}>
                   <TrashIcon className="h-4 w-4" />
                 </button>
               </div>
             </div>
             <div className="flex flex-wrap gap-1.5">
               {frames.map((_, i) => (
-                <button
-                  key={i}
-                  type="button"
-                  aria-pressed={i === activeIdx}
-                  onClick={() => setActiveIdx(i)}
-                  className={`${TOOL_BTN} min-w-[44px] font-mono ${
-                    i === activeIdx ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]' : 'border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-primary)]'
-                  }`}
-                >
-                  F{i + 1}
-                </button>
+                <button key={i} type="button" aria-pressed={i === activeIdx} onClick={() => setActiveIdx(i)}
+                  className={`${TOOL_BTN} font-mono ${i === activeIdx ? ACTIVE_BTN : MODE_BTN}`}>F{i + 1}</button>
               ))}
             </div>
           </section>
