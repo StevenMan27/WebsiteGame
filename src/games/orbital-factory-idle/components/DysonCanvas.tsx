@@ -76,8 +76,11 @@ export function DysonCanvas({
     let simTime = 0;
     let last = performance.now();
     let rafId = 0;
+    let disposed = false;
 
     const render = (now: number): void => {
+      rafId = 0;
+      if (disposed || document.hidden) return;
       const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
       last = now;
       const p = propsRef.current;
@@ -161,16 +164,36 @@ export function DysonCanvas({
       rafId = window.requestAnimationFrame(render);
     };
 
-    rafId = window.requestAnimationFrame(render);
+    const start = (): void => {
+      if (rafId === 0 && !disposed && !document.hidden) {
+        last = performance.now();
+        rafId = window.requestAnimationFrame(render);
+      }
+    };
+    const stop = (): void => {
+      if (rafId !== 0) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+    const onVisibilityChange = (): void => {
+      if (document.hidden) stop();
+      else start();
+    };
+
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    start();
     return () => {
-      window.cancelAnimationFrame(rafId);
+      disposed = true;
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      stop();
       ro.disconnect();
     };
   }, []);
 
   return (
-    <div ref={containerRef} className="relative w-full h-[190px] sm:h-[220px] rounded-[10px] border-2 border-[var(--border-strong)] overflow-hidden bg-[#05070E]">
-      <canvas ref={canvasRef} className="w-full h-full block" aria-label="Visualisasi orbit Dyson Swarm" />
+    <div ref={containerRef} className="relative w-full h-[190px] sm:h-[220px] rounded-[10px] border border-[var(--border-strong)] overflow-hidden bg-[#05070E]">
+      <canvas ref={canvasRef} className="w-full h-full block" role="img" aria-label="Visualisasi orbit Dyson Swarm" />
       <div className="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between font-mono text-[11px] font-bold text-[#E0F2FE] pointer-events-none">
         <span className="px-2 py-0.5 rounded bg-[#05070E]/75 border border-[#38BDF8]/40">
           ERA {era}/5
