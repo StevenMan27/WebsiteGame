@@ -29,7 +29,7 @@ Aturan penulisan kode:
 
 ## 3. Anti-AI-Slop and Indie Craftsmanship Standard
 
-Seluruh antarmuka Hub, Shell, dan 70 game wajib memenuhi standar desain editorial-taktil yang jujur dan presisi:
+Seluruh antarmuka Hub, Shell, aset gambar/SVG, dan 70 game wajib mematuhi [ANTI_AI_SLOP.md](./ANTI_AI_SLOP.md) serta arah visual aktif **Console Shelf × Soft Modern** (menggantikan catatan lama Neo-Brutalism di `DESIGN_SYSTEM.md`/`MOTION_SYSTEM.md`).
 
 ### 3.1 Larangan Visual & Konten
 - **Dilarang** gradien ungu-pink klise, neon glow murahan pada semua tombol, kartu kosong hambar, atau ghost card tipis tanpa struktur.
