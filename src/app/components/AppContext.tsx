@@ -92,6 +92,20 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [reducedMotion]);
 
   useEffect(() => {
+    const root = document.documentElement;
+    if (reducedTransparency) {
+      root.setAttribute('data-reduced-transparency', 'true');
+    } else {
+      root.removeAttribute('data-reduced-transparency');
+    }
+    if (highContrast) {
+      root.setAttribute('data-contrast', 'more');
+    } else {
+      root.removeAttribute('data-contrast');
+    }
+  }, [reducedTransparency, highContrast]);
+
+  useEffect(() => {
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
     const motionMq = window.matchMedia('(prefers-reduced-motion: reduce)');
     const transMq = window.matchMedia('(prefers-reduced-transparency: reduce)');

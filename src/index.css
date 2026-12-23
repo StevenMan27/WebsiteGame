@@ -243,18 +243,20 @@ html[data-reduced-transparency="true"] [class*="backdrop-blur"] {
     --text-secondary: #334155;
     --border-strong: #475569;
   }
-
   [data-theme="dark"] {
     --text-secondary: #CBD5E1;
     --border-strong: #94A3B8;
   }
 }
 
-html[data-reduced-motion="true"] .tactile-card,
-html[data-reduced-motion="true"] .tactile-btn,
-html[data-reduced-motion="true"] .tactile-btn-flat {
-  transition-duration: 0.01ms !important;
-  transform: none !important;
+html[data-contrast="more"] {
+  --text-secondary: #334155;
+  --border-strong: #475569;
+}
+
+html[data-contrast="more"][data-theme="dark"] {
+  --text-secondary: #CBD5E1;
+  --border-strong: #94A3B8;
 }
 
 html[data-reduced-motion="true"] *,
@@ -267,24 +269,14 @@ html[data-reduced-motion="true"] *::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
-
-  .tactile-card,
-  .tactile-btn,
-  .tactile-btn-flat {
-    transition-duration: 0.01ms !important;
-  }
-
   .tactile-card:hover,
   .tactile-card:active,
   .tactile-btn:hover,
