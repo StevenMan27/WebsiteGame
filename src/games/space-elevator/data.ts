@@ -45,9 +45,9 @@ export const ALTITUDE_STOPS: readonly AltitudeStop[] = [
   { km: 12742.0, name: '1× Diameter Bumi', layer: 'MEO', fact: 'Anda berada sejauh satu bola Bumi penuh di atas permukaan!' },
   { km: 20200.0, name: 'Satelit GPS', layer: 'MEO', fact: 'Menyinkronkan waktu atom untuk navigasi seluruh dunia.' },
   { km: 26000.0, name: 'Sabuk Van Allen Luar', layer: 'MEO', fact: 'Dipenuhi elektron berenergi tinggi dari angin surya.' },
-  { km: 35786.0, name: 'Orbit Geostasioner (GEO)', layer: 'GEO', fact: 'Periode orbit pas 24 jam — tampak diam di langit Bumi.' },
+  { km: 35786.0, name: 'Orbit Geostasioner (GEO)', layer: 'GEO', fact: 'Periode orbit pas 24 jam, tampak diam di langit Bumi.' },
   { km: 42000.0, name: 'Titik Jangkar Lift Angkasa', layer: 'Hingga Puncak', fact: 'Secara teoretis pusat massa kabel lift berada di atas GEO.' },
   { km: 60000.0, name: 'Bumi Sebagai Kelereng Biru', layer: 'Antariksa Dalam', fact: 'Benua, badai, dan garis siang-malam tampak sangat tenang.' },
   { km: 80000.0, name: 'Seperlima Jarak ke Bulan', layer: 'Antariksa Dalam', fact: 'Bulan masih berjarak ~304.000 km di depan.' },
-  { km: 100000.0, name: 'Puncak Lift Angkasa — 100.000 km', layer: 'Puncak', fact: 'Hampir 8× diameter Bumi. Pemandangan kosmik tak terlupakan!' },
+  { km: 100000.0, name: 'Puncak Lift Angkasa - 100.000 km', layer: 'Puncak', fact: 'Hampir 8× diameter Bumi. Pemandangan kosmik tak terlupakan!' },
 ];
