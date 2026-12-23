@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import { motion } from 'framer-motion';
 import {
   CATEGORY_LABELS,
@@ -41,6 +42,27 @@ export function CategoryFilterBar({
 }: CategoryFilterBarProps) {
   const { reducedMotion } = useAppContext();
   const spring = resolveTransition(SPRING_SNAPPY, reducedMotion);
+  const categoryRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const durationRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  const handleTabKeyDown = <T extends string>(
+    event: React.KeyboardEvent<HTMLButtonElement>,
+    items: ReadonlyArray<{ id: T }>,
+    currentIndex: number,
+    refs: React.MutableRefObject<(HTMLButtonElement | null)[]>,
+    onSelect: (id: T) => void,
+  ): void => {
+    let nextIndex = currentIndex;
+    if (event.key === 'ArrowRight') nextIndex = (currentIndex + 1) % items.length;
+    else if (event.key === 'ArrowLeft') nextIndex = (currentIndex - 1 + items.length) % items.length;
+    else if (event.key === 'Home') nextIndex = 0;
+    else if (event.key === 'End') nextIndex = items.length - 1;
+    else return;
+    event.preventDefault();
+    const target = items[nextIndex];
+    if (target) onSelect(target.id);
+    refs.current[nextIndex]?.focus();
+  };
 
   const categoryItems: Array<{ id: GameCategory | 'all'; label: string }> = [
     { id: 'all', label: 'Semua' },
@@ -59,26 +81,29 @@ export function CategoryFilterBar({
         aria-label="Filter kategori game"
         className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"
       >
-        {categoryItems.map((item) => {
+        {categoryItems.map((item, idx) => {
           const active = selectedCategory === item.id;
           return (
             <button
               key={item.id}
+              ref={(el) => { categoryRefs.current[idx] = el; }}
               type="button"
               role="tab"
               aria-selected={active}
+              tabIndex={active ? 0 : -1}
+              onKeyDown={(e) => handleTabKeyDown(e, categoryItems, idx, categoryRefs, onSelectCategory)}
               onClick={() => onSelectCategory(item.id)}
-              className={`relative min-h-[44px] px-3.5 text-sm font-semibold rounded-[var(--radius-control)] border-2 border-[var(--border-strong)] whitespace-nowrap shrink-0 transition-colors ${
+              className={`relative min-h-[44px] touch-manipulation px-3.5 text-sm font-semibold rounded-[var(--radius-control)] border border-[var(--border-strong)] whitespace-nowrap shrink-0 transition-colors ${
                 active
-                  ? 'text-[var(--accent-ink)]'
-                  : 'bg-[var(--bg-surface)] text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]'
+                  ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
+                  : 'bg-[var(--bg-surface)] text-[var(--text-primary)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--bg-subtle)]'
               }`}
             >
-              {active && (
+              {active && !reducedMotion && (
                 <motion.span
                   layoutId="active-category-tab"
                   transition={spring}
-                  className="absolute inset-0 -z-0 rounded-[6px] bg-[var(--accent)]"
+                  className="absolute inset-0 -z-0 rounded-[var(--radius-control)] bg-[var(--accent)]"
                 />
               )}
               <span className="relative z-10">{item.label}</span>
@@ -93,26 +118,29 @@ export function CategoryFilterBar({
           aria-label="Filter durasi game"
           className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 lg:pb-0"
         >
-          {durationItems.map((item) => {
+          {durationItems.map((item, idx) => {
             const active = selectedDuration === item.id;
             return (
               <button
                 key={item.id}
+                ref={(el) => { durationRefs.current[idx] = el; }}
                 type="button"
                 role="tab"
                 aria-selected={active}
+                tabIndex={active ? 0 : -1}
+                onKeyDown={(e) => handleTabKeyDown(e, durationItems, idx, durationRefs, onSelectDuration)}
                 onClick={() => onSelectDuration(item.id)}
-                className={`relative min-h-[38px] px-3 text-xs font-semibold rounded-[var(--radius-badge)] border border-[var(--border-strong)] whitespace-nowrap shrink-0 transition-colors ${
+                className={`relative min-h-[44px] touch-manipulation px-3 text-xs font-semibold rounded-[var(--radius-badge)] border whitespace-nowrap shrink-0 transition-colors ${
                   active
-                    ? 'text-[var(--accent-soft-ink)]'
-                    : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                    ? 'bg-[var(--accent-soft)] border-[var(--accent)] text-[var(--accent-soft-ink)]'
+                    : 'bg-[var(--bg-surface)] border-[var(--border-strong)] text-[var(--text-secondary)] [@media(hover:hover)_and_(pointer:fine)]:hover:text-[var(--text-primary)]'
                 }`}
               >
-                {active && (
+                {active && !reducedMotion && (
                   <motion.span
                     layoutId="active-duration-tab"
                     transition={spring}
-                    className="absolute inset-0 -z-0 rounded-[5px] bg-[var(--accent-soft)] border border-[var(--accent)]"
+                    className="absolute inset-0 -z-0 rounded-[var(--radius-badge)] bg-[var(--accent-soft)]"
                   />
                 )}
                 <span className="relative z-10">{item.label}</span>
@@ -126,7 +154,7 @@ export function CategoryFilterBar({
             type="button"
             aria-pressed={favoritesOnly}
             onClick={onToggleFavoritesOnly}
-            className={`tactile-btn-flat inline-flex items-center gap-1.5 min-h-[40px] px-3 text-xs font-semibold whitespace-nowrap ${
+            className={`tactile-btn-flat inline-flex items-center gap-1.5 min-h-[44px] touch-manipulation px-3 text-xs font-semibold whitespace-nowrap ${
               favoritesOnly
                 ? 'bg-[var(--status-warning)] text-[#0F172A]'
                 : 'bg-[var(--bg-surface)] text-[var(--text-primary)]'
@@ -145,9 +173,9 @@ export function CategoryFilterBar({
               id="hub-sort-select"
               value={sortBy}
               onChange={(e) => onChangeSort(e.target.value as SortOption)}
-              className="min-h-[40px] px-2.5 text-xs font-semibold rounded-[var(--radius-control)] border-2 border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)]"
+              className="min-h-[44px] px-2.5 text-xs font-semibold rounded-[var(--radius-control)] border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)]"
             >
-              <option value="featured">Featured Default</option>
+              <option value="featured">Pilihan Utama</option>
               <option value="id-asc">Ringan ke Berat (#01-#70)</option>
               <option value="id-desc">Berat ke Ringan (#70-#01)</option>
               <option value="title-asc">Judul A-Z</option>
