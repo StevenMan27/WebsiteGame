@@ -1,5 +1,14 @@
+import { P0_ATM, hydrostaticPressurePa } from '../../engine/physics';
 import { MAX_DEPTH_M, OCEAN_ZONES } from './data';
 import type { OceanZone } from './data';
+
+const FALLBACK_ZONE: OceanZone = {
+  id: 'sunlight',
+  label: 'Sunlight',
+  minM: 0,
+  maxM: 200,
+  color: '#0284C7',
+};
 
 export const PX_PER_METER = 1.65;
 export const WINDOW_RADIUS_M = 600;
@@ -13,14 +22,14 @@ export function yToDepth(y: number): number {
 }
 
 export function pressureAtm(depthM: number): number {
-  return 1 + depthM / 10;
+  return hydrostaticPressurePa(depthM) / P0_ATM;
 }
 
 export function zoneForDepth(depthM: number): OceanZone {
   for (const z of OCEAN_ZONES) {
     if (depthM >= z.minM && depthM <= z.maxM) return z;
   }
-  return OCEAN_ZONES[OCEAN_ZONES.length - 1]!;
+  return OCEAN_ZONES[OCEAN_ZONES.length - 1] ?? FALLBACK_ZONE;
 }
 
 export function oceanBgColor(depthM: number): string {

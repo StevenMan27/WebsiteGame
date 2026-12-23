@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 4 - Multi-Agent Fix-All + Migrasi Console Shelf x Soft Modern (Tahap 0 & 1 SELESAI) -> Tahap 2 Re-Audit READ-ONLY
 - **Total Game Selesai:** `70/70` (Tahap 1 migrasi per game berjalan)
-- **File Terakhir Di-Push:** `src/games/dark-patterns-museum/index.tsx` (perbaiki kontras `#10B981` ke `#047857`/`#4ADE80` AA+ & hapus `!`)
+- **File Terakhir Di-Push:** `src/games/the-deep-sea/logic.ts` (pakai tekanan hidrostatik SI nyata dari `physics.ts` & hapus `!`)
 - **Status Build & Security Audit:** typecheck 0 error, build lulus, npm audit --omit=dev 0 vuln (final gate Tahap 1, 70/70 game)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Perbaiki tekanan SI & `!` di `src/games/the-deep-sea/logic.ts`.
+- **TUGAS PERSIS BERIKUTNYA:** Rapikan `backdrop-blur`, `h-[100dvh]`, `decoding="async"`, dan sinkronkan label ATM di `src/games/the-deep-sea/index.tsx`.
 
 ---
 
