@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 4 - Multi-Agent Fix-All + Migrasi Console Shelf x Soft Modern + Re-Audit UI/UX Internasional (Tahap 0 Foundation)
 - **Total Game Selesai:** `70/70` (Tahap 1 migrasi per game berjalan)
-- **File Terakhir Di-Push:** `src/games/nonogram-matrix/banner.svg` (ease-in-out -> cubic-bezier eksplisit, reduced-motion tetap)
+- **File Terakhir Di-Push:** `src/games/nonogram-matrix/index.tsx` (border-t-2/l-2 -> inset shadow, sel 44px + touch-manipulation, resolveTransition, announcer aria-live, glyph non-warna)
 - **Status Build & Security Audit:** typecheck 0 error, build lulus, npm audit --omit=dev 0 vuln (QA final `synthmon-league`)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Commit `nonogram-matrix` index.tsx
+- **TUGAS PERSIS BERIKUTNYA:** Tunggu `space-elevator`, commit, lanjut antrean.
 
 ---
 
