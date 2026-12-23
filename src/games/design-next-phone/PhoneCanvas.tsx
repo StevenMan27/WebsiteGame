@@ -19,36 +19,60 @@ function PartVisual({ def }: { def: HardwarePart }) {
   if (def.id === 'cam3' || def.id === 'cam5') {
     const dots = def.id === 'cam5' ? [[20, 20], [50, 20], [76, 18], [20, 50], [50, 50]] : [[22, 20], [50, 20], [22, 46]];
     return (
-      <svg viewBox={`0 0 ${def.w} ${def.h}`} className="h-full w-full" aria-hidden>
-        <rect x="2" y="2" width={def.w - 4} height={def.h - 4} rx="10" fill="#0F172A" stroke="#94A3B8" strokeWidth="2" />
-        {dots.map(([cx, cy], i) => (
-          <circle key={i} cx={cx} cy={cy} r={i === 2 && def.id === 'cam5' ? 7 : 10} fill={def.accent} stroke="#CBD5E1" strokeWidth="2" />
-        ))}
+      <svg viewBox={`0 0 ${def.w} ${def.h}`} className="h-full w-full drop-shadow-md" aria-hidden>
+        <defs>
+          <linearGradient id={`pcam-${def.id}`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#334155" />
+            <stop offset="100%" stopColor="#020617" />
+          </linearGradient>
+        </defs>
+        <rect x="2" y="2" width={def.w - 4} height={def.h - 4} rx="14" fill={`url(#pcam-${def.id})`} stroke="rgba(148,163,184,0.45)" strokeWidth="1.4" />
+        {dots.map(([cx, cy], i) => {
+          const r = i === 2 && def.id === 'cam5' ? 7 : 10;
+          return (
+            <g key={i}>
+              <circle cx={cx} cy={cy} r={r} fill="#0F172A" stroke="#64748B" strokeWidth="1.6" />
+              <circle cx={cx} cy={cy} r={r * 0.62} fill={def.accent} opacity="0.88" />
+              <circle cx={(cx ?? 0) - r * 0.28} cy={(cy ?? 0) - r * 0.28} r={r * 0.22} fill="#FFFFFF" opacity="0.65" />
+            </g>
+          );
+        })}
       </svg>
     );
   }
   if (def.id === 'fan') {
     return (
-      <svg viewBox="0 0 60 60" className="h-full w-full" aria-hidden>
-        <rect x="2" y="2" width="56" height="56" rx="10" fill="#0F172A" stroke={def.accent} strokeWidth="3" />
-        <circle cx="30" cy="30" r="19" fill="none" stroke={def.accent} strokeWidth="2.5" strokeDasharray="8 5" />
-        <circle cx="30" cy="30" r="6" fill={def.accent} />
+      <svg viewBox="0 0 60 60" className="h-full w-full drop-shadow-sm" aria-hidden>
+        <rect x="2" y="2" width="56" height="56" rx="14" fill="#0F172A" stroke={def.accent} strokeWidth="2" strokeOpacity="0.8" />
+        <circle cx="30" cy="30" r="20" fill="#1E293B" stroke={def.accent} strokeWidth="1.2" strokeOpacity="0.5" />
+        {[0, 60, 120, 180, 240, 300].map((deg) => (
+          <path key={deg} d="M30 30 Q36 18 30 12 Q24 18 30 30 Z" fill={def.accent} opacity="0.72" transform={`rotate(${deg} 30 30)`} />
+        ))}
+        <circle cx="30" cy="30" r="6" fill="#0F172A" stroke={def.accent} strokeWidth="1.5" />
       </svg>
     );
   }
   if (def.id === 'solar') {
     return (
-      <svg viewBox="0 0 106 66" className="h-full w-full" aria-hidden>
-        <rect x="2" y="2" width="102" height="62" rx="4" fill="#1E3A8A" stroke="#0F172A" strokeWidth="2" />
-        <path d="M36 2V64M70 2V64M2 23H104M2 44H104" stroke="#93C5FD" strokeWidth="1.5" />
+      <svg viewBox="0 0 106 66" className="h-full w-full drop-shadow-sm" aria-hidden>
+        <defs>
+          <linearGradient id="psol-bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#1D4ED8" />
+            <stop offset="55%" stopColor="#1E3A8A" />
+            <stop offset="100%" stopColor="#0F172A" />
+          </linearGradient>
+        </defs>
+        <rect x="2" y="2" width="102" height="62" rx="8" fill="url(#psol-bg)" stroke="#60A5FA" strokeWidth="1.2" strokeOpacity="0.6" />
+        <path d="M36 2V64M70 2V64M2 23H104M2 44H104" stroke="#93C5FD" strokeWidth="1" strokeOpacity="0.5" />
+        <path d="M8 2 L44 2 L16 64 L2 64 Z" fill="#FFFFFF" opacity="0.1" />
       </svg>
     );
   }
   if (def.id === 'magsafe') {
     return (
       <svg viewBox="0 0 66 66" className="h-full w-full" aria-hidden>
-        <circle cx="33" cy="33" r="24" fill="none" stroke="#E2E8F0" strokeWidth="7" />
-        <line x1="33" y1="57" x2="33" y2="65" stroke="#E2E8F0" strokeWidth="7" strokeLinecap="round" />
+        <circle cx="33" cy="33" r="24" fill="none" stroke="rgba(255,255,255,0.82)" strokeWidth="6" />
+        <line x1="33" y1="57" x2="33" y2="65" stroke="rgba(255,255,255,0.82)" strokeWidth="6" strokeLinecap="round" />
       </svg>
     );
   }
@@ -130,7 +154,7 @@ export function PhoneCanvas({
 
   return (
     <div
-      className="flex min-h-[450px] items-center justify-center border-2 border-[var(--border)] bg-[#F1F5F9] p-6 shadow-[4px_4px_0px_var(--shadow)]"
+      className="flex min-h-[450px] items-center justify-center rounded-2xl border border-[var(--border)] bg-gradient-to-br from-[#F1F5F9] to-[#E2E8F0] p-6 shadow-[var(--shadow-md)] dark:from-[#0F172A] dark:to-[#1E293B]"
       style={{ perspective: '1000px' }}
       onPointerDown={() => onSelect(null)}
     >
@@ -142,7 +166,7 @@ export function PhoneCanvas({
       >
         <div
           ref={frameRef}
-          className="relative h-full w-full overflow-hidden rounded-[26px] border-4 border-[#0F172A] shadow-[8px_8px_0px_rgba(15,23,42,0.28)]"
+          className="relative h-full w-full overflow-hidden rounded-[32px] border-[3px] border-[#334155] shadow-[0_24px_48px_rgba(15,23,42,0.34),inset_0_1px_1px_rgba(255,255,255,0.35)]"
           style={{
             backgroundColor: colorHex,
             transform: side === 'back' ? 'rotateY(180deg)' : 'none',
