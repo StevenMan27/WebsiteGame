@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 3 — Visual Polish, Foto Asli & Soft Modern Overhaul (Fase 0–2 / `70/70` game selesai!)
 - **Total Game Selesai:** `70/70`
-- **File Terakhir Di-Push:** `src/games/kata-lima-huruf/StatsModal.tsx` (hapus 3 shadow & `border-2`, Escape close, GPU `scaleX` stagger bar, `>=44px`)
+- **File Terakhir Di-Push:** `src/games/speed-typing-terminal/ResultsPanel.tsx` (hapus 3 shadow & `border-2`, Soft Modern chart & metrik, `>=44px`)
 - **Status Build & Security Audit:** `typecheck` + `build` (`339ms`) + `npm audit --omit=dev` (`0 vulnerabilities`)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Upgrade `src/games/speed-typing-terminal/ResultsPanel.tsx` (hapus 3 shadow & `border-2`, Soft Modern chart & metrik, `>=44px`).
+- **TUGAS PERSIS BERIKUTNYA:** Upgrade `src/games/lofi-beat-sequencer/index.tsx` (hapus 3 shadow & `border-2`, hapus `!`, auto-pause `visibilitychange`, `>=44px`).
 
 ---
 
