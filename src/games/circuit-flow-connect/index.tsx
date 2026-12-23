@@ -112,24 +112,24 @@ export default function CircuitFlowConnect() {
   return (
     <div className="mx-auto max-w-2xl space-y-3 p-4">
       <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs font-bold tabular-nums text-[var(--ink)]">
-        <span className="border-2 border-[var(--border)] bg-[var(--surface)] px-3 py-1">
+        <span className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 shadow-[var(--shadow-sm)]">
           Lv {level.id}/30 ({level.size}x{level.size})
         </span>
-        <span className="border-2 border-[var(--border)] bg-[var(--surface)] px-3 py-1">
+        <span className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 shadow-[var(--shadow-sm)]">
           Pasangan: {connectedCount}/{level.pairs.length}
         </span>
-        <span className="border-2 border-[var(--border)] bg-[var(--surface)] px-3 py-1">
+        <span className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 shadow-[var(--shadow-sm)]">
           Isi: {filledPct}%
         </span>
-        <span className="flex items-center gap-1 border-2 border-[var(--border)] bg-[var(--surface)] px-3 py-1">
+        <span className="flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 shadow-[var(--shadow-sm)]">
           <TrophyIcon className="h-3.5 w-3.5 text-[#EAB308]" /> {cleared.length}/30
         </span>
-        <button type="button" onClick={() => loadLevel(levelIdx)} className="flex items-center gap-1 border-2 border-[var(--border)] bg-[var(--surface)] px-3 py-1">
+        <button type="button" onClick={() => loadLevel(levelIdx)} className="flex cursor-pointer items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 shadow-[var(--shadow-sm)] hover:bg-[var(--bg)]">
           <ResetIcon className="h-3.5 w-3.5" /> Reset
         </button>
       </div>
 
-      <div className="relative mx-auto w-full max-w-[440px] overflow-hidden border-2 border-[var(--border)] bg-[#0B1120] shadow-[4px_4px_0px_var(--shadow)]">
+      <div className="relative mx-auto w-full max-w-[440px] overflow-hidden rounded-2xl border border-slate-700/70 bg-gradient-to-b from-[#0F172A] to-[#020617] shadow-[0_16px_36px_rgba(2,6,23,0.5)]">
         <svg
           ref={svgRef}
           viewBox={`0 0 ${BOARD_PX} ${BOARD_PX}`}
@@ -141,15 +141,30 @@ export default function CircuitFlowConnect() {
           role="img"
           aria-label={`Papan sirkuit level ${level.id}`}
         >
-          {/* Grid */}
-          {Array.from({ length: level.size + 1 }, (_, i) => (
-            <g key={i} stroke="#1E293B" strokeWidth="1.5">
-              <line x1={i * cellPx} y1={0} x2={i * cellPx} y2={BOARD_PX} />
-              <line x1={0} y1={i * cellPx} x2={BOARD_PX} y2={i * cellPx} />
-            </g>
-          ))}
+          <defs>
+            <filter id="cfc-glow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="4.5" result="b" />
+              <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+            </filter>
+          </defs>
+          {/* Subtle recessed grid pads */}
+          {Array.from({ length: level.size }, (_, r) =>
+            Array.from({ length: level.size }, (_, c) => (
+              <rect
+                key={`${r}-${c}`}
+                x={c * cellPx + 3}
+                y={r * cellPx + 3}
+                width={cellPx - 6}
+                height={cellPx - 6}
+                rx="8"
+                fill="rgba(30,41,59,0.52)"
+                stroke="rgba(71,85,105,0.22)"
+                strokeWidth="1"
+              />
+            )),
+          )}
 
-          {/* Cables */}
+          {/* Cables with neon glow */}
           {level.pairs.map((pair) => {
             const pts = paths[pair.id];
             if (!pts || pts.length < 2) return null;
@@ -161,10 +176,20 @@ export default function CircuitFlowConnect() {
                   d={d}
                   fill="none"
                   stroke={pair.color}
-                  strokeWidth={cellPx * 0.36}
+                  strokeWidth={cellPx * 0.44}
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  opacity={complete ? 1 : 0.85}
+                  opacity={complete ? 0.34 : 0.22}
+                  filter="url(#cfc-glow)"
+                />
+                <path
+                  d={d}
+                  fill="none"
+                  stroke={pair.color}
+                  strokeWidth={cellPx * 0.28}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  opacity={complete ? 1 : 0.88}
                 />
                 {complete && (
                   <path
@@ -175,38 +200,41 @@ export default function CircuitFlowConnect() {
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     strokeDasharray="6 10"
-                    opacity="0.7"
+                    opacity="0.72"
                   />
                 )}
               </g>
             );
           })}
 
-          {/* Nodes */}
+          {/* Glossy nodes */}
           {level.pairs.map((pair) => (
-            <g key={`n-${pair.id}`} pointerEvents="none">
+            <g key={`n-${pair.id}`} pointerEvents="none" filter="url(#cfc-glow)">
               {[pair.start, pair.end].map((pos, idx) => (
-                <circle
-                  key={idx}
-                  cx={cx(pos.c)}
-                  cy={cy(pos.r)}
-                  r={cellPx * 0.32}
-                  fill={pair.color}
-                  stroke="#FFFFFF"
-                  strokeWidth="2.5"
-                />
+                <g key={idx}>
+                  <circle cx={cx(pos.c)} cy={cy(pos.r)} r={cellPx * 0.34} fill={pair.color} opacity="0.28" />
+                  <circle
+                    cx={cx(pos.c)}
+                    cy={cy(pos.r)}
+                    r={cellPx * 0.27}
+                    fill={pair.color}
+                    stroke="rgba(255,255,255,0.8)"
+                    strokeWidth="2"
+                  />
+                  <ellipse cx={cx(pos.c) - cellPx * 0.07} cy={cy(pos.r) - cellPx * 0.08} rx={cellPx * 0.09} ry={cellPx * 0.05} fill="#FFFFFF" opacity="0.45" />
+                </g>
               ))}
             </g>
           ))}
         </svg>
 
         {won && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#0B1120]/80 text-white">
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#0B1120]/78 backdrop-blur-xs text-white">
             <h2 className="font-display text-3xl font-extrabold text-[#4ADE80]">Sirkuit 100% Aktif!</h2>
             <button
               type="button"
               onClick={() => loadLevel((levelIdx + 1) % FLOW_LEVELS.length)}
-              className="border-2 border-white bg-[#2563EB] px-6 py-2.5 font-bold text-white shadow-[4px_4px_0px_#FFFFFF]"
+              className="cursor-pointer rounded-xl bg-[#2563EB] px-6 py-2.5 font-bold text-white shadow-[0_8px_20px_rgba(37,99,235,0.45)] transition-all hover:bg-[#1D4ED8]"
             >
               {levelIdx + 1 < FLOW_LEVELS.length ? 'Level Berikutnya' : 'Kembali ke Level 1'}
             </button>
@@ -214,14 +242,14 @@ export default function CircuitFlowConnect() {
         )}
       </div>
 
-      <div className="flex flex-wrap gap-1">
+      <div className="flex flex-wrap gap-1.5">
         {FLOW_LEVELS.map((lv, idx) => (
           <button
             key={lv.id}
             type="button"
             onClick={() => loadLevel(idx)}
-            className={`border-2 border-[var(--border)] px-2 py-1 font-mono text-[11px] font-bold ${
-              idx === levelIdx ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : cleared.includes(lv.id) ? 'bg-[#DCFCE7] text-[#14532D]' : 'bg-[var(--surface)] text-[var(--ink)]'
+            className={`cursor-pointer rounded-lg border px-2.5 py-1 font-mono text-[11px] font-bold transition-colors ${
+              idx === levelIdx ? 'border-transparent bg-[var(--accent)] text-[var(--accent-ink)] shadow-[var(--shadow-sm)]' : cleared.includes(lv.id) ? 'border-[#86EFAC] bg-[#DCFCE7] text-[#14532D]' : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] hover:bg-[var(--bg)]'
             }`}
           >
             {lv.id}
