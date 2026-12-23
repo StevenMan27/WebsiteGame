@@ -12,13 +12,22 @@ import {
   type CommandName, type MissionSession, type NetRunnerSave,
 } from './commands';
 import { createPuzzle, type ActivePuzzle } from './hackingPuzzles';
+import { HardwarePanel } from './HardwarePanel';
+import { Hud } from './Hud';
 import { meta } from './meta';
-import { getMissionById, HARDWARE_SPECS, MISSIONS, type HardwareKey, type NetworkNode } from './missions';
+import { MissionPicker } from './MissionPicker';
+import { getMissionById, HARDWARE_SPECS, type HardwareKey, type NetworkNode } from './missions';
 import { NetworkMap } from './networkMap';
 import { PuzzlePanel } from './PuzzlePanel';
 
 type MobileTab = 'map' | 'term' | 'shop';
 const SAVE_KEY = 'save_netrunner-cyber-campaign';
+const COMMAND_MAX = 40;
+const MOBILE_TABS: readonly (readonly [MobileTab, string])[] = [
+  ['map', 'Peta Node'],
+  ['term', 'Terminal'],
+  ['shop', 'Hardware'],
+];
 
 export default function NetRunnerCyberCampaignGame() {
   const { reducedMotion } = useAppContext();
@@ -115,7 +124,7 @@ export default function NetRunnerCyberCampaignGame() {
 
   const handleSubmit = useCallback((e: FormEvent<HTMLFormElement>): void => {
     e.preventDefault();
-    const safe = sanitizeUserText(input, 96);
+    const safe = sanitizeUserText(input, COMMAND_MAX);
     setInput('');
     if (safe) runCommand(safe);
   }, [input, runCommand]);
@@ -175,73 +184,81 @@ export default function NetRunnerCyberCampaignGame() {
   }), [handleReset, lastSavedAt, persistSave, save]);
 
   const traceHigh = session.trace >= 75;
-  const hud = (
-    <div className="flex items-center gap-2 text-xs font-mono font-extrabold tabular-nums">
-      <span className="px-2 py-1 rounded-[6px] border border-[var(--border-strong)] bg-[#0F172A] text-[#34D399]">{save.completedIds.length}/30</span>
-      <span className="px-2 py-1 rounded-[6px] border border-[var(--border-strong)] bg-[#FEF3C7] text-[#92400E]">{save.credits} cr</span>
-      <span className={`px-2 py-1 rounded-[6px] border border-[var(--border-strong)] ${traceHigh ? 'bg-[#FEE2E2] text-[#991B1B]' : 'bg-[#E0F2FE] text-[#075985]'}`}>
-        TRACE {session.trace.toFixed(0)}%
-      </span>
-    </div>
-  );
+  const hud = <Hud completed={save.completedIds.length} credits={save.credits} trace={session.trace} />;
 
   return (
     <GameShell meta={meta} hud={hud} onReset={handleReset} saveBridge={saveBridge}>
       <div className="max-w-[1320px] mx-auto px-3 sm:px-6 py-4 flex flex-col gap-3">
-        <div className="flex lg:hidden gap-1.5">
-          {([['map', 'Peta Node'], ['term', 'Terminal'], ['shop', 'Hardware']] as const).map(([id, label]) => (
-            <button key={id} type="button" onClick={() => setMobileTab(id)}
-              className={`flex-1 rounded-[8px] border-2 border-[var(--border-strong)] py-1.5 text-xs font-extrabold cursor-pointer ${mobileTab === id ? 'bg-[#0F172A] text-[#67E8F9]' : 'bg-[var(--surface-card)]'}`}>
+        <div role="tablist" aria-label="Panel NetRunner" className="flex lg:hidden gap-1.5">
+          {MOBILE_TABS.map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              id={`nr-tab-${id}`}
+              aria-selected={mobileTab === id}
+              aria-controls={`nr-panel-${id}`}
+              onClick={() => setMobileTab(id)}
+              className={`min-h-[44px] touch-manipulation flex-1 inline-flex items-center justify-center rounded-[8px] border border-[var(--border-strong)] py-1.5 text-xs font-extrabold cursor-pointer transition-colors duration-150 ease-[var(--ease-out-expo)] motion-reduce:transition-none ${
+                mobileTab === id
+                  ? 'bg-[#0F172A] text-[#67E8F9]'
+                  : 'bg-[var(--surface-card)] [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--accent)]'
+              }`}
+            >
               {label}
             </button>
           ))}
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1.15fr_0.8fr] gap-3 items-start">
-          <div className={`flex flex-col gap-2.5 ${mobileTab === 'map' ? 'flex' : 'hidden lg:flex'}`}>
+          <div id="nr-panel-map" role="tabpanel" aria-labelledby="nr-tab-map" className={`flex flex-col gap-2.5 ${mobileTab === 'map' ? 'flex' : 'hidden lg:flex'}`}>
             <NetworkMap mission={mission} session={session} reducedMotion={reducedMotion} onSelectNode={handleNodeSelect} />
-            <div className="rounded-[12px] border-2 border-[var(--border-strong)] bg-[var(--surface-card)] p-2.5">
-              <div className="text-[11px] font-extrabold text-[var(--text-muted)] uppercase mb-1.5">Daftar 30 Misi</div>
-              <div className="grid grid-cols-5 sm:grid-cols-6 gap-1">
-                {MISSIONS.map((m) => {
-                  const done = save.completedIds.includes(m.id);
-                  const active = m.id === save.activeMissionId;
-                  return (
-                    <button key={m.id} type="button" onClick={() => selectMission(m.id)}
-                      className={`rounded-[6px] border py-1 text-[11px] font-mono font-extrabold cursor-pointer ${active ? 'border-[#0EA5E9] bg-[#0F172A] text-[#67E8F9]' : done ? 'border-[#16A34A] bg-[#DCFCE7] text-[#14532D]' : 'border-[var(--border-subtle)] bg-[var(--bg-elevated)]'}`}>
-                      {m.id}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+            <MissionPicker completedIds={save.completedIds} activeMissionId={save.activeMissionId} onSelect={selectMission} />
           </div>
 
-          <div className={`flex flex-col gap-2.5 ${mobileTab === 'term' ? 'flex' : 'hidden lg:flex'}`}>
-            <div className="rounded-[12px] border-2 border-[var(--border-strong)] bg-[#020617] p-3 flex flex-col gap-2">
-              <div className="h-2.5 w-full rounded-full bg-[#1E293B] overflow-hidden">
-                <div className={`h-full ${traceHigh ? 'bg-[#EF4444]' : 'bg-[#06B6D4]'}`} style={{ width: `${Math.min(100, session.trace)}%` }} />
+          <div id="nr-panel-term" role="tabpanel" aria-labelledby="nr-tab-term" className={`flex flex-col gap-2.5 ${mobileTab === 'term' ? 'flex' : 'hidden lg:flex'}`}>
+            <div className="rounded-[12px] border border-[var(--border-strong)] bg-[#020617] p-3 flex flex-col gap-2">
+              <div className="h-2.5 w-full rounded-full bg-[#1E293B] overflow-hidden" aria-hidden="true">
+                <div
+                  className={`h-full transition-[width] duration-300 ease-[var(--ease-out-expo)] motion-reduce:transition-none ${traceHigh ? 'bg-[#EF4444]' : 'bg-[#06B6D4]'}`}
+                  style={{ width: `${Math.min(100, session.trace)}%` }}
+                />
               </div>
-              <div className="h-56 overflow-y-auto font-mono text-[11px] leading-relaxed text-[#A7F3D0] flex flex-col gap-1 pr-1">
+              <div
+                role="log"
+                aria-live="polite"
+                aria-label="Log terminal"
+                className="h-56 overflow-y-auto font-mono text-[11px] leading-relaxed text-[#A7F3D0] flex flex-col gap-1 pr-1"
+              >
                 {logs.map((line, i) => <div key={i}>{line}</div>)}
               </div>
               <form onSubmit={handleSubmit} className="flex gap-2">
                 <input
                   value={input}
-                  onChange={(e) => setInput(e.target.value.slice(0, 96))}
-                  maxLength={96}
+                  onChange={(e) => setInput(sanitizeUserText(e.target.value, COMMAND_MAX))}
+                  maxLength={COMMAND_MAX}
                   placeholder="scan / probe / crack / bypass / download"
                   aria-label="Input perintah terminal"
-                  className="flex-1 min-w-0 rounded-[8px] border border-[#334155] bg-[#0F172A] px-2.5 py-2 font-mono text-xs text-[#E2E8F0]"
+                  autoComplete="off"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  className="flex-1 min-w-0 min-h-[44px] touch-manipulation rounded-[8px] border border-[#334155] bg-[#0F172A] px-2.5 py-2 font-mono text-xs text-[#E2E8F0]"
                 />
-                <button type="submit" className="rounded-[8px] border border-[#10B981] bg-[#065F46] px-3 py-2 font-mono text-xs font-extrabold text-[#ECFDF5] cursor-pointer">
+                <button
+                  type="submit"
+                  className="min-h-[44px] min-w-[44px] touch-manipulation inline-flex items-center justify-center rounded-[8px] border border-[#10B981] bg-[#065F46] px-3 py-2 font-mono text-xs font-extrabold text-[#ECFDF5] cursor-pointer transition-colors duration-150 ease-[var(--ease-out-expo)] motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#047857]"
+                >
                   RUN
                 </button>
               </form>
               <div className="flex flex-wrap gap-1.5">
                 {ALLOWED_COMMANDS.map((cmd) => (
-                  <button key={cmd} type="button" onClick={() => runCommand(cmd)}
-                    className="rounded-[6px] border border-[#334155] bg-[#0F172A] hover:border-[#38BDF8] px-2 py-1 font-mono text-[11px] font-bold text-[#67E8F9] cursor-pointer">
+                  <button
+                    key={cmd}
+                    type="button"
+                    onClick={() => runCommand(cmd)}
+                    className="min-h-[44px] min-w-[44px] touch-manipulation inline-flex items-center justify-center rounded-[6px] border border-[#334155] bg-[#0F172A] px-2 py-1 font-mono text-[11px] font-bold text-[#67E8F9] cursor-pointer transition-colors duration-150 ease-[var(--ease-out-expo)] motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:hover:border-[#38BDF8]"
+                  >
                     {cmd}
                   </button>
                 ))}
@@ -266,26 +283,8 @@ export default function NetRunnerCyberCampaignGame() {
             )}
           </div>
 
-          <div className={`rounded-[12px] border-2 border-[var(--border-strong)] bg-[var(--surface-card)] p-3 flex flex-col gap-2.5 ${mobileTab === 'shop' ? 'flex' : 'hidden lg:flex'}`}>
-            <div className="text-sm font-extrabold">Hardware Rig (6 Tier)</div>
-            {HARDWARE_SPECS.map((spec) => {
-              const tier = save.hardware[spec.key];
-              const cost = spec.costs[tier];
-              const maxed = tier >= 6 || cost === undefined;
-              return (
-                <div key={spec.key} className="rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-2.5 flex flex-col gap-1.5">
-                  <div className="flex items-center justify-between text-xs font-extrabold">
-                    <span>{spec.label}</span>
-                    <span className="font-mono text-[#0284C7]">T{tier}/6</span>
-                  </div>
-                  <div className="text-[11px] text-[var(--text-muted)]">{spec.effectLabel}</div>
-                  <button type="button" disabled={maxed || save.credits < cost} onClick={() => handleBuyHardware(spec.key)}
-                    className="rounded-[7px] border border-[var(--border-strong)] bg-[#0F172A] disabled:opacity-45 py-1.5 text-[11px] font-extrabold text-[#67E8F9] cursor-pointer">
-                    {maxed ? 'MAX TIER' : `Upgrade (${cost} cr)`}
-                  </button>
-                </div>
-              );
-            })}
+          <div id="nr-panel-shop" role="tabpanel" aria-labelledby="nr-tab-shop" className={`flex-col ${mobileTab === 'shop' ? 'flex' : 'hidden lg:flex'}`}>
+            <HardwarePanel save={save} onBuy={handleBuyHardware} />
           </div>
         </div>
       </div>
