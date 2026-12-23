@@ -53,25 +53,36 @@ export default function EarthSpeedGame() {
 
   return (
     <div className="space-y-5">
-      <div className="rounded-[var(--radius-card)] border-2 border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[var(--shadow-md)] p-4 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
-          <div>
-            <p className="text-[11px] font-semibold text-[var(--text-secondary)]">Durasi Sesi</p>
-            <p className="font-mono text-2xl sm:text-3xl font-bold tabular-nums">
-              {formatDurationMs(elapsedSec * 1000, true)}
-            </p>
+      <div className="rounded-[20px] border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[var(--shadow-md)] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-center gap-4">
+          <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden shrink-0 bg-[#05070E] shadow-[0_6px_18px_rgba(37,99,235,0.28)]">
+            <img
+              src="./images/space/earth.jpg"
+              alt="Bumi dari Apollo 17"
+              width={80}
+              height={80}
+              className="w-full h-full object-cover mix-blend-screen"
+            />
           </div>
-          <div>
-            <p className="text-[11px] font-semibold text-[var(--text-secondary)]">Perjalanan Orbit Bumi</p>
-            <p className="font-mono text-sm sm:text-base font-bold text-[var(--accent)] tabular-nums">
-              {formatSessionDistance(earthOrbitDist)}
-            </p>
-          </div>
-          <div>
-            <p className="text-[11px] font-semibold text-[var(--text-secondary)]">Perbandingan Cahaya</p>
-            <p className="font-mono text-sm sm:text-base font-bold text-[var(--status-warning)] tabular-nums">
-              {formatEarthLoops(lightDist)}
-            </p>
+          <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
+            <div>
+              <p className="text-[11px] font-semibold text-[var(--text-secondary)]">Durasi Sesi</p>
+              <p className="font-mono text-2xl sm:text-3xl font-bold tabular-nums">
+                {formatDurationMs(elapsedSec * 1000, true)}
+              </p>
+            </div>
+            <div>
+              <p className="text-[11px] font-semibold text-[var(--text-secondary)]">Perjalanan Orbit Bumi</p>
+              <p className="font-mono text-sm sm:text-base font-bold text-[var(--accent)] tabular-nums">
+                {formatSessionDistance(earthOrbitDist)}
+              </p>
+            </div>
+            <div>
+              <p className="text-[11px] font-semibold text-[var(--text-secondary)]">Perbandingan Cahaya</p>
+              <p className="font-mono text-sm sm:text-base font-bold text-[var(--status-warning)] tabular-nums">
+                {formatEarthLoops(lightDist)}
+              </p>
+            </div>
           </div>
         </div>
 
@@ -101,7 +112,7 @@ export default function EarthSpeedGame() {
           return (
             <article
               key={lane.id}
-              className="rounded-[var(--radius-card)] border-2 border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[var(--shadow-sm)] p-3.5 sm:p-4 space-y-2"
+              className="rounded-[18px] border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[var(--shadow-sm)] p-3.5 sm:p-4 space-y-2"
             >
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <div className="min-w-0">
