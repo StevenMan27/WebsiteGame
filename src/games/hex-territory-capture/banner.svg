@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" role="img" aria-label="Hex Territory Capture">
   <style>
-    .arc{stroke-dasharray:8 6;animation:flow 1.2s linear infinite}
+    .arc{stroke-dasharray:8 6;transform-box:fill-box;transform-origin:center;animation:flow 1.2s linear infinite}
     @keyframes flow{to{stroke-dashoffset:-28}}
-    @media (prefers-reduced-motion:reduce){.arc{animation:none}}
+    @media (prefers-reduced-motion:reduce){.arc{animation:none;stroke-dashoffset:0}}
   </style>
   <rect width="400" height="225" fill="#F8FAFC"/>
   <path d="M0 45H400M0 90H400M0 135H400M0 180H400M80 0V225M160 0V225M240 0V225M320 0V225" stroke="#E2E8F0" stroke-width="1"/>
