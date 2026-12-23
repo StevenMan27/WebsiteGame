@@ -1,3 +1,4 @@
+import { clampFinite } from '../../engine/security';
 import { WORLD_H, WORLD_W, distanceToRoad } from './tracks';
 import type { DriftTrack } from './tracks';
 
@@ -79,6 +80,10 @@ export function stepCar(
   let newBestLap = false;
   let lapCompleted = false;
   let raceFinished = false;
+  if (!Number.isFinite(dt) || dt <= 0) {
+    return { newBestLap, lapCompleted, raceFinished };
+  }
+  dt = Math.min(dt, 0.05);
 
   if (car.finished) {
     car.vx *= Math.exp(-3 * dt);
@@ -180,7 +185,8 @@ export function stepCar(
 
 export function sampleGhost(ghost: GhostRecord | null, elapsedSec: number): GhostSample | null {
   if (!ghost || ghost.samples.length === 0) return null;
-  const f = elapsedSec / GHOST_INTERVAL_SEC;
+  const elapsed = clampFinite(elapsedSec, 0, MAX_GHOST_SAMPLES * GHOST_INTERVAL_SEC, 0);
+  const f = elapsed / GHOST_INTERVAL_SEC;
   const i0 = Math.min(ghost.samples.length - 1, Math.max(0, Math.floor(f)));
   const i1 = Math.min(ghost.samples.length - 1, i0 + 1);
   const t = f - i0;
@@ -195,16 +201,22 @@ export function sampleGhost(ghost: GhostRecord | null, elapsedSec: number): Ghos
 
 export function validateGhost(raw: unknown): GhostRecord | null {
   if (typeof raw !== 'object' || raw === null) return null;
-  const o = raw as Record<string, unknown>;
+  const o: Record<string, unknown> = Object(raw);
   if (typeof o.lapSec !== 'number' || !Number.isFinite(o.lapSec) || o.lapSec <= 0) return null;
-  if (!Array.isArray(o.samples) || o.samples.length > MAX_GHOST_SAMPLES) return null;
+  const lapSec = clampFinite(o.lapSec, 0.01, 3600, NaN);
+  if (!Number.isFinite(lapSec)) return null;
+  if (!Array.isArray(o.samples) || o.samples.length === 0 || o.samples.length > MAX_GHOST_SAMPLES) return null;
   const clean: GhostSample[] = [];
   for (const item of o.samples) {
     if (typeof item !== 'object' || item === null) return null;
-    const s = item as Record<string, unknown>;
+    const s: Record<string, unknown> = Object(item);
     if (typeof s.x !== 'number' || typeof s.y !== 'number' || typeof s.angle !== 'number') return null;
     if (!Number.isFinite(s.x) || !Number.isFinite(s.y) || !Number.isFinite(s.angle)) return null;
-    clean.push({ x: s.x, y: s.y, angle: s.angle });
+    clean.push({
+      x: clampFinite(s.x, 0, WORLD_W, 0),
+      y: clampFinite(s.y, 0, WORLD_H, 0),
+      angle: clampFinite(s.angle, -1000, 1000, 0),
+    });
   }
-  return { lapSec: o.lapSec, samples: clean };
+  return { lapSec, samples: clean };
 }
