@@ -1,9 +1,11 @@
 import { useState } from 'react';
+import { clampFinite } from '../../engine/security';
 import {
   checkSignalLock,
   pickHexCell,
   pickPort,
   type ActivePuzzle,
+  type PuzzleStepResult,
 } from './hackingPuzzles';
 
 interface PuzzlePanelProps {
@@ -14,11 +16,19 @@ interface PuzzlePanelProps {
   onCancel: () => void;
 }
 
+const TITLE_BY_KIND: Record<ActivePuzzle['kind'], string> = {
+  hex: 'HEX MATRIX',
+  signal: 'SIGNAL MATCH',
+  port: 'PORT SEQUENCE',
+};
+
+const BTN_TRANSITION = 'transition-colors duration-150 ease-[var(--ease-out-expo)] motion-reduce:transition-none';
+
 export function PuzzlePanel({ puzzle, onUpdate, onSolved, onFailed, onCancel }: PuzzlePanelProps) {
   const [freq, setFreq] = useState(puzzle.kind === 'signal' ? puzzle.currentFreq : 50);
   const [hint, setHint] = useState('Selesaikan modul intrusi untuk membuka firewall.');
 
-  const applyResult = (res: { puzzle: ActivePuzzle; solved: boolean; failed: boolean; feedback: string }): void => {
+  const applyResult = (res: PuzzleStepResult): void => {
     setHint(res.feedback);
     onUpdate(res.puzzle);
     if (res.solved) onSolved(res.feedback);
@@ -26,23 +36,21 @@ export function PuzzlePanel({ puzzle, onUpdate, onSolved, onFailed, onCancel }: 
   };
 
   return (
-    <div className="rounded-[12px] border-2 border-[#0EA5E9] bg-[#020617] text-[#E2E8F0] p-4 flex flex-col gap-3">
+    <div className="rounded-[12px] border border-[#0EA5E9] bg-[#020617] text-[#E2E8F0] p-4 flex flex-col gap-3">
       <div className="flex items-center justify-between gap-2">
         <span className="font-mono text-sm font-extrabold text-[#67E8F9]">
-          {puzzle.kind === 'hex' && 'HEX MATRIX'}
-          {puzzle.kind === 'signal' && 'SIGNAL MATCH'}
-          {puzzle.kind === 'port' && 'PORT SEQUENCE'}
+          {TITLE_BY_KIND[puzzle.kind]}
         </span>
         <button
           type="button"
           onClick={onCancel}
-          className="rounded-[6px] border border-[#475569] px-2.5 py-1 text-xs font-bold text-[#CBD5E1] cursor-pointer"
+          className={`min-h-[44px] min-w-[44px] touch-manipulation inline-flex items-center justify-center rounded-[6px] border border-[#475569] px-2.5 py-1 text-xs font-bold text-[#CBD5E1] cursor-pointer ${BTN_TRANSITION} [@media(hover:hover)_and_(pointer:fine)]:hover:border-[#94A3B8]`}
         >
           Tutup
         </button>
       </div>
 
-      <p className="text-xs font-mono text-[#94A3B8]">{hint}</p>
+      <p role="status" aria-live="polite" className="text-xs font-mono text-[#94A3B8]">{hint}</p>
 
       {puzzle.kind === 'hex' && (
         <div className="flex flex-col gap-3">
@@ -72,11 +80,12 @@ export function PuzzlePanel({ puzzle, onUpdate, onSolved, onFailed, onCancel }: 
                   key={idx}
                   type="button"
                   disabled={picked}
+                  aria-pressed={picked}
                   onClick={() => applyResult(pickHexCell(puzzle, idx))}
-                  className={`rounded-[8px] border-2 py-2.5 font-mono text-sm font-extrabold cursor-pointer ${
+                  className={`min-h-[44px] min-w-[44px] touch-manipulation inline-flex items-center justify-center rounded-[8px] border py-2.5 font-mono text-sm font-extrabold cursor-pointer ${BTN_TRANSITION} ${
                     picked
                       ? 'border-[#10B981] bg-[#064E3B] text-[#6EE7B7] opacity-70'
-                      : 'border-[#334155] bg-[#0F172A] hover:border-[#38BDF8] text-[#E0F2FE]'
+                      : 'border-[#334155] bg-[#0F172A] text-[#E0F2FE] [@media(hover:hover)_and_(pointer:fine)]:hover:border-[#38BDF8]'
                   }`}
                 >
                   {tok}
@@ -97,15 +106,17 @@ export function PuzzlePanel({ puzzle, onUpdate, onSolved, onFailed, onCancel }: 
             type="range"
             min={10}
             max={90}
+            step={1}
             value={freq}
-            onChange={(e) => setFreq(Number(e.target.value))}
+            onChange={(e) => setFreq(Math.round(clampFinite(Number(e.target.value), 10, 90, freq)))}
             aria-label="Frekuensi sinyal"
-            className="w-full accent-[#06B6D4]"
+            aria-valuetext={`${freq} MHz`}
+            className="w-full min-h-[44px] touch-manipulation accent-[#06B6D4]"
           />
           <button
             type="button"
             onClick={() => applyResult(checkSignalLock(puzzle, freq))}
-            className="rounded-[8px] border-2 border-[#38BDF8] bg-[#0284C7] px-4 py-2 text-xs font-extrabold text-white cursor-pointer"
+            className={`min-h-[44px] touch-manipulation inline-flex items-center justify-center rounded-[8px] border border-[#38BDF8] bg-[#0284C7] px-4 py-2 text-xs font-extrabold text-white cursor-pointer ${BTN_TRANSITION} [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#0369A1]`}
           >
             Kunci Frekuensi
           </button>
@@ -138,7 +149,7 @@ export function PuzzlePanel({ puzzle, onUpdate, onSolved, onFailed, onCancel }: 
                 key={pt}
                 type="button"
                 onClick={() => applyResult(pickPort(puzzle, pt))}
-                className="rounded-[8px] border-2 border-[#334155] bg-[#0F172A] hover:border-[#10B981] py-2.5 font-mono text-sm font-extrabold text-[#A7F3D0] cursor-pointer"
+                className={`min-h-[44px] min-w-[44px] touch-manipulation inline-flex items-center justify-center rounded-[8px] border border-[#334155] bg-[#0F172A] py-2.5 font-mono text-sm font-extrabold text-[#A7F3D0] cursor-pointer ${BTN_TRANSITION} [@media(hover:hover)_and_(pointer:fine)]:hover:border-[#10B981]`}
               >
                 :{pt}
               </button>
