@@ -24,18 +24,26 @@ class RootErrorBoundary extends Component<{ children: ReactNode }, RootErrorStat
     if (this.state.hasError) {
       return (
         <div className="min-h-[100dvh] flex items-center justify-center p-4 bg-[var(--bg-canvas)] text-[var(--text-primary)]">
-          <div className="w-full max-w-md rounded-[var(--radius-card)] border-2 border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[var(--shadow-md)] p-6 space-y-4">
+          <div className="w-full max-w-md rounded-[var(--radius-card)] border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[var(--shadow-md)] p-6 space-y-4">
             <h1 className="text-2xl font-bold">Aplikasi mengalami gangguan</h1>
             <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
               Muat ulang halaman untuk memulihkan tampilan. Progres lokal yang telah disimpan tetap aman.
             </p>
-            <button
-              type="button"
-              onClick={() => window.location.reload()}
-              className="tactile-btn min-h-[44px] px-4 text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)]"
-            >
-              Muat Ulang Halaman
-            </button>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => window.location.reload()}
+                className="tactile-btn min-h-[44px] touch-manipulation px-4 text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)]"
+              >
+                Muat Ulang Halaman
+              </button>
+              <a
+                href="./"
+                className="tactile-btn-flat inline-flex items-center min-h-[44px] touch-manipulation px-4 text-sm font-semibold bg-[var(--bg-subtle)] text-[var(--text-primary)]"
+              >
+                Kembali ke Beranda
+              </a>
+            </div>
           </div>
         </div>
       );
