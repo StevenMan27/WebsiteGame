@@ -11,11 +11,15 @@ import {
   MAX_OBJECT_INDEX,
   clampIndex,
   computeStageLayouts,
+  getEraForIndex,
+  getObjectAt,
   stepCameraPos,
 } from './engine';
-import { SpaceObjectSvg } from './SpaceSvgCosmic';
+import { SPACE_PHOTO_MAP } from './photoMap';
+import { SpaceObjectVisual } from './SpaceObjectVisual';
 import { ComparisonHud } from './components/ComparisonHud';
 import { TimelineScrubber } from './components/TimelineScrubber';
+import './spaceAnim.css';
 
 interface Star { x: number; y: number; r: number; layer: number; alpha: number; phase: number; }
 
@@ -142,22 +146,11 @@ export default function SizeOfSpace() {
   useEffect(() => {
     if (!started) return;
     const onKeyDown = (event: KeyboardEvent): void => {
-      if (event.key === 'ArrowRight' || event.key === 'd' || event.key === 'D') {
-        event.preventDefault();
-        selectIndex(targetRef.current + 1);
-      } else if (event.key === 'ArrowLeft' || event.key === 'a' || event.key === 'A') {
-        event.preventDefault();
-        selectIndex(targetRef.current - 1);
-      } else if (event.key === ' ') {
-        event.preventDefault();
-        setAutoTour((prev) => !prev);
-      } else if (event.key === 'Home') {
-        event.preventDefault();
-        selectIndex(0);
-      } else if (event.key === 'End') {
-        event.preventDefault();
-        selectIndex(MAX_OBJECT_INDEX);
-      }
+      if (event.key === 'ArrowRight' || event.key === 'd' || event.key === 'D') { event.preventDefault(); selectIndex(targetRef.current + 1); }
+      else if (event.key === 'ArrowLeft' || event.key === 'a' || event.key === 'A') { event.preventDefault(); selectIndex(targetRef.current - 1); }
+      else if (event.key === ' ') { event.preventDefault(); setAutoTour((prev) => !prev); }
+      else if (event.key === 'Home') { event.preventDefault(); selectIndex(0); }
+      else if (event.key === 'End') { event.preventDefault(); selectIndex(MAX_OBJECT_INDEX); }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
@@ -199,7 +192,19 @@ export default function SizeOfSpace() {
     selectIndex(targetRef.current + (delta > 0 ? 1 : -1));
   };
 
+  // Preload neighboring NASA/ESA photos so swipes feel instantaneous.
+  useEffect(() => {
+    for (let offset = -1; offset <= 2; offset += 1) {
+      const obj = getObjectAt(targetIndex + offset);
+      const spec = SPACE_PHOTO_MAP[obj.key];
+      if (!spec) continue;
+      const img = new Image();
+      img.src = spec.src;
+    }
+  }, [targetIndex]);
+
   const layouts = computeStageLayouts(cameraPos, viewport.w, viewport.h);
+  const activeEra = getEraForIndex(targetIndex);
 
   return (
     <ImmersiveShell meta={meta}>
@@ -210,27 +215,31 @@ export default function SizeOfSpace() {
         className="relative w-full min-h-[100dvh] overflow-hidden bg-[#05070E] text-[#F8FAFC] select-none touch-pan-y"
       >
         <canvas ref={canvasRef} className="fixed inset-0 w-full h-full pointer-events-none" aria-hidden="true" />
+        <div
+          aria-hidden="true"
+          className="fixed inset-0 pointer-events-none transition-[background] duration-700"
+          style={{
+            background: `radial-gradient(ellipse 62% 52% at 50% 50%, ${activeEra.accent}1f 0%, transparent 72%)`,
+          }}
+        />
 
         {!started ? (
-          <div className="relative z-20 min-h-[100dvh] flex flex-col items-center justify-center px-6 text-center gap-5">
-            <span className="font-mono text-xs font-bold tracking-[0.2em] uppercase text-[#38BDF8] px-3 py-1 rounded-full border border-[#38BDF8]/40 bg-[#05070E]/70">
-              Flagship #01 · 56 Objek Kosmik
+          <div className="relative z-20 min-h-[100dvh] flex flex-col items-center justify-center px-6 text-center gap-5 overflow-hidden">
+            <img src="./images/space/earth.jpg" alt="" aria-hidden="true"
+              className={`pointer-events-none absolute -right-24 -bottom-24 w-[320px] sm:w-[460px] aspect-square rounded-full object-cover mix-blend-screen opacity-65 ${reducedMotion ? '' : 'space-anim-spin'}`}
+              style={{ maskImage: 'radial-gradient(circle, #000 66%, transparent 99%)', WebkitMaskImage: 'radial-gradient(circle, #000 66%, transparent 99%)' }} />
+            <img src="./images/space/saturn.jpg" alt="" aria-hidden="true"
+              className={`pointer-events-none absolute -left-24 top-10 w-[260px] sm:w-[380px] object-contain mix-blend-screen opacity-55 ${reducedMotion ? '' : 'space-anim-float'}`}
+              style={{ maskImage: 'radial-gradient(ellipse 48% 46% at 50% 50%, #000 65%, transparent 100%)', WebkitMaskImage: 'radial-gradient(ellipse 48% 46% at 50% 50%, #000 65%, transparent 100%)' }} />
+            <span className="relative z-10 font-mono text-xs font-bold tracking-[0.2em] uppercase text-[#38BDF8] px-3 py-1 rounded-full border border-[#38BDF8]/40 bg-[#05070E]/75 backdrop-blur-sm">
+              Flagship #01 · 56 Objek · Foto Asli NASA/ESA
             </span>
-            <h1 className="text-4xl sm:text-6xl font-bold tracking-tight drop-shadow-[0_4px_24px_rgba(56,189,248,0.3)]">
-              The Size of Space
-            </h1>
-            <p className="max-w-[520px] text-sm sm:text-base text-[#CBD5E1] leading-relaxed">
-              Bandingkan skala nyata alam semesta dalam satu kamera logaritmik kontinu — dari seorang Astronaut (1.8 m) hingga Observable Universe (93 miliar tahun cahaya).
+            <h1 className="relative z-10 text-4xl sm:text-6xl font-bold tracking-tight drop-shadow-[0_4px_24px_rgba(56,189,248,0.3)]">The Size of Space</h1>
+            <p className="relative z-10 max-w-[520px] text-sm sm:text-base text-[#CBD5E1] leading-relaxed">
+              Bandingkan skala nyata alam semesta dalam kamera logaritmik kontinu, dari Astronaut (1.8 m) hingga Observable Universe (93 miliar tahun cahaya).
             </p>
-            <button
-              type="button"
-              onClick={() => {
-                setStarted(true);
-                sound.milestone();
-                updateBestScore(meta.slug, 1, { mode: 'higher', label: '1/56' });
-              }}
-              className="min-h-[48px] px-7 rounded-[10px] bg-[#38BDF8] text-[#05070E] font-bold text-sm sm:text-base border-2 border-[#E0F2FE] hover:bg-[#7DD3FC] transition-colors"
-            >
+            <button type="button" onClick={() => { setStarted(true); sound.milestone(); updateBestScore(meta.slug, 1, { mode: 'higher', label: '1/56' }); }}
+              className="relative z-10 min-h-[48px] px-7 rounded-full bg-[#38BDF8] text-[#05070E] font-bold text-sm sm:text-base shadow-[0_10px_28px_rgba(56,189,248,0.38)] hover:bg-[#7DD3FC] transition-colors cursor-pointer">
               Mulai Eksplorasi
             </button>
           </div>
@@ -252,11 +261,11 @@ export default function SizeOfSpace() {
                     <div className="relative flex items-center justify-center">
                       <span className="w-2.5 h-2.5 rounded-full bg-[#38BDF8] shadow-[0_0_12px_#38BDF8]" />
                       <span className="absolute left-4 whitespace-nowrap font-mono text-[10px] font-semibold text-[#BAE6FD] bg-[#05070E]/80 px-1.5 py-0.5 rounded border border-[#38BDF8]/40">
-                        ← {item.object.name}
+                        {item.object.name}
                       </span>
                     </div>
                   ) : (
-                    <SpaceObjectSvg object={item.object} className="w-full h-full drop-shadow-[0_0_32px_rgba(56,189,248,0.16)]" />
+                    <SpaceObjectVisual object={item.object} reducedMotion={reducedMotion} className="w-full h-full" />
                   )}
                 </div>
               ))}
