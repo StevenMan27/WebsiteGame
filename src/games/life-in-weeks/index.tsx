@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useAppContext } from '../../app/components/AppContext';
 import { DownloadIcon, TrashIcon } from '../../app/components/Icons';
 import { renderAndExportPng } from '../../engine/exportCanvasPng';
@@ -27,7 +27,8 @@ import {
 const SLUG = 'life-in-weeks';
 
 function validateBirthStr(raw: unknown): string | null {
-  return typeof raw === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(raw) ? raw : null;
+  if (typeof raw !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(raw)) return null;
+  return raw;
 }
 
 function validateAge(raw: unknown): number | null {
@@ -45,6 +46,12 @@ export default function LifeInWeeks() {
   const [selectedWeek, setSelectedWeek] = useState<number | null>(null);
   const [noteInput, setNoteInput] = useState<string>('');
   const [exportStatus, setExportStatus] = useState<string>('');
+  const [announcement, setAnnouncement] = useState<string>('');
+  const exportTimerRef = useRef<number>(0);
+
+  useEffect(() => () => {
+    if (exportTimerRef.current !== 0) window.clearTimeout(exportTimerRef.current);
+  }, []);
 
   const birthDate = useMemo(() => parseBirthDate(birthStr), [birthStr]);
   const totalWeeks = targetAge * WEEKS_PER_YEAR;
@@ -61,6 +68,7 @@ export default function LifeInWeeks() {
       sound.click();
       setSelectedWeek(weekIdx);
       setNoteInput(milestones[String(weekIdx)] ?? '');
+      setAnnouncement(`Minggu ${weekIdx + 1} dipilih, usia ${formatWeekAge(weekIdx)}.`);
     },
     [milestones, sound],
   );
@@ -77,6 +85,7 @@ export default function LifeInWeeks() {
     });
     updateBestScore(SLUG, weeksLived, { mode: 'higher', label: `${weeksLived.toLocaleString('id-ID')} mgg` });
     sound.success();
+    setAnnouncement(cleaned ? `Milestone minggu ${selectedWeek + 1} disimpan.` : `Milestone minggu ${selectedWeek + 1} dihapus.`);
     setSelectedWeek(null);
     setNoteInput('');
   }, [noteInput, selectedWeek, setMilestones, sound, weeksLived]);
@@ -136,7 +145,9 @@ export default function LifeInWeeks() {
       ctx.fillText(`${Object.keys(milestones).length} milestone tersimpan`, 48, h - 28);
     });
     setExportStatus(ok ? 'Poster PNG berhasil diunduh.' : 'Gagal mengekspor PNG.');
-    window.setTimeout(() => setExportStatus(''), 2600);
+    setAnnouncement(ok ? 'Poster PNG berhasil diunduh.' : 'Gagal mengekspor PNG.');
+    if (exportTimerRef.current !== 0) window.clearTimeout(exportTimerRef.current);
+    exportTimerRef.current = window.setTimeout(() => setExportStatus(''), 2600);
   }, [birthStr, milestones, pct, sound, targetAge, totalWeeks, weeksLived]);
 
   const milestoneEntries = useMemo(
@@ -153,26 +164,28 @@ export default function LifeInWeeks() {
         <div className="flex flex-wrap items-end gap-3">
           <label className="text-xs font-bold text-[var(--muted)]">
             Tanggal Lahir
-            <input type="date" value={birthStr} max={new Date().toISOString().slice(0, 10)}
+            <input type="date" value={birthStr} max={new Date().toISOString().slice(0, 10)} required
               onChange={(e) => setBirthStr(e.target.value)}
-              className="mt-1 block min-h-[38px] rounded-xl border border-[var(--border)] bg-[var(--bg)] px-2.5 font-mono text-xs text-[var(--ink)]" />
+              className="mt-1 block min-h-[44px] rounded-xl border border-[var(--border)] bg-[var(--bg)] px-2.5 font-mono text-xs text-[var(--ink)]" />
           </label>
           <label className="text-xs font-bold text-[var(--muted)]">
             Target Usia: <span className="font-mono text-[var(--accent)]">{targetAge} thn</span>
             <input type="range" min={MIN_TARGET_AGE} max={MAX_TARGET_AGE} value={targetAge}
-              onChange={(e) => setTargetAge(Number(e.target.value))}
-              className="mt-1 block h-9 w-32 accent-[var(--accent)]" />
+              onChange={(e) => setTargetAge(Math.round(clampFinite(Number(e.target.value), MIN_TARGET_AGE, MAX_TARGET_AGE, DEFAULT_TARGET_AGE)))}
+              aria-label="Target usia dalam tahun"
+              className="mt-1 block min-h-[44px] w-32 touch-manipulation accent-[var(--accent)]" />
           </label>
         </div>
 
         <button type="button" onClick={() => void handleExportPng()}
-          className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-xl bg-[var(--accent)] px-4 py-2 text-xs font-bold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:bg-[var(--accent-hover)] hover:shadow-[var(--shadow-md)]">
+          className="inline-flex min-h-[44px] touch-manipulation cursor-pointer items-center gap-1.5 rounded-xl bg-[var(--accent)] px-4 py-2 text-xs font-bold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] transition-[transform,background-color,box-shadow] duration-150 ease-[var(--ease-out-expo)] [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-0.5 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--accent-hover)] [@media(hover:hover)_and_(pointer:fine)]:hover:shadow-[var(--shadow-md)]">
           <DownloadIcon className="h-4 w-4" />
           Export PNG
         </button>
       </div>
 
-      {exportStatus && <p className="text-xs font-semibold text-[#10B981]">{exportStatus}</p>}
+      <p role="status" aria-live="polite" className="sr-only">{announcement}</p>
+      {exportStatus && <p role="status" className="text-xs font-semibold text-[var(--status-success)]">{exportStatus}</p>}
 
       <div className="grid grid-cols-3 gap-2.5">
         <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-[var(--shadow-sm)]">
@@ -225,7 +238,8 @@ export default function LifeInWeeks() {
                 {formatWeekAge(selectedWeek)} · {formatWeekDate(birthDate, selectedWeek)}
               </p>
             </div>
-            <button type="button" onClick={() => setSelectedWeek(null)} className="cursor-pointer text-xs font-bold text-[var(--muted)]">
+            <button type="button" onClick={() => { setSelectedWeek(null); setAnnouncement('Panel milestone ditutup.'); }}
+              className="min-h-[44px] min-w-[44px] touch-manipulation cursor-pointer rounded-xl px-3 text-xs font-bold text-[var(--muted)] transition-colors duration-150 ease-[var(--ease-out-expo)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--bg)]">
               Tutup
             </button>
           </div>
@@ -235,11 +249,12 @@ export default function LifeInWeeks() {
               value={noteInput}
               maxLength={MILESTONE_MAX_LEN}
               placeholder="Contoh: Lulus kuliah, kerja pertama..."
-              onChange={(e) => setNoteInput(e.target.value)}
-              className="min-h-[40px] flex-1 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 text-sm text-[var(--ink)]"
+              onChange={(e) => setNoteInput(sanitizeUserText(e.target.value, MILESTONE_MAX_LEN))}
+              aria-label="Catatan milestone"
+              className="min-h-[44px] flex-1 touch-manipulation rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 text-sm text-[var(--ink)]"
             />
             <button type="button" onClick={handleSaveMilestone}
-              className="min-h-[40px] cursor-pointer rounded-xl bg-[var(--accent)] px-4 text-xs font-bold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] hover:bg-[var(--accent-hover)]">
+              className="min-h-[44px] touch-manipulation cursor-pointer rounded-xl bg-[var(--accent)] px-4 text-xs font-bold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] transition-colors duration-150 ease-[var(--ease-out-expo)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--accent-hover)]">
               Simpan
             </button>
           </div>
@@ -254,10 +269,10 @@ export default function LifeInWeeks() {
               <li key={item.key} className="flex items-center justify-between gap-2 rounded-lg border border-[var(--border)]/25 bg-[var(--bg)] px-3 py-1.5 text-xs">
                 <span>
                   <strong className="font-mono text-[var(--accent)]">Mgg #{item.weekIdx + 1}</strong>{' '}
-                  <span className="text-[var(--muted)]">({formatWeekDate(birthDate, item.weekIdx)})</span> — {item.note}
+                  <span className="text-[var(--muted)]">({formatWeekDate(birthDate, item.weekIdx)})</span> - {item.note}
                 </span>
-                <button type="button" onClick={() => handleDeleteMilestone(item.key)} aria-label="Hapus milestone"
-                  className="cursor-pointer p-1 text-[#EF4444]">
+                <button type="button" onClick={() => handleDeleteMilestone(item.key)} aria-label={`Hapus milestone minggu ${item.weekIdx + 1}`}
+                  className="inline-flex min-h-[44px] min-w-[44px] touch-manipulation cursor-pointer items-center justify-center rounded-xl text-[var(--status-danger)] transition-colors duration-150 ease-[var(--ease-out-expo)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--bg)]">
                   <TrashIcon className="h-3.5 w-3.5" />
                 </button>
               </li>
