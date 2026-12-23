@@ -99,7 +99,7 @@ export default function LightsOutGrid() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border-2 border-[var(--border)] bg-[var(--surface)] px-4 py-3 shadow-[4px_4px_0px_var(--shadow)]">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 shadow-[var(--shadow-sm)]">
         <div className="flex flex-wrap items-center gap-4">
           <div>
             <span className="block text-[11px] font-semibold uppercase text-[var(--muted)]">Langkah</span>
@@ -122,33 +122,33 @@ export default function LightsOutGrid() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-lg border-2 border-[var(--border)] bg-[var(--bg)] p-0.5">
+          <div className="inline-flex rounded-xl border border-[var(--border)] bg-[var(--bg)] p-0.5">
             {GRID_SIZES.map((s) => (
               <button key={s} type="button" onClick={() => startNewPuzzle(s)}
-                className={`min-h-[34px] cursor-pointer rounded-md px-2.5 font-mono text-xs font-bold ${
-                  size === s ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'text-[var(--ink)]'
+                className={`min-h-[34px] cursor-pointer rounded-lg px-2.5 font-mono text-xs font-bold transition-colors ${
+                  size === s ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'text-[var(--ink)] hover:bg-[var(--surface)]'
                 }`}>
                 {s}×{s}
               </button>
             ))}
           </div>
           <button type="button" onClick={handleHint} disabled={solved}
-            className="min-h-[38px] cursor-pointer rounded-lg border-2 border-[var(--border)] bg-[#F59E0B] px-3 py-1.5 text-xs font-bold text-[#0F172A] shadow-[3px_3px_0px_var(--shadow)] disabled:opacity-50">
+            className="min-h-[38px] cursor-pointer rounded-xl bg-[#F59E0B] px-3.5 py-1.5 text-xs font-bold text-[#0F172A] shadow-[var(--shadow-sm)] transition-all hover:bg-[#D97706] disabled:opacity-50">
             Hint
           </button>
           <button type="button" onClick={resetCurrent}
-            className="min-h-[38px] cursor-pointer rounded-lg border-2 border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 text-xs font-bold text-[var(--ink)] shadow-[3px_3px_0px_var(--shadow)]">
+            className="min-h-[38px] cursor-pointer rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-1.5 text-xs font-bold text-[var(--ink)] shadow-[var(--shadow-sm)] hover:bg-[var(--surface)]">
             Reset
           </button>
           <button type="button" onClick={() => startNewPuzzle(size)}
-            className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-lg border-2 border-[var(--border)] bg-[var(--accent)] px-3.5 py-1.5 text-xs font-bold text-[var(--accent-ink)] shadow-[3px_3px_0px_var(--shadow)] hover:bg-[var(--accent-hover)]">
+            className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-xl bg-[var(--accent)] px-3.5 py-1.5 text-xs font-bold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:bg-[var(--accent-hover)]">
             <ResetIcon className="h-3.5 w-3.5" />
             Acak Baru
           </button>
         </div>
       </div>
 
-      <div className="rounded-2xl border-2 border-[var(--border)] bg-[var(--surface)] p-4 shadow-[4px_4px_0px_var(--shadow)] sm:p-6">
+      <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[var(--shadow-md)] sm:p-6">
         <div
           className="mx-auto grid gap-2 sm:gap-2.5"
           style={{
@@ -171,14 +171,14 @@ export default function LightsOutGrid() {
                 animate={solved && !reducedMotion ? { scale: [1, 1.08, 1] } : { scale: 1 }}
                 transition={solved ? { delay: (row + col) * 0.04, duration: 0.35 } : spring}
                 aria-label={`Sel baris ${row + 1} kolom ${col + 1}, lampu ${isOn ? 'menyala' : 'mati'}${isHint ? ', disarankan hint' : ''}`}
-                className={`aspect-square min-h-[46px] cursor-pointer rounded-xl border-2 transition-colors ${
+                className={`aspect-square min-h-[46px] cursor-pointer rounded-2xl border transition-all ${
                   isHint
-                    ? 'border-[#0F172A] bg-[#F59E0B] ring-4 ring-[#FCD34D] shadow-[3px_3px_0px_var(--shadow)]'
+                    ? 'border-[#FDE047] bg-gradient-to-br from-[#FCD34D] to-[#F59E0B] ring-4 ring-[#FCD34D]/50 shadow-[0_0_22px_rgba(245,158,11,0.5)]'
                     : isOn
-                      ? 'border-[#0F172A] bg-[#2563EB] shadow-[3px_3px_0px_var(--shadow)] hover:bg-[#3B82F6]'
+                      ? 'border-white/25 bg-gradient-to-br from-[#60A5FA] to-[#2563EB] shadow-[0_0_20px_rgba(37,99,235,0.48)] hover:brightness-110'
                       : solved
-                        ? 'border-[#059669] bg-[#10B981]/25'
-                        : 'border-[var(--border)] bg-[#0F172A]/90 dark:bg-[#1E293B]'
+                        ? 'border-[#34D399]/60 bg-[#10B981]/20'
+                        : 'border-slate-700/60 bg-gradient-to-br from-[#1E293B] to-[#0F172A] shadow-inner'
                 }`}
               />
             );
@@ -193,7 +193,7 @@ export default function LightsOutGrid() {
 
         {solved && (
           <motion.div initial={reducedMotion ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={spring}
-            className="mx-auto mt-5 max-w-md rounded-xl border-2 border-[var(--border)] bg-[var(--bg)] p-4 text-center">
+            className="mx-auto mt-5 max-w-md rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-4 text-center shadow-[var(--shadow-sm)]">
             <div className="inline-flex items-center gap-2 font-display text-lg font-bold text-[var(--ink)]">
               <TrophyIcon className="h-5 w-5 text-[var(--accent)]" />
               {isNewBest ? 'Rekor Efisiensi Baru!' : 'Semua Lampu Padam!'}
@@ -207,7 +207,7 @@ export default function LightsOutGrid() {
                 : `Selisih +${moves - puzzle.optimalMoves} langkah dari optimal.`}
             </p>
             <button type="button" onClick={() => startNewPuzzle(size)}
-              className="mt-4 inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-lg border-2 border-[var(--border)] bg-[var(--accent)] px-5 py-2 text-sm font-bold text-[var(--accent-ink)] shadow-[3px_3px_0px_var(--shadow)] hover:bg-[var(--accent-hover)]">
+              className="mt-4 inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-2 text-sm font-bold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] transition-all hover:bg-[var(--accent-hover)]">
               <ResetIcon className="h-4 w-4" />
               Puzzle Berikutnya
             </button>
