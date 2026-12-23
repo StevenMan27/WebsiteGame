@@ -74,3 +74,29 @@ export function formatSpeedrunMs(ms: number): string {
   const tenths = Math.floor((clamped % 1000) / 100);
   return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}.${tenths}`;
 }
+
+function channelToLinear(value: number): number {
+  const srgb = value / 255;
+  return srgb <= 0.03928 ? srgb / 12.92 : Math.pow((srgb + 0.055) / 1.055, 2.4);
+}
+
+function hexLuminance(hex: string): number | null {
+  const match = /^#([0-9a-f]{6})$/i.exec(hex);
+  const digits = match?.[1];
+  if (!digits) return null;
+  const value = Number.parseInt(digits, 16);
+  const r = channelToLinear((value >> 16) & 255);
+  const g = channelToLinear((value >> 8) & 255);
+  const b = channelToLinear(value & 255);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+/** Picks white or dark ink for a disk label so text contrast meets WCAG AA. */
+export function getDiskTextColor(hexColor: string): string {
+  const luminance = hexLuminance(hexColor);
+  const darkLuminance = hexLuminance('#0F172A') ?? 0.0088;
+  if (luminance === null) return '#FFFFFF';
+  const lightContrast = 1.05 / (luminance + 0.05);
+  const darkContrast = (luminance + 0.05) / (darkLuminance + 0.05);
+  return lightContrast >= darkContrast ? '#FFFFFF' : '#0F172A';
+}
