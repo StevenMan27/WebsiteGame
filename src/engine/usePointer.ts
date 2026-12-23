@@ -35,6 +35,9 @@ export function getRelativePoint(
   };
 }
 
+const SWIPE_IGNORE_SELECTOR =
+  'button, a, input, textarea, select, [role="slider"], [contenteditable="true"]';
+
 export function detectSwipeDirection(
   dx: number,
   dy: number,
@@ -43,10 +46,13 @@ export function detectSwipeDirection(
   const absX = Math.abs(dx);
   const absY = Math.abs(dy);
   if (absX < threshold && absY < threshold) return null;
-  if (absX >= absY) {
+  if (absX > absY) {
     return dx > 0 ? 'right' : 'left';
   }
-  return dy > 0 ? 'down' : 'up';
+  if (absY > absX) {
+    return dy > 0 ? 'down' : 'up';
+  }
+  return null;
 }
 
 /**
@@ -60,6 +66,10 @@ export function usePointer(options: UsePointerOptions = {}) {
 
   const onPointerDown = useCallback(
     (event: ReactPointerEvent<HTMLElement>): void => {
+      const target = event.target;
+      if (target instanceof Element && target.closest(SWIPE_IGNORE_SELECTOR)) {
+        return;
+      }
       const point = getRelativePoint(event.currentTarget, event.clientX, event.clientY);
       startRef.current = { x: point.x, y: point.y, pointerId: event.pointerId };
       isDownRef.current = true;
