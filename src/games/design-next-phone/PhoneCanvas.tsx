@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import type { PointerEvent } from 'react';
 import { motion } from 'framer-motion';
+import { resolveTransition, TRANSITION_PANEL, TRANSITION_FAST } from '../../engine/motionPresets';
 import { HARDWARE_PARTS } from './data';
 import type { BodySize, HardwarePart, PhoneSide, PlacedPart } from './data';
 
@@ -78,7 +79,7 @@ function PartVisual({ def }: { def: HardwarePart }) {
   }
   if (def.kind === 'cam') {
     return (
-      <div className="flex h-full w-full items-center justify-center rounded-full border-2 border-[#CBD5E1] bg-[#0F172A]">
+      <div className="flex h-full w-full items-center justify-center rounded-full border border-[#CBD5E1] bg-[#0F172A]">
         <div className="h-1/2 w-1/2 rounded-full border border-white/60" style={{ backgroundColor: def.accent }} />
       </div>
     );
@@ -86,13 +87,13 @@ function PartVisual({ def }: { def: HardwarePart }) {
   if (def.id === 'cup') {
     return (
       <div className="flex h-full w-full items-center justify-center rounded-full border-4 border-[#0F172A]" style={{ backgroundColor: def.accent }}>
-        <div className="h-2/3 w-2/3 rounded-full border-2 border-[#0F172A] bg-[#FDE68A]" />
+        <div className="h-2/3 w-2/3 rounded-full border border-[#0F172A] bg-[#FDE68A]" />
       </div>
     );
   }
   return (
     <div
-      className="flex h-full w-full items-center justify-center border-2 border-[#0F172A] px-1 text-center font-mono text-[9px] font-bold leading-tight text-white"
+      className="flex h-full w-full items-center justify-center border border-[#0F172A] px-1 text-center font-mono text-[9px] font-bold leading-tight text-white"
       style={{ backgroundColor: def.accent, borderRadius: def.id === 'oled' ? 12 : 4 }}
     >
       {def.id === 'oled' ? 'DISPLAY' : def.label.split(' ')[0]}
@@ -114,6 +115,11 @@ export function PhoneCanvas({
   const frameRef = useRef<HTMLDivElement | null>(null);
   const visibleParts = parts.filter((p) => p.side === side);
   const partMap = new Map(HARDWARE_PARTS.map((h) => [h.id, h]));
+  const flipTransition = resolveTransition(
+    { ...TRANSITION_PANEL, duration: 0.45 },
+    reducedMotion,
+  );
+  const popTransition = resolveTransition({ ...TRANSITION_FAST, duration: 0.16 }, reducedMotion);
 
   const onPartDown = (e: PointerEvent<HTMLDivElement>, p: PlacedPart, def: HardwarePart): void => {
     e.stopPropagation();
@@ -160,7 +166,7 @@ export function PhoneCanvas({
     >
       <motion.div
         animate={{ rotateY: side === 'back' ? 180 : 0 }}
-        transition={{ duration: reducedMotion ? 0 : 0.45, ease: [0.22, 1, 0.36, 1] }}
+        transition={flipTransition}
         style={{ width: body.width, height: body.height, transformStyle: 'preserve-3d' }}
         className="relative"
       >
@@ -184,7 +190,7 @@ export function PhoneCanvas({
                 key={p.uid}
                 initial={reducedMotion ? false : { scale: 0.7 }}
                 animate={{ scale: 1 }}
-                transition={{ duration: 0.16 }}
+                transition={popTransition}
                 onPointerDown={(e) => onPartDown(e, p, def)}
                 onPointerMove={(e) => onPartMove(e, def)}
                 onPointerUp={onPartUp}
