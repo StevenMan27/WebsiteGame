@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 4 - Multi-Agent Fix-All + Migrasi Console Shelf x Soft Modern + Re-Audit UI/UX Internasional (Tahap 0 Foundation)
 - **Total Game Selesai:** `70/70` (Tahap 1 migrasi per game berjalan)
-- **File Terakhir Di-Push:** `src/engine/usePointer.ts` (swipe abaikan target interactive via `SWIPE_IGNORE_SELECTOR`, tolak diagonal seri `|dx| == |dy|`)
+- **File Terakhir Di-Push:** `src/app/components/GameShell.tsx` (7 `hover:border-accent` dibungkus media query hover fine-pointer)
 - **Status Build & Security Audit:** `typecheck` lulus (`0` error) setelah edit Tahap 0
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Tunggu sub-agen `design-next-phone` & `im-not-a-robot`, lalu commit per file dan lanjut 2 game berikutnya (1 sub-agen per game).
+- **TUGAS PERSIS BERIKUTNYA:** Bungkus hover di `ImmersiveShell.tsx` dengan media query, lalu commit hasil sub-agen `design-next-phone` & `im-not-a-robot`.
 
 ---
 

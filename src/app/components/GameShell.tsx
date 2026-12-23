@@ -73,7 +73,7 @@ export function GameShell({ meta, hud, onReset, saveBridge = null, children }: G
           <div className="flex items-center gap-2.5 min-w-0">
             <Link
               to="/"
-              className="tactile-btn-flat inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-full text-sm font-semibold bg-[var(--bg-surface)] text-[var(--text-primary)] whitespace-nowrap shrink-0 shadow-[var(--shadow-sm)] hover:border-[var(--accent)]"
+              className="tactile-btn-flat inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-full text-sm font-semibold bg-[var(--bg-surface)] text-[var(--text-primary)] whitespace-nowrap shrink-0 shadow-[var(--shadow-sm)] [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--accent)]"
             >
               <ArrowLeftIcon className="w-4 h-4" />
               <span>Hub</span>
@@ -103,7 +103,7 @@ export function GameShell({ meta, hud, onReset, saveBridge = null, children }: G
               onClick={() => setInfoOpen(true)}
               aria-label="Buka panduan permainan"
               title="Panduan"
-              className="tactile-btn-flat min-w-[44px] min-h-[44px] px-3 rounded-full inline-flex items-center justify-center gap-1.5 bg-[var(--bg-surface)] text-[var(--text-primary)] text-xs font-semibold hover:border-[var(--accent)]"
+              className="tactile-btn-flat min-w-[44px] min-h-[44px] px-3 rounded-full inline-flex items-center justify-center gap-1.5 bg-[var(--bg-surface)] text-[var(--text-primary)] text-xs font-semibold [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--accent)]"
             >
               <InfoIcon className="w-4 h-4" />
               <span className="hidden xl:inline">Panduan</span>
@@ -115,7 +115,7 @@ export function GameShell({ meta, hud, onReset, saveBridge = null, children }: G
               aria-label={soundMuted ? 'Aktifkan suara' : 'Bisukan suara'}
               aria-pressed={!soundMuted}
               title={soundMuted ? 'Suara mati' : 'Suara aktif'}
-              className="tactile-btn-flat min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--accent)]"
+              className="tactile-btn-flat min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center bg-[var(--bg-surface)] text-[var(--text-primary)] [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--accent)]"
             >
               {soundMuted ? (
                 <VolumeOffIcon className="w-4 h-4 text-[var(--status-danger)]" />
@@ -133,7 +133,7 @@ export function GameShell({ meta, hud, onReset, saveBridge = null, children }: G
               className={`tactile-btn-flat min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center ${
                 reducedMotion
                   ? 'bg-[var(--accent-soft)] text-[var(--accent-soft-ink)]'
-                  : 'bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--accent)]'
+                  : 'bg-[var(--bg-surface)] text-[var(--text-primary)] [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--accent)]'
               }`}
             >
               <MotionIcon className="w-4 h-4" />
@@ -144,7 +144,7 @@ export function GameShell({ meta, hud, onReset, saveBridge = null, children }: G
               onClick={toggleTheme}
               aria-label={theme === 'dark' ? 'Beralih ke mode terang' : 'Beralih ke mode gelap'}
               title={theme === 'dark' ? 'Mode Terang' : 'Mode Gelap'}
-              className="tactile-btn-flat min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--accent)]"
+              className="tactile-btn-flat min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center bg-[var(--bg-surface)] text-[var(--text-primary)] [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--accent)]"
             >
               {theme === 'dark' ? <SunIcon className="w-4 h-4" /> : <MoonIcon className="w-4 h-4" />}
             </button>
@@ -155,7 +155,7 @@ export function GameShell({ meta, hud, onReset, saveBridge = null, children }: G
                 onClick={() => setSaveOpen(true)}
                 aria-label="Buka Save Slot"
                 title="Save Slot"
-                className="tactile-btn-flat min-w-[44px] min-h-[44px] px-3 rounded-full inline-flex items-center justify-center gap-1.5 bg-[var(--bg-surface)] text-[var(--text-primary)] text-xs font-semibold hover:border-[var(--accent)]"
+                className="tactile-btn-flat min-w-[44px] min-h-[44px] px-3 rounded-full inline-flex items-center justify-center gap-1.5 bg-[var(--bg-surface)] text-[var(--text-primary)] text-xs font-semibold [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--accent)]"
               >
                 <SaveIcon className="w-4 h-4" />
                 <span className="hidden lg:inline">Save</span>
@@ -171,7 +171,7 @@ export function GameShell({ meta, hud, onReset, saveBridge = null, children }: G
                 className={`tactile-btn-flat min-w-[44px] min-h-[44px] px-3 rounded-full inline-flex items-center justify-center gap-1.5 text-xs font-semibold ${
                   confirmReset
                     ? 'bg-[var(--status-danger-solid)] text-[var(--status-solid-ink)] border-transparent'
-                    : 'bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--accent)]'
+                    : 'bg-[var(--bg-surface)] text-[var(--text-primary)] [@media(hover:hover)_and_(pointer:fine)]:hover:border-[var(--accent)]'
                 }`}
               >
                 <ResetIcon className="w-4 h-4" />
