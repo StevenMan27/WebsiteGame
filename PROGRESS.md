@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 4 - Multi-Agent Fix-All + Migrasi Console Shelf x Soft Modern + Re-Audit UI/UX Internasional (Tahap 0 Foundation)
 - **Total Game Selesai:** `70/70` (Tahap 1 migrasi per game berjalan)
-- **File Terakhir Di-Push:** `src/games/im-not-a-robot/banner.svg` (transform-box + origin tengah pada scan)
+- **File Terakhir Di-Push:** `src/games/pendulum-stacker/banner.svg` (transform-box + origin tengah pada top)
 - **Status Build & Security Audit:** typecheck 0 error, build lulus, npm audit --omit=dev 0 vuln (QA final `synthmon-league`)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Commit `pendulum-stacker` banner; lalu `hex-territory-capture` per file.
+- **TUGAS PERSIS BERIKUTNYA:** Tunggu laporan `hex-territory-capture` & `boids-flock-simulator`, commit per file.
 
 ---
 

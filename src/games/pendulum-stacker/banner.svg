@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" role="img" aria-label="Pendulum Stacker">
   <style>
-    .top{animation:swing 1.8s ease-in-out infinite alternate}
+    .top{transform-box:fill-box;transform-origin:center;animation:swing 1.8s ease-in-out infinite alternate}
     @keyframes swing{from{transform:translateX(-48px)}to{transform:translateX(48px)}}
     @media (prefers-reduced-motion:reduce){.top{animation:none}}
   </style>
