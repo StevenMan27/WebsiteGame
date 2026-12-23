@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import type { PointerEvent } from 'react';
 import { FISH_LIST, type FishDef, type SeasonId } from './data';
 
 interface FishingMiniGameProps {
@@ -8,6 +9,15 @@ interface FishingMiniGameProps {
   onCast: () => boolean;
   onCatch: (fish: FishDef) => void;
   onMiss: () => void;
+}
+
+interface SimState {
+  fishPos: number;
+  fishTarget: number;
+  barPos: number;
+  barVel: number;
+  progress: number;
+  timer: number;
 }
 
 export function FishingMiniGame({
@@ -20,16 +30,25 @@ export function FishingMiniGame({
 }: FishingMiniGameProps) {
   const seasonalFish = FISH_LIST.filter((f) => f.season === season);
   const [activeFish, setActiveFish] = useState<FishDef | null>(null);
-  const [fishPos, setFishPos] = useState(50);
-  const [barPos, setBarPos] = useState(40);
-  const [progress, setProgress] = useState(32);
   const [status, setStatus] = useState('Lempar kail untuk menangkap ikan musim ini.');
 
   const holdingRef = useRef(false);
   const fishRef = useRef<FishDef | null>(null);
-  const simRef = useRef({ fishPos: 50, fishTarget: 65, barPos: 40, barVel: 0, progress: 32, timer: 0 });
+  const simRef = useRef<SimState>({ fishPos: 50, fishTarget: 65, barPos: 40, barVel: 0, progress: 32, timer: 0 });
   const cbRef = useRef({ onCatch, onMiss });
   cbRef.current = { onCatch, onMiss };
+  const barElRef = useRef<HTMLDivElement | null>(null);
+  const fishElRef = useRef<HTMLDivElement | null>(null);
+  const progressElRef = useRef<HTMLDivElement | null>(null);
+  const progressTextRef = useRef<HTMLSpanElement | null>(null);
+
+  const paint = useCallback((): void => {
+    const s = simRef.current;
+    if (barElRef.current) barElRef.current.style.bottom = `${s.barPos}%`;
+    if (fishElRef.current) fishElRef.current.style.bottom = `calc(${s.fishPos}% - 10px)`;
+    if (progressElRef.current) progressElRef.current.style.width = `${s.progress}%`;
+    if (progressTextRef.current) progressTextRef.current.textContent = `${Math.round(s.progress)}%`;
+  }, []);
 
   const startCast = useCallback((): void => {
     if (fishRef.current) return;
@@ -42,12 +61,10 @@ export function FishingMiniGame({
     if (!picked) return;
     fishRef.current = picked;
     simRef.current = { fishPos: 50, fishTarget: 25 + Math.random() * 50, barPos: 36, barVel: 0, progress: 34, timer: 0 };
+    paint();
     setActiveFish(picked);
-    setFishPos(50);
-    setBarPos(36);
-    setProgress(34);
     setStatus(`Strike! Jaga kotak hijau tetap mengenai ikan (${picked.difficulty}/5).`);
-  }, [energyCost, onCast, seasonalFish]);
+  }, [energyCost, onCast, paint, seasonalFish]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent): void => {
@@ -59,11 +76,16 @@ export function FishingMiniGame({
     const onKeyUp = (e: KeyboardEvent): void => {
       if (e.code === 'Space') holdingRef.current = false;
     };
+    const onBlur = (): void => {
+      holdingRef.current = false;
+    };
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('keyup', onKeyUp);
+    window.addEventListener('blur', onBlur);
     return () => {
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
+      window.removeEventListener('blur', onBlur);
     };
   }, []);
 
@@ -72,15 +94,17 @@ export function FishingMiniGame({
     const barSize = Math.max(18, 30 - activeFish.difficulty * 2);
     let last = performance.now();
     let rafId = 0;
+    let disposed = false;
 
     const tick = (now: number): void => {
+      rafId = 0;
+      if (disposed || document.hidden) return;
       const fish = fishRef.current;
       if (!fish) return;
       const dt = Math.min(0.05, Math.max(0.004, (now - last) / 1000));
       last = now;
       const s = simRef.current;
 
-      // Update fish target periodically
       s.timer -= dt;
       if (s.timer <= 0) {
         s.timer = Math.max(0.45, 1.35 - fish.difficulty * 0.16) + Math.random() * 0.4;
@@ -90,7 +114,6 @@ export function FishingMiniGame({
       const diff = s.fishTarget - s.fishPos;
       s.fishPos += Math.sign(diff) * Math.min(Math.abs(diff), speed * dt);
 
-      // Player bar physics
       const accel = holdingRef.current ? 155 : -135;
       s.barVel = Math.max(-75, Math.min(75, s.barVel + accel * dt));
       s.barPos += s.barVel * dt;
@@ -105,10 +128,7 @@ export function FishingMiniGame({
 
       const inside = s.fishPos >= s.barPos && s.fishPos <= s.barPos + barSize;
       s.progress = Math.max(0, Math.min(100, s.progress + (inside ? 34 : -22) * dt));
-
-      setFishPos(s.fishPos);
-      setBarPos(s.barPos);
-      setProgress(s.progress);
+      paint();
 
       if (s.progress >= 100) {
         fishRef.current = null;
@@ -129,31 +149,67 @@ export function FishingMiniGame({
       rafId = window.requestAnimationFrame(tick);
     };
 
-    rafId = window.requestAnimationFrame(tick);
-    return () => {
-      window.cancelAnimationFrame(rafId);
+    const schedule = (): void => {
+      if (rafId === 0 && !disposed && !document.hidden) {
+        rafId = window.requestAnimationFrame(tick);
+      }
     };
-  }, [activeFish]);
+    const onVisibility = (): void => {
+      if (document.hidden) {
+        if (rafId !== 0) {
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        holdingRef.current = false;
+      } else {
+        last = performance.now();
+        schedule();
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    schedule();
+    return () => {
+      disposed = true;
+      document.removeEventListener('visibilitychange', onVisibility);
+      if (rafId !== 0) window.cancelAnimationFrame(rafId);
+      holdingRef.current = false;
+    };
+  }, [activeFish, paint]);
 
   const barSize = activeFish ? Math.max(18, 30 - activeFish.difficulty * 2) : 26;
 
+  const releaseHold = (): void => {
+    holdingRef.current = false;
+  };
+
+  const handleHoldDown = (e: PointerEvent<HTMLButtonElement>): void => {
+    holdingRef.current = true;
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      // Ignore synthetic capture error.
+    }
+  };
+
   return (
-    <div className="rounded-[12px] border-2 border-[var(--border-strong)] bg-[var(--surface-card)] p-4 flex flex-col gap-3">
+    <div className="rounded-[12px] border border-[var(--border-strong)] bg-[var(--surface-card)] p-4 flex flex-col gap-3">
       <div className="flex items-center justify-between gap-2 flex-wrap">
         <span className="text-sm font-extrabold text-[var(--text-primary)]">Dermaga Pancing</span>
         <span className="text-xs font-bold text-[var(--text-muted)]">Biaya: {energyCost} energi · Sisa: {energy}</span>
       </div>
-      <p className="text-xs font-semibold text-[var(--text-secondary)]">{status}</p>
+      <p role="status" aria-live="polite" className="text-xs font-semibold text-[var(--text-secondary)]">{status}</p>
 
       <div className="flex items-stretch gap-4">
-        <div className="relative h-56 w-14 rounded-[10px] border-2 border-[var(--border-strong)] bg-[#0C4A6E] overflow-hidden shrink-0">
+        <div className="relative h-56 w-14 rounded-[10px] border border-[var(--border-strong)] bg-[#0C4A6E] overflow-hidden shrink-0">
           <div
-            className="absolute left-1 right-1 rounded-[6px] border-2 border-[#DCFCE7] bg-[#22C55E]/70"
-            style={{ bottom: `${barPos}%`, height: `${barSize}%` }}
+            ref={barElRef}
+            className="absolute left-1 right-1 rounded-[6px] border border-[#DCFCE7] bg-[#22C55E]/70"
+            style={{ bottom: '36%', height: `${barSize}%` }}
           />
           <div
-            className="absolute left-1/2 -translate-x-1/2 w-5 h-5 rounded-full border-2 border-[#0F172A]"
-            style={{ bottom: `calc(${fishPos}% - 10px)`, backgroundColor: activeFish?.color ?? '#38BDF8' }}
+            ref={fishElRef}
+            className="absolute left-1/2 -translate-x-1/2 w-5 h-5 rounded-full border border-[#0F172A]"
+            style={{ bottom: 'calc(50% - 10px)', backgroundColor: activeFish?.color ?? '#38BDF8' }}
             aria-label="Posisi ikan"
           />
         </div>
@@ -162,10 +218,10 @@ export function FishingMiniGame({
           <div>
             <div className="flex justify-between text-xs font-bold text-[var(--text-secondary)] mb-1">
               <span>Progres Tarikan</span>
-              <span>{Math.round(progress)}%</span>
+              <span ref={progressTextRef}>34%</span>
             </div>
             <div className="h-3 w-full rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] overflow-hidden">
-              <div className="h-full bg-[#22C55E]" style={{ width: `${progress}%` }} />
+              <div ref={progressElRef} className="h-full bg-[#22C55E]" style={{ width: '34%' }} />
             </div>
           </div>
 
@@ -182,18 +238,19 @@ export function FishingMiniGame({
             <button
               type="button"
               onClick={startCast}
-              className="rounded-[10px] border-2 border-[var(--border-strong)] bg-[#0284C7] px-4 py-2.5 text-sm font-extrabold text-white cursor-pointer"
+              className="rounded-[10px] border border-[var(--border-strong)] bg-[#0284C7] min-h-[44px] touch-manipulation px-4 py-2.5 text-sm font-extrabold text-white cursor-pointer"
             >
               Lempar Kail ({energyCost} Energi)
             </button>
           ) : (
             <button
               type="button"
-              onPointerDown={() => { holdingRef.current = true; }}
-              onPointerUp={() => { holdingRef.current = false; }}
-              onPointerLeave={() => { holdingRef.current = false; }}
-              onPointerCancel={() => { holdingRef.current = false; }}
-              className="rounded-[10px] border-2 border-[var(--border-strong)] bg-[#16A34A] px-4 py-2.5 text-sm font-extrabold text-white cursor-pointer select-none touch-none"
+              onPointerDown={handleHoldDown}
+              onPointerUp={releaseHold}
+              onPointerLeave={releaseHold}
+              onPointerCancel={releaseHold}
+              onLostPointerCapture={releaseHold}
+              className="rounded-[10px] border border-[var(--border-strong)] bg-[#16A34A] min-h-[44px] touch-manipulation px-4 py-2.5 text-sm font-extrabold text-white cursor-pointer select-none touch-none"
             >
               TAHAN (atau Spasi) untuk Naik
             </button>
