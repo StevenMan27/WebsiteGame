@@ -8,13 +8,13 @@
 
 :root {
   color-scheme: light;
-  --bg-canvas: #F8FAFC;
+  --bg-canvas: #EFF3F8;
   --bg-surface: #FFFFFF;
-  --bg-subtle: #F1F5F9;
+  --bg-subtle: #E6ECF4;
   --text-primary: #0F172A;
   --text-secondary: #475569;
-  --border-strong: #0F172A;
-  --shadow-ink: #0F172A;
+  --border-strong: #D6DFEC;
+  --shadow-ink: rgba(15, 23, 42, 0.08);
   --accent: #2563EB;
   --accent-hover: #1D4ED8;
   --accent-ink: #FFFFFF;
@@ -23,34 +23,35 @@
   --status-success: #15803D;
   --status-warning: #B45309;
   --status-danger: #DC2626;
-  --shadow-sm: 2px 2px 0px var(--shadow-ink);
-  --shadow-md: 4px 4px 0px var(--shadow-ink);
-  --shadow-lg: 6px 6px 0px var(--shadow-ink);
-  --radius-card: 12px;
-  --radius-control: 8px;
-  --radius-badge: 6px;
+  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 14px 30px rgba(37, 99, 235, 0.14);
+  --radius-card: 16px;
+  --radius-control: 12px;
+  --radius-badge: 8px;
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
   --bg-canvas: #0B1120;
-  --bg-surface: #1E293B;
-  --bg-subtle: #0F172A;
+  --bg-surface: #162033;
+  --bg-subtle: #1E293B;
   --text-primary: #F8FAFC;
   --text-secondary: #94A3B8;
-  /* #64748B maintains >= 3:1 non-text contrast against both dark canvas and surface. */
-  --border-strong: #64748B;
-  --shadow-ink: #020617;
+  --border-strong: #2C3A52;
+  --shadow-ink: rgba(2, 6, 23, 0.45);
   --accent: #3B82F6;
   --accent-hover: #60A5FA;
-  /* Dark ink on #3B82F6 gives 4.85:1 contrast (white only reaches 3.68:1). */
   --accent-ink: #0F172A;
   --accent-soft: #1E3A5F;
   --accent-soft-ink: #DBEAFE;
   --status-success: #4ADE80;
   --status-warning: #FBBF24;
   --status-danger: #F87171;
+  --shadow-sm: 0 2px 8px rgba(2, 6, 23, 0.32);
+  --shadow-md: 0 8px 22px rgba(2, 6, 23, 0.42);
+  --shadow-lg: 0 16px 34px rgba(2, 6, 23, 0.56);
 }
 
 @layer base {
@@ -115,48 +116,48 @@
 
 .tactile-card {
   background-color: var(--bg-surface);
-  border: 2px solid var(--border-strong);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-md);
   transition:
-    transform 180ms var(--ease-out-expo),
-    box-shadow 180ms var(--ease-out-expo),
-    border-color 180ms var(--ease-out-expo);
+    transform 200ms var(--ease-out-expo),
+    box-shadow 200ms var(--ease-out-expo),
+    border-color 200ms var(--ease-out-expo);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .tactile-card:hover {
-    transform: translate(-2px, -2px);
+    transform: translateY(-3px);
     box-shadow: var(--shadow-lg);
   }
 }
 
 .tactile-card:active {
-  transform: translate(2px, 2px);
+  transform: translateY(0px);
   box-shadow: var(--shadow-sm);
 }
 
 .tactile-btn {
-  border: 2px solid var(--border-strong);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-control);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-sm);
   transition:
-    transform 140ms var(--ease-out-expo),
-    box-shadow 140ms var(--ease-out-expo),
-    background-color 140ms var(--ease-out-expo),
-    border-color 140ms var(--ease-out-expo),
-    color 140ms var(--ease-out-expo);
+    transform 160ms var(--ease-out-expo),
+    box-shadow 160ms var(--ease-out-expo),
+    background-color 160ms var(--ease-out-expo),
+    border-color 160ms var(--ease-out-expo),
+    color 160ms var(--ease-out-expo);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .tactile-btn:not(:disabled):hover {
-    transform: translate(-1px, -1px);
-    box-shadow: 5px 5px 0px var(--shadow-ink);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
   }
 }
 
 .tactile-btn:not(:disabled):active {
-  transform: translate(2px, 2px);
+  transform: translateY(0px);
   box-shadow: var(--shadow-sm);
 }
 
@@ -166,7 +167,7 @@
 }
 
 .tactile-btn-flat {
-  border: 2px solid var(--border-strong);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-control);
   transition:
     transform 140ms var(--ease-out-expo),
