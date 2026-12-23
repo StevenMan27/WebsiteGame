@@ -101,12 +101,19 @@ export const COSMIC_MILESTONES: readonly FoldMilestone[] = [
   { fold: 103, name: 'Alam Semesta Teramati', fact: '107 miliar LY! Melampaui diameter alam semesta teramati (~93 miliar LY)!', theme: 'cosmic' },
 ];
 
+export const DEFAULT_MILESTONE: FoldMilestone = {
+  fold: 0,
+  name: 'Selembar Kertas HVS',
+  fact: 'Titik awal: ketebalan kertas standar 0,1 mm.',
+  theme: 'paper',
+};
+
 export function getMilestoneForFold(fold: number): FoldMilestone {
   const safe = Math.max(0, Math.min(MAX_COSMIC_FOLD, Math.round(fold)));
   if (safe <= MOON_FOLD) {
-    return FOLD_MILESTONES[safe] ?? FOLD_MILESTONES[0] as FoldMilestone;
+    return FOLD_MILESTONES[safe] ?? DEFAULT_MILESTONE;
   }
-  let best = FOLD_MILESTONES[MOON_FOLD] as FoldMilestone;
+  let best: FoldMilestone = FOLD_MILESTONES[MOON_FOLD] ?? DEFAULT_MILESTONE;
   for (const item of COSMIC_MILESTONES) {
     if (item.fold <= safe) best = item;
   }
