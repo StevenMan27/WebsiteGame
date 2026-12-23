@@ -19,6 +19,13 @@ type TabId = 'farm' | 'fish' | 'barn' | 'quest' | 'museum';
 
 const SAVE_KEY = 'save_pixel-valley-sim';
 const SPRINKLER_COST = 120;
+const TABS: readonly (readonly [TabId, string])[] = [
+  ['farm', 'Kebun'], ['fish', 'Mancing'], ['barn', 'Ternak'], ['quest', 'Quest'], ['museum', 'Museum'],
+];
+const TOOL_OPTIONS: readonly (readonly [ToolId, string])[] = [
+  ['hoe', 'Cangkul'], ['water', 'Siram'], ['plant', 'Tanam'], ['harvest', 'Panen'], ['sprinkler', `Sprinkler ${SPRINKLER_COST}g`],
+];
+const BTN_BASE = 'rounded-[8px] border border-[var(--border-strong)] min-h-[44px] touch-manipulation cursor-pointer';
 
 export default function PixelValleySimGame() {
   const { reducedMotion } = useAppContext();
@@ -209,33 +216,33 @@ export default function PixelValleySimGame() {
     <GameShell meta={meta} hud={hud} onReset={handleReset} saveBridge={saveBridge}>
       <div className="max-w-5xl mx-auto px-3 sm:px-6 py-4 flex flex-col gap-3">
         {state.day >= 25 && (
-          <div className="rounded-[10px] border-2 border-[#B45309] bg-[#FEF3C7] px-3 py-2 text-xs font-extrabold text-[#92400E]">
+          <div className="rounded-[10px] border border-[#B45309] bg-[#FEF3C7] px-3 py-2 text-xs font-extrabold text-[#92400E]">
             Peringatan Akhir Musim: Hari {state.day}/28. Panen tanaman sebelum hari ke-29 agar tidak layu!
           </div>
         )}
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap gap-1.5">
-            {([['farm', 'Kebun'], ['fish', 'Mancing'], ['barn', 'Ternak'], ['quest', 'Quest'], ['museum', 'Museum']] as const).map(([id, label]) => (
-              <button key={id} type="button" onClick={() => setTab(id)}
-                className={`rounded-[8px] border-2 border-[var(--border-strong)] px-3 py-1.5 text-xs font-extrabold cursor-pointer ${tab === id ? 'bg-[#0F172A] text-white' : 'bg-[var(--surface-card)] text-[var(--text-primary)]'}`}>
+          <div className="flex flex-wrap gap-1.5" role="group" aria-label="Menu desa">
+            {TABS.map(([id, label]) => (
+              <button key={id} type="button" onClick={() => setTab(id)} aria-pressed={tab === id}
+                className={`${BTN_BASE} px-3 py-1.5 text-xs font-extrabold ${tab === id ? 'bg-[#0F172A] text-white' : 'bg-[var(--surface-card)] text-[var(--text-primary)]'}`}>
                 {label}
               </button>
             ))}
           </div>
           <button type="button" onClick={() => handleSleep(false)}
-            className="rounded-[8px] border-2 border-[var(--border-strong)] bg-[#4F46E5] px-3 py-1.5 text-xs font-extrabold text-white cursor-pointer">
+            className={`${BTN_BASE} bg-[#4F46E5] px-3 py-1.5 text-xs font-extrabold text-white`}>
             Tidur / Hari Berikutnya
           </button>
         </div>
-        <p className="text-xs font-bold text-[var(--text-secondary)] bg-[var(--bg-subtle)] border border-[var(--border-subtle)] rounded-[8px] px-3 py-1.5">{toast}</p>
+        <p role="status" aria-live="polite" className="text-xs font-bold text-[var(--text-secondary)] bg-[var(--bg-subtle)] border border-[var(--border-subtle)] rounded-[8px] px-3 py-1.5">{toast}</p>
         {tab === 'farm' && (
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_260px] gap-3">
             <FarmCanvas state={state} reducedMotion={reducedMotion} onTileClick={handleTileClick} />
-            <div className="rounded-[12px] border-2 border-[var(--border-strong)] bg-[var(--surface-card)] p-3 flex flex-col gap-3">
-              <div className="grid grid-cols-2 gap-1.5">
-                {([['hoe', 'Cangkul'], ['water', 'Siram'], ['plant', 'Tanam'], ['harvest', 'Panen'], ['sprinkler', `Sprinkler ${SPRINKLER_COST}g`]] as const).map(([id, label]) => (
-                  <button key={id} type="button" onClick={() => setTool(id)}
-                    className={`rounded-[8px] border-2 border-[var(--border-strong)] px-2 py-2 text-xs font-extrabold cursor-pointer ${id === 'sprinkler' ? 'col-span-2' : ''} ${tool === id ? 'bg-[#16A34A] text-white' : 'bg-[var(--bg-elevated)] text-[var(--text-primary)]'}`}>
+            <div className="rounded-[12px] border border-[var(--border-strong)] bg-[var(--surface-card)] p-3 flex flex-col gap-3">
+              <div className="grid grid-cols-2 gap-1.5" role="group" aria-label="Pilih alat">
+                {TOOL_OPTIONS.map(([id, label]) => (
+                  <button key={id} type="button" onClick={() => setTool(id)} aria-pressed={tool === id}
+                    className={`${BTN_BASE} px-2 py-2 text-xs font-extrabold ${id === 'sprinkler' ? 'col-span-2' : ''} ${tool === id ? 'bg-[#16A34A] text-white' : 'bg-[var(--bg-elevated)] text-[var(--text-primary)]'}`}>
                     {label}
                   </button>
                 ))}
@@ -243,8 +250,8 @@ export default function PixelValleySimGame() {
               <div className="flex flex-col gap-1.5">
                 <span className="text-[11px] font-extrabold text-[var(--text-muted)] uppercase">Benih {season?.name}</span>
                 {seasonalSeeds.map((s) => (
-                  <button key={s.id} type="button" onClick={() => { setSeedId(s.id); setTool('plant'); }}
-                    className={`rounded-[7px] border px-2 py-1.5 text-left text-xs font-bold flex justify-between cursor-pointer ${seedId === s.id ? 'border-[#16A34A] bg-[#DCFCE7] text-[#14532D]' : 'border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-primary)]'}`}>
+                  <button key={s.id} type="button" onClick={() => { setSeedId(s.id); setTool('plant'); }} aria-pressed={seedId === s.id}
+                    className={`rounded-[7px] border min-h-[44px] touch-manipulation px-2 py-1.5 text-left text-xs font-bold flex justify-between cursor-pointer ${seedId === s.id ? 'border-[#16A34A] bg-[#DCFCE7] text-[#14532D]' : 'border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-primary)]'}`}>
                     <span>{s.name} ({s.days}h)</span><span>{s.seedCost}g/{s.sellPrice}g</span>
                   </button>
                 ))}
@@ -253,7 +260,7 @@ export default function PixelValleySimGame() {
                 <span className="text-[11px] font-bold text-[var(--text-muted)]">Alat: {tierInfo?.name} ({energyCost} energi/aksi)</span>
                 {nextTier && (
                   <button type="button" onClick={handleUpgradeTool} disabled={state.gold < nextTier.upgradeCost}
-                    className="rounded-[8px] border-2 border-[var(--border-strong)] bg-[#F59E0B] disabled:opacity-45 px-2 py-1.5 text-xs font-extrabold text-[#0F172A] cursor-pointer">
+                    className={`${BTN_BASE} bg-[#F59E0B] disabled:opacity-45 px-2 py-1.5 text-xs font-extrabold text-[#0F172A]`}>
                     Upgrade ke {nextTier.name} ({nextTier.upgradeCost}g)
                   </button>
                 )}
