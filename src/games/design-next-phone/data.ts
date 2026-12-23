@@ -100,7 +100,7 @@ export function buildReviews(
 
   const score2 = weight > 480 ? '6.0/10' : hasJack ? '9.0/10' : '8.0/10';
   const q2 = weight > 480
-    ? `Berat ${weight}g membuat lengan cepat pegal—anggap saja sekalian olahraga.`
+    ? `Berat ${weight}g membuat lengan cepat pegal. Anggap saja sekalian olahraga.`
     : hasJack
       ? `Kembalinya jack 3.5mm pada ${productName} layak mendapat tepuk tangan meriah.`
       : `${camCount >= 2 ? 'Modul kameranya agresif' : 'Desainnya cukup rapi'} di genggaman harian.`;
