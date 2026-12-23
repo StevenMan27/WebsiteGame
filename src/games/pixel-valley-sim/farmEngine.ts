@@ -161,7 +161,7 @@ export function advanceDay(
   if (exhausted) notes.push(`Tidur lelah (-${restFee}g)`);
   if (withered > 0) notes.push(`${withered} tanaman layu ganti musim`);
   if (day === 25) notes.push('PERINGATAN: Musim berganti 3 hari lagi!');
-  return { next, summary: notes.join(' · ') };
+  return { next, summary: notes.join(' - ') };
 }
 
 export function validateFarmSave(raw: unknown): FarmSaveState | null {
