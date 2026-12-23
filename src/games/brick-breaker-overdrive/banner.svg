@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" role="img" aria-label="Brick Breaker Overdrive">
   <style>
-    .ball{animation:fly 1.9s ease-in-out infinite alternate}
-    .pad{animation:slide 2.2s ease-in-out infinite alternate}
+    .ball{transform-box:fill-box;transform-origin:center;animation:fly 1.9s ease-in-out infinite alternate}
+    .pad{transform-box:fill-box;transform-origin:center;animation:slide 2.2s ease-in-out infinite alternate}
     @keyframes fly{from{transform:translate(-34px,48px)}to{transform:translate(38px,-22px)}}
     @keyframes slide{from{transform:translateX(-28px)}to{transform:translateX(28px)}}
     @media (prefers-reduced-motion:reduce){.ball,.pad{animation:none}}
