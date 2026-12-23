@@ -135,7 +135,7 @@ export default function MiniMarketPanic() {
           <button
             type="button"
             onClick={startSession}
-            className="cursor-pointer rounded-xl bg-[var(--accent)] px-6 py-3 font-bold text-[var(--accent-ink)] shadow-[var(--shadow-md)] transition-all hover:-translate-y-0.5 hover:bg-[var(--accent-hover)]"
+            className="min-h-[44px] cursor-pointer touch-manipulation rounded-xl bg-[var(--accent)] px-6 py-3 font-bold text-[var(--accent-ink)] shadow-[var(--shadow-md)] transition-[transform,background-color] duration-150 ease-[var(--ease-out-expo)] active:translate-y-0 active:scale-[0.97] motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-0.5 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--accent-hover)]"
           >
             Mulai Trading
           </button>
@@ -170,7 +170,7 @@ export default function MiniMarketPanic() {
           <button
             type="button"
             onClick={startSession}
-            className="flex cursor-pointer items-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-2.5 font-bold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:bg-[var(--accent-hover)]"
+            className="flex min-h-[44px] cursor-pointer touch-manipulation items-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-2.5 font-bold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] transition-[transform,background-color] duration-150 ease-[var(--ease-out-expo)] active:translate-y-0 active:scale-[0.97] motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-0.5 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--accent-hover)]"
           >
             <ResetIcon className="h-4 w-4" /> Sesi Baru
           </button>
@@ -183,8 +183,8 @@ export default function MiniMarketPanic() {
     <div className="mx-auto max-w-4xl space-y-3 p-4">
       <div className={`flex flex-wrap items-center justify-between gap-2 rounded-2xl px-4 py-2.5 font-mono text-xs font-bold shadow-[var(--shadow-sm)] ${newsToneColor}`}>
         <span className="uppercase">{state.activeNews?.tone === 'bull' ? 'BULLISH' : state.activeNews?.tone === 'bear' ? 'BEARISH' : 'VOLATIL'}</span>
-        <span className="flex-1 text-center font-sans text-sm font-bold">{state.activeNews?.headline}</span>
-        <span>{formatClock(SESSION_SECONDS - state.elapsedSec)}</span>
+        <span className="text-center font-sans text-sm font-bold" aria-live="polite">{state.activeNews?.headline}</span>
+        <span aria-live="polite">{formatClock(SESSION_SECONDS - state.elapsedSec)}</span>
       </div>
 
       <div className="grid grid-cols-2 gap-2.5 font-mono tabular-nums sm:grid-cols-4">
@@ -209,21 +209,21 @@ export default function MiniMarketPanic() {
       <ChartCanvas history={state.history} avgCost={state.avgCost} lots={state.lots} flash={state.flash} />
 
       <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-        <button type="button" disabled={!canBuyOneLot} onClick={() => actBuy(0.25)} className="cursor-pointer rounded-xl border border-[#86EFAC] bg-[#DCFCE7] py-2.5 font-mono text-xs font-extrabold text-[#14532D] shadow-[var(--shadow-sm)] transition-all hover:brightness-95 active:scale-95 disabled:opacity-40">
+        <button type="button" disabled={!canBuyOneLot} onClick={() => actBuy(0.25)} className="min-h-[44px] cursor-pointer touch-manipulation rounded-xl border border-[#86EFAC] bg-[#DCFCE7] py-2.5 font-mono text-xs font-extrabold text-[#14532D] shadow-[var(--shadow-sm)] transition-[transform,filter] duration-150 ease-[var(--ease-out-expo)] active:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100 disabled:opacity-40 [@media(hover:hover)_and_(pointer:fine)]:hover:brightness-95">
           [1] Beli 25%
         </button>
-        <button type="button" disabled={!canBuyOneLot} onClick={() => actBuy(1)} className="cursor-pointer rounded-xl bg-[#16A34A] py-2.5 font-mono text-xs font-extrabold text-white shadow-[var(--shadow-sm)] transition-all hover:bg-[#15803D] active:scale-95 disabled:opacity-40">
+        <button type="button" disabled={!canBuyOneLot} onClick={() => actBuy(1)} className="min-h-[44px] cursor-pointer touch-manipulation rounded-xl bg-[#16A34A] py-2.5 font-mono text-xs font-extrabold text-white shadow-[var(--shadow-sm)] transition-[transform,background-color] duration-150 ease-[var(--ease-out-expo)] active:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100 disabled:opacity-40 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#15803D]">
           [2] All-In
         </button>
-        <button type="button" disabled={state.lots === 0} onClick={() => actSell(0.5)} className="cursor-pointer rounded-xl border border-[#FCA5A5] bg-[#FEE2E2] py-2.5 font-mono text-xs font-extrabold text-[#7F1D1D] shadow-[var(--shadow-sm)] transition-all hover:brightness-95 active:scale-95 disabled:opacity-40">
+        <button type="button" disabled={state.lots === 0} onClick={() => actSell(0.5)} className="min-h-[44px] cursor-pointer touch-manipulation rounded-xl border border-[#FCA5A5] bg-[#FEE2E2] py-2.5 font-mono text-xs font-extrabold text-[#7F1D1D] shadow-[var(--shadow-sm)] transition-[transform,filter] duration-150 ease-[var(--ease-out-expo)] active:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100 disabled:opacity-40 [@media(hover:hover)_and_(pointer:fine)]:hover:brightness-95">
           [3] Jual 50%
         </button>
-        <button type="button" disabled={state.lots === 0} onClick={() => actSell(1)} className="cursor-pointer rounded-xl bg-[#DC2626] py-2.5 font-mono text-xs font-extrabold text-white shadow-[var(--shadow-sm)] transition-all hover:bg-[#B91C1C] active:scale-95 disabled:opacity-40">
+        <button type="button" disabled={state.lots === 0} onClick={() => actSell(1)} className="min-h-[44px] cursor-pointer touch-manipulation rounded-xl bg-[#DC2626] py-2.5 font-mono text-xs font-extrabold text-white shadow-[var(--shadow-sm)] transition-[transform,background-color] duration-150 ease-[var(--ease-out-expo)] active:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100 disabled:opacity-40 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#B91C1C]">
           [4] Jual Semua
         </button>
       </div>
 
-      <div className="flex flex-wrap justify-between gap-2 font-mono text-xs tabular-nums text-[var(--muted)]">
+      <div className="flex flex-wrap justify-between gap-2 font-mono text-xs tabular-nums text-[var(--muted)]" aria-live="polite">
         <span>Unrealized P/L: <strong className={uPl >= 0 ? 'text-[#16A34A]' : 'text-[#DC2626]'}>{formatIdr(uPl, true)}</strong></span>
         <span>Realized P/L: <strong className={state.realizedPl >= 0 ? 'text-[#16A34A]' : 'text-[#DC2626]'}>{formatIdr(state.realizedPl, true)}</strong></span>
       </div>
