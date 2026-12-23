@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" role="img" aria-label="Asteroid Impact Simulator">
   <style>
     .ring{transform-box:fill-box;transform-origin:center;animation:ex 2.2s ease-out infinite}
-    .met{animation:fall 2.2s ease-in infinite}
+    .met{transform-box:fill-box;transform-origin:center;animation:fall 2.2s ease-out infinite}
     @keyframes ex{0%{transform:scale(.2);opacity:.95}100%{transform:scale(1.65);opacity:0}}
     @keyframes fall{0%{transform:translate(-60px,-50px)}65%,100%{transform:translate(0,0)}}
-    @media (prefers-reduced-motion:reduce){.ring,.met{animation:none}}
+    @media (prefers-reduced-motion: reduce){.ring,.met{animation:none}}
   </style>
   <rect width="400" height="225" fill="#070B14"/>
   <circle cx="200" cy="310" r="190" fill="#1D4ED8" stroke="#60A5FA" stroke-width="4"/>
