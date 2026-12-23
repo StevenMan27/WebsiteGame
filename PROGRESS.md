@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 3 — Visual Polish, Foto Asli & Soft Modern Overhaul (Fase 0–2 / `70/70` game selesai!)
 - **Total Game Selesai:** `70/70`
-- **File Terakhir Di-Push:** `src/app/App.tsx` (hapus `border-2`, tambah tombol kembali ke `./`)
+- **File Terakhir Di-Push:** `src/app/PlayPage.tsx` (hapus em dash title, ganti `border-2`, skeleton `LoadingFallback` tanpa CLS)
 - **Status Build & Security Audit:** `typecheck` + `build` (`339ms`) + `npm audit --omit=dev` (`0 vulnerabilities`)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Perbaiki `src/app/PlayPage.tsx` (hapus em dash title, ganti `border-2`, skeleton `LoadingFallback`).
+- **TUGAS PERSIS BERIKUTNYA:** Buat modul murni `src/engine/physics.ts` (konstanta SI, `damp`, RK4, Pacejka-lite, Collins-Melosh, GEO, Beer-Lambert, Oklab `deltaE`).
 
 ---
 

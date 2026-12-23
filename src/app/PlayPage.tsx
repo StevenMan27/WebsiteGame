@@ -24,7 +24,7 @@ class GameErrorBoundary extends Component<{ children: ReactNode }, GameErrorBoun
   render() {
     if (this.state.hasError) {
       return (
-        <div className="max-w-lg mx-auto mt-12 rounded-[var(--radius-card)] border-2 border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[var(--shadow-md)] p-6 space-y-4">
+        <div className="max-w-lg mx-auto mt-12 rounded-[var(--radius-card)] border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[var(--shadow-md)] p-6 space-y-4">
           <h2 className="text-xl font-bold">Game mengalami gangguan tak terduga</h2>
           <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
             Progres lokal yang sudah tersimpan tetap aman. Muat ulang game atau kembali ke katalog Hub.
@@ -53,15 +53,27 @@ class GameErrorBoundary extends Component<{ children: ReactNode }, GameErrorBoun
 }
 
 function LoadingFallback({ immersive }: { immersive: boolean }) {
+  const cardCls = immersive
+    ? 'border-white/15 bg-white/5 text-[#F8FAFC]'
+    : 'border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)]';
+  const barCls = immersive ? 'bg-white/12' : 'bg-[var(--bg-subtle)]';
   return (
     <div
-      className={`flex items-center justify-center p-8 ${
-        immersive ? 'min-h-[100dvh] bg-[#05070E] text-[#F8FAFC]' : 'min-h-[50dvh] text-[var(--text-primary)]'
+      role="status"
+      aria-live="polite"
+      className={`flex items-center justify-center p-4 sm:p-8 ${
+        immersive ? 'min-h-[100dvh] bg-[#05070E]' : 'min-h-[55dvh]'
       }`}
     >
-      <div className="text-center space-y-2">
-        <p className="font-display font-bold text-lg">Memuat game...</p>
-        <p className="font-mono text-xs opacity-75">Menyiapkan modul lokal</p>
+      <div className={`w-full max-w-2xl rounded-2xl border p-6 space-y-4 shadow-[var(--shadow-sm)] ${cardCls}`}>
+        <div className="flex items-center justify-between gap-4">
+          <div className="space-y-1.5">
+            <p className="font-display font-bold text-lg">Memuat game...</p>
+            <p className="font-mono text-xs opacity-75">Menyiapkan modul lokal</p>
+          </div>
+          <div className={`h-9 w-24 rounded-xl ${barCls}`} aria-hidden="true" />
+        </div>
+        <div className={`aspect-video w-full rounded-xl ${barCls}`} aria-hidden="true" />
       </div>
     </div>
   );
@@ -78,7 +90,7 @@ export function PlayPage() {
       document.title = 'Game Tidak Ditemukan | WebsiteGame Playground';
     }
     return () => {
-      document.title = 'WebsiteGame Playground — 70 Client-Side Games';
+      document.title = 'Playground 70: Koleksi Game & Eksperimen Web';
     };
   }, [entry]);
 
@@ -90,7 +102,7 @@ export function PlayPage() {
   if (!entry || !LazyGame) {
     return (
       <div className="min-h-[100dvh] flex items-center justify-center p-4 bg-[var(--bg-canvas)] text-[var(--text-primary)]">
-        <div className="w-full max-w-md rounded-[var(--radius-card)] border-2 border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[var(--shadow-md)] p-6 space-y-4">
+        <div className="w-full max-w-md rounded-[var(--radius-card)] border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[var(--shadow-md)] p-6 space-y-4">
           <h1 className="text-2xl font-bold">Game tidak ditemukan</h1>
           <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
             Game dengan alamat <code className="font-mono text-xs">{slug || '-'}</code> belum
