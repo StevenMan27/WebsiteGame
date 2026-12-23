@@ -41,6 +41,7 @@ export function HeroCarousel({ games, reducedMotion }: HeroCarouselProps) {
   );
 
   const dragStartXRef = useRef<number | null>(null);
+  const dragStartYRef = useRef<number | null>(null);
   const didSwipeRef = useRef(false);
   const shelfRef = useRef<HTMLDivElement | null>(null);
   const tileRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -94,6 +95,7 @@ export function HeroCarousel({ games, reducedMotion }: HeroCarouselProps) {
   return (
     <section
       aria-label="Sorotan game"
+      aria-roledescription="carousel"
       onMouseEnter={() => setHovering(true)}
       onMouseLeave={() => setHovering(false)}
       onFocus={() => setFocused(true)}
@@ -109,6 +111,7 @@ export function HeroCarousel({ games, reducedMotion }: HeroCarouselProps) {
           aria-label={`Mainkan ${shelf[selected]?.meta.title ?? 'game'}`}
           onPointerDown={(e) => {
             dragStartXRef.current = e.clientX;
+            dragStartYRef.current = e.clientY;
             didSwipeRef.current = false;
             try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* ignore unsupported */ }
           }}
@@ -116,14 +119,17 @@ export function HeroCarousel({ games, reducedMotion }: HeroCarouselProps) {
             try { e.currentTarget.releasePointerCapture(e.pointerId); } catch { /* ignore unsupported */ }
             if (dragStartXRef.current === null) return;
             const dx = e.clientX - dragStartXRef.current;
+            const dy = e.clientY - (dragStartYRef.current ?? e.clientY);
             dragStartXRef.current = null;
-            if (Math.abs(dx) > 45) {
+            dragStartYRef.current = null;
+            if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
               didSwipeRef.current = true;
               goTo(selected + (dx < 0 ? 1 : -1));
             }
           }}
           onPointerCancel={() => {
             dragStartXRef.current = null;
+            dragStartYRef.current = null;
             didSwipeRef.current = false;
           }}
           onClick={() => {
@@ -155,7 +161,6 @@ export function HeroCarousel({ games, reducedMotion }: HeroCarouselProps) {
             }}
           >
             {shelf.map((entry, idx) => {
-              const HeadingTag = idx === selected ? 'h1' : 'h2';
               return (
                 <div
                   key={entry.meta.slug}
@@ -177,9 +182,9 @@ export function HeroCarousel({ games, reducedMotion }: HeroCarouselProps) {
                     <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-slate-950/72 text-xs font-semibold text-white">
                       {CATEGORY_LABELS[entry.meta.category]} · {DURATION_LABELS[entry.meta.duration]}
                     </span>
-                    <HeadingTag className="text-2xl sm:text-4xl font-bold tracking-tight leading-tight text-white">
+                    <h2 className="text-2xl sm:text-4xl font-bold tracking-tight leading-tight text-white">
                       {entry.meta.title}
-                    </HeadingTag>
+                    </h2>
                     <p className="text-sm text-white/90 line-clamp-1">
                       {entry.meta.tagline}
                     </p>
@@ -206,10 +211,12 @@ export function HeroCarousel({ games, reducedMotion }: HeroCarouselProps) {
         onWheel={(e) => {
           const el = shelfRef.current;
           if (!el || el.scrollWidth <= el.clientWidth) return;
-          if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-            el.scrollLeft += e.deltaY;
-            e.preventDefault();
-          }
+          if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+          const atStart = el.scrollLeft <= 0 && e.deltaY < 0;
+          const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 1 && e.deltaY > 0;
+          if (atStart || atEnd) return;
+          el.scrollLeft += e.deltaY;
+          e.preventDefault();
         }}
         onPointerDown={(e) => {
           const el = shelfRef.current;
