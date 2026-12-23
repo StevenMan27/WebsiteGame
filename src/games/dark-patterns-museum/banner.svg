@@ -4,6 +4,7 @@
     .popup { transform-box: fill-box; transform-origin: center; animation: wiggle 2.4s infinite ease-in-out; }
     @keyframes dodge { 0%, 100% { transform: translate(0, 0); } 35% { transform: translate(62px, -24px); } 70% { transform: translate(128px, 16px); } }
     @keyframes wiggle { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
+    @media (prefers-reduced-motion: reduce) { .cursor, .popup { animation: none; } }
   </style>
   <rect width="400" height="225" fill="#F8FAFC" />
   <g stroke="#CBD5E1" stroke-width="1" opacity="0.5">
