@@ -78,7 +78,7 @@ export function SpeedLaneCanvas({
   return (
     <canvas
       ref={canvasRef}
-      className="w-full h-7 rounded-[6px] border-2 border-[var(--border-strong)] block"
+      className="w-full h-7 rounded-[6px] border border-[var(--border-strong)] block"
       aria-hidden="true"
     />
   );
