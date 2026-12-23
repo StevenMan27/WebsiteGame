@@ -21,13 +21,13 @@ export interface GuessRow {
 export const MAX_ATTEMPTS = 10;
 
 export const PEG_COLORS: readonly PegColor[] = [
-  { id: 0, name: 'Merah', hex: '#EF4444', textHex: '#FFFFFF' },
+  { id: 0, name: 'Merah', hex: '#EF4444', textHex: '#0F172A' },
   { id: 1, name: 'Biru', hex: '#2563EB', textHex: '#FFFFFF' },
-  { id: 2, name: 'Hijau', hex: '#10B981', textHex: '#FFFFFF' },
+  { id: 2, name: 'Hijau', hex: '#10B981', textHex: '#0F172A' },
   { id: 3, name: 'Kuning', hex: '#F59E0B', textHex: '#0F172A' },
   { id: 4, name: 'Ungu', hex: '#7C3AED', textHex: '#FFFFFF' },
   { id: 5, name: 'Sian', hex: '#06B6D4', textHex: '#0F172A' },
-  { id: 6, name: 'Oranye', hex: '#EA580C', textHex: '#FFFFFF' },
+  { id: 6, name: 'Oranye', hex: '#EA580C', textHex: '#0F172A' },
   { id: 7, name: 'Abu', hex: '#475569', textHex: '#FFFFFF' },
 ];
 
@@ -43,9 +43,11 @@ export function generateSecret(mode: MastermindMode, allowDuplicates: boolean): 
   const pool = Array.from({ length: colorCount }, (_, idx) => idx);
   for (let i = pool.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
-    const tmp = pool[i] as number;
-    pool[i] = pool[j] as number;
-    pool[j] = tmp;
+    const a = pool[i];
+    const b = pool[j];
+    if (a === undefined || b === undefined) continue;
+    pool[i] = b;
+    pool[j] = a;
   }
   return pool.slice(0, slots);
 }
