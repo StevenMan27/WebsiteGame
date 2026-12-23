@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
-import type { Tile } from './logic';
-import type { Size } from './logic';
+import type { Transition } from 'framer-motion';
+import { EASE_OUT_EXPO, resolveTransition } from '../../engine/motionPresets';
+import type { Size, Tile } from './logic';
 
 const PALETTE: Record<number, [string, string]> = {
   2: ['#FFFFFF', '#0F172A'],
@@ -16,6 +17,9 @@ const PALETTE: Record<number, [string, string]> = {
   2048: ['#FBBF24', '#0F172A'],
 };
 
+const POP_TRANSITION: Transition = { duration: 0.18, ease: EASE_OUT_EXPO };
+const TILE_MOVE_TRANSITION = 'transform 110ms cubic-bezier(0.22, 1, 0.36, 1)';
+
 function colorFor(v: number): [string, string] {
   return PALETTE[v] ?? ['#0F172A', '#FBBF24'];
 }
@@ -29,8 +33,13 @@ interface Props {
 export function Board({ size, tiles, reducedMotion }: Props) {
   const cell = 100 / size;
   const slots = Array.from({ length: size * size }, (_, i) => i);
+  const pop = resolveTransition(POP_TRANSITION, reducedMotion);
   return (
-    <div className="relative aspect-square w-full border-2 border-[var(--border)] bg-[#CBD5E1] shadow-[4px_4px_0px_var(--shadow)]">
+    <div
+      role="group"
+      aria-label={`Papan ${size}x${size}`}
+      className="relative aspect-square w-full border border-[var(--border)] bg-[#CBD5E1] shadow-[var(--shadow-sm)]"
+    >
       {slots.map((i) => (
         <div
           key={i}
@@ -54,14 +63,14 @@ export function Board({ size, tiles, reducedMotion }: Props) {
               left: 0,
               top: 0,
               transform: `translate(${t.c * 100}%, ${t.r * 100}%)`,
-              transition: reducedMotion ? 'none' : 'transform 110ms ease-out',
+              transition: reducedMotion ? 'none' : TILE_MOVE_TRANSITION,
             }}
           >
             <motion.div
               initial={t.fresh && !reducedMotion ? { scale: 0 } : false}
               animate={t.merged && !reducedMotion ? { scale: [1, 1.2, 1] } : { scale: 1 }}
-              transition={{ duration: 0.18 }}
-              className={`flex h-full w-full items-center justify-center border-2 border-[#0F172A] font-mono font-bold tabular-nums ${fs}`}
+              transition={pop}
+              className={`flex h-full w-full items-center justify-center border border-[#0F172A] font-mono font-bold tabular-nums ${fs}`}
               style={{ backgroundColor: bg, color: fg }}
             >
               {t.value}
