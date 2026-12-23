@@ -37,8 +37,7 @@ export default function EarthSpeedGame() {
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent): void => {
-      const target = event.target as HTMLElement | null;
-      if (target?.tagName === 'INPUT' || target?.tagName === 'TEXTAREA') return;
+      if (event.target instanceof HTMLElement && (event.target.tagName === 'INPUT' || event.target.tagName === 'TEXTAREA')) return;
       if (event.code === 'Space') {
         event.preventDefault();
         if (!event.repeat) handleTogglePause();
@@ -55,7 +54,7 @@ export default function EarthSpeedGame() {
     <div className="space-y-5">
       <div className="rounded-[20px] border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[var(--shadow-md)] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-4">
-          <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden shrink-0 bg-[#05070E] shadow-[0_6px_18px_rgba(37,99,235,0.28)]">
+          <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden shrink-0 bg-[#05070E] shadow-[var(--shadow-sm)]">
             <img
               src="./images/space/earth.jpg"
               alt="Bumi dari Apollo 17"
@@ -90,20 +89,26 @@ export default function EarthSpeedGame() {
           <button
             type="button"
             onClick={handleTogglePause}
-            className="tactile-btn min-h-[44px] px-5 text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)]"
+            aria-pressed={paused}
+            className="tactile-btn min-h-[44px] min-w-[44px] touch-manipulation px-5 text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)]"
           >
             {paused ? 'Lanjut (Space)' : 'Jeda (Space)'}
           </button>
           <button
             type="button"
             onClick={handleReset}
-            className="tactile-btn-flat inline-flex items-center gap-1.5 min-h-[44px] px-4 text-sm font-semibold bg-[var(--bg-subtle)] text-[var(--text-primary)]"
+            className="tactile-btn-flat inline-flex min-h-[44px] min-w-[44px] touch-manipulation items-center gap-1.5 px-4 text-sm font-semibold bg-[var(--bg-subtle)] text-[var(--text-primary)]"
           >
-            <ResetIcon className="w-4 h-4" />
+            <ResetIcon className="w-4 h-4" aria-hidden="true" />
             <span>Reset</span>
           </button>
         </div>
       </div>
+
+      <p className="sr-only" role="status" aria-live="polite">
+        {paused ? 'Sesi dijeda.' : 'Sesi berjalan.'} Durasi {formatDurationMs(elapsedSec * 1000, true)}. Orbit Bumi{' '}
+        {formatSessionDistance(earthOrbitDist)}. Cahaya {formatEarthLoops(lightDist)}.
+      </p>
 
       <section aria-label="8 lintasan kecepatan kosmik" className="grid grid-cols-1 gap-3">
         {SPEED_LANES.map((lane) => {
