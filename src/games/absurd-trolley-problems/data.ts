@@ -112,7 +112,7 @@ export const TROLLEY_DILEMMAS: readonly TrolleyDilemma[] = [
   },
   {
     id: 12, title: 'Tuas Berhadiah Liburan',
-    prompt: 'Jalur lurus 1 orang. Jalur cabang 1 orang yang sama-sama tidak kamu kenal — tarik tuas dapat tiket liburan gratis.',
+    prompt: 'Jalur lurus 1 orang. Jalur cabang 1 orang yang sama-sama tidak kamu kenal: tarik tuas dapat tiket liburan gratis.',
     straightCount: 1, branchCount: 1, straightIcon: 'person', branchIcon: 'person',
     straight: { label: 'Biarkan Saja', outcome: 'Kamu menolak menukar nyawa orang lain demi keuntungan pribadi.', axis: 'deontologist', savedDelta: 0, pullPct: 33 },
     branch: { label: 'Tarik Tuas', outcome: 'Jumlah korban sama, tapi kamu untung. Apakah itu adil?', axis: 'pragmatist', savedDelta: 0, pullPct: 33 },
