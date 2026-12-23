@@ -1,6 +1,6 @@
 import { clampFinite, isRecord } from '../../engine/security';
 import { TD_COLS, TD_MAPS, TD_ROWS, getTdMap, type TdMapDef } from './maps';
-import { TOWERS, getTowerDef, type TargetPriority, type TowerTypeId } from './towers';
+import { getTowerDef, type TargetPriority, type TowerTypeId } from './towers';
 import type { WaveSpawnItem } from './enemies';
 
 export const SAVE_SCHEMA_VERSION = 1;
@@ -77,7 +77,22 @@ function pickTarget(tower: PlacedTower, range: number, enemies: readonly ActiveE
   return best;
 }
 
-export function stepTdSim(sim: TdSimState, rawDt: number): { waveCleared: boolean; goldDelta: number; lostLife: boolean } {
+const TOWER_TYPE_IDS: readonly TowerTypeId[] = ['arrow', 'cannon', 'frost', 'tesla', 'sniper', 'laser'];
+const PRIORITY_IDS: readonly TargetPriority[] = ['first', 'strong', 'nearest', 'weak'];
+
+function isTowerTypeId(value: unknown): value is TowerTypeId {
+  return typeof value === 'string' && TOWER_TYPE_IDS.some((id) => id === value);
+}
+
+function isTargetPriority(value: unknown): value is TargetPriority {
+  return typeof value === 'string' && PRIORITY_IDS.some((id) => id === value);
+}
+
+export function stepTdSim(
+  sim: TdSimState,
+  rawDt: number,
+  spawnParticles = true,
+): { waveCleared: boolean; goldDelta: number; lostLife: boolean } {
   if (sim.gameOver) return { waveCleared: false, goldDelta: 0, lostLife: false };
   const dt = Math.min(0.05, Math.max(0, rawDt));
   sim.simTime += dt;
@@ -155,7 +170,7 @@ export function stepTdSim(sim: TdSimState, rawDt: number): { waveCleared: boolea
 
     if (stat.splashRadius) {
       sim.beams.push({ x1: t.x, y1: t.y, x2: target.x, y2: target.y, color: def.color, ttl: 0.14 });
-      addBurst(sim.particles, target.x, target.y, '#F97316', 7);
+      if (spawnParticles) addBurst(sim.particles, target.x, target.y, '#F97316', 7);
       const r2 = stat.splashRadius * stat.splashRadius;
       for (const e of sim.enemies) {
         if ((e.x - target.x) ** 2 + (e.y - target.y) ** 2 <= r2) dealDmg(e);
@@ -176,7 +191,7 @@ export function stepTdSim(sim: TdSimState, rawDt: number): { waveCleared: boolea
     } else {
       sim.beams.push({ x1: t.x, y1: t.y, x2: target.x, y2: target.y, color: def.color, ttl: t.type === 'laser' ? 0.12 : 0.1 });
       dealDmg(target);
-      addBurst(sim.particles, target.x, target.y, def.color, 3);
+      if (spawnParticles) addBurst(sim.particles, target.x, target.y, def.color, 3);
     }
   }
 
@@ -187,7 +202,7 @@ export function stepTdSim(sim: TdSimState, rawDt: number): { waveCleared: boolea
       goldDelta += e.reward;
       sim.save.gold += e.reward;
       sim.save.kills += 1;
-      addBurst(sim.particles, e.x, e.y, e.color, e.boss ? 14 : 6);
+      if (spawnParticles) addBurst(sim.particles, e.x, e.y, e.color, e.boss ? 14 : 6);
     } else remaining.push(e);
   }
   sim.enemies = remaining;
@@ -215,17 +230,15 @@ export function validateTdSave(raw: unknown): TdSaveState | null {
   const mapIds = new Set(TD_MAPS.map((m) => m.id));
   const mapId = typeof raw['mapId'] === 'string' && mapIds.has(raw['mapId']) ? raw['mapId'] : 'serpent';
   const difficulty = raw['difficulty'] === 'veteran' ? 'veteran' : 'normal';
-  const validTypes = new Set<string>(TOWERS.map((t) => t.id));
-  const validPrio = new Set<string>(['first', 'strong', 'nearest', 'weak']);
   const towers: TdSaveState['towers'] = [];
   if (Array.isArray(raw['towers'])) {
     for (const item of raw['towers']) {
       if (!isRecord(item) || towers.length >= 160) continue;
-      if (typeof item['type'] !== 'string' || !validTypes.has(item['type'])) continue;
+      if (!isTowerTypeId(item['type'])) continue;
       const tierRaw = Math.floor(clampFinite(item['tier'], 0, 2, 0));
-      const prioRaw = typeof item['priority'] === 'string' && validPrio.has(item['priority']) ? (item['priority'] as TargetPriority) : 'first';
+      const prioRaw = isTargetPriority(item['priority']) ? item['priority'] : 'first';
       towers.push({
-        type: item['type'] as TowerTypeId,
+        type: item['type'],
         x: Math.floor(clampFinite(item['x'], 0, TD_COLS - 1, 0)),
         y: Math.floor(clampFinite(item['y'], 0, TD_ROWS - 1, 0)),
         tier: tierRaw === 2 ? 2 : tierRaw === 1 ? 1 : 0,
