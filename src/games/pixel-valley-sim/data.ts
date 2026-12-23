@@ -87,7 +87,8 @@ export const MUSEUM_TOTAL = SEEDS.length + FISH_LIST.length;
 const NPCS: readonly string[] = ['Pak Budi', 'Bu Sari', 'Raka', 'Maya', 'Darma', 'Laras'];
 export const NPC_QUESTS: readonly NpcQuestDef[] = NPCS.flatMap((npc, ni) =>
   [0, 1, 2].map((qi) => {
-    const seed = SEEDS[(ni * 3 + qi) % SEEDS.length] as SeedDef;
+    const seed = SEEDS[(ni * 3 + qi) % SEEDS.length] ?? SEEDS[0];
+    if (!seed) return { id: `q_${ni}_${qi}`, npc, title: 'Panen', targetItem: '', qty: 2, reward: 60 };
     return {
       id: `q_${ni}_${qi}`,
       npc,
