@@ -86,15 +86,15 @@ export default function PrintingMoney() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border-2 border-[var(--border)] bg-[var(--surface)] px-4 py-3 shadow-[4px_4px_0px_var(--shadow)]">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-3 shadow-[var(--shadow-sm)]">
         <div>
-          <span className="block text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
+          <span className="block text-[11px] font-semibold uppercase tracking-wide text-[var(--text-secondary)]">
             Total Tercetak ({elapsedSec.toFixed(1)} dtk)
           </span>
           <span className="font-mono text-2xl font-bold tabular-nums text-[var(--accent)] sm:text-3xl">
             {formatIdrCompact(totalIdr)}
           </span>
-          <span className="ml-2 font-mono text-xs text-[var(--muted)]">
+          <span className="ml-2 font-mono text-xs tabular-nums text-[var(--text-secondary)]">
             ({formatIdrCompact(profile.idrPerSecond)}/dtk · 1 lembar = {billScale.label})
           </span>
         </div>
@@ -106,14 +106,14 @@ export default function PrintingMoney() {
               sound.click();
               setPaused((p) => !p);
             }}
-            className="min-h-[38px] cursor-pointer rounded-lg border-2 border-[var(--border)] bg-[var(--bg)] px-4 py-1.5 text-xs font-bold text-[var(--ink)] shadow-[3px_3px_0px_var(--shadow)]"
+            className="min-h-[44px] cursor-pointer rounded-xl border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] shadow-[var(--shadow-sm)] transition-[transform,background-color] duration-150 ease-[var(--ease-out-expo)] active:scale-[0.97] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--bg-surface)]"
           >
             {paused ? 'Lanjutkan' : 'Jeda'}
           </button>
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-lg border-2 border-[var(--border)] bg-[var(--accent)] px-4 py-1.5 text-xs font-bold text-[var(--accent-ink)] shadow-[3px_3px_0px_var(--shadow)] hover:bg-[var(--accent-hover)]"
+            className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-xl border border-transparent bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] transition-[transform,background-color,box-shadow] duration-150 ease-[var(--ease-out-expo)] active:scale-[0.97] [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-px [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--accent-hover)] [@media(hover:hover)_and_(pointer:fine)]:hover:shadow-[var(--shadow-md)]"
           >
             <ResetIcon className="h-3.5 w-3.5" />
             Reset
@@ -128,15 +128,16 @@ export default function PrintingMoney() {
             <button
               key={item.id}
               type="button"
+              aria-pressed={active}
               onClick={() => handleSelectProfile(item.id)}
-              className={`cursor-pointer rounded-xl border-2 px-3 py-2 text-left transition-transform ${
+              className={`min-h-[44px] cursor-pointer rounded-xl border px-3 py-2 text-left transition-[transform,background-color,border-color,box-shadow] duration-150 ease-[var(--ease-out-expo)] active:scale-[0.98] ${
                 active
-                  ? 'border-[var(--border)] bg-[var(--accent)] text-[var(--accent-ink)] shadow-[3px_3px_0px_var(--shadow)]'
-                  : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] hover:-translate-y-0.5'
+                  ? 'border-transparent bg-[var(--accent)] text-[var(--accent-ink)] shadow-[var(--shadow-sm)]'
+                  : 'border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-0.5 [@media(hover:hover)_and_(pointer:fine)]:hover:shadow-[var(--shadow-sm)]'
               }`}
             >
               <span className="block truncate text-xs font-bold">{item.name}</span>
-              <span className={`block truncate font-mono text-[10px] ${active ? 'opacity-90' : 'text-[var(--muted)]'}`}>
+              <span className={`block truncate font-mono text-[10px] ${active ? 'opacity-90' : 'text-[var(--text-secondary)]'}`}>
                 {item.subtitle}
               </span>
             </button>
@@ -153,8 +154,8 @@ export default function PrintingMoney() {
         resetSignal={resetSignal}
       />
 
-      <div className="rounded-2xl border-2 border-[var(--border)] bg-[var(--surface)] p-4 shadow-[4px_4px_0px_var(--shadow)]">
-        <h2 className="mb-3 font-display text-sm font-bold uppercase tracking-wider text-[var(--muted)]">
+      <div className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-md)]">
+        <h2 className="mb-3 font-display text-sm font-bold uppercase tracking-wide text-[var(--text-secondary)]">
           Waktu untuk Membeli 10 Barang Pembanding
         </h2>
         <div className="grid gap-2.5 sm:grid-cols-2">
@@ -163,22 +164,22 @@ export default function PrintingMoney() {
             const neededSec = item.priceIdr / profile.idrPerSecond;
             const bought = totalIdr >= item.priceIdr;
             return (
-              <div key={item.id} className="rounded-xl border-2 border-[var(--border)]/25 bg-[var(--bg)] p-3">
+              <div key={item.id} className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3">
                 <div className="flex items-center justify-between gap-2 text-xs font-bold">
-                  <span className="truncate text-[var(--ink)]">{item.name}</span>
-                  <span className="font-mono text-[11px] text-[var(--muted)]">{formatIdrCompact(item.priceIdr)}</span>
+                  <span className="truncate text-[var(--text-primary)]">{item.name}</span>
+                  <span className="font-mono text-[11px] tabular-nums text-[var(--text-secondary)]">{formatIdrCompact(item.priceIdr)}</span>
                 </div>
-                <div className="mt-2 h-2.5 overflow-hidden rounded-full border border-[var(--border)]/40 bg-[var(--surface)]">
+                <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-[var(--bg-surface)]">
                   <div
-                    className={`h-full transition-[width] duration-75 ${bought ? 'bg-[#10B981]' : 'bg-[var(--accent)]'}`}
-                    style={{ width: `${pct}%` }}
+                    className={`h-full origin-left rounded-full transition-transform duration-100 ease-[var(--ease-out-expo)] ${bought ? 'bg-[#10B981]' : 'bg-[var(--accent)]'}`}
+                    style={{ transform: `scaleX(${pct / 100})` }}
                   />
                 </div>
-                <div className="mt-1 flex items-center justify-between font-mono text-[10px]">
-                  <span className={bought ? 'font-bold text-[#10B981]' : 'text-[var(--muted)]'}>
-                    {bought ? 'Terbeli!' : `${pct.toFixed(pct < 1 ? 2 : 1)}%`}
+                <div className="mt-1 flex items-center justify-between font-mono text-[10px] tabular-nums">
+                  <span className={bought ? 'font-bold text-[#10B981]' : 'text-[var(--text-secondary)]'}>
+                    {bought ? 'Terbeli' : `${pct.toFixed(pct < 1 ? 2 : 1)}%`}
                   </span>
-                  <span className="text-[var(--muted)]">Est. {formatDurationNeeded(neededSec)}</span>
+                  <span className="text-[var(--text-secondary)]">Est. {formatDurationNeeded(neededSec)}</span>
                 </div>
               </div>
             );
