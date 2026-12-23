@@ -127,26 +127,55 @@ export default function SpaceElevator() {
         />
       )}
 
-      {/* Curvature of Earth below */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -bottom-56 left-1/2 h-96 w-[180vw] -translate-x-1/2 rounded-t-[100%] border-t-4 border-[#93C5FD]/60 bg-gradient-to-b from-[#2563EB] to-[#0F172A] transition-transform duration-300"
-        style={{ transform: `translateX(-50%) scaleY(${earthScale}) translateY(${Math.min(180, progress * 150)}px)` }}
+      {/* Real Earth photo curving below as elevator ascends */}
+      <img
+        src="./images/space/earth.jpg"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-[68vh] left-1/2 w-[115vmin] min-w-[680px] aspect-square -translate-x-1/2 rounded-full object-cover mix-blend-screen transition-transform duration-300"
+        style={{
+          maskImage: 'radial-gradient(circle, #000 66%, transparent 99%)',
+          WebkitMaskImage: 'radial-gradient(circle, #000 66%, transparent 99%)',
+          transform: `translateX(-50%) scale(${Math.max(0.55, earthScale * 0.85)}) translateY(${Math.min(180, progress * 160)}px)`,
+        }}
       />
+
+      {/* Real ISS photo gliding by near orbital altitude */}
+      {km >= 280 && km <= 620 && (
+        <img
+          src="./images/space/iss.jpg"
+          alt="Stasiun Antariksa Internasional"
+          className="pointer-events-none absolute right-6 top-24 w-36 sm:w-52 rounded-2xl border border-white/25 object-cover opacity-85 shadow-[0_10px_28px_rgba(0,0,0,0.45)]"
+        />
+      )}
+
+      {/* Real Moon photo emerging far above geostationary orbit */}
+      {km >= 18000 && (
+        <img
+          src="./images/space/moon.jpg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute right-10 top-20 w-24 sm:w-32 aspect-square rounded-full object-cover mix-blend-screen opacity-80"
+          style={{
+            maskImage: 'radial-gradient(circle, #000 66%, transparent 99%)',
+            WebkitMaskImage: 'radial-gradient(circle, #000 66%, transparent 99%)',
+          }}
+        />
+      )}
 
       {/* Top HUD */}
       <div className="relative z-10 mx-auto mt-4 flex w-full max-w-4xl flex-wrap items-center justify-between gap-2 px-4 pl-28 sm:pl-4">
-        <div className="border border-white/25 bg-[#020617]/70 px-4 py-2 font-mono backdrop-blur-sm">
+        <div className="rounded-2xl border border-white/20 bg-[#020617]/70 px-4 py-2 font-mono backdrop-blur-md">
           <div className="text-[10px] uppercase tracking-widest text-[#94A3B8]">{stop.layer}</div>
           <div className="text-2xl font-extrabold tabular-nums text-[#FACC15]">{formatAltitude(km)}</div>
         </div>
-        <div className="flex flex-wrap gap-1">
+        <div className="flex flex-wrap gap-1.5">
           {[0, 8.85, 100, 408, 35786, 100000].map((targetKm) => (
             <button
               key={targetKm}
               type="button"
               onClick={() => onSlider(kmToSlider(targetKm))}
-              className="border border-white/25 bg-[#020617]/70 px-2 py-1 font-mono text-[10px] font-bold text-[#CBD5E1] hover:bg-[#2563EB] hover:text-white"
+              className="rounded-full border border-white/20 bg-[#020617]/65 px-3 py-1 font-mono text-[11px] font-bold text-[#CBD5E1] hover:bg-[#2563EB] hover:text-white cursor-pointer backdrop-blur-md"
             >
               {targetKm === 0 ? '0 km' : targetKm === 8.85 ? 'Everest' : targetKm === 100 ? 'Karman' : targetKm === 408 ? 'ISS' : targetKm === 35786 ? 'GEO' : '100K'}
             </button>
@@ -157,15 +186,15 @@ export default function SpaceElevator() {
       {/* Center Stage: Cabin + Current Landmark Card */}
       <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center justify-center gap-6 px-4 sm:flex-row">
         <CabinSvg moving={moving} km={km} reducedMotion={reducedMotion} />
-        <div className="max-w-md space-y-2 border-2 border-white/30 bg-[#020617]/75 p-5 backdrop-blur-sm">
+        <div className="max-w-md space-y-2 rounded-3xl border border-white/20 bg-[#020617]/72 p-5 backdrop-blur-md shadow-[0_14px_34px_rgba(0,0,0,0.4)]">
           <p className="font-mono text-xs font-bold text-[#38BDF8]">
-            {formatAltitude(stop.km)} • {ALTITUDE_STOPS.indexOf(stop) + 1}/{ALTITUDE_STOPS.length}
+            {formatAltitude(stop.km)} · {ALTITUDE_STOPS.indexOf(stop) + 1}/{ALTITUDE_STOPS.length}
           </p>
           <h2 className="font-display text-2xl font-extrabold sm:text-3xl">{stop.name}</h2>
           <p className="text-sm leading-relaxed text-[#E2E8F0]">{stop.fact}</p>
           {km >= 100 && (
-            <p className="inline-block border border-[#4ADE80]/50 bg-[#052E16]/80 px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#4ADE80]">
-              RUANG HAMPA — ANGIN HENING
+            <p className="inline-block rounded-full border border-[#4ADE80]/50 bg-[#052E16]/80 px-3 py-0.5 font-mono text-[10px] font-bold text-[#4ADE80]">
+              RUANG HAMPA · ANGIN HENING
             </p>
           )}
         </div>
@@ -190,8 +219,8 @@ export default function SpaceElevator() {
               type="button"
               aria-pressed={rate === sp.rate}
               onClick={() => setSpeed(sp.rate)}
-              className={`border-2 px-4 py-1.5 font-mono text-xs font-bold ${
-                rate === sp.rate ? 'border-[#FACC15] bg-[#FACC15] text-[#0F172A]' : 'border-white/40 bg-[#020617]/75 text-white'
+              className={`rounded-full border px-4 py-1.5 font-mono text-xs font-bold cursor-pointer backdrop-blur-md ${
+                rate === sp.rate ? 'border-[#FACC15] bg-[#FACC15] text-[#0F172A]' : 'border-white/25 bg-[#020617]/70 text-white'
               }`}
             >
               {sp.label}
