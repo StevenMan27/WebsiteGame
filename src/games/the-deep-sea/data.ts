@@ -85,5 +85,5 @@ export const SEA_ENTRIES: readonly SeaEntry[] = [
   { id: 's53', depthM: 10000, name: 'Sepuluh Kilometer', fact: 'Hanya segelintir ekspedisi manusia pernah menyentuhnya.', shape: 'sub', color: '#38BDF8', side: 'left' },
   { id: 's54', depthM: 10400, name: 'Foraminifera Raksasa', fact: 'Organisme sel tunggal yang tahan hancur di palung.', shape: 'crab', color: '#FDE68A', side: 'right' },
   { id: 's55', depthM: 10700, name: 'Lantai Palung Mariana', fact: 'Tekanan melampaui 1.070 kali atmosfer permukaan.', shape: 'ray', color: '#475569', side: 'left' },
-  { id: 's56', depthM: 10924, name: 'Challenger Deep — Trieste', fact: 'Titik terdalam samudra Bumi (1960). Selamat datang di dasar!', shape: 'sub', color: '#FACC15', side: 'right' },
+  { id: 's56', depthM: 10924, name: 'Challenger Deep - Trieste', fact: 'Titik terdalam samudra Bumi (1960). Selamat datang di dasar!', shape: 'sub', color: '#FACC15', side: 'right' },
 ];
