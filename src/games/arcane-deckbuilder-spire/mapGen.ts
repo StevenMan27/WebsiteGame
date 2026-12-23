@@ -33,7 +33,7 @@ function pickRowKind(row: number, col: number, rand: () => number): NodeKind {
   return 'elite';
 }
 
-// 3 Acts × 15 nodes (rows 0..4 have 2-3 branches, row 5 campfire, row 6 boss) = 45 nodes total.
+// 3 Acts x 15 nodes (rows 0..4 have 2-3 branches, row 5 campfire, row 6 boss) = 45 nodes total.
 export function generateActMap(act: 1 | 2 | 3, seed: number): SpireNode[] {
   const rand = seededRandom((seed ^ Math.imul(act, 19349663)) >>> 0);
   const rowCols: readonly (readonly number[])[] = [
