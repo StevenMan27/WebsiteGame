@@ -79,6 +79,24 @@ function LoadingFallback({ immersive }: { immersive: boolean }) {
   );
 }
 
+/** Games that already render their own GameShell / ImmersiveShell wrapper. */
+const SELF_SHELLED_SLUGS: ReadonlySet<string> = new Set([
+  'abyssal-rogue-crawler',
+  'arcane-deckbuilder-spire',
+  'bastion-tower-defense',
+  'galactic-merchant-odyssey',
+  'im-not-a-robot',
+  'kingdom-chronicles-rpg',
+  'micro-civilization-era',
+  'netrunner-cyber-campaign',
+  'orbital-factory-idle',
+  'pixel-valley-sim',
+  'size-of-space',
+  'static-alchemy-lab',
+  'synthmon-league',
+  'the-password-game',
+]);
+
 export function PlayPage() {
   const { slug = '' } = useParams<{ slug: string }>();
   const entry = useMemo(() => getGameBySlug(slug), [slug]);
@@ -130,6 +148,10 @@ export function PlayPage() {
 
   if (entry.meta.immersive) {
     return <ImmersiveShell meta={entry.meta}>{content}</ImmersiveShell>;
+  }
+
+  if (SELF_SHELLED_SLUGS.has(entry.meta.slug)) {
+    return content;
   }
 
   return <GameShell meta={entry.meta}>{content}</GameShell>;

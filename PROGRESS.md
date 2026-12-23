@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 4 — Multi-Agent Fix-All + Migrasi Console Shelf x Soft Modern + Re-Audit UI/UX Internasional (Tahap 0 Foundation)
 - **Total Game Selesai:** `70/70` (Tahap 1 migrasi per game berjalan)
-- **File Terakhir Di-Push:** `src/app/components/ImmersiveShell.tsx` (target 44px, neon `#38BDF8` -> `#3B82F6`, tambah kontrol tema + dukungan `saveBridge`/`SaveSlotModal` untuk `supportsSaveExport`)
+- **File Terakhir Di-Push:** `src/app/PlayPage.tsx` (hapus shell ganda untuk 13 game yang merender `GameShell`/`ImmersiveShell` sendiri via `SELF_SHELLED_SLUGS`)
 - **Status Build & Security Audit:** `typecheck` lulus (`0` error) setelah edit Tahap 0
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Lanjutkan Tahap 0 satu file per commit: `PlayPage.tsx` (teruskan `saveBridge` ke `ImmersiveShell` bila perlu) (deteksi game yang merender `GameShell` sendiri agar tidak shell ganda), `HubPage.tsx`, `GameCard.tsx`, `HeroCarousel.tsx`, `FuzzySearchBar.tsx` (`border-2` -> `border`, `role=combobox` `aria-activedescendant`, target 44px), `CategoryFilterBar.tsx`, `SaveSlotModal.tsx`, `InstructionModal.tsx`, `DESIGN_SYSTEM.md`, `MOTION_SYSTEM.md`, lalu aktifkan `touchNone: true` di 19 kanvas interaktif game.
+- **TUGAS PERSIS BERIKUTNYA:** Lanjutkan Tahap 0 satu file per commit: `HubPage.tsx`, `GameCard.tsx`, `HeroCarousel.tsx`, `FuzzySearchBar.tsx` (`border-2` -> `border`, `role=combobox` `aria-activedescendant`, target 44px), `CategoryFilterBar.tsx`, `SaveSlotModal.tsx`, `InstructionModal.tsx`, `DESIGN_SYSTEM.md`, `MOTION_SYSTEM.md`, lalu aktifkan `touchNone: true` di 19 kanvas interaktif game.
 
 ---
 
