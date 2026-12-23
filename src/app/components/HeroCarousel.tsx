@@ -15,7 +15,8 @@ const SHELF_SIZE = 8;
 const ROTATE_MS = 5000;
 
 function pickRandomShelf(games: readonly GameRegistryEntry[]): GameRegistryEntry[] {
-  const pool = [...games];
+  const upgraded = games.filter((entry) => entry.bannerUrl.startsWith('./images/'));
+  const pool = [...(upgraded.length >= SHELF_SIZE ? upgraded : games)];
   for (let i = pool.length - 1; i > 0; i -= 1) {
     const j = Math.floor(Math.random() * (i + 1));
     const a = pool[i];
