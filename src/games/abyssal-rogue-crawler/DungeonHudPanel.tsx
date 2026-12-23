@@ -54,7 +54,7 @@ export function DungeonHudPanel({
               type="button"
               disabled={cd > 0}
               onClick={() => onUseSkill(i)}
-              className="tactile-btn-flat min-h-[44px] px-2.5 py-1.5 bg-[var(--bg-subtle)] text-left text-xs disabled:opacity-45"
+              className="tactile-btn-flat min-h-[44px] px-2.5 py-1.5 bg-[var(--bg-subtle)] text-left text-xs touch-manipulation disabled:opacity-45"
             >
               <div className="font-bold truncate">
                 [{i + 1}] {sk.name}
@@ -71,7 +71,7 @@ export function DungeonHudPanel({
         type="button"
         disabled={save.potions <= 0}
         onClick={onUsePotion}
-        className="tactile-btn min-h-[44px] px-4 bg-[#16A34A] text-white text-xs font-bold disabled:opacity-40"
+        className="tactile-btn min-h-[44px] px-4 bg-[#16A34A] text-white text-xs font-bold touch-manipulation disabled:opacity-40"
       >
         Gunakan Potion [P] ({save.potions})
       </button>
@@ -90,7 +90,7 @@ export function DungeonHudPanel({
             type="button"
             onClick={() => onMove(dx, dy)}
             aria-label={`Gerak ${lbl}`}
-            className="tactile-btn-flat min-w-[44px] min-h-[44px] bg-[var(--bg-surface)] font-mono font-bold text-base"
+            className="tactile-btn-flat min-w-[44px] min-h-[44px] bg-[var(--bg-surface)] font-mono font-bold text-base touch-manipulation"
           >
             {lbl}
           </button>
@@ -105,7 +105,12 @@ export function DungeonHudPanel({
         ))}
       </div>
 
-      <div className="rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-subtle)] p-2.5 text-[11px] font-mono space-y-1 max-h-[140px] overflow-y-auto">
+      <div
+        role="status"
+        aria-live="polite"
+        aria-label="Catatan pertempuran"
+        className="rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-subtle)] p-2.5 text-[11px] font-mono space-y-1 max-h-[140px] overflow-y-auto"
+      >
         {logs.map((l, i) => (
           <div key={`${i}-${l}`}>{l}</div>
         ))}

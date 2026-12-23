@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 4 - Multi-Agent Fix-All + Migrasi Console Shelf x Soft Modern + Re-Audit UI/UX Internasional (Tahap 0 Foundation)
 - **Total Game Selesai:** `70/70` (Tahap 1 migrasi per game berjalan)
-- **File Terakhir Di-Push:** `src/games/abyssal-rogue-crawler/DungeonCanvas.tsx` (pause rAF saat document.hidden, skip popup saat reducedMotion, border-2 -> border)
+- **File Terakhir Di-Push:** `src/games/abyssal-rogue-crawler/DungeonHudPanel.tsx` (touch-manipulation semua tombol, log role status aria-live)
 - **Status Build & Security Audit:** typecheck 0 error, build lulus, npm audit --omit=dev 0 vuln (QA final `synthmon-league`)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Commit `abyssal-rogue-crawler` DungeonHudPanel.tsx, VillageHub.tsx, index.tsx
+- **TUGAS PERSIS BERIKUTNYA:** Commit `abyssal-rogue-crawler` VillageHub.tsx & index.tsx
 
 ---
 
