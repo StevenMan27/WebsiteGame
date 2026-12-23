@@ -1,17 +1,18 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { PointerEvent as ReactPointerEvent } from 'react';
 import { motion } from 'framer-motion';
 import { useSound } from '../../engine/useSound';
 import { readBestScore, updateBestScore } from '../../engine/useStorage';
-import { resolveTransition, SPRING_BOUNCY } from '../../engine/motionPresets';
+import { EASE_OUT_EXPO, resolveTransition } from '../../engine/motionPresets';
 import { useAppContext } from '../../app/components/AppContext';
 import {
   buildBellCurveSvg,
-  HUMAN_MEAN_MS,
-  randomWaitDelayMs,
   summarizeRounds,
   TOTAL_ROUNDS,
   type ReflexPhase,
 } from './logic';
+import ReflexSummaryPanel from './ReflexSummaryPanel';
+import { useReflexWaitTimer } from './useReflexWaitTimer';
 
 interface Ripple {
   id: number;
@@ -20,13 +21,15 @@ interface Ripple {
 }
 
 const PHASE_STYLES: Record<ReflexPhase, { bg: string; fg: string; border: string }> = {
-  idle: { bg: '#2563EB', fg: '#FFFFFF', border: '#0F172A' },
+  idle: { bg: '#1D4ED8', fg: '#FFFFFF', border: '#0F172A' },
   waiting: { bg: '#DC2626', fg: '#FFFFFF', border: '#0F172A' },
   ready: { bg: '#15803D', fg: '#FFFFFF', border: '#0F172A' },
   'false-start': { bg: '#F59E0B', fg: '#0F172A', border: '#0F172A' },
   'round-result': { bg: '#1D4ED8', fg: '#FFFFFF', border: '#0F172A' },
   summary: { bg: '#0F172A', fg: '#F8FAFC', border: '#0F172A' },
 };
+
+const RIPPLE_TRANSITION = { duration: 0.45, ease: EASE_OUT_EXPO };
 
 export default function MillisecondReflexGame() {
   const { reducedMotion } = useAppContext();
@@ -39,40 +42,38 @@ export default function MillisecondReflexGame() {
   const [bestAvg, setBestAvg] = useState<number | null>(() => readBestScore('millisecond-reflex')?.value ?? null);
   const [ripple, setRipple] = useState<Ripple | null>(null);
 
-  const timerRef = useRef<number | null>(null);
   const greenStartRef = useRef(0);
   const rippleIdRef = useRef(1);
   const arenaRef = useRef<HTMLDivElement | null>(null);
+  const phaseRef = useRef<ReflexPhase>('idle');
 
-  const clearWaitTimer = useCallback((): void => {
-    if (timerRef.current !== null) {
-      window.clearTimeout(timerRef.current);
-      timerRef.current = null;
-    }
-  }, []);
+  phaseRef.current = phase;
 
-  useEffect(() => clearWaitTimer, [clearWaitTimer]);
+  const handleGreenReady = useCallback((): void => {
+    greenStartRef.current = performance.now();
+    setPhase('ready');
+    sound.tone({ frequency: 740, durationSec: 0.08, volume: 0.14, type: 'sine' });
+  }, [sound]);
 
-  const startWaiting = useCallback((): void => {
-    clearWaitTimer();
+  const handleWaitingStart = useCallback((): void => {
     setPhase('waiting');
     sound.click();
-    timerRef.current = window.setTimeout(() => {
-      timerRef.current = null;
-      greenStartRef.current = performance.now();
-      setPhase('ready');
-      sound.tone({ frequency: 740, durationSec: 0.08, volume: 0.14, type: 'sine' });
-    }, randomWaitDelayMs());
-  }, [clearWaitTimer, sound]);
+  }, [sound]);
+
+  const { startWaiting, cancelWait } = useReflexWaitTimer({
+    phaseRef,
+    onWaitingStart: handleWaitingStart,
+    onReady: handleGreenReady,
+  });
 
   const handleRestartAll = useCallback((): void => {
-    clearWaitTimer();
+    cancelWait();
     setRounds([]);
     setFalseStarts(0);
     setLastReactionMs(null);
     setIsNewBest(false);
     setPhase('idle');
-  }, [clearWaitTimer]);
+  }, [cancelWait]);
 
   const handleTrigger = useCallback(
     (clientX?: number, clientY?: number): void => {
@@ -92,7 +93,7 @@ export default function MillisecondReflexGame() {
       }
 
       if (phase === 'waiting') {
-        clearWaitTimer();
+        cancelWait();
         setFalseStarts((prev) => prev + 1);
         setPhase('false-start');
         sound.error();
@@ -124,12 +125,12 @@ export default function MillisecondReflexGame() {
         }
       }
     },
-    [phase, rounds, startWaiting, handleRestartAll, clearWaitTimer, falseStarts, sound]
+    [phase, rounds, startWaiting, handleRestartAll, cancelWait, falseStarts, sound]
   );
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent): void => {
-      const target = event.target as HTMLElement | null;
+      const target = event.target instanceof HTMLElement ? event.target : null;
       if (target?.tagName === 'INPUT' || target?.tagName === 'TEXTAREA') return;
       if (event.code === 'Space') {
         event.preventDefault();
@@ -147,13 +148,59 @@ export default function MillisecondReflexGame() {
 
   const curve = useMemo(() => buildBellCurveSvg(520, 200, 32, 26), []);
   const style = PHASE_STYLES[phase];
+  const roundNumber = Math.min(rounds.length + (phase === 'summary' ? 0 : 1), TOTAL_ROUNDS);
+
+  const announcement = useMemo((): string => {
+    const bestText = bestAvg !== null ? `Rata-rata terbaik ${bestAvg} ms.` : '';
+    if (phase === 'idle') {
+      return `Siap. Ronde ${roundNumber} dari ${TOTAL_ROUNDS}. Klik arena atau tekan Space untuk mulai. ${bestText}`;
+    }
+    if (phase === 'waiting') {
+      return `Ronde ${roundNumber}. Tunggu sampai layar berubah hijau.`;
+    }
+    if (phase === 'ready') {
+      return 'Layar hijau. Klik sekarang!';
+    }
+    if (phase === 'false-start') {
+      return `False start. Total ${falseStarts} false start. Klik atau tekan Space untuk mengulang ronde ini.`;
+    }
+    if (phase === 'round-result' && lastReactionMs !== null) {
+      return `Hasil ronde ${rounds.length}: ${lastReactionMs} ms. Klik atau tekan Space untuk lanjut.`;
+    }
+    if (phase === 'summary' && summary) {
+      return `Selesai. Rata-rata ${summary.averageMs} ms, predikat ${summary.grade}. ${
+        isNewBest ? 'Rekor baru! ' : ''
+      }${bestText}`;
+    }
+    return '';
+  }, [phase, roundNumber, bestAvg, falseStarts, lastReactionMs, rounds.length, summary, isNewBest]);
+
+  const handleArenaPointerDown = (event: ReactPointerEvent<HTMLDivElement>): void => {
+    event.preventDefault();
+    try {
+      event.currentTarget.setPointerCapture(event.pointerId);
+    } catch {
+      // Pointer capture is best-effort on older browsers.
+    }
+    handleTrigger(event.clientX, event.clientY);
+  };
+
+  const releasePointer = (event: ReactPointerEvent<HTMLDivElement>): void => {
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+  };
 
   return (
     <div className="max-w-3xl mx-auto space-y-5">
+      <p role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+        {announcement}
+      </p>
+
       <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-xs sm:text-sm font-bold tabular-nums">
         <div className="flex items-center gap-2">
           <span>
-            Ronde: {Math.min(rounds.length + (phase === 'summary' ? 0 : 1), TOTAL_ROUNDS)}/{TOTAL_ROUNDS}
+            Ronde: {roundNumber}/{TOTAL_ROUNDS}
           </span>
           {falseStarts > 0 && (
             <span className="text-[var(--status-warning)]">&bull; False Start: {falseStarts}</span>
@@ -161,8 +208,8 @@ export default function MillisecondReflexGame() {
         </div>
         <div className="text-[var(--text-secondary)]">
           Best Avg:{' '}
-          <span className="text-[var(--status-success)]">
-            {bestAvg !== null ? `${bestAvg} ms` : '—'}
+          <span className="text-[var(--status-success-solid)]">
+            {bestAvg !== null ? `${bestAvg} ms` : '-'}
           </span>
         </div>
       </div>
@@ -171,20 +218,19 @@ export default function MillisecondReflexGame() {
         ref={arenaRef}
         role="button"
         tabIndex={0}
-        aria-label="Arena tes refleks milidetik"
-        onPointerDown={(e) => {
-          e.preventDefault();
-          handleTrigger(e.clientX, e.clientY);
-        }}
+        aria-label="Arena tes refleks milidetik. Klik atau tekan Space untuk mulai dan bereaksi."
+        onPointerDown={handleArenaPointerDown}
+        onPointerUp={releasePointer}
+        onPointerCancel={releasePointer}
         style={{ backgroundColor: style.bg, color: style.fg, borderColor: style.border }}
-        className="relative overflow-hidden select-none touch-none rounded-[var(--radius-card)] border-2 shadow-[var(--shadow-lg)] min-h-[280px] sm:min-h-[340px] flex flex-col items-center justify-center p-6 text-center cursor-pointer"
+        className="relative overflow-hidden select-none touch-none touch-manipulation rounded-[var(--radius-card)] border shadow-[var(--shadow-lg)] min-h-[280px] min-w-[44px] sm:min-h-[340px] flex flex-col items-center justify-center p-6 text-center cursor-pointer"
       >
         {ripple && !reducedMotion && (
           <motion.span
             key={ripple.id}
             initial={{ scale: 0.2, opacity: 0.65 }}
             animate={{ scale: 3.4, opacity: 0 }}
-            transition={{ duration: 0.45 }}
+            transition={resolveTransition(RIPPLE_TRANSITION, reducedMotion)}
             className="absolute w-20 h-20 -ml-10 -mt-10 rounded-full border-4 border-white/80 pointer-events-none"
             style={{ left: ripple.x, top: ripple.y }}
           />
@@ -194,7 +240,7 @@ export default function MillisecondReflexGame() {
           {phase === 'idle' && (
             <>
               <h2 className="text-3xl sm:text-4xl font-bold">Mulai Tes Refleks</h2>
-              <p className="text-sm opacity-90">
+              <p className="text-sm">
                 Tunggu layar merah berubah menjadi hijau, lalu klik atau tekan Space secepat mungkin.
               </p>
             </>
@@ -202,7 +248,7 @@ export default function MillisecondReflexGame() {
           {phase === 'waiting' && (
             <>
               <h2 className="text-3xl sm:text-4xl font-bold">Tunggu...</h2>
-              <p className="text-sm opacity-90">Jangan klik dulu sampai berubah hijau.</p>
+              <p className="text-sm">Jangan klik dulu sampai berubah hijau.</p>
             </>
           )}
           {phase === 'ready' && (
@@ -221,12 +267,12 @@ export default function MillisecondReflexGame() {
           {phase === 'round-result' && lastReactionMs !== null && (
             <>
               <p className="font-mono text-5xl sm:text-6xl font-bold tabular-nums">{lastReactionMs} ms</p>
-              <p className="text-sm opacity-90">Klik atau tekan Space untuk lanjut ke ronde berikutnya.</p>
+              <p className="text-sm">Klik atau tekan Space untuk lanjut ke ronde berikutnya.</p>
             </>
           )}
           {phase === 'summary' && summary && (
             <>
-              <p className="text-xs font-mono uppercase tracking-wider opacity-80">Rata-rata 5 Ronde</p>
+              <p className="text-xs font-mono uppercase tracking-wider">Rata-rata 5 Ronde</p>
               <p className="font-mono text-5xl sm:text-6xl font-bold tabular-nums">{summary.averageMs} ms</p>
               <p className="text-sm font-semibold">{summary.grade}</p>
               {isNewBest && (
@@ -240,74 +286,12 @@ export default function MillisecondReflexGame() {
       </div>
 
       {summary && (
-        <motion.section
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={resolveTransition(SPRING_BOUNCY, reducedMotion)}
-          className="rounded-[var(--radius-card)] border-2 border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[var(--shadow-md)] p-5 space-y-4"
-        >
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-            <div className="rounded-[var(--radius-control)] border border-[var(--border-strong)] bg-[var(--bg-subtle)] p-2.5">
-              <p className="text-[11px] text-[var(--text-secondary)]">Rata-rata</p>
-              <p className="font-mono text-lg font-bold tabular-nums">{summary.averageMs} ms</p>
-            </div>
-            <div className="rounded-[var(--radius-control)] border border-[var(--border-strong)] bg-[var(--bg-subtle)] p-2.5">
-              <p className="text-[11px] text-[var(--text-secondary)]">Tercepat</p>
-              <p className="font-mono text-lg font-bold text-[var(--status-success)] tabular-nums">{summary.fastestMs} ms</p>
-            </div>
-            <div className="rounded-[var(--radius-control)] border border-[var(--border-strong)] bg-[var(--bg-subtle)] p-2.5">
-              <p className="text-[11px] text-[var(--text-secondary)]">Lebih Cepat Dari</p>
-              <p className="font-mono text-lg font-bold text-[var(--accent)] tabular-nums">{summary.fasterThanPercent}%</p>
-            </div>
-            <div className="rounded-[var(--radius-control)] border border-[var(--border-strong)] bg-[var(--bg-subtle)] p-2.5">
-              <p className="text-[11px] text-[var(--text-secondary)]">False Start</p>
-              <p className="font-mono text-lg font-bold tabular-nums">{summary.falseStarts}</p>
-            </div>
-          </div>
-
-          <div className="space-y-2">
-            <h3 className="text-sm font-bold">Distribusi Reaksi Manusia (mean {HUMAN_MEAN_MS} ms)</h3>
-            <svg viewBox="0 0 520 200" className="w-full h-auto rounded-[var(--radius-control)] border border-[var(--border-strong)] bg-[var(--bg-subtle)]" role="img" aria-label={`Posisi ${summary.averageMs} ms pada kurva distribusi reaksi manusia`}>
-              <path d={curve.areaPath} fill="var(--accent-soft)" opacity="0.9" />
-              <motion.path
-                d={curve.curvePath}
-                fill="none"
-                stroke="var(--accent)"
-                strokeWidth={3}
-                initial={{ pathLength: 0 }}
-                animate={{ pathLength: 1 }}
-                transition={{ duration: reducedMotion ? 0.01 : 0.7 }}
-              />
-              <line x1={curve.mapX(HUMAN_MEAN_MS)} y1={24} x2={curve.mapX(HUMAN_MEAN_MS)} y2={174} stroke="var(--text-secondary)" strokeWidth={1.5} strokeDasharray="4 4" />
-              <line x1={curve.mapX(summary.averageMs)} y1={22} x2={curve.mapX(summary.averageMs)} y2={174} stroke="#DC2626" strokeWidth={3} />
-              <text x={curve.mapX(summary.averageMs)} y={16} textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize={12} fontWeight={700} fill="#DC2626">
-                Anda {summary.averageMs}ms
-              </text>
-              {[150, 200, 250, 300, 350].map((tick) => (
-                <text key={tick} x={curve.mapX(tick)} y={191} textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontSize={11} fill="var(--text-secondary)">
-                  {tick}
-                </text>
-              ))}
-            </svg>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap gap-2 font-mono text-xs tabular-nums">
-              {summary.rounds.map((ms, i) => (
-                <span key={i} className="px-2 py-1 rounded-[var(--radius-badge)] border border-[var(--border-strong)] bg-[var(--bg-subtle)]">
-                  R{i + 1}: {ms}ms
-                </span>
-              ))}
-            </div>
-            <button
-              type="button"
-              onClick={handleRestartAll}
-              className="tactile-btn min-h-[44px] px-5 text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)]"
-            >
-              Main 5 Ronde Lagi
-            </button>
-          </div>
-        </motion.section>
+        <ReflexSummaryPanel
+          summary={summary}
+          curve={curve}
+          reducedMotion={reducedMotion}
+          onRestart={handleRestartAll}
+        />
       )}
     </div>
   );
