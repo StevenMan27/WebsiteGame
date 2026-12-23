@@ -13,7 +13,7 @@ export const meta: GameMeta = {
   controls: {
     desktop: [
       'Pilih keputusan di kartu Event setiap musim untuk menjaga keseimbangan Kas, Pangan, Rakyat, Militer, dan Sains.',
-      'Klik 12 provinsi di peta SVG untuk mengatur pajak & pembangunan, atau ekspor Chronicle Log ke file teks/PNG.',
+      'Klik 12 provinsi di peta SVG untuk mengatur pajak & pembangunan, atau ekspor Chronicle Log ke file teks.',
     ],
     mobile: [
       'Gunakan tab Tahta, Peta 12 Provinsi, Kronik, dan Galeri Ending untuk navigasi cepat.',
