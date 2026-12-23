@@ -9,18 +9,26 @@ import { readStorageJson, updateBestScore, writeStorageJson } from '../../engine
 import { TOTAL_LAPS, createCar, sampleGhost, stepCar, validateGhost } from './carPhysics';
 import type { CarInput, CarState, GhostRecord, SkidMark } from './carPhysics';
 import { DRIFT_TRACKS, WORLD_H, WORLD_W } from './tracks';
+import { FinishOverlay } from './FinishOverlay';
+import { useDriveButtons } from './useDriveButtons';
 
 const SLUG = 'micro-drift-circuit';
 
 export default function MicroDriftCircuit() {
   const { reducedMotion } = useAppContext();
   const sound = useSound();
-  const { canvasRef, metrics, getContext, clear } = useCanvas();
+  const { canvasRef, metrics, getContext, clear } = useCanvas({ touchNone: true });
 
   const [trackIdx, setTrackIdx] = useState<number>(0);
-  const [hud, setHud] = useState({ lap: 1, elapsed: 0, speed: 0, bestLap: null as number | null });
+  const [hud, setHud] = useState<{ lap: number; elapsed: number; speed: number; bestLap: number | null }>({
+    lap: 1,
+    elapsed: 0,
+    speed: 0,
+    bestLap: null,
+  });
   const [finishTimes, setFinishTimes] = useState<number[] | null>(null);
   const [isNewRecord, setIsNewRecord] = useState<boolean>(false);
+  const [announce, setAnnounce] = useState<string>('');
 
   const track = DRIFT_TRACKS[trackIdx] ?? DRIFT_TRACKS[0]!;
   const ghostKey = `drift_ghost_${track.id}`;
@@ -40,11 +48,19 @@ export default function MicroDriftCircuit() {
     setFinishTimes(null);
     setIsNewRecord(false);
     setHud({ lap: 1, elapsed: 0, speed: 0, bestLap: saved?.lapSec ?? null });
+    setAnnounce(
+      `Sirkuit ${idx + 1}: ${tr.name} dimuat.${saved ? ` Rekor lap terbaik ${saved.lapSec.toFixed(2)} detik.` : ''}`,
+    );
     sound.click();
   }, [sound]);
 
   useEffect(() => {
     const onDown = (e: KeyboardEvent): void => {
+      const target = e.target;
+      if (target instanceof HTMLElement) {
+        const tag = target.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target.isContentEditable) return;
+      }
       const k = e.key.toLowerCase();
       if (k === 'arrowup' || k === 'w') { e.preventDefault(); inputRef.current.up = true; }
       if (k === 'arrowdown' || k === 's') { e.preventDefault(); inputRef.current.down = true; }
@@ -72,6 +88,7 @@ export default function MicroDriftCircuit() {
     const car = carRef.current;
 
     const events = stepCar(car, track, inputRef.current, dt, skidsRef.current);
+    const messages: string[] = [];
     if (car.drifting && !reducedMotion && Math.random() < 0.45) {
       poolRef.current.smokeTrail(
         car.x - Math.cos(car.angle) * 14,
@@ -85,13 +102,21 @@ export default function MicroDriftCircuit() {
       writeStorageJson(`drift_ghost_${track.id}`, car.bestGhost);
       updateBestScore(SLUG, car.bestGhost.lapSec, { mode: 'lower', label: track.name });
       setIsNewRecord(true);
+      messages.push(`Rekor lap baru: ${car.bestGhost.lapSec.toFixed(2)} detik.`);
     }
-    if (events.lapCompleted) sound.success();
+    if (events.lapCompleted) {
+      const lastLap = car.lapTimes[car.lapTimes.length - 1];
+      if (lastLap !== undefined) messages.push(`Lap selesai dalam ${lastLap.toFixed(2)} detik.`);
+      sound.success();
+    }
     if (events.raceFinished) {
+      const total = car.lapTimes.reduce((sum, t) => sum + t, 0);
       setFinishTimes([...car.lapTimes]);
       if (!reducedMotion) poolRef.current.confettiBurst(car.x, car.y, 32);
+      messages.push(`Balapan selesai. Total waktu ${total.toFixed(2)} detik.`);
       sound.milestone();
     }
+    if (messages.length > 0) setAnnounce(messages.join(' '));
 
     hudTickRef.current += dt;
     if (hudTickRef.current >= 0.08) {
@@ -212,31 +237,28 @@ export default function MicroDriftCircuit() {
     ctx.restore();
   });
 
-  const bindKey = (k: keyof CarInput) => ({
-    onPointerDown: () => { inputRef.current[k] = true; },
-    onPointerUp: () => { inputRef.current[k] = false; },
-    onPointerLeave: () => { inputRef.current[k] = false; },
-    onPointerCancel: () => { inputRef.current[k] = false; },
-  });
+  const bindKey = useDriveButtons(inputRef);
 
   return (
     <div className="mx-auto max-w-5xl space-y-3 p-4">
+      <span role="status" aria-live="polite" className="sr-only">{announce}</span>
       <div className="flex flex-wrap items-center gap-1.5">
         {DRIFT_TRACKS.map((tr, i) => (
           <button
             key={tr.id}
             type="button"
             aria-pressed={i === trackIdx}
+            aria-label={`Sirkuit ${i + 1}: ${tr.name}${i === trackIdx ? ', aktif' : ''}`}
             onClick={() => loadTrack(i)}
-            className={`min-h-[40px] cursor-pointer rounded-xl border px-3 py-1.5 text-xs font-semibold transition-[background-color,color,box-shadow] duration-150 ease-[var(--ease-out-expo)] ${
+            className={`min-h-[44px] min-w-[44px] cursor-pointer touch-manipulation select-none rounded-xl border px-3 py-1.5 text-xs font-semibold transition-[background-color,color,box-shadow] duration-150 ease-[var(--ease-out-expo)] motion-reduce:transition-none ${
               i === trackIdx ? 'border-transparent bg-[var(--accent)] text-[var(--accent-ink)] shadow-[var(--shadow-sm)]' : 'border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--bg-subtle)]'
             }`}
           >
             {i + 1}. {tr.name}
           </button>
         ))}
-        <button type="button" onClick={() => loadTrack(trackIdx)} className="ml-auto flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] shadow-[var(--shadow-sm)] transition-[background-color] duration-150 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--bg-subtle)]">
-          <ResetIcon className="h-3.5 w-3.5" /> Reset
+        <button type="button" onClick={() => loadTrack(trackIdx)} className="ml-auto flex min-h-[44px] min-w-[44px] cursor-pointer touch-manipulation select-none items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] shadow-[var(--shadow-sm)] transition-[background-color] duration-150 ease-[var(--ease-out-expo)] motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--bg-subtle)]">
+          <ResetIcon aria-hidden="true" className="h-3.5 w-3.5" /> Reset
         </button>
       </div>
 
@@ -245,34 +267,27 @@ export default function MicroDriftCircuit() {
         <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-[var(--text-primary)] shadow-[var(--shadow-sm)]">Waktu <strong>{hud.elapsed.toFixed(2)}s</strong></div>
         <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-[var(--text-primary)] shadow-[var(--shadow-sm)]">Kecepatan <strong>{hud.speed}</strong></div>
         <div className="flex items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-[var(--text-primary)] shadow-[var(--shadow-sm)]">
-          <TrophyIcon className="h-3.5 w-3.5 text-[#EAB308]" /> {hud.bestLap !== null ? `${hud.bestLap.toFixed(2)}s` : '--'}
+          <TrophyIcon aria-hidden="true" className="h-3.5 w-3.5 text-[#B45309]" /> {hud.bestLap !== null ? `${hud.bestLap.toFixed(2)}s` : '--'}
         </div>
       </div>
 
       <div className="relative overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[#15803D] shadow-[var(--shadow-md)]" style={{ aspectRatio: `${WORLD_W} / ${WORLD_H}` }}>
         <canvas ref={canvasRef} className="block h-full w-full touch-none select-none" aria-label="Arena balap drift" />
         {finishTimes && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#0F172A]/82 p-5 text-white backdrop-blur-xs">
-            <h2 className="font-display text-3xl font-extrabold">Garis Finish</h2>
-            {isNewRecord && <span className="rounded-full bg-[#FACC15] px-3 py-0.5 font-mono text-xs font-extrabold text-[#0F172A]">REKOR LAP BARU</span>}
-            <div className="flex flex-wrap justify-center gap-2.5 font-mono text-sm tabular-nums">
-              {finishTimes.map((t, i) => (
-                <span key={i} className="rounded-lg border border-white/25 bg-white/10 px-3 py-1">L{i + 1}: {t.toFixed(2)}s</span>
-              ))}
-            </div>
-            <div className="flex gap-2">
-              <button type="button" onClick={() => loadTrack(trackIdx)} className="min-h-[44px] cursor-pointer rounded-xl border border-white/40 bg-white/10 px-4 py-2 font-semibold transition-[background-color] duration-150 hover:bg-white/20">Ulangi</button>
-              <button type="button" onClick={() => loadTrack((trackIdx + 1) % DRIFT_TRACKS.length)} className="min-h-[44px] cursor-pointer rounded-xl bg-[#2563EB] px-4 py-2 font-semibold shadow-[var(--shadow-sm)] transition-[background-color] duration-150 hover:bg-[#1D4ED8]">Sirkuit Berikutnya</button>
-            </div>
-          </div>
+          <FinishOverlay
+            finishTimes={finishTimes}
+            isNewRecord={isNewRecord}
+            onRetry={() => loadTrack(trackIdx)}
+            onNext={() => loadTrack((trackIdx + 1) % DRIFT_TRACKS.length)}
+          />
         )}
       </div>
 
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-        <button type="button" {...bindKey('left')} className="min-h-[48px] cursor-pointer touch-manipulation rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] py-3 font-mono text-sm font-bold text-[var(--text-primary)] shadow-[var(--shadow-sm)] transition-[transform,background-color] duration-100 active:scale-[0.96]">Kiri</button>
-        <button type="button" {...bindKey('right')} className="min-h-[48px] cursor-pointer touch-manipulation rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] py-3 font-mono text-sm font-bold text-[var(--text-primary)] shadow-[var(--shadow-sm)] transition-[transform,background-color] duration-100 active:scale-[0.96]">Kanan</button>
-        <button type="button" {...bindKey('down')} className="min-h-[48px] cursor-pointer touch-manipulation rounded-xl border border-[#FCA5A5] bg-[#FEE2E2] py-3 font-mono text-sm font-bold text-[#991B1B] shadow-[var(--shadow-sm)] transition-[transform,background-color] duration-100 active:scale-[0.96]">Rem / Drift</button>
-        <button type="button" {...bindKey('up')} className="min-h-[48px] cursor-pointer touch-manipulation rounded-xl border border-transparent bg-[#15803D] py-3 font-mono text-sm font-bold text-white shadow-[var(--shadow-sm)] transition-[transform,background-color] duration-100 active:scale-[0.96]">Gas</button>
+        <button type="button" {...bindKey('left')} className="min-h-[48px] min-w-[44px] cursor-pointer touch-manipulation select-none rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] py-3 font-mono text-sm font-bold text-[var(--text-primary)] shadow-[var(--shadow-sm)] transition-[transform,background-color] duration-100 ease-[var(--ease-out-expo)] motion-reduce:transition-none active:scale-[0.96]">Kiri</button>
+        <button type="button" {...bindKey('right')} className="min-h-[48px] min-w-[44px] cursor-pointer touch-manipulation select-none rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] py-3 font-mono text-sm font-bold text-[var(--text-primary)] shadow-[var(--shadow-sm)] transition-[transform,background-color] duration-100 ease-[var(--ease-out-expo)] motion-reduce:transition-none active:scale-[0.96]">Kanan</button>
+        <button type="button" {...bindKey('down')} className="min-h-[48px] min-w-[44px] cursor-pointer touch-manipulation select-none rounded-xl border border-[#FCA5A5] bg-[#FEE2E2] py-3 font-mono text-sm font-bold text-[#991B1B] shadow-[var(--shadow-sm)] transition-[transform,background-color] duration-100 ease-[var(--ease-out-expo)] motion-reduce:transition-none active:scale-[0.96]">Rem / Drift</button>
+        <button type="button" {...bindKey('up')} className="min-h-[48px] min-w-[44px] cursor-pointer touch-manipulation select-none rounded-xl border border-transparent bg-[#15803D] py-3 font-mono text-sm font-bold text-white shadow-[var(--shadow-sm)] transition-[transform,background-color] duration-100 ease-[var(--ease-out-expo)] motion-reduce:transition-none active:scale-[0.96]">Gas</button>
       </div>
     </div>
   );
