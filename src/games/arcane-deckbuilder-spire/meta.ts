@@ -4,7 +4,7 @@ export const meta: GameMeta = {
   id: 65,
   slug: 'arcane-deckbuilder-spire',
   title: 'Arcane Spire Deckbuilder',
-  tagline: 'Daki menara sihir 3 Act (45 node) dengan 65+ kartu, 25 relik pasif, niat musuh jelas, dan Ascension 1–10.',
+  tagline: 'Daki menara sihir 3 Act (45 node) dengan 65+ kartu, 25 relik pasif, niat musuh jelas, dan Ascension 1-10.',
   category: 'marathon',
   duration: 'marathon',
   immersive: false,
