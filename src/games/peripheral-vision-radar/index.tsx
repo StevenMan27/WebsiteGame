@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useAppContext } from '../../app/components/AppContext';
-import { ResetIcon, TrophyIcon } from '../../app/components/Icons';
+import { CheckIcon, ResetIcon, TrophyIcon } from '../../app/components/Icons';
 import { SPRING_SNAPPY, resolveTransition } from '../../engine/motionPresets';
 import { useSound } from '../../engine/useSound';
 import { readBestScore, updateBestScore } from '../../engine/useStorage';
+import { HeatmapRadar, RadarScreen, SymbolGlyph } from './RadarDisplay';
 import {
   DIRECTIONS,
   FLASH_DURATION_MS,
@@ -16,29 +17,12 @@ import {
   type SymbolKind,
   computeSummaryStats,
   generateStimulus,
-  getDirectionPoint,
-  getHeatColor,
 } from './logic';
 
-const SLUG = 'peripheral-vision-radar';
-const SIZE = 360;
-const CENTER = SIZE / 2;
-const STIMULUS_RADIUS = SIZE * 0.42;
+export { HeatmapRadar, RadarScreen, SymbolGlyph } from './RadarDisplay';
 
-function SymbolGlyph({ kind, x, y, r, color }: { kind: SymbolKind; x: number; y: number; r: number; color: string }) {
-  if (kind === 'circle') return <circle cx={x} cy={y} r={r} fill={color} stroke="rgba(255,255,255,0.6)" strokeWidth={1.5} />;
-  if (kind === 'square') return <rect x={x - r} y={y - r} width={r * 2} height={r * 2} rx={4} fill={color} stroke="rgba(255,255,255,0.6)" strokeWidth={1.5} />;
-  if (kind === 'triangle') {
-    const pts = `${x},${y - r * 1.1} ${x + r * 1.05},${y + r * 0.85} ${x - r * 1.05},${y + r * 0.85}`;
-    return <polygon points={pts} fill={color} stroke="rgba(255,255,255,0.6)" strokeWidth={1.5} strokeLinejoin="round" />;
-  }
-  const starPts = Array.from({ length: 10 }, (_, idx) => {
-    const rad = idx % 2 === 0 ? r * 1.15 : r * 0.5;
-    const angle = (-90 + idx * 36) * (Math.PI / 180);
-    return `${x + Math.cos(angle) * rad},${y + Math.sin(angle) * rad}`;
-  }).join(' ');
-  return <polygon points={starPts} fill={color} stroke="rgba(255,255,255,0.6)" strokeWidth={1.4} strokeLinejoin="round" />;
-}
+const SLUG = 'peripheral-vision-radar';
+const HOVER = '[@media(hover:hover)_and_(pointer:fine)]:hover:';
 
 export default function PeripheralVisionRadar() {
   const { reducedMotion } = useAppContext();
@@ -145,8 +129,6 @@ export default function PeripheralVisionRadar() {
   );
 
   const summary = useMemo(() => computeSummaryStats(records), [records]);
-  const activeDef = stimulus ? SYMBOLS.find((s) => s.kind === stimulus.symbol) : null;
-  const activePos = stimulus ? getDirectionPoint(stimulus.dirId, STIMULUS_RADIUS, CENTER, CENTER) : null;
 
   return (
     <div className="space-y-4">
@@ -168,7 +150,7 @@ export default function PeripheralVisionRadar() {
           </div>
         </div>
         <button type="button" onClick={startGame}
-          className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-xl bg-[var(--accent)] px-4 py-1.5 text-sm font-bold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:bg-[var(--accent-hover)] hover:shadow-[var(--shadow-md)]">
+          className={`inline-flex min-h-[44px] min-w-[44px] touch-manipulation cursor-pointer items-center gap-1.5 rounded-xl bg-[var(--accent)] px-4 py-1.5 text-sm font-bold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] transition-[transform,background-color,box-shadow] duration-200 ease-[var(--ease-out-expo)] ${HOVER}-translate-y-0.5 ${HOVER}bg-[var(--accent-hover)] ${HOVER}shadow-[var(--shadow-md)]`}>
           <ResetIcon className="h-4 w-4" />
           {phase === 'idle' ? 'Mulai Tes' : 'Ulangi'}
         </button>
@@ -182,7 +164,7 @@ export default function PeripheralVisionRadar() {
             selama <strong className="font-mono">220ms</strong> di salah satu dari 8 arah tepi.
           </p>
           <button type="button" onClick={startGame}
-            className="mt-5 inline-flex min-h-[48px] cursor-pointer items-center rounded-xl bg-[var(--accent)] px-7 py-3 font-display text-base font-bold text-[var(--accent-ink)] shadow-[var(--shadow-md)] transition-all hover:-translate-y-0.5 hover:bg-[var(--accent-hover)] hover:shadow-[var(--shadow-lg)]">
+            className={`mt-5 inline-flex min-h-[48px] min-w-[44px] touch-manipulation cursor-pointer items-center justify-center rounded-xl bg-[var(--accent)] px-7 py-3 font-display text-base font-bold text-[var(--accent-ink)] shadow-[var(--shadow-md)] transition-[transform,background-color,box-shadow] duration-200 ease-[var(--ease-out-expo)] ${HOVER}-translate-y-0.5 ${HOVER}bg-[var(--accent-hover)] ${HOVER}shadow-[var(--shadow-lg)]`}>
             Mulai 15 Ronde
           </button>
         </div>
@@ -191,52 +173,13 @@ export default function PeripheralVisionRadar() {
       {phase !== 'idle' && phase !== 'summary' && (
         <div className="grid gap-4 lg:grid-cols-[1fr_280px]">
           <div className="flex flex-col items-center rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[var(--shadow-md)]">
-            <p className="mb-2 text-xs font-semibold text-[var(--muted)]">
+            <p role="status" aria-live="polite" aria-atomic="true" className="mb-2 text-xs font-semibold text-[var(--muted)]">
               {phase === 'focusing' && 'Tatap tanda + di tengah...'}
               {phase === 'flash' && 'Tangkap kilatan di tepi!'}
               {phase === 'answer' && 'Pilih Arah & Simbol yang tadi muncul.'}
-              {phase === 'feedback' && (pickedDir === stimulus?.dirId && pickedSym === stimulus?.symbol ? 'Tepat keduanya!' : 'Meleset — perhatikan titik asli.')}
+              {phase === 'feedback' && (pickedDir === stimulus?.dirId && pickedSym === stimulus?.symbol ? 'Tepat keduanya!' : 'Meleset - perhatikan titik asli.')}
             </p>
-            <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="w-full max-w-[360px] rounded-full border border-sky-400/25 bg-[#070E1C] shadow-[0_12px_32px_rgba(2,6,23,0.45)]" role="img" aria-label="Layar radar penglihatan periferal">
-              <defs>
-                <radialGradient id="pvr-bg" cx="0.5" cy="0.5" r="0.5">
-                  <stop offset="0%" stopColor="#0EA5E9" stopOpacity="0.16" />
-                  <stop offset="62%" stopColor="#0F172A" stopOpacity="0.88" />
-                  <stop offset="100%" stopColor="#020617" stopOpacity="1" />
-                </radialGradient>
-                <linearGradient id="pvr-sweep" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.34" />
-                  <stop offset="100%" stopColor="#2563EB" stopOpacity="0" />
-                </linearGradient>
-                <filter id="pvr-glow" x="-60%" y="-60%" width="220%" height="220%">
-                  <feGaussianBlur stdDeviation="4" result="blur" />
-                  <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-                </filter>
-              </defs>
-              <circle cx={CENTER} cy={CENTER} r={176} fill="url(#pvr-bg)" />
-              <circle cx={CENTER} cy={CENTER} r={158} fill="none" stroke="#38BDF8" strokeOpacity={0.22} strokeWidth={1.5} />
-              <circle cx={CENTER} cy={CENTER} r={112} fill="none" stroke="#38BDF8" strokeOpacity={0.14} strokeWidth={1.2} strokeDasharray="4 5" />
-              <circle cx={CENTER} cy={CENTER} r={66} fill="none" stroke="#38BDF8" strokeOpacity={0.18} strokeWidth={1.2} />
-              {DIRECTIONS.map((d) => {
-                const pt = getDirectionPoint(d.id, 158, CENTER, CENTER);
-                return <line key={d.id} x1={CENTER} y1={CENTER} x2={pt.x} y2={pt.y} stroke="#38BDF8" strokeOpacity={0.12} strokeWidth={1} />;
-              })}
-              {!reducedMotion && (
-                <motion.g
-                  animate={{ rotate: 360 }}
-                  transition={{ repeat: Infinity, duration: 4.5, ease: 'linear' }}
-                  style={{ transformOrigin: `${CENTER}px ${CENTER}px` }}
-                >
-                  <path d={`M ${CENTER} ${CENTER} L ${CENTER} ${CENTER - 158} A 158 158 0 0 1 ${CENTER + 112} ${CENTER - 112} Z`} fill="url(#pvr-sweep)" />
-                </motion.g>
-              )}
-              <path d={`M ${CENTER - 12} ${CENTER} H ${CENTER + 12} M ${CENTER} ${CENTER - 12} V ${CENTER + 12}`} stroke="#E0F2FE" strokeWidth={3} strokeLinecap="round" filter="url(#pvr-glow)" />
-              {(phase === 'flash' || phase === 'feedback') && activePos && activeDef && (
-                <g filter="url(#pvr-glow)">
-                  <SymbolGlyph kind={activeDef.kind} x={activePos.x} y={activePos.y} r={15} color={activeDef.color} />
-                </g>
-              )}
-            </svg>
+            <RadarScreen phase={phase} stimulus={stimulus} reducedMotion={reducedMotion} />
           </div>
 
           <div className="space-y-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[var(--shadow-md)]">
@@ -245,11 +188,13 @@ export default function PeripheralVisionRadar() {
               <div className="mt-2 grid grid-cols-4 gap-1.5">
                 {DIRECTIONS.map((d) => (
                   <button key={d.id} type="button" disabled={phase !== 'answer'} onClick={() => handleDirSelect(d.id)}
-                    className={`min-h-[42px] cursor-pointer rounded-xl border font-mono text-xs font-bold transition-all disabled:opacity-50 ${
+                    aria-label={d.label} aria-pressed={pickedDir === d.id}
+                    className={`flex min-h-[44px] min-w-[44px] touch-manipulation cursor-pointer items-center justify-center gap-1 rounded-xl border font-mono text-xs font-bold transition-colors duration-150 ease-[var(--ease-out-expo)] disabled:cursor-not-allowed disabled:opacity-50 ${
                       pickedDir === d.id
                         ? 'border-transparent bg-[var(--accent)] text-[var(--accent-ink)] shadow-[var(--shadow-sm)]'
-                        : 'border-[var(--border)] bg-[var(--bg)] text-[var(--ink)] hover:bg-[var(--surface)]'
+                        : `border-[var(--border)] bg-[var(--bg)] text-[var(--ink)] ${HOVER}bg-[var(--surface)]`
                     }`}>
+                    {pickedDir === d.id && <CheckIcon className="h-3.5 w-3.5 shrink-0" />}
                     {d.code}
                   </button>
                 ))}
@@ -260,15 +205,17 @@ export default function PeripheralVisionRadar() {
               <div className="mt-2 grid grid-cols-2 gap-2">
                 {SYMBOLS.map((s) => (
                   <button key={s.kind} type="button" disabled={phase !== 'answer'} onClick={() => handleSymSelect(s.kind)}
-                    className={`flex min-h-[46px] cursor-pointer items-center gap-2 rounded-xl border px-2.5 text-xs font-bold transition-all disabled:opacity-50 ${
+                    aria-pressed={pickedSym === s.kind}
+                    className={`flex min-h-[46px] min-w-[44px] touch-manipulation cursor-pointer items-center gap-2 rounded-xl border px-2.5 text-xs font-bold transition-colors duration-150 ease-[var(--ease-out-expo)] disabled:cursor-not-allowed disabled:opacity-50 ${
                       pickedSym === s.kind
                         ? 'border-transparent bg-[var(--accent)] text-[var(--accent-ink)] shadow-[var(--shadow-sm)]'
-                        : 'border-[var(--border)] bg-[var(--bg)] text-[var(--ink)] hover:bg-[var(--surface)]'
+                        : `border-[var(--border)] bg-[var(--bg)] text-[var(--ink)] ${HOVER}bg-[var(--surface)]`
                     }`}>
                     <svg viewBox="0 0 28 28" className="h-5 w-5 shrink-0" aria-hidden="true">
                       <SymbolGlyph kind={s.kind} x={14} y={14} r={9} color={s.color} />
                     </svg>
                     <span>{s.label}</span>
+                    {pickedSym === s.kind && <CheckIcon className="ml-auto h-3.5 w-3.5 shrink-0" />}
                   </button>
                 ))}
               </div>
@@ -279,6 +226,7 @@ export default function PeripheralVisionRadar() {
 
       {phase === 'summary' && (
         <motion.div initial={reducedMotion ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={spring}
+          role="status" aria-live="polite" aria-atomic="true"
           className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-md)]">
           <div className="grid items-center gap-6 md:grid-cols-2">
             <div className="text-center md:text-left">
@@ -299,30 +247,14 @@ export default function PeripheralVisionRadar() {
                 </div>
               </div>
               <button type="button" onClick={startGame}
-                className="mt-5 inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl bg-[var(--accent)] px-6 py-2.5 text-sm font-bold text-[var(--accent-ink)] shadow-[var(--shadow-md)] transition-all hover:-translate-y-0.5 hover:bg-[var(--accent-hover)] hover:shadow-[var(--shadow-lg)]">
+                className={`mt-5 inline-flex min-h-[44px] min-w-[44px] touch-manipulation cursor-pointer items-center gap-2 rounded-xl bg-[var(--accent)] px-6 py-2.5 text-sm font-bold text-[var(--accent-ink)] shadow-[var(--shadow-md)] transition-[transform,background-color,box-shadow] duration-200 ease-[var(--ease-out-expo)] ${HOVER}-translate-y-0.5 ${HOVER}bg-[var(--accent-hover)] ${HOVER}shadow-[var(--shadow-lg)]`}>
                 <ResetIcon className="h-4 w-4" />
                 Tes Ulang
               </button>
             </div>
             <div className="flex flex-col items-center">
               <span className="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--muted)]">Heatmap 8 Arah</span>
-              <svg viewBox="0 0 240 240" className="w-full max-w-[230px] rounded-full border border-sky-400/20 bg-[#070E1C] shadow-[0_10px_28px_rgba(2,6,23,0.4)]">
-                <circle cx={120} cy={120} r={96} fill="none" stroke="#38BDF8" strokeOpacity={0.18} strokeWidth={1.5} />
-                <circle cx={120} cy={120} r={54} fill="none" stroke="#38BDF8" strokeOpacity={0.14} strokeWidth={1.2} strokeDasharray="4 4" />
-                {summary.perDir.map((entry) => {
-                  const pt = getDirectionPoint(entry.dirId, 76, 120, 120);
-                  return (
-                    <g key={entry.dirId}>
-                      <circle cx={pt.x} cy={pt.y} r={24} fill={getHeatColor(entry.ratio)} opacity={0.22} />
-                      <circle cx={pt.x} cy={pt.y} r={19} fill={getHeatColor(entry.ratio)} stroke="rgba(255,255,255,0.45)" strokeWidth={1.2} />
-                      <text x={pt.x} y={pt.y + 4} textAnchor="middle" fontFamily="monospace" fontSize={11} fontWeight={700} fill="#0F172A">
-                        {entry.code}
-                      </text>
-                    </g>
-                  );
-                })}
-                <path d="M114 120H126M120 114V126" stroke="#E0F2FE" strokeWidth={2.2} strokeLinecap="round" />
-              </svg>
+              <HeatmapRadar perDir={summary.perDir} />
             </div>
           </div>
         </motion.div>
