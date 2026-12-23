@@ -117,5 +117,13 @@ export const SPECIES_LIST: readonly SpeciesDef[] = FAMILIES.flatMap((fam, family
 );
 
 export function getSpecies(dexId: number): SpeciesDef {
-  return SPECIES_LIST.find((s) => s.dexId === dexId) ?? (SPECIES_LIST[0] as SpeciesDef);
+  const found = SPECIES_LIST.find((s) => s.dexId === dexId);
+  if (found) return found;
+  const first = SPECIES_LIST[0];
+  if (first) return first;
+  return {
+    dexId: 1, name: 'Ignikid', element: 'api', familyIdx: 0, stage: 1, shape: 'beast',
+    baseHp: 48, baseAtk: 28, baseDef: 24, primaryColor: '#F97316', accentColor: '#FACC15',
+    evolveAt: 8, moves: [{ name: 'Percik Bara', element: 'api', power: 24 }],
+  };
 }
