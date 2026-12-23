@@ -1,10 +1,17 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { MAX_SAVE_BYTES } from '../../engine/saveManager';
 import { sanitizeExportFilename } from '../../engine/exportCanvasPng';
 import { resolveTransition, TRANSITION_PANEL } from '../../engine/motionPresets';
 import { useAppContext } from './AppContext';
-import { CheckIcon, CloseIcon, CopyIcon, DownloadIcon, TrashIcon } from './Icons';
+import { CloseIcon, TrashIcon } from './Icons';
+import { useFocusTrap } from './useFocusTrap';
+import {
+  SaveExportPanel,
+  SaveImportPanel,
+  SaveSlotTabs,
+  type SaveSlotTab,
+} from './SaveSlotPanels';
 
 export interface SaveSlotBridge {
   schemaVersion: number;
@@ -31,7 +38,7 @@ export function SaveSlotModal({
   onClose,
 }: SaveSlotModalProps) {
   const { reducedMotion } = useAppContext();
-  const [tab, setTab] = useState<'export' | 'import'>('export');
+  const [tab, setTab] = useState<SaveSlotTab>('export');
   const [exportText, setExportText] = useState('');
   const [copied, setCopied] = useState(false);
   const [importText, setImportText] = useState('');
@@ -39,6 +46,15 @@ export function SaveSlotModal({
     null
   );
   const [confirmReset, setConfirmReset] = useState(false);
+  const panelRef = useRef<HTMLDivElement | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
+  useFocusTrap(open, panelRef, onClose);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -50,15 +66,7 @@ export function SaveSlotModal({
     } else {
       setExportText('');
     }
-    const onKeyDown = (event: KeyboardEvent): void => {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        onClose();
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [open, bridge, onClose]);
+  }, [open, bridge]);
 
   const handleCopy = async (): Promise<void> => {
     if (!exportText) return;
@@ -66,7 +74,8 @@ export function SaveSlotModal({
       await navigator.clipboard.writeText(exportText);
       setCopied(true);
       setStatusMessage({ kind: 'ok', text: 'Kode save disalin ke clipboard.' });
-      window.setTimeout(() => setCopied(false), 1800);
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = window.setTimeout(() => setCopied(false), 1800);
     } catch {
       setStatusMessage({ kind: 'err', text: 'Gagal menyalin otomatis. Salin manual dari kotak teks.' });
     }
@@ -84,7 +93,7 @@ export function SaveSlotModal({
     document.body.appendChild(anchor);
     anchor.click();
     anchor.remove();
-    window.setTimeout(() => URL.revokeObjectURL(url), 250);
+    URL.revokeObjectURL(url);
   };
 
   const handleImport = (): void => {
@@ -140,12 +149,14 @@ export function SaveSlotModal({
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B1120]/55 backdrop-blur-sm"
         >
           <motion.div
+            ref={panelRef}
+            tabIndex={-1}
             initial={{ opacity: 0, scale: 0.96, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 10 }}
             transition={resolveTransition(TRANSITION_PANEL, reducedMotion)}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-strong)] rounded-[22px] shadow-[var(--shadow-lg)] p-5 sm:p-6 space-y-4 max-h-[88dvh] overflow-y-auto"
+            className="w-full max-w-xl bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-strong)] rounded-[22px] shadow-[var(--shadow-lg)] p-5 sm:p-6 space-y-4 max-h-[88dvh] overflow-y-auto focus:outline-none"
           >
             <div className="flex items-start justify-between gap-3">
               <div>
@@ -170,89 +181,33 @@ export function SaveSlotModal({
 
             {bridge ? (
               <>
-                <div role="tablist" className="flex gap-2">
-                  {(['export', 'import'] as const).map((key) => {
-                    const active = tab === key;
-                    return (
-                      <button
-                        key={key}
-                        type="button"
-                        role="tab"
-                        aria-selected={active}
-                        onClick={() => {
-                          setTab(key);
-                          setStatusMessage(null);
-                        }}
-                        className={`tactile-btn-flat min-h-[40px] px-4 text-sm font-bold ${
-                          active
-                            ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
-                            : 'bg-[var(--bg-subtle)] text-[var(--text-primary)]'
-                        }`}
-                      >
-                        {key === 'export' ? 'Export Save' : 'Import Save'}
-                      </button>
-                    );
-                  })}
-                </div>
+                <SaveSlotTabs
+                  tab={tab}
+                  onTabChange={(next) => {
+                    setTab(next);
+                    setStatusMessage(null);
+                  }}
+                />
 
                 {tab === 'export' ? (
-                  <div className="space-y-3">
-                    <label htmlFor="save-export-code" className="block text-xs font-semibold text-[var(--text-secondary)]">
-                      Kode Base64 terverifikasi checksum (simpan di tempat aman)
-                    </label>
-                    <textarea
-                      id="save-export-code"
-                      readOnly
-                      value={exportText}
-                      rows={5}
-                      className="w-full p-3 text-xs font-mono rounded-[14px] border border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-primary)] resize-none break-all"
-                    />
-                    <div className="flex flex-wrap gap-2">
-                      <button
-                        type="button"
-                        onClick={() => void handleCopy()}
-                        className="tactile-btn inline-flex items-center gap-2 min-h-[44px] px-4 text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)]"
-                      >
-                        {copied ? <CheckIcon className="w-4 h-4" /> : <CopyIcon className="w-4 h-4" />}
-                        <span>{copied ? 'Tersalin' : 'Salin Kode Save'}</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={handleDownloadTxt}
-                        className="tactile-btn-flat inline-flex items-center gap-2 min-h-[44px] px-4 text-sm font-semibold bg-[var(--bg-surface)] text-[var(--text-primary)]"
-                      >
-                        <DownloadIcon className="w-4 h-4" />
-                        <span>Unduh .txt</span>
-                      </button>
-                    </div>
-                  </div>
+                  <SaveExportPanel
+                    exportText={exportText}
+                    copied={copied}
+                    onCopy={() => void handleCopy()}
+                    onDownload={handleDownloadTxt}
+                  />
                 ) : (
-                  <div className="space-y-3">
-                    <label htmlFor="save-import-code" className="block text-xs font-semibold text-[var(--text-secondary)]">
-                      Tempel kode save Base64 (maks 64 KB)
-                    </label>
-                    <textarea
-                      id="save-import-code"
-                      value={importText}
-                      maxLength={MAX_SAVE_BYTES}
-                      onChange={(e) => setImportText(e.target.value)}
-                      placeholder="Tempel kode save Base64 di sini..."
-                      rows={5}
-                      className="w-full p-3 text-xs font-mono rounded-[14px] border border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-primary)] resize-none break-all"
-                    />
-                    <button
-                      type="button"
-                      onClick={handleImport}
-                      className="tactile-btn min-h-[44px] px-4 text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)]"
-                    >
-                      Validasi &amp; Muat Save
-                    </button>
-                  </div>
+                  <SaveImportPanel
+                    importText={importText}
+                    onImportTextChange={setImportText}
+                    onImport={handleImport}
+                  />
                 )}
 
                 {statusMessage && (
                   <p
                     role="status"
+                    aria-live="polite"
                     className={`text-xs font-semibold px-3 py-2 rounded-[12px] border ${
                       statusMessage.kind === 'ok'
                         ? 'border-[var(--status-success)] text-[var(--status-success)] bg-[var(--bg-subtle)]'
@@ -270,9 +225,9 @@ export function SaveSlotModal({
                   <button
                     type="button"
                     onClick={handleReset}
-                    className={`tactile-btn-flat inline-flex items-center gap-1.5 min-h-[40px] px-3 text-xs font-bold ${
+                    className={`tactile-btn-flat inline-flex items-center gap-1.5 min-h-[44px] px-3 text-xs font-bold ${
                       confirmReset
-                        ? 'bg-[var(--status-danger)] text-[#FFFFFF]'
+                        ? 'bg-[var(--status-danger-solid)] text-[var(--status-solid-ink)] border-transparent'
                         : 'bg-[var(--bg-surface)] text-[var(--status-danger)] border-[var(--status-danger)]'
                     }`}
                   >

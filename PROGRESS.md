@@ -4,7 +4,7 @@
 
 - **Fase Aktif:** FASE 4 — Multi-Agent Fix-All + Migrasi Console Shelf x Soft Modern + Re-Audit UI/UX Internasional (Tahap 0 Foundation)
 - **Total Game Selesai:** `70/70` (Tahap 1 migrasi per game berjalan)
-- **File Terakhir Di-Push:** `src/app/components/HeroCarousel.tsx` (heading stabil `h2` agar tak ganti tag, swipe filter `|dx|>|dy|`, wheel berhenti di ujung scroll, `aria-roledescription=carousel`)
+- **File Terakhir Di-Push:** `InstructionModal.tsx` + `SaveSlotModal.tsx` + `SaveSlotPanels.tsx` + `useFocusTrap.ts` (focus trap + restore focus + Escape, cleanup timer copy/object-URL, tab roving ArrowLeft/Right, target 44px, token danger-solid)
 - **Status Build & Security Audit:** `typecheck` lulus (`0` error) setelah edit Tahap 0
 - **Daftar Blocked:** Tidak ada
 - **TUGAS PERSIS BERIKUTNYA:** Lanjutkan Tahap 0 satu file per commit: `HubPage.tsx` (tambah 1 `h1` sr-only agar hierarki heading tepat satu), `HeroCarousel.tsx` (auto-advance pause hover/focus/hidden + tombol Jeda/Putar aria-pressed), `CategoryFilterBar.tsx` (hapus / integrasikan ke Hub karena unused), `SaveSlotModal.tsx` (focus trap + Escape), `InstructionModal.tsx` (focus trap + Escape), `DESIGN_SYSTEM.md`, `MOTION_SYSTEM.md`, lalu aktifkan `touchNone: true` di 19 kanvas interaktif game.

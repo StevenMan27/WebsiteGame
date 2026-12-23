@@ -1,10 +1,11 @@
-import { useEffect } from 'react';
+import { useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CATEGORY_LABELS, DURATION_LABELS, type GameMeta } from '../../registry/types';
 import { readBestScore } from '../../engine/useStorage';
 import { resolveTransition, TRANSITION_PANEL } from '../../engine/motionPresets';
 import { useAppContext } from './AppContext';
 import { CloseIcon, TrophyIcon } from './Icons';
+import { useFocusTrap } from './useFocusTrap';
 
 interface InstructionModalProps {
   open: boolean;
@@ -15,18 +16,8 @@ interface InstructionModalProps {
 export function InstructionModal({ open, meta, onClose }: InstructionModalProps) {
   const { reducedMotion } = useAppContext();
   const best = open ? readBestScore(meta.slug) : null;
-
-  useEffect(() => {
-    if (!open) return;
-    const onKeyDown = (event: KeyboardEvent): void => {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        onClose();
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [open, onClose]);
+  const panelRef = useRef<HTMLDivElement | null>(null);
+  useFocusTrap(open, panelRef, onClose);
 
   return (
     <AnimatePresence>
@@ -43,12 +34,14 @@ export function InstructionModal({ open, meta, onClose }: InstructionModalProps)
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B1120]/55 backdrop-blur-sm"
         >
           <motion.div
+            ref={panelRef}
+            tabIndex={-1}
             initial={{ opacity: 0, scale: 0.96, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 10 }}
             transition={resolveTransition(TRANSITION_PANEL, reducedMotion)}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-strong)] rounded-[22px] shadow-[var(--shadow-lg)] p-5 sm:p-6 space-y-5 max-h-[88dvh] overflow-y-auto"
+            className="w-full max-w-xl bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-strong)] rounded-[22px] shadow-[var(--shadow-lg)] p-5 sm:p-6 space-y-5 max-h-[88dvh] overflow-y-auto focus:outline-none"
           >
             <div className="flex items-start justify-between gap-3">
               <div>
