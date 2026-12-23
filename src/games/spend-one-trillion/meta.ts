@@ -4,7 +4,7 @@ export const meta: GameMeta = {
   id: 27,
   slug: 'spend-one-trillion',
   title: 'Spend Rp 1 Triliun',
-  tagline: 'Habiskan Rp 1 Triliun atau $100 Miliar lewat 45 barang mewah dan unduh struk belanjanya.',
+  tagline: 'Habiskan Rp 1 Triliun atau $100 Miliar lewat 55 barang mewah dan unduh struk belanjanya.',
   category: 'experiment',
   duration: 'medium',
   immersive: false,

@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 4 - Multi-Agent Fix-All + Migrasi Console Shelf x Soft Modern + Re-Audit UI/UX Internasional (Tahap 0 Foundation)
 - **Total Game Selesai:** `70/70` (Tahap 1 migrasi per game berjalan)
-- **File Terakhir Di-Push:** `src/games/im-not-a-robot/index.tsx` (border-2 -> border, 22 kontrol 44px + touch-manipulation, status ekspor aria-live, token status-success)
+- **File Terakhir Di-Push:** `src/games/spend-one-trillion/meta.ts` (tagline 45 -> 55 barang sesuai SHOP_ITEMS)
 - **Status Build & Security Audit:** `typecheck` lulus (`0` error) setelah edit Tahap 0
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Jalankan QA build+audit lalu commit final tanpa [skip ci]; lanjut game berikutnya (1 sub-agen per game).
+- **TUGAS PERSIS BERIKUTNYA:** Commit `spend-one-trillion` ItemCard, QuantityInput, BalanceHeader, ItemSvg, ReceiptPanel, index per file
 
 ---
 
