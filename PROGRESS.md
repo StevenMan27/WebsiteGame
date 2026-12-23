@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 3 — Visual Polish, Foto Asli & Soft Modern Overhaul (Fase 0–2 / `70/70` game selesai!)
 - **Total Game Selesai:** `70/70`
-- **File Terakhir Di-Push:** `src/engine/physics.ts` (konstanta SI, `damp`, RK4 in-place, Pacejka-lite, Collins-Melosh, GEO, Beer-Lambert, Oklab `deltaE`)
+- **File Terakhir Di-Push:** `src/games/sokoban-warehouse/index.tsx` (Soft Modern beveled tiles, crate shadow/snap OK, `layoutId` spring, `>=44px`, hapus 5 shadow/`!`/em dash)
 - **Status Build & Security Audit:** `typecheck` + `build` (`339ms`) + `npm audit --omit=dev` (`0 vulnerabilities`)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Upgrade `src/games/sokoban-warehouse/index.tsx` (hapus 5 shadow & `border-2`, hapus `!`/em dash, Soft Modern beveled tiles, `>=44px`).
+- **TUGAS PERSIS BERIKUTNYA:** Upgrade `src/games/stimulation-clicker/index.tsx` (hapus 5 shadow & `border-2`, Soft Modern deck + spring press + guard `isFinite` + `>=44px`).
 
 ---
 
