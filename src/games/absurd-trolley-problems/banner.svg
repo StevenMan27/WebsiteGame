@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" role="img" aria-label="Absurd Trolley Problems">
   <style>
-    .tram{animation:move 2.6s ease-in-out infinite alternate}
-    .lever{transform-box:fill-box;transform-origin:bottom center;animation:sw 2.6s ease-in-out infinite alternate}
+    .tram{animation:move 2.6s ease-out infinite alternate}
+    .lever{transform-box:fill-box;transform-origin:bottom center;animation:sw 2.6s ease-out infinite alternate}
     @keyframes move{from{transform:translate(0,0)}to{transform:translate(72px,-34px)}}
     @keyframes sw{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
     @media (prefers-reduced-motion:reduce){.tram,.lever{animation:none}}

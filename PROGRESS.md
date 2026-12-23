@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 4 - Multi-Agent Fix-All + Migrasi Console Shelf x Soft Modern + Re-Audit UI/UX Internasional (Tahap 0 Foundation)
 - **Total Game Selesai:** `70/70` (Tahap 1 migrasi per game berjalan)
-- **File Terakhir Di-Push:** `src/engine/mathUtils.ts` (ganti karakter `×` U+00D7 menjadi `x` ASCII agar format angka konsisten dan bebas non-ASCII)
+- **File Terakhir Di-Push:** `src/games/absurd-trolley-problems/banner.svg` (ease-in-out -> ease-out, hapus BOM)
 - **Status Build & Security Audit:** `typecheck` lulus (`0` error) setelah edit Tahap 0
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Tahap 0 sisa: cek tombol Jeda/Putar `aria-pressed` di `HeroCarousel.tsx`, sinkron `SECURITY.md` + `public/staticwebapp.config.json`, lalu Tahap 1: sapu `src/games/*` per folder (hard-offset shadow, `border-2`, `transition-all`, em dash, rAF manual, input tanpa `sanitizeUserText`, `touchNone: true` di 19 kanvas).
+- **TUGAS PERSIS BERIKUTNYA:** Commit per file sisa `absurd-trolley-problems` (TrackSceneSvg.tsx, data.ts, index.tsx), lalu `dark-patterns-museum` (index.tsx, LevelStage.tsx), lalu lanjut game berikutnya dengan 1 sub-agen per game.
 
 ---
 
