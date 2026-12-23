@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 3 — Visual Polish, Foto Asli & Soft Modern Overhaul (Fase 0–2 / `70/70` game selesai!)
 - **Total Game Selesai:** `70/70`
-- **File Terakhir Di-Push:** `src/games/rhythm-pulse-tapper/index.tsx` (`e7c906a`)
+- **File Terakhir Di-Push:** `RULES.md` (`114eb14`) & `ANTI_AI_SLOP.md` (`d7be0bf`)
 - **Status Build & Security Audit:** `typecheck` + `build` (`339ms`) + `npm audit --omit=dev` (`0 vulnerabilities`)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Lanjutkan pembersihan sisa `38 file / 88 titik` hard-offset shadow neobrutalism & polish `47 banner.svg` tersisa.
+- **TUGAS PERSIS BERIKUTNYA:** Baca `ANTI_AI_SLOP.md` sebagai filter wajib; lanjutkan pembersihan sisa `38 file / 88 titik` hard-offset shadow neobrutalism & upgrade `47 banner.svg` / foto nyata tambahan (terutama sisa objek `spend-one-trillion`, `the-deep-sea`, `space-elevator`, `size-of-space`).
 
 ---
 
@@ -136,6 +136,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Fase 3 — Visual Polish, Foto Asli & Soft Modern Overhaul
 
+- [x] **Standar Anti-AI-Slop**: `ANTI_AI_SLOP.md` (`d7be0bf`) & tautan di `RULES.md` (`114eb14`) — arah aktif **Console Shelf × Soft Modern**
 - [x] **Landing Page (`Console Shelf × Soft Modern`)**: `src/index.css`, `GameCard.tsx`, `HeroCarousel.tsx` (auto-rotate 5s, swipe/drag/wheel scroll), `HubPage.tsx`
 - [x] **Media Asli & Painted Cover (Self-Hosted)**: 36 foto NASA/ESA/JWST/EHT (`public/images/space/`), 17 foto NOAA/Wikimedia (`public/images/ocean/`), 14 painted cover (`public/images/banners/`), terdaftar di `gamesRegistry.ts` (`51f398a`) & diprioritaskan di `HeroCarousel.tsx` (`e708e4a`)
 - [x] **Shared Modal & Shell**: `GameShell.tsx`, `ImmersiveShell.tsx`, `InstructionModal.tsx` (`da6f1a9`), `SaveSlotModal.tsx` (`d293e22`)
@@ -147,6 +148,9 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
+- `2026-12-23` — `114eb14` `docs(rules)`: tautkan `ANTI_AI_SLOP.md` & arah visual Soft Modern di `RULES.md`.
+- `2026-12-23` — `d7be0bf` `docs`: tambahkan `ANTI_AI_SLOP.md` (filter gambar Nano Banana, foto asli, SVG, UI, copywriting, a11y, mobile, motion, kode).
+- `2026-12-23` — `f58ecec` `docs(progress)`: catat log lengkap Fase 3 di `PROGRESS.md`.
 - `2026-12-23` — `e7c906a` `style(rhythm-pulse-tapper)`: upgrade track cards, grade badge, dan Soft Modern UI (`typecheck` + `build` lulus).
 - `2026-12-23` — `01af826` `style(tower-of-hanoi-speedrun)`: upgrade metallic pegs, glossy disks, dan Soft Modern UI.
 - `2026-12-23` — `78b75ce` `style(mastermind-codebreaker)`: upgrade glossy pegs dan Soft Modern UI.
@@ -159,6 +163,3 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - `2026-12-23` — `7311ba5` `12155fc` `a777fa0` `f2fc65f`: upgrade SVG glow/shading di `laser-mirror-labyrinth`, `circuit-flow-connect`, `hex-territory-capture`, `spend-one-trillion`.
 - `2026-12-23` — `c9b7887` `0771466` `ce5619e` `5e2b4c7`: upgrade `auction-bluff-duel`, `WorldMapSvg.tsx`, `TrackSceneSvg.tsx`, dan UI/PNG card `absurd-trolley-problems`.
 - `2026-12-23` — `fa53e9e` `4da68b4` `540ed4b` `a29ec5c` `6c662f5` `3e08aa9`: Soft Modern UI di `sudoku-smart-grid`, `life-in-weeks`, `peripheral-vision-radar`, `dark-patterns-museum`, `mental-math-blitz`, `chimp-memory-grid`.
-- `2026-12-23` — `d293e22` `da6f1a9` `fe25a58`: soften `SaveSlotModal.tsx` & `InstructionModal.tsx`, upgrade `SpaceSvgCosmic.tsx`.
-- `2026-12-23` — `e708e4a` `51f398a`: wire 14 painted cover + 9 foto asli di `gamesRegistry.ts` & prioritaskan di `HeroCarousel.tsx`.
-- `2026-12-23` — `70/70` game selesai dan terdaftar di `src/registry/gamesRegistry.ts`.
