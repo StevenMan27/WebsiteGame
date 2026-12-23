@@ -4,7 +4,7 @@
 
 - **Fase Aktif:** FASE 4 - Multi-Agent Fix-All + Migrasi Console Shelf x Soft Modern + Re-Audit UI/UX Internasional (Tahap 0 Foundation)
 - **Total Game Selesai:** `70/70` (Tahap 1 migrasi per game berjalan)
-- **File Terakhir Di-Push:** `src/games/netrunner-cyber-campaign/missions.ts` (hapus cast `as MissionDef`, fallback eksplisit)
+- **File Terakhir Di-Push:** `src/games/netrunner-cyber-campaign/networkMap.tsx` (node SVG bisa keyboard + aria-pressed, hit area 44px, pause animasi saat hidden, hard shadow -> token)
 - **Status Build & Security Audit:** typecheck 0 error, build lulus, npm audit --omit=dev 0 vuln (QA final `synthmon-league`)
 - **Daftar Blocked:** Tidak ada
 - **TUGAS PERSIS BERIKUTNYA:** Commit sisa `netrunner-cyber-campaign` & `micro-civilization-era`

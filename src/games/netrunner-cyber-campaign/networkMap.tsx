@@ -1,3 +1,5 @@
+import { useEffect, useRef } from 'react';
+import type { KeyboardEvent } from 'react';
 import type { MissionSession } from './commands';
 import type { MissionDef, NetworkNode } from './missions';
 
@@ -25,22 +27,55 @@ function nodeStatusColor(node: NetworkNode, session: MissionSession): string {
     if (session.probed) return '#F97316';
     return '#475569';
   }
-  return session.downloaded ? '#10B981' : session.bypassed ? '#38BDF8' : '#334155';
+  return session.downloaded ? '#10B981' : session.bypassed ? '#38BDF8' : '#475569';
+}
+
+function nodeLabelColor(node: NetworkNode, session: MissionSession): string {
+  if (node.role === 'firewall' && (session.bypassed || session.cracked || session.probed)) return '#020617';
+  if (node.role === 'entry') return '#020617';
+  if (node.role === 'proxy' && session.scanned) return '#020617';
+  if (node.role === 'vault' && (session.downloaded || session.bypassed)) return '#020617';
+  return '#F8FAFC';
 }
 
 export function NetworkMap({ mission, session, reducedMotion, onSelectNode }: NetworkMapProps) {
   const highTrace = session.trace >= 75;
+  const svgRef = useRef<SVGSVGElement>(null);
+  const hasAnimation = !reducedMotion;
+
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg || !hasAnimation) return;
+    const syncAnimation = (): void => {
+      if (document.hidden) svg.pauseAnimations();
+      else svg.unpauseAnimations();
+    };
+    syncAnimation();
+    document.addEventListener('visibilitychange', syncAnimation);
+    return () => {
+      document.removeEventListener('visibilitychange', syncAnimation);
+      svg.unpauseAnimations();
+    };
+  }, [hasAnimation]);
+
+  const handleNodeKeyDown = (event: KeyboardEvent<SVGGElement>, node: NetworkNode): void => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      onSelectNode(node);
+    }
+  };
 
   return (
-    <div className="rounded-2xl border border-cyan-500/25 bg-gradient-to-b from-[#060D1F] to-[#020617] p-3.5 shadow-[0_14px_32px_rgba(2,6,23,0.5)] flex flex-col gap-2.5">
+    <div className="rounded-2xl border border-cyan-500/25 bg-gradient-to-b from-[#060D1F] to-[#020617] p-3.5 shadow-[var(--shadow-md)] flex flex-col gap-2.5">
       <div className="flex items-center justify-between gap-2 text-xs font-mono font-bold">
         <span className="text-[#67E8F9] truncate">{mission.code} · {mission.name}</span>
         <span className={highTrace ? 'text-[#FCA5A5]' : 'text-[#86EFAC]'}>{mission.sector}</span>
       </div>
 
       <svg
+        ref={svgRef}
         viewBox="0 0 530 275"
-        role="img"
+        role="group"
         aria-label={`Peta jaringan ${mission.name}`}
         className="w-full h-auto rounded-xl border border-slate-800/80 bg-[#080F1E]"
       >
@@ -82,7 +117,7 @@ export function NetworkMap({ mission, session, reducedMotion, onSelectNode }: Ne
                 id={pathId}
                 d={`M${a.x} ${a.y} L${b.x} ${b.y}`}
                 fill="none"
-                stroke={active ? 'url(#nrEdge)' : '#334155'}
+                stroke={active ? 'url(#nrEdge)' : '#475569'}
                 strokeWidth={active ? 2.5 : 1.5}
                 strokeDasharray={active ? undefined : '5 6'}
               />
@@ -97,14 +132,21 @@ export function NetworkMap({ mission, session, reducedMotion, onSelectNode }: Ne
 
         {mission.nodes.map((node) => {
           const fill = nodeStatusColor(node, session);
+          const labelFill = nodeLabelColor(node, session);
           const selected = session.activeNodeId === node.id;
           return (
             <g
               key={node.id}
               transform={`translate(${node.x}, ${node.y})`}
+              role="button"
+              tabIndex={0}
+              aria-label={`Node ${node.label} (${node.role})`}
+              aria-pressed={selected}
               onClick={() => onSelectNode(node)}
-              className="cursor-pointer"
+              onKeyDown={(event) => handleNodeKeyDown(event, node)}
+              className="cursor-pointer touch-manipulation"
             >
+              <circle r="44" fill="transparent" pointerEvents="all" />
               <circle r="30" fill={fill} opacity={selected ? 0.28 : 0.14} filter="url(#nrGlow)" />
               {selected && (
                 <circle r="31" fill="none" stroke="#E0F2FE" strokeWidth="2" strokeDasharray="6 4" />
@@ -116,7 +158,7 @@ export function NetworkMap({ mission, session, reducedMotion, onSelectNode }: Ne
                 fontFamily="monospace"
                 fontSize="11"
                 fontWeight="700"
-                fill="#020617"
+                fill={labelFill}
               >
                 {node.label}
               </text>
