@@ -13,6 +13,12 @@ import { resolveTransition, SPRING_SNAPPY } from '../../engine/motionPresets';
 import { useAppContext } from './AppContext';
 import { StarIcon } from './Icons';
 
+const SORT_VALUES: readonly SortOption[] = ['featured', 'id-asc', 'id-desc', 'title-asc'];
+
+function isSortValue(value: string): value is SortOption {
+  return (SORT_VALUES as readonly string[]).includes(value);
+}
+
 interface CategoryFilterBarProps {
   selectedCategory: GameCategory | 'all';
   onSelectCategory: (next: GameCategory | 'all') => void;
@@ -77,7 +83,7 @@ export function CategoryFilterBar({
   return (
     <div className="space-y-3">
       <div
-        role="tablist"
+        role="group"
         aria-label="Filter kategori game"
         className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"
       >
@@ -88,9 +94,7 @@ export function CategoryFilterBar({
               key={item.id}
               ref={(el) => { categoryRefs.current[idx] = el; }}
               type="button"
-              role="tab"
-              aria-selected={active}
-              tabIndex={active ? 0 : -1}
+              aria-pressed={active}
               onKeyDown={(e) => handleTabKeyDown(e, categoryItems, idx, categoryRefs, onSelectCategory)}
               onClick={() => onSelectCategory(item.id)}
               className={`relative min-h-[44px] touch-manipulation px-3.5 text-sm font-semibold rounded-[var(--radius-control)] border border-[var(--border-strong)] whitespace-nowrap shrink-0 transition-colors ${
@@ -114,7 +118,7 @@ export function CategoryFilterBar({
 
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
         <div
-          role="tablist"
+          role="group"
           aria-label="Filter durasi game"
           className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 lg:pb-0"
         >
@@ -125,9 +129,7 @@ export function CategoryFilterBar({
                 key={item.id}
                 ref={(el) => { durationRefs.current[idx] = el; }}
                 type="button"
-                role="tab"
-                aria-selected={active}
-                tabIndex={active ? 0 : -1}
+                aria-pressed={active}
                 onKeyDown={(e) => handleTabKeyDown(e, durationItems, idx, durationRefs, onSelectDuration)}
                 onClick={() => onSelectDuration(item.id)}
                 className={`relative min-h-[44px] touch-manipulation px-3 text-xs font-semibold rounded-[var(--radius-badge)] border whitespace-nowrap shrink-0 transition-colors ${
@@ -156,7 +158,7 @@ export function CategoryFilterBar({
             onClick={onToggleFavoritesOnly}
             className={`tactile-btn-flat inline-flex items-center gap-1.5 min-h-[44px] touch-manipulation px-3 text-xs font-semibold whitespace-nowrap ${
               favoritesOnly
-                ? 'bg-[var(--status-warning)] text-[#0F172A]'
+                ? 'bg-[var(--status-warning)] text-[var(--status-solid-ink)]'
                 : 'bg-[var(--bg-surface)] text-[var(--text-primary)]'
             }`}
           >
@@ -172,7 +174,9 @@ export function CategoryFilterBar({
             <select
               id="hub-sort-select"
               value={sortBy}
-              onChange={(e) => onChangeSort(e.target.value as SortOption)}
+              onChange={(e) => {
+                if (isSortValue(e.target.value)) onChangeSort(e.target.value);
+              }}
               className="min-h-[44px] px-2.5 text-xs font-semibold rounded-[var(--radius-control)] border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)]"
             >
               <option value="featured">Pilihan Utama</option>
