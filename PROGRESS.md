@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 4 - Multi-Agent Fix-All + Migrasi Console Shelf x Soft Modern + Re-Audit UI/UX Internasional (Tahap 0 Foundation)
 - **Total Game Selesai:** `70/70` (Tahap 1 migrasi per game berjalan)
-- **File Terakhir Di-Push:** `src/games/sudoku-smart-grid/logicHelpers.ts` (baru: ekstrak helper murni agar logic.ts < 300 baris)
+- **File Terakhir Di-Push:** `src/games/sudoku-smart-grid/SudokuBoard.tsx` (baru: papan sudoku, border 1px, penanda konflik non-warna, aria-selected/invalid, 36px sel + touch-manipulation)
 - **Status Build & Security Audit:** typecheck 0 error, build lulus, npm audit --omit=dev 0 vuln (QA final `synthmon-league`)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Commit `sudoku-smart-grid` SudokuBoard.tsx
+- **TUGAS PERSIS BERIKUTNYA:** Commit `sudoku-smart-grid` SudokuPanels.tsx
 
 ---
 
