@@ -22,19 +22,19 @@ export function ImmersiveShell({ meta, children }: ImmersiveShellProps) {
       <Link
         to="/"
         aria-label="Kembali ke Hub"
-        className="fixed top-4 left-4 z-50 inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-[var(--radius-control)] bg-[#0F172A]/85 text-[#F8FAFC] border border-[#CBD5E1]/40 text-sm font-bold backdrop-blur-sm hover:bg-[#0F172A] transition-colors whitespace-nowrap"
+        className="fixed top-4 left-4 z-50 inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded-full bg-[#0B1120]/70 text-[#F8FAFC] border border-white/15 text-sm font-semibold backdrop-blur-md shadow-[0_8px_24px_rgba(0,0,0,0.35)] hover:bg-[#0B1120]/90 transition-colors whitespace-nowrap"
       >
         <ArrowLeftIcon className="w-4 h-4" />
         <span>Hub</span>
       </Link>
 
-      <div className="fixed top-4 right-4 z-50 inline-flex items-center gap-1 p-1 rounded-[var(--radius-control)] bg-[#0F172A]/85 text-[#F8FAFC] border border-[#CBD5E1]/40 backdrop-blur-sm">
+      <div className="fixed top-4 right-4 z-50 inline-flex items-center gap-0.5 p-1 rounded-full bg-[#0B1120]/70 text-[#F8FAFC] border border-white/15 backdrop-blur-md shadow-[0_8px_24px_rgba(0,0,0,0.35)]">
         <button
           type="button"
           onClick={() => setInfoOpen(true)}
           aria-label="Buka panduan"
           title="Panduan"
-          className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-[6px] hover:bg-white/10 transition-colors"
+          className="min-w-[38px] min-h-[38px] flex items-center justify-center rounded-full hover:bg-white/12 transition-colors cursor-pointer"
         >
           <InfoIcon className="w-4 h-4" />
         </button>
@@ -45,7 +45,7 @@ export function ImmersiveShell({ meta, children }: ImmersiveShellProps) {
           aria-label={soundMuted ? 'Aktifkan suara' : 'Bisukan suara'}
           aria-pressed={!soundMuted}
           title={soundMuted ? 'Suara mati' : 'Suara aktif'}
-          className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-[6px] hover:bg-white/10 transition-colors"
+          className="min-w-[38px] min-h-[38px] flex items-center justify-center rounded-full hover:bg-white/12 transition-colors cursor-pointer"
         >
           {soundMuted ? (
             <VolumeOffIcon className="w-4 h-4 text-[#F87171]" />
@@ -60,8 +60,8 @@ export function ImmersiveShell({ meta, children }: ImmersiveShellProps) {
           aria-label={reducedMotion ? 'Aktifkan animasi penuh' : 'Kurangi animasi'}
           aria-pressed={reducedMotion}
           title={reducedMotion ? 'Motion dikurangi' : 'Motion normal'}
-          className={`min-w-[40px] min-h-[40px] flex items-center justify-center rounded-[6px] transition-colors ${
-            reducedMotion ? 'bg-[#3B82F6] text-[#0F172A]' : 'hover:bg-white/10'
+          className={`min-w-[38px] min-h-[38px] flex items-center justify-center rounded-full transition-colors cursor-pointer ${
+            reducedMotion ? 'bg-[#38BDF8] text-[#05070E]' : 'hover:bg-white/12'
           }`}
         >
           <MotionIcon className="w-4 h-4" />
