@@ -119,7 +119,7 @@ export function ChaosOverlay({ ownedSet, reducedMotion, burstTick, grassActive }
     <>
       <canvas ref={canvasRef} aria-hidden className="pointer-events-none absolute inset-0 z-0 h-full w-full" />
       {hasTicker && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 overflow-hidden border-t-2 border-[#0F172A] bg-[#FBBF24] py-1">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 overflow-hidden border-t border-[#0F172A] bg-[#FBBF24] py-1">
           <div className="whitespace-nowrap font-mono text-xs font-extrabold text-[#0F172A]">
             {TICKER_NEWS.join('  •  ')}
           </div>
