@@ -23,7 +23,7 @@ export function GameCard({ entry, isFavorite, onToggleFavorite }: GameCardProps)
     <article className="tactile-card group flex flex-col overflow-hidden min-w-0">
       <Link
         to={`/play/${meta.slug}`}
-        className="block relative aspect-video w-full overflow-hidden border-b-2 border-[var(--border-strong)] bg-[var(--bg-subtle)] focus-visible:outline-offset-[-3px]"
+        className="block relative aspect-video w-full overflow-hidden bg-[var(--bg-subtle)] focus-visible:outline-offset-[-3px]"
       >
         <img
           src={bannerUrl}
@@ -32,70 +32,46 @@ export function GameCard({ entry, isFavorite, onToggleFavorite }: GameCardProps)
           height={225}
           loading={isFeatured ? 'eager' : 'lazy'}
           fetchPriority={isFeatured ? 'high' : 'auto'}
-          className="w-full h-full object-cover block"
+          className="w-full h-full object-cover block transition-transform duration-300 group-hover:scale-[1.03]"
         />
-        <span
-          className={`absolute top-2.5 left-2.5 px-2 py-0.5 text-xs font-mono font-bold rounded-[var(--radius-badge)] border-2 border-[#0F172A] tabular-nums ${
-            isFeatured
-              ? 'bg-[#F59E0B] text-[#0F172A]'
-              : 'bg-[#FFFFFF] text-[#0F172A]'
-          }`}
-        >
-          {isFeatured ? 'FEATURED #1' : `#${String(meta.id).padStart(2, '0')}`}
-        </span>
+        {best !== null && (
+          <span
+            className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-mono font-bold rounded-full bg-[#0F172A]/80 text-[#4ADE80] tabular-nums backdrop-blur-sm"
+            title={meta.bestScoreLabel ?? 'Rekor terbaik'}
+          >
+            <TrophyIcon className="w-3 h-3" />
+            <span>{best.label ?? best.value}</span>
+          </span>
+        )}
       </Link>
 
-      <div className="flex flex-col flex-1 p-4 gap-2.5 min-w-0">
-        <div className="flex items-start justify-between gap-2 min-w-0">
-          <Link
-            to={`/play/${meta.slug}`}
-            className="text-lg font-bold leading-snug text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors min-w-0 break-words"
-          >
+      <div className="px-3.5 py-3 flex items-center justify-between gap-2 min-w-0">
+        <Link to={`/play/${meta.slug}`} className="min-w-0 flex-1">
+          <h3 className="text-sm font-bold leading-snug text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors truncate">
             {meta.title}
-          </Link>
-          <button
-            type="button"
-            aria-label={
-              isFavorite
-                ? `Hapus ${meta.title} dari favorit`
-                : `Simpan ${meta.title} ke favorit`
-            }
-            aria-pressed={isFavorite}
-            onClick={() => onToggleFavorite(meta.slug)}
-            className={`shrink-0 -mt-1 -mr-1 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-[var(--radius-control)] border-2 transition-colors ${
-              isFavorite
-                ? 'border-[var(--border-strong)] bg-[var(--status-warning)] text-[#0F172A]'
-                : 'border-transparent text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
-            }`}
-          >
-            <StarIcon className="w-5 h-5" filled={isFavorite} />
-          </button>
-        </div>
+          </h3>
+          <p className="text-xs font-medium text-[var(--text-secondary)] truncate mt-0.5">
+            {CATEGORY_LABELS[meta.category]} · {DURATION_LABELS[meta.duration]}
+          </p>
+        </Link>
 
-        <p className="text-sm leading-relaxed text-[var(--text-secondary)] line-clamp-2 min-h-[2.75em]">
-          {meta.tagline}
-        </p>
-
-        <div className="mt-auto pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--bg-subtle)]">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="px-2 py-0.5 text-xs font-semibold rounded-[var(--radius-badge)] border border-[var(--border-strong)] bg-[var(--accent-soft)] text-[var(--accent-soft-ink)] whitespace-nowrap">
-              {CATEGORY_LABELS[meta.category]}
-            </span>
-            <span className="px-2 py-0.5 text-xs font-semibold rounded-[var(--radius-badge)] border border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-secondary)] whitespace-nowrap">
-              {DURATION_LABELS[meta.duration]}
-            </span>
-          </div>
-
-          {best !== null && (
-            <span
-              className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-mono font-bold rounded-[var(--radius-badge)] bg-[var(--bg-subtle)] text-[var(--status-success)] tabular-nums whitespace-nowrap"
-              title={meta.bestScoreLabel ?? 'Rekor terbaik'}
-            >
-              <TrophyIcon className="w-3.5 h-3.5" />
-              <span>{best.label ?? best.value}</span>
-            </span>
-          )}
-        </div>
+        <button
+          type="button"
+          aria-label={
+            isFavorite
+              ? `Hapus ${meta.title} dari favorit`
+              : `Simpan ${meta.title} ke favorit`
+          }
+          aria-pressed={isFavorite}
+          onClick={() => onToggleFavorite(meta.slug)}
+          className={`shrink-0 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-full transition-colors ${
+            isFavorite
+              ? 'bg-[#FEF3C7] text-[#B45309]'
+              : 'text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]'
+          }`}
+        >
+          <StarIcon className="w-4 h-4" filled={isFavorite} />
+        </button>
       </div>
     </article>
   );
