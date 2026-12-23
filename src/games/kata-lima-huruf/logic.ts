@@ -1,20 +1,23 @@
 import { hashDateSeed, seededRandom } from '../../engine/mathUtils';
+import { isRecord } from '../../engine/security';
 import { WORDS_EN_5 } from './wordsEn';
 import { WORDS_ID_5 } from './wordsId';
 
 export type Lang = 'id' | 'en';
 export type PlayMode = 'daily' | 'free';
 export type LetterState = 'correct' | 'present' | 'absent';
+export type DistTuple = [number, number, number, number, number, number];
 
 export const WORD_LENGTH = 5;
 export const MAX_GUESSES = 6;
+export const MAX_STAT_VALUE = 100000;
 
 export interface GuessStats {
   played: number;
   won: number;
   streak: number;
   maxStreak: number;
-  dist: [number, number, number, number, number, number];
+  dist: DistTuple;
   lastDailyKey: string;
 }
 
@@ -34,6 +37,14 @@ export function todayKey(date: Date = new Date()): string {
   return `${y}-${m}-${d}`;
 }
 
+export function dailyKey(lang: Lang, date: Date = new Date()): string {
+  return `${lang}:${todayKey(date)}`;
+}
+
+export function isDailyDone(stats: GuessStats, lang: Lang, date: Date = new Date()): boolean {
+  return stats.lastDailyKey === dailyKey(lang, date);
+}
+
 export function getDictionary(lang: Lang): readonly string[] {
   return lang === 'id' ? WORDS_ID_5 : WORDS_EN_5;
 }
@@ -43,9 +54,9 @@ export function pickTarget(lang: Lang, mode: PlayMode, date: Date = new Date()):
   if (mode === 'daily') {
     const salt = lang === 'id' ? 1013 : 2029;
     const rng = seededRandom(hashDateSeed(date) + salt);
-    return dict[Math.floor(rng() * dict.length)] ?? 'RUMAH';
+    return dict[Math.floor(rng() * dict.length)] ?? dict[0] ?? 'RUMAH';
   }
-  return dict[Math.floor(Math.random() * dict.length)] ?? 'RUMAH';
+  return dict[Math.floor(Math.random() * dict.length)] ?? dict[0] ?? 'RUMAH';
 }
 
 /**
@@ -101,31 +112,39 @@ export function mergeKeyStates(
   return map;
 }
 
-export function validateStats(raw: unknown): GuessStats | null {
-  if (typeof raw !== 'object' || raw === null) return null;
-  const o = raw as Record<string, unknown>;
-  const dist = o.dist;
-  if (!Array.isArray(dist) || dist.length !== 6) return null;
-  if (!dist.every((n) => typeof n === 'number' && Number.isInteger(n) && n >= 0)) return null;
-  const num = (v: unknown): number | null =>
-    typeof v === 'number' && Number.isInteger(v) && v >= 0 ? v : null;
-  const played = num(o.played);
-  const won = num(o.won);
-  const streak = num(o.streak);
-  const maxStreak = num(o.maxStreak);
-  if (played === null || won === null || streak === null || maxStreak === null) return null;
-  return {
-    played,
-    won,
-    streak,
-    maxStreak,
-    dist: [dist[0] as number, dist[1] as number, dist[2] as number, dist[3] as number, dist[4] as number, dist[5] as number],
-    lastDailyKey: typeof o.lastDailyKey === 'string' ? o.lastDailyKey.slice(0, 16) : '',
-  };
+function isBoundedInt(value: unknown, max: number): value is number {
+  return typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= max;
 }
 
-export function recordOutcome(prev: GuessStats, won: boolean, attempts: number, dailyKey?: string): GuessStats {
-  const dist: [number, number, number, number, number, number] = [...prev.dist];
+function isDistTuple(value: unknown): value is DistTuple {
+  return Array.isArray(value) && value.length === 6 && value.every((n) => isBoundedInt(n, MAX_STAT_VALUE));
+}
+
+export function validateStats(raw: unknown): GuessStats | null {
+  if (!isRecord(raw)) return null;
+  const played = raw['played'];
+  const won = raw['won'];
+  const streak = raw['streak'];
+  const maxStreak = raw['maxStreak'];
+  const dist = raw['dist'];
+  if (
+    !isBoundedInt(played, MAX_STAT_VALUE) ||
+    !isBoundedInt(won, MAX_STAT_VALUE) ||
+    !isBoundedInt(streak, MAX_STAT_VALUE) ||
+    !isBoundedInt(maxStreak, MAX_STAT_VALUE) ||
+    !isDistTuple(dist)
+  ) {
+    return null;
+  }
+  if (won > played || streak > maxStreak) return null;
+  const distTotal = dist.reduce((sum, n) => sum + n, 0);
+  if (distTotal > won) return null;
+  const lastDailyKey = typeof raw['lastDailyKey'] === 'string' ? raw['lastDailyKey'].slice(0, 16) : '';
+  return { played, won, streak, maxStreak, dist, lastDailyKey };
+}
+
+export function recordOutcome(prev: GuessStats, won: boolean, attempts: number, daily?: string): GuessStats {
+  const dist: DistTuple = [...prev.dist];
   if (won && attempts >= 1 && attempts <= 6) {
     dist[attempts - 1] = (dist[attempts - 1] ?? 0) + 1;
   }
@@ -136,6 +155,6 @@ export function recordOutcome(prev: GuessStats, won: boolean, attempts: number, 
     streak,
     maxStreak: Math.max(prev.maxStreak, streak),
     dist,
-    lastDailyKey: dailyKey ?? prev.lastDailyKey,
+    lastDailyKey: daily ?? prev.lastDailyKey,
   };
 }
