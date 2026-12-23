@@ -26,7 +26,7 @@ export function ImmersiveShell({ meta, saveBridge = null, children }: ImmersiveS
       <Link
         to="/"
         aria-label="Kembali ke Hub"
-        className="tactile-btn-flat fixed top-4 left-4 z-50 inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-full bg-[#0B1120]/70 text-[#F8FAFC] border border-white/15 text-sm font-semibold backdrop-blur-md shadow-[0_8px_24px_rgba(0,0,0,0.35)] whitespace-nowrap hover:bg-[#0B1120]/90"
+        className="tactile-btn-flat fixed top-4 left-4 z-50 inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-full bg-[#0B1120]/70 text-[#F8FAFC] border border-white/15 text-sm font-semibold backdrop-blur-md shadow-[0_8px_24px_rgba(0,0,0,0.35)] whitespace-nowrap [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#0B1120]/90"
       >
         <ArrowLeftIcon className="w-4 h-4" />
         <span>Hub</span>
@@ -38,7 +38,7 @@ export function ImmersiveShell({ meta, saveBridge = null, children }: ImmersiveS
           onClick={() => setInfoOpen(true)}
           aria-label="Buka panduan"
           title="Panduan"
-          className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-white/12 cursor-pointer"
+          className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/12 cursor-pointer"
         >
           <InfoIcon className="w-4 h-4" />
         </button>
@@ -49,7 +49,7 @@ export function ImmersiveShell({ meta, saveBridge = null, children }: ImmersiveS
           aria-label={soundMuted ? 'Aktifkan suara' : 'Bisukan suara'}
           aria-pressed={!soundMuted}
           title={soundMuted ? 'Suara mati' : 'Suara aktif'}
-          className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-white/12 cursor-pointer"
+          className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/12 cursor-pointer"
         >
           {soundMuted ? (
             <VolumeOffIcon className="w-4 h-4 text-[#F87171]" />
@@ -65,7 +65,9 @@ export function ImmersiveShell({ meta, saveBridge = null, children }: ImmersiveS
           aria-pressed={reducedMotion}
           title={reducedMotion ? 'Motion dikurangi' : 'Motion normal'}
           className={`min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full cursor-pointer ${
-            reducedMotion ? 'bg-[#3B82F6] text-[#0F172A]' : 'hover:bg-white/12'
+            reducedMotion
+              ? 'bg-[#3B82F6] text-[#0F172A]'
+              : '[@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/12'
           }`}
         >
           <MotionIcon className="w-4 h-4" />
@@ -76,7 +78,7 @@ export function ImmersiveShell({ meta, saveBridge = null, children }: ImmersiveS
           onClick={toggleTheme}
           aria-label={theme === 'dark' ? 'Beralih ke mode terang' : 'Beralih ke mode gelap'}
           title={theme === 'dark' ? 'Mode Terang' : 'Mode Gelap'}
-          className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-white/12 cursor-pointer"
+          className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/12 cursor-pointer"
         >
           {theme === 'dark' ? <SunIcon className="w-4 h-4" /> : <MoonIcon className="w-4 h-4" />}
         </button>
@@ -87,7 +89,7 @@ export function ImmersiveShell({ meta, saveBridge = null, children }: ImmersiveS
             onClick={() => setSaveOpen(true)}
             aria-label="Buka Save Slot"
             title="Save Slot"
-            className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-white/12 cursor-pointer"
+            className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/12 cursor-pointer"
           >
             <SaveIcon className="w-4 h-4" />
           </button>
