@@ -13,12 +13,13 @@ interface Props {
 }
 
 export function BoidsCanvas({ params, mode, obstacles, onAddObstacle }: Props) {
-  const { canvasRef, metrics, getContext } = useCanvas();
+  const { canvasRef, metrics, getContext } = useCanvas({ touchNone: true });
   const boidsRef = useRef<Boid[]>([]);
   const paramsRef = useRef<BoidsParams>(params);
   const modeRef = useRef<InteractionMode>(mode);
   const obsRef = useRef<Obstacle[]>(obstacles);
   const pointerRef = useRef<{ x: number; y: number; active: boolean }>({ x: 0, y: 0, active: false });
+  const pointerIdRef = useRef<number | null>(null);
 
   useEffect(() => { paramsRef.current = params; }, [params]);
   useEffect(() => { modeRef.current = mode; }, [mode]);
@@ -92,16 +93,33 @@ export function BoidsCanvas({ params, mode, obstacles, onAddObstacle }: Props) {
       return;
     }
     pointerRef.current = { x, y, active: true };
+    pointerIdRef.current = e.pointerId;
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      /* pointer capture not supported */
+    }
   };
 
   const onMove = (e: PointerEvent<HTMLCanvasElement>): void => {
+    if (!pointerRef.current.active || pointerIdRef.current !== e.pointerId) return;
     const rect = e.currentTarget.getBoundingClientRect();
     pointerRef.current.x = e.clientX - rect.left;
     pointerRef.current.y = e.clientY - rect.top;
   };
 
-  const onUp = (): void => {
+  const endPointer = (e: PointerEvent<HTMLCanvasElement>): void => {
     pointerRef.current.active = false;
+    if (pointerIdRef.current === e.pointerId) {
+      pointerIdRef.current = null;
+    }
+    try {
+      if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+        e.currentTarget.releasePointerCapture(e.pointerId);
+      }
+    } catch {
+      /* noop */
+    }
   };
 
   return (
@@ -109,10 +127,10 @@ export function BoidsCanvas({ params, mode, obstacles, onAddObstacle }: Props) {
       ref={canvasRef}
       onPointerDown={onDown}
       onPointerMove={onMove}
-      onPointerUp={onUp}
-      onPointerLeave={onUp}
-      onPointerCancel={onUp}
-      className="block h-[420px] w-full cursor-crosshair touch-none select-none border-2 border-[var(--border)] bg-[#F8FAFC] shadow-[4px_4px_0px_var(--shadow)]"
+      onPointerUp={endPointer}
+      onPointerCancel={endPointer}
+      onLostPointerCapture={endPointer}
+      className="block h-[420px] w-full cursor-crosshair touch-none select-none border border-[var(--border)] bg-[#F8FAFC] shadow-[var(--shadow-md)]"
       aria-label="Arena simulasi Boids"
     />
   );
