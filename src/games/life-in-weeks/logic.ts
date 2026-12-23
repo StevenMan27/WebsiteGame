@@ -1,5 +1,7 @@
 import { clampFinite, sanitizeUserText } from '../../engine/security';
 
+import { isRecord } from '../../engine/security';
+
 export const WEEKS_PER_YEAR = 52;
 export const MIN_TARGET_AGE = 60;
 export const MAX_TARGET_AGE = 100;
@@ -55,7 +57,13 @@ export function getPhaseForWeek(weekIdx: number): LifePhaseDef {
   for (const phase of LIFE_PHASES) {
     if (ageYears >= phase.startAge && ageYears < phase.endAge) return phase;
   }
-  return LIFE_PHASES[LIFE_PHASES.length - 1] as LifePhaseDef;
+  return LIFE_PHASES[LIFE_PHASES.length - 1] ?? {
+    id: 'retirement',
+    label: 'Pensiun',
+    startAge: 60,
+    endAge: 101,
+    color: '#8B5CF6',
+  };
 }
 
 export function formatWeekDate(birthDate: Date, weekIdx: number): string {
@@ -72,10 +80,10 @@ export function formatWeekAge(weekIdx: number): string {
 }
 
 export function validateMilestones(raw: unknown): MilestonesMap | null {
-  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  if (!isRecord(raw)) return null;
   const out: MilestonesMap = {};
   let count = 0;
-  for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
+  for (const [k, v] of Object.entries(raw)) {
     if (count >= 120) break;
     if (/^\d{1,4}$/.test(k) && typeof v === 'string') {
       const cleaned = sanitizeUserText(v, MILESTONE_MAX_LEN);
