@@ -181,7 +181,7 @@ export function MoneyCanvas({
   );
 
   return (
-    <div className="h-[220px] w-full overflow-hidden rounded-xl border-2 border-[var(--border)] bg-[#0B1120] sm:h-[248px]">
+    <div className="h-[220px] w-full overflow-hidden rounded-xl border border-[var(--border)] bg-[#0B1120] sm:h-[248px]">
       <canvas ref={canvasRef} className="block h-full w-full" aria-label="Animasi mesin cetak uang" />
     </div>
   );
