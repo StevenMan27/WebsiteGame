@@ -11,7 +11,7 @@ export interface TdEnemyDef {
   boss?: boolean;
 }
 
-export const TD_ENEMIES: readonly TdEnemyDef[] = [
+export const TD_ENEMIES: readonly [TdEnemyDef, ...TdEnemyDef[]] = [
   { id: 'scout', name: 'Pengintai', hp: 36, speed: 1.9, armor: 0, reward: 6, lifeCost: 1, radius: 0.24, color: '#F87171' },
   { id: 'grunt', name: 'Prajurit', hp: 62, speed: 1.4, armor: 2, reward: 8, lifeCost: 1, radius: 0.28, color: '#EF4444' },
   { id: 'sprinter', name: 'Pelari Kilat', hp: 46, speed: 2.55, armor: 0, reward: 9, lifeCost: 1, radius: 0.23, color: '#FB923C' },
@@ -26,7 +26,7 @@ export const TD_ENEMIES: readonly TdEnemyDef[] = [
   { id: 'herald', name: 'Bentara Void', hp: 360, speed: 1.55, armor: 16, reward: 32, lifeCost: 3, radius: 0.33, color: '#22D3EE' },
 ];
 
-export const TD_BOSSES: readonly TdEnemyDef[] = [
+export const TD_BOSSES: readonly [TdEnemyDef, ...TdEnemyDef[]] = [
   { id: 'b10', name: 'Golem Batu', hp: 980, speed: 0.72, armor: 12, reward: 120, lifeCost: 6, radius: 0.44, color: '#F59E0B', boss: true },
   { id: 'b20', name: 'Tank Besi Mk.II', hp: 2100, speed: 0.68, armor: 18, reward: 180, lifeCost: 8, radius: 0.46, color: '#38BDF8', boss: true },
   { id: 'b30', name: 'Raja Bayangan', hp: 3800, speed: 0.78, armor: 22, reward: 260, lifeCost: 10, radius: 0.46, color: '#A855F7', boss: true },
@@ -49,13 +49,13 @@ export function buildWaveQueue(wave: number, difficulty: 'normal' | 'veteran'): 
 
   for (let i = 0; i < count; i += 1) {
     const idx = Math.floor((i * 7 + wave * 3) % (maxTier + 1));
-    const def = TD_ENEMIES[idx] ?? (TD_ENEMIES[0] as TdEnemyDef);
+    const def = TD_ENEMIES[idx] ?? TD_ENEMIES[0];
     queue.push({ def, hpMult, delay: Math.max(0.28, 0.9 - wave * 0.01) });
   }
 
   if (wave % 10 === 0) {
     const bossIdx = Math.min(TD_BOSSES.length - 1, Math.floor(wave / 10) - 1);
-    const bossDef = TD_BOSSES[bossIdx] ?? (TD_BOSSES[0] as TdEnemyDef);
+    const bossDef = TD_BOSSES[bossIdx] ?? TD_BOSSES[0];
     const endlessBossScale = wave > 50 ? 1 + (wave - 50) * 0.12 : 1;
     queue.push({ def: bossDef, hpMult: diffMult * endlessBossScale, delay: 1.2 });
   }
