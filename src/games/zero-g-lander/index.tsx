@@ -1,22 +1,27 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useAppContext } from '../../app/components/AppContext';
-import { ResetIcon, TrophyIcon } from '../../app/components/Icons';
 import { ScreenShake } from '../../engine/juice';
 import { ParticlePool } from '../../engine/particles';
 import { useCanvas } from '../../engine/useCanvas';
 import { useGameLoop } from '../../engine/useGameLoop';
 import { useSound } from '../../engine/useSound';
 import { readBestScore, updateBestScore } from '../../engine/useStorage';
+import { ControlBar } from './ControlBar';
+import { HudBar } from './HudBar';
+import { LanderOverlay } from './LanderOverlay';
 import { LANDER_LEVELS, WORLD_H, WORLD_W } from './levels';
 import { SAFE_ANGLE_DEG, SAFE_VX, SAFE_VY, createLander, stepLander } from './physics';
 import type { LanderState } from './physics';
+import { useThrusterAudio } from './useThrusterAudio';
 
 const SLUG = 'zero-g-lander';
+const INITIAL_LEVEL = LANDER_LEVELS[0]!;
 
 export default function ZeroGLander() {
   const { reducedMotion, soundMuted } = useAppContext();
   const sound = useSound();
   const { canvasRef, metrics, getContext, clear } = useCanvas();
+  const { stopThrusterAudio, setThrusterAudio } = useThrusterAudio(soundMuted);
 
   const [levelIdx, setLevelIdx] = useState<number>(0);
   const [phase, setPhase] = useState<'ready' | 'playing' | 'landed' | 'crash'>('ready');
@@ -24,89 +29,51 @@ export default function ZeroGLander() {
   const [score, setScore] = useState<number>(0);
   const [bestScore, setBestScore] = useState<number>(() => readBestScore(SLUG)?.value ?? 0);
   const [hud, setHud] = useState({ vx: 0, vy: 0, angle: 0, fuel: 100 });
+  const [announcement, setAnnouncement] = useState<string>(
+    `Level ${INITIAL_LEVEL.id} ${INITIAL_LEVEL.name}.`,
+  );
+  const lowFuelRef = useRef<boolean>(false);
 
-  const level = LANDER_LEVELS[levelIdx] ?? LANDER_LEVELS[0]!;
+  const level = LANDER_LEVELS[levelIdx] ?? INITIAL_LEVEL;
   const stateRef = useRef<LanderState>(createLander(level));
   const inputRef = useRef({ left: false, right: false, thrust: false });
   const poolRef = useRef<ParticlePool>(new ParticlePool());
   const shakeRef = useRef<ScreenShake>(new ScreenShake());
   const hudTimerRef = useRef<number>(0);
-  const audioCtxRef = useRef<AudioContext | null>(null);
-  const noiseGainRef = useRef<GainNode | null>(null);
-  const noiseSrcRef = useRef<AudioBufferSourceNode | null>(null);
-
-  const stopThrusterAudio = useCallback(() => {
-    try {
-      if (noiseGainRef.current && audioCtxRef.current) {
-        noiseGainRef.current.gain.setTargetAtTime(0, audioCtxRef.current.currentTime, 0.02);
-      }
-    } catch { /* noop */ }
-  }, []);
-
-  const setThrusterAudio = useCallback((on: boolean) => {
-    if (!on || soundMuted || typeof window === 'undefined') {
-      stopThrusterAudio();
-      return;
-    }
-    const AudioCtor = window.AudioContext;
-    if (!AudioCtor) return;
-    try {
-      if (!audioCtxRef.current) {
-        const ctx = new AudioCtor();
-        const buf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
-        const data = buf.getChannelData(0);
-        for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
-        const src = ctx.createBufferSource();
-        src.buffer = buf;
-        src.loop = true;
-        const filter = ctx.createBiquadFilter();
-        filter.type = 'lowpass';
-        filter.frequency.value = 340;
-        const gain = ctx.createGain();
-        gain.gain.value = 0;
-        src.connect(filter);
-        filter.connect(gain);
-        gain.connect(ctx.destination);
-        src.start();
-        audioCtxRef.current = ctx;
-        noiseSrcRef.current = src;
-        noiseGainRef.current = gain;
-      }
-      if (audioCtxRef.current.state === 'suspended') void audioCtxRef.current.resume();
-      noiseGainRef.current?.gain.setTargetAtTime(0.055, audioCtxRef.current.currentTime, 0.03);
-    } catch { /* noop */ }
-  }, [soundMuted, stopThrusterAudio]);
 
   useEffect(() => {
     return () => {
-      try { noiseSrcRef.current?.stop(); } catch { /* noop */ }
-      try { noiseSrcRef.current?.disconnect(); } catch { /* noop */ }
-      try { noiseGainRef.current?.disconnect(); } catch { /* noop */ }
-      if (audioCtxRef.current) void audioCtxRef.current.close().catch(() => {});
       poolRef.current.clear();
     };
   }, []);
 
   const loadLevel = useCallback((idx: number, autoStart: boolean) => {
-    const lv = LANDER_LEVELS[idx] ?? LANDER_LEVELS[0]!;
+    const lv = LANDER_LEVELS[idx] ?? INITIAL_LEVEL;
     setLevelIdx(idx);
     stateRef.current = createLander(lv);
     inputRef.current = { left: false, right: false, thrust: false };
     poolRef.current.clear();
     stopThrusterAudio();
+    lowFuelRef.current = false;
     setMsg('');
     setHud({ vx: lv.spawn.vx, vy: 0, angle: 0, fuel: lv.fuel });
+    setAnnouncement(`Level ${lv.id} ${lv.name}.`);
     setPhase(autoStart ? 'playing' : 'ready');
   }, [stopThrusterAudio]);
 
   useEffect(() => {
     const onDown = (e: KeyboardEvent): void => {
-      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') inputRef.current.left = true;
-      if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') inputRef.current.right = true;
-      if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') {
-        e.preventDefault();
-        inputRef.current.thrust = true;
+      if (e.target instanceof HTMLElement) {
+        const tag = e.target.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'BUTTON' || tag === 'SELECT') return;
       }
+      const left = e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A';
+      const right = e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D';
+      const thrust = e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W';
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'ArrowUp') e.preventDefault();
+      if (left) inputRef.current.left = true;
+      if (right) inputRef.current.right = true;
+      if (thrust) inputRef.current.thrust = true;
     };
     const onUp = (e: KeyboardEvent): void => {
       if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') inputRef.current.left = false;
@@ -147,12 +114,16 @@ export default function ZeroGLander() {
         updateBestScore(SLUG, nextTotal);
         setBestScore(readBestScore(SLUG)?.value ?? nextTotal);
         setMsg(`${res.reason} (+${pts} poin)`);
+        setAnnouncement(`Berhasil mendarat. ${res.reason} Tambah ${pts} poin.`);
+        lowFuelRef.current = false;
         setPhase('landed');
         if (!reducedMotion) poolRef.current.confettiBurst(st.x, st.y, 24);
         sound.milestone();
       } else if (res.outcome === 'crash') {
         stopThrusterAudio();
         setMsg(res.reason);
+        setAnnouncement(`Modul hancur. ${res.reason}`);
+        lowFuelRef.current = false;
         setPhase('crash');
         if (!reducedMotion) {
           poolRef.current.sparkImpact(st.x, st.y, '#EF4444', 28);
@@ -164,6 +135,10 @@ export default function ZeroGLander() {
       if (hudTimerRef.current >= 0.08) {
         hudTimerRef.current = 0;
         setHud({ vx: st.vx, vy: st.vy, angle: st.angleDeg, fuel: Math.round(st.fuel) });
+        if (st.fuel <= 20 && st.fuel > 0 && !lowFuelRef.current) {
+          lowFuelRef.current = true;
+          setAnnouncement('Bahan bakar menipis.');
+        }
       }
     } else {
       stopThrusterAudio();
@@ -233,24 +208,19 @@ export default function ZeroGLander() {
     ctx.restore();
   });
 
-  const bindBtn = (key: 'left' | 'right' | 'thrust') => ({
-    onPointerDown: () => { inputRef.current[key] = true; },
-    onPointerUp: () => { inputRef.current[key] = false; },
-    onPointerLeave: () => { inputRef.current[key] = false; },
-    onPointerCancel: () => { inputRef.current[key] = false; },
-  });
-
   return (
     <div className="mx-auto max-w-4xl space-y-3 p-4">
-      <div className="grid grid-cols-2 gap-2 font-mono text-xs tabular-nums sm:grid-cols-5">
-        <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-[var(--text-primary)]">Lv {level.id}/10 <strong>{level.name}</strong></div>
-        <div className={`rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 ${Math.abs(hud.vy) < SAFE_VY ? 'text-[#16A34A]' : 'text-[#DC2626]'}`}>vy: {hud.vy.toFixed(1)}</div>
-        <div className={`rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 ${Math.abs(hud.vx) < SAFE_VX ? 'text-[#16A34A]' : 'text-[#DC2626]'}`}>vx: {hud.vx.toFixed(1)}</div>
-        <div className={`rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 ${Math.abs(hud.angle) < SAFE_ANGLE_DEG ? 'text-[#16A34A]' : 'text-[#DC2626]'}`}>Sudut: {Math.round(hud.angle)}°</div>
-        <div className="flex items-center gap-1 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-[var(--text-primary)]">
-          <TrophyIcon className="h-3.5 w-3.5 text-[#EAB308]" /> BBM: {hud.fuel} | {bestScore}
-        </div>
-      </div>
+      <HudBar
+        levelId={level.id}
+        levelName={level.name}
+        levelCount={LANDER_LEVELS.length}
+        hud={hud}
+        bestScore={bestScore}
+        safeVy={SAFE_VY}
+        safeVx={SAFE_VX}
+        safeAngle={SAFE_ANGLE_DEG}
+        announcement={announcement}
+      />
 
       <div className="relative overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[#070B14] shadow-[var(--shadow-md)]" style={{ aspectRatio: `${WORLD_W} / ${WORLD_H}` }}>
         <img
@@ -260,33 +230,23 @@ export default function ZeroGLander() {
           className="pointer-events-none absolute right-6 top-6 w-20 sm:w-28 aspect-square rounded-full object-cover mix-blend-screen opacity-50"
           style={{ maskImage: 'radial-gradient(circle, #000 66%, transparent 99%)', WebkitMaskImage: 'radial-gradient(circle, #000 66%, transparent 99%)' }}
         />
-        <canvas ref={canvasRef} className="relative z-10 block h-full w-full touch-none select-none opacity-95" aria-label="Arena pendaratan asteroid" />
+        <canvas ref={canvasRef} role="img" className="relative z-10 block h-full w-full touch-none select-none opacity-95" aria-label="Arena pendaratan asteroid: modul antariksa di atas kontur asteroid dengan landasan hijau" />
         {phase !== 'playing' && (
-          <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-[#070B14]/75 p-4 text-center text-white backdrop-blur-[2px]">
-            <h2 className="font-display text-3xl font-extrabold">
-              {phase === 'ready' ? `Level ${level.id}: ${level.name}` : phase === 'landed' ? 'Berhasil Mendarat!' : 'Modul Hancur!'}
-            </h2>
-            {msg && <p className="font-mono text-sm text-[#E2E8F0]">{msg}</p>}
-            <button
-              type="button"
-              onClick={() => {
-                if (phase === 'landed') loadLevel((levelIdx + 1) % LANDER_LEVELS.length, true);
-                else loadLevel(levelIdx, true);
-              }}
-              className="flex items-center gap-2 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] px-6 py-2.5 font-bold text-white shadow-[0_8px_22px_rgba(37,99,235,0.4)] cursor-pointer transition-colors"
-            >
-              <ResetIcon className="h-4 w-4" />
-              {phase === 'ready' ? 'Mulai Mendarat' : phase === 'landed' ? (levelIdx + 1 < LANDER_LEVELS.length ? 'Level Berikutnya' : 'Ulangi dari Level 1') : 'Coba Lagi'}
-            </button>
-          </div>
+          <LanderOverlay
+            phase={phase}
+            levelId={level.id}
+            levelName={level.name}
+            isLastLevel={levelIdx + 1 >= LANDER_LEVELS.length}
+            msg={msg}
+            onAction={() => {
+              if (phase === 'landed') loadLevel((levelIdx + 1) % LANDER_LEVELS.length, true);
+              else loadLevel(levelIdx, true);
+            }}
+          />
         )}
       </div>
 
-      <div className="grid grid-cols-3 gap-2">
-        <button type="button" {...bindBtn('left')} className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] py-3 font-mono text-sm font-extrabold text-[var(--text-primary)] shadow-[var(--shadow-sm)] cursor-pointer active:scale-[0.98]">Putar Kiri</button>
-        <button type="button" {...bindBtn('thrust')} className="rounded-xl border border-[#D97706] bg-[#F59E0B] py-3 font-mono text-sm font-extrabold text-[#0F172A] shadow-[var(--shadow-sm)] cursor-pointer active:scale-[0.98]">Dorong</button>
-        <button type="button" {...bindBtn('right')} className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] py-3 font-mono text-sm font-extrabold text-[var(--text-primary)] shadow-[var(--shadow-sm)] cursor-pointer active:scale-[0.98]">Putar Kanan</button>
-      </div>
+      <ControlBar inputRef={inputRef} />
     </div>
   );
 }
