@@ -32,7 +32,7 @@ export function NetworkMap({ mission, session, reducedMotion, onSelectNode }: Ne
   const highTrace = session.trace >= 75;
 
   return (
-    <div className="rounded-[12px] border-2 border-[var(--border-strong)] bg-[#020617] p-3 flex flex-col gap-2">
+    <div className="rounded-2xl border border-cyan-500/25 bg-gradient-to-b from-[#060D1F] to-[#020617] p-3.5 shadow-[0_14px_32px_rgba(2,6,23,0.5)] flex flex-col gap-2.5">
       <div className="flex items-center justify-between gap-2 text-xs font-mono font-bold">
         <span className="text-[#67E8F9] truncate">{mission.code} · {mission.name}</span>
         <span className={highTrace ? 'text-[#FCA5A5]' : 'text-[#86EFAC]'}>{mission.sector}</span>
@@ -42,16 +42,20 @@ export function NetworkMap({ mission, session, reducedMotion, onSelectNode }: Ne
         viewBox="0 0 530 275"
         role="img"
         aria-label={`Peta jaringan ${mission.name}`}
-        className="w-full h-auto rounded-[8px] border border-[#1E293B] bg-[#0B1120]"
+        className="w-full h-auto rounded-xl border border-slate-800/80 bg-[#080F1E]"
       >
         <defs>
           <linearGradient id="nrEdge" x1="0" y1="0" x2="1" y2="0">
             <stop offset="0%" stopColor={highTrace ? '#EF4444' : '#10B981'} />
             <stop offset="100%" stopColor={highTrace ? '#F97316' : '#06B6D4'} />
           </linearGradient>
+          <filter id="nrGlow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="4" result="b" />
+            <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
         </defs>
 
-        <g stroke="#1E293B" strokeWidth="1" opacity="0.7">
+        <g stroke="rgba(56,189,248,0.1)" strokeWidth="1">
           <path d="M0 55 H530 M0 110 H530 M0 165 H530 M0 220 H530" />
           <path d="M88 0 V275 M176 0 V275 M264 0 V275 M352 0 V275 M440 0 V275" />
         </g>
@@ -64,16 +68,26 @@ export function NetworkMap({ mission, session, reducedMotion, onSelectNode }: Ne
           const pathId = `nr-edge-${idx}`;
           return (
             <g key={pathId}>
+              {active && (
+                <path
+                  d={`M${a.x} ${a.y} L${b.x} ${b.y}`}
+                  fill="none"
+                  stroke="url(#nrEdge)"
+                  strokeWidth={6}
+                  opacity={0.22}
+                  filter="url(#nrGlow)"
+                />
+              )}
               <path
                 id={pathId}
                 d={`M${a.x} ${a.y} L${b.x} ${b.y}`}
                 fill="none"
                 stroke={active ? 'url(#nrEdge)' : '#334155'}
-                strokeWidth={active ? 3 : 2}
-                strokeDasharray={active ? undefined : '6 6'}
+                strokeWidth={active ? 2.5 : 1.5}
+                strokeDasharray={active ? undefined : '5 6'}
               />
               {active && !reducedMotion && (
-                <circle r="4" fill={highTrace ? '#FCA5A5' : '#67E8F9'}>
+                <circle r="4" fill={highTrace ? '#FCA5A5' : '#A5F3FC'} filter="url(#nrGlow)">
                   <animateMotion dur={`${1.8 + idx * 0.35}s`} repeatCount="indefinite" path={`M${a.x} ${a.y} L${b.x} ${b.y}`} />
                 </circle>
               )}
@@ -91,10 +105,11 @@ export function NetworkMap({ mission, session, reducedMotion, onSelectNode }: Ne
               onClick={() => onSelectNode(node)}
               className="cursor-pointer"
             >
+              <circle r="30" fill={fill} opacity={selected ? 0.28 : 0.14} filter="url(#nrGlow)" />
               {selected && (
-                <circle r="31" fill="none" stroke="#E0F2FE" strokeWidth="2.5" strokeDasharray="6 4" />
+                <circle r="31" fill="none" stroke="#E0F2FE" strokeWidth="2" strokeDasharray="6 4" />
               )}
-              <circle r="24" fill={fill} stroke="#0F172A" strokeWidth="3" />
+              <circle r="23" fill={fill} stroke="rgba(255,255,255,0.55)" strokeWidth="1.6" />
               <text
                 y="4"
                 textAnchor="middle"
