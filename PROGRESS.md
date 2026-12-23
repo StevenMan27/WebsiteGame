@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 4 - Multi-Agent Fix-All + Migrasi Console Shelf x Soft Modern + Re-Audit UI/UX Internasional (Tahap 0 Foundation)
 - **Total Game Selesai:** `70/70` (Tahap 1 migrasi per game berjalan)
-- **File Terakhir Di-Push:** `src/games/kata-lima-huruf/StatsModal.tsx` (focus trap Tab, Escape, aria-modal + aria-labelledby, kembalikan fokus saat tutup, kontras ikon)
+- **File Terakhir Di-Push:** `src/games/kata-lima-huruf/index.tsx` (konfirmasi 2 langkah reset 3 dtk, harian sekali main -> mode bebas, timer reveal dibersihkan, satu timer reveal, keyboard global diabaikan saat modal, announcer progress)
 - **Status Build & Security Audit:** typecheck 0 error, build lulus, npm audit --omit=dev 0 vuln (QA final `synthmon-league`)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Commit `kata-lima-huruf` index.tsx
+- **TUGAS PERSIS BERIKUTNYA:** Lanjut antrean Tahap 1.
 
 ---
 
