@@ -72,15 +72,15 @@ export function WorkbenchPanel({
           type="button"
           onClick={onHint}
           disabled={craftableCount === 0}
-          className="tactile-btn min-h-[44px] px-3 text-xs font-bold bg-[var(--accent)] text-[var(--accent-ink)] whitespace-nowrap"
+          className="tactile-btn min-h-[44px] touch-manipulation px-3 text-xs font-bold bg-[var(--accent)] text-[var(--accent-ink)] whitespace-nowrap"
         >
           Hint ({craftableCount})
         </button>
       </div>
 
-      <div className="h-2.5 w-full rounded-full border-2 border-[var(--border-strong)] bg-[var(--bg-subtle)] overflow-hidden">
+      <div className="h-2.5 w-full rounded-full border border-[var(--border-strong)] bg-[var(--bg-subtle)] overflow-hidden">
         <div
-          className="h-full bg-[var(--accent)] transition-transform duration-300 origin-left"
+          className="h-full bg-[var(--accent)] transition-transform duration-300 ease-[var(--ease-out-expo)] origin-left"
           style={{ transform: `scaleX(${discoveredCount / totalCount})` }}
         />
       </div>
@@ -92,7 +92,7 @@ export function WorkbenchPanel({
         }}
         onDragLeave={() => setDragOver(false)}
         onDrop={handleDrop}
-        className={`min-h-[126px] rounded-[10px] border-2 border-dashed p-3 flex flex-col items-center justify-center gap-2 text-center transition-colors ${
+        className={`min-h-[126px] rounded-[10px] border border-dashed p-3 flex flex-col items-center justify-center gap-2 text-center transition-colors duration-200 ease-[var(--ease-out-expo)] ${
           dragOver
             ? 'border-[var(--accent)] bg-[var(--accent-soft)]'
             : 'border-[var(--border-strong)] bg-[var(--bg-subtle)]'
@@ -103,14 +103,14 @@ export function WorkbenchPanel({
             <button
               type="button"
               onClick={onClearSlotA}
-              className="tactile-btn-flat min-h-[44px] px-3 py-2 flex items-center gap-2 bg-[var(--bg-surface)] text-sm font-bold"
+              className="tactile-btn-flat min-h-[44px] touch-manipulation px-3 py-2 flex items-center gap-2 bg-[var(--bg-surface)] text-sm font-bold"
               title="Ketuk untuk melepas"
             >
               <CategoryIcon category={slotAEl.category} className="w-4 h-4" />
               <span>{slotAEl.name}</span>
             </button>
             <span className="font-mono font-bold text-lg text-[var(--text-secondary)]">+</span>
-            <span className="min-h-[44px] px-3 py-2 rounded-[8px] border-2 border-dashed border-[var(--border-strong)] text-xs font-semibold text-[var(--text-secondary)] flex items-center">
+            <span className="min-h-[44px] px-3 py-2 rounded-[8px] border border-dashed border-[var(--border-strong)] text-xs font-semibold text-[var(--text-secondary)] flex items-center">
               Pilih ke-2
             </span>
           </div>
@@ -146,7 +146,7 @@ export function WorkbenchPanel({
             )}
             role="status"
             aria-live="polite"
-            className={`rounded-[10px] border-2 border-[var(--border-strong)] p-3 text-xs sm:text-sm font-semibold ${
+            className={`rounded-[10px] border border-[var(--border-strong)] p-3 text-xs sm:text-sm font-semibold ${
               feedback.kind === 'new'
                 ? 'bg-[#DCFCE7] text-[#14532D]'
                 : feedback.kind === 'repeat'
@@ -177,14 +177,14 @@ export function WorkbenchPanel({
       </AnimatePresence>
 
       {hintAEl && hintBEl && (
-        <div className="rounded-[8px] border-2 border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-soft-ink)] p-2.5 text-xs font-semibold flex items-center justify-between gap-2">
+        <div className="rounded-[8px] border border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-soft-ink)] p-2.5 text-xs font-semibold flex items-center justify-between gap-2">
           <span>
             Hint: coba <strong>{hintAEl.name}</strong> + <strong>{hintBEl.name}</strong>
           </span>
           <button
             type="button"
             onClick={() => onCombinePair(hintAEl.id, hintBEl.id)}
-            className="tactile-btn-flat min-h-[36px] px-2.5 bg-[var(--bg-surface)] text-[var(--text-primary)] font-bold whitespace-nowrap"
+            className="tactile-btn-flat min-h-[44px] touch-manipulation px-2.5 bg-[var(--bg-surface)] text-[var(--text-primary)] font-bold whitespace-nowrap"
           >
             Gabung
           </button>
@@ -198,7 +198,7 @@ export function WorkbenchPanel({
       )}
 
       {isComplete && (
-        <div className="rounded-[10px] border-2 border-[var(--border-strong)] bg-[#FEF9C3] text-[#713F12] p-3 text-center text-xs font-bold">
+        <div className="rounded-[10px] border border-[var(--border-strong)] bg-[#FEF9C3] text-[#713F12] p-3 text-center text-xs font-bold">
           Koleksi lengkap {totalCount}/{totalCount}! Semua elemen berhasil ditemukan.
         </div>
       )}
