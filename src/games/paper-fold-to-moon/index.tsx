@@ -26,6 +26,7 @@ export default function PaperFoldToMoonGame() {
   const thicknessKm = thicknessMm / 1_000_000;
   const moonRatioPercent = Math.min(100, (thicknessKm / MOON_DISTANCE_KM) * 100);
   const milestone = useMemo(() => getMilestoneForFold(fold), [fold]);
+  const announcement = `Lipatan ke-${fold} dari ${maxFold}. Ketebalan total ${formatThickness(thicknessMm)}. Ketinggian: ${milestone.name}.`;
 
   const setClampedFold = useCallback(
     (next: number, playAudio = true): void => {
@@ -58,8 +59,8 @@ export default function PaperFoldToMoonGame() {
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent): void => {
-      const target = event.target as HTMLElement | null;
-      if (target?.tagName === 'INPUT' || target?.tagName === 'TEXTAREA') return;
+      const target = event.target;
+      if (target instanceof HTMLElement && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) return;
       if (event.code === 'Space' || event.key === 'ArrowRight') {
         event.preventDefault();
         handleFold();
@@ -102,7 +103,7 @@ export default function PaperFoldToMoonGame() {
       <div className="rounded-2xl bg-[#0B1120] border border-white/10 p-4 flex items-center gap-3">
         <img src="./images/space/earth.jpg" alt="Bumi" width={48} height={48} className="w-12 h-12 rounded-full object-cover mix-blend-screen shrink-0" />
         <div className="flex-1 h-2 rounded-full bg-white/15 overflow-hidden">
-          <div className="h-full bg-[#38BDF8] rounded-full transition-all duration-300" style={{ width: `${Math.min(100, (fold / maxFold) * 100)}%` }} />
+          <div className="h-full bg-[#38BDF8] rounded-full transition-[width] duration-300 ease-[var(--ease-out-expo)] motion-reduce:transition-none" style={{ width: `${Math.min(100, (fold / maxFold) * 100)}%` }} />
         </div>
         <img
           src={cosmicUnlocked ? './images/space/universe.jpg' : './images/space/moon.jpg'}
@@ -141,7 +142,7 @@ export default function PaperFoldToMoonGame() {
             max={maxFold}
             value={fold}
             onChange={(e) => setClampedFold(Number(e.target.value), false)}
-            className="w-full accent-[#2563EB] cursor-pointer"
+            className="w-full min-h-[44px] min-w-[44px] touch-manipulation accent-[#2563EB] cursor-pointer transition-[accent-color,transform] duration-150 ease-[var(--ease-out-expo)] motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:hover:accent-[#1D4ED8]"
           />
           <div className="flex justify-between font-mono text-[11px] text-[var(--text-secondary)] tabular-nums">
             <span>0 (0,1 mm)</span>
@@ -157,7 +158,7 @@ export default function PaperFoldToMoonGame() {
             type="button"
             disabled={fold <= 0}
             onClick={handleUnfold}
-            className="tactile-btn min-h-[48px] px-5 text-sm font-bold bg-[var(--bg-surface)] text-[var(--text-primary)]"
+            className="tactile-btn min-h-[48px] min-w-[44px] touch-manipulation px-5 text-sm font-bold bg-[var(--bg-surface)] text-[var(--text-primary)] transition-[transform,background-color] duration-150 ease-[var(--ease-out-expo)] motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--bg-subtle)]"
           >
             Buka (-1)
           </button>
@@ -165,14 +166,15 @@ export default function PaperFoldToMoonGame() {
             type="button"
             disabled={fold >= maxFold}
             onClick={handleFold}
-            className="tactile-btn min-h-[48px] px-6 text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)]"
+            className="tactile-btn min-h-[48px] min-w-[44px] touch-manipulation px-6 text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)] transition-[transform,background-color] duration-150 ease-[var(--ease-out-expo)] motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--accent-hover)]"
           >
             Lipat (+1)
           </button>
           <button
             type="button"
             onClick={handleReset}
-            className="tactile-btn-flat inline-flex items-center gap-1.5 min-h-[48px] px-4 text-sm font-semibold bg-[var(--bg-subtle)] text-[var(--text-primary)]"
+            aria-label="Reset lipatan ke nol"
+            className="tactile-btn-flat inline-flex items-center gap-1.5 min-h-[48px] min-w-[44px] touch-manipulation px-4 text-sm font-semibold bg-[var(--bg-subtle)] text-[var(--text-primary)] transition-[transform,background-color] duration-150 ease-[var(--ease-out-expo)] motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--bg-surface)]"
           >
             <ResetIcon className="w-4 h-4" />
             <span>Reset</span>
@@ -189,16 +191,19 @@ export default function PaperFoldToMoonGame() {
               if (!next && fold > MOON_FOLD) setFold(MOON_FOLD);
               sound.milestone();
             }}
-            className={`tactile-btn min-h-[48px] px-4 text-xs sm:text-sm font-bold ${
+            className={`tactile-btn min-h-[48px] min-w-[44px] touch-manipulation px-4 text-xs sm:text-sm font-bold transition-[transform,background-color] duration-150 ease-[var(--ease-out-expo)] motion-reduce:transition-none ${
               cosmicUnlocked
-                ? 'bg-[#0F172A] text-[#FDE68A]'
-                : 'bg-[#F59E0B] text-[#0F172A]'
+                ? 'bg-[#0F172A] text-[#FDE68A] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#1E293B]'
+                : 'bg-[#F59E0B] text-[#0F172A] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#FBBF24]'
             }`}
           >
             {cosmicUnlocked ? 'Mode Kosmik Aktif (103)' : 'Buka Mode Kosmik (103)'}
           </button>
         )}
       </div>
+      <p role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+        {announcement}
+      </p>
     </div>
   );
 }
