@@ -156,8 +156,13 @@ export function WeeksGridCanvas({
       }
       if (hoverIdx !== null && tooltipRef.current) {
         const p = hoverPosRef.current;
-        p.x = damp(p.x, p.tx, 18, dt);
-        p.y = damp(p.y, p.ty, 18, dt);
+        if (reducedMotion) {
+          p.x = p.tx;
+          p.y = p.ty;
+        } else {
+          p.x = damp(p.x, p.tx, 18, dt);
+          p.y = damp(p.y, p.ty, 18, dt);
+        }
         const tipX = clampFinite(p.x + 14, 8, Math.max(8, layout.width - 196), 8);
         const tipY = clampFinite(p.y - 54, 8, Math.max(8, layout.height - 64), 8);
         tooltipRef.current.style.transform = `translate3d(${tipX}px, ${tipY}px, 0)`;
@@ -217,18 +222,20 @@ export function WeeksGridCanvas({
         style={{ width: layout.width, height: layout.height, touchAction: 'manipulation' }}
         onPointerMove={handleMove}
         onPointerLeave={() => setHoverIdx(null)}
+        onPointerCancel={() => setHoverIdx(null)}
         onPointerDown={handleClick}
         className="block cursor-crosshair"
-        aria-label={`Grid ${totalWeeks} minggu kehidupan`}
+        role="img"
+        aria-label={`Grid ${totalWeeks} minggu kehidupan, ${weeksLived} minggu terlewat`}
       />
       {hoverIdx !== null && (
         <div
           ref={tooltipRef}
-          className="pointer-events-none absolute left-0 top-0 z-10 w-[188px] rounded-lg border-2 border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-[11px] shadow-[3px_3px_0px_var(--shadow)]"
+          className="pointer-events-none absolute left-0 top-0 z-10 w-[188px] rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-[11px] shadow-[var(--shadow-sm)]"
         >
           <div className="font-mono font-bold text-[var(--accent)]">Minggu #{hoverIdx + 1}</div>
           <div className="text-[var(--ink)]">{formatWeekAge(hoverIdx)} · {formatWeekDate(birthDate, hoverIdx)}</div>
-          {activeNote && <div className="mt-0.5 truncate font-semibold text-[#EF4444]">{activeNote}</div>}
+          {activeNote && <div className="mt-0.5 truncate font-semibold text-[var(--status-danger)]">{activeNote}</div>}
         </div>
       )}
     </div>
