@@ -1,3 +1,5 @@
+import { isRecord } from '../../engine/security';
+
 export type StroopMode = 'sprint' | 'survival';
 
 export const SPRINT_DURATION_SEC = 45;
@@ -17,9 +19,9 @@ export const STROOP_COLORS: readonly ColorOption[] = [
   { id: 'red', label: 'MERAH', hex: '#DC2626', inkOnBg: '#FFFFFF', key: '1' },
   { id: 'blue', label: 'BIRU', hex: '#2563EB', inkOnBg: '#FFFFFF', key: '2' },
   { id: 'green', label: 'HIJAU', hex: '#15803D', inkOnBg: '#FFFFFF', key: '3' },
-  { id: 'yellow', label: 'KUNING', hex: '#EAB308', inkOnBg: '#0F172A', key: '4' },
+  { id: 'yellow', label: 'KUNING', hex: '#A16207', inkOnBg: '#FFFFFF', key: '4' },
   { id: 'purple', label: 'UNGU', hex: '#7C3AED', inkOnBg: '#FFFFFF', key: '5' },
-  { id: 'orange', label: 'ORANYE', hex: '#EA580C', inkOnBg: '#FFFFFF', key: '6' },
+  { id: 'orange', label: 'ORANYE', hex: '#C2410C', inkOnBg: '#FFFFFF', key: '6' },
 ];
 
 export interface StroopPrompt {
@@ -29,6 +31,20 @@ export interface StroopPrompt {
 }
 
 export type StroopBestMap = Partial<Record<StroopMode, number>>;
+
+function pickColor(pool: readonly ColorOption[], index: number): ColorOption {
+  const direct = pool[index];
+  if (direct) return direct;
+  const first = pool[0];
+  if (first) return first;
+  return {
+    id: 'red',
+    label: 'MERAH',
+    hex: '#DC2626',
+    inkOnBg: '#FFFFFF',
+    key: '1',
+  };
+}
 
 export function getActiveColors(correctCount: number): readonly ColorOption[] {
   return correctCount >= UNLOCK_SIX_COLORS_SCORE ? STROOP_COLORS : STROOP_COLORS.slice(0, 4);
@@ -51,14 +67,14 @@ export function generateStroopPrompt(
 
   for (let attempt = 0; attempt < 10; attempt++) {
     const wordIdx = Math.floor(Math.random() * pool.length);
-    const wordColor = pool[wordIdx] as ColorOption;
+    const wordColor = pickColor(pool, wordIdx);
     // 80% incongruent prompts (>= 75% requirement).
     const wantIncongruent = Math.random() < 0.8;
     let inkColor = wordColor;
 
     if (wantIncongruent && pool.length > 1) {
       const other = pool.filter((c) => c.id !== wordColor.id);
-      inkColor = other[Math.floor(Math.random() * other.length)] as ColorOption;
+      inkColor = pickColor(other, Math.floor(Math.random() * other.length));
     }
 
     const next: StroopPrompt = {
@@ -78,24 +94,25 @@ export function generateStroopPrompt(
     }
   }
 
-  return (
-    candidate ?? {
-      wordColor: pool[0] as ColorOption,
-      inkColor: pool[1] as ColorOption,
-      isIncongruent: true,
-    }
-  );
+  if (candidate) return candidate;
+  return {
+    wordColor: pickColor(pool, 0),
+    inkColor: pickColor(pool, 1),
+    isIncongruent: true,
+  };
+}
+
+function readBestValue(value: unknown): number | null {
+  if (typeof value !== 'number' || !Number.isFinite(value) || value < 0) return null;
+  return Math.round(value);
 }
 
 export function validateStroopBestMap(raw: unknown): StroopBestMap | null {
-  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
-  const rec = raw as Record<string, unknown>;
+  if (!isRecord(raw)) return null;
   const out: StroopBestMap = {};
-  if (typeof rec['sprint'] === 'number' && Number.isFinite(rec['sprint']) && rec['sprint'] >= 0) {
-    out.sprint = Math.round(rec['sprint']);
-  }
-  if (typeof rec['survival'] === 'number' && Number.isFinite(rec['survival']) && rec['survival'] >= 0) {
-    out.survival = Math.round(rec['survival']);
-  }
+  const sprint = readBestValue(raw['sprint']);
+  if (sprint !== null) out.sprint = sprint;
+  const survival = readBestValue(raw['survival']);
+  if (survival !== null) out.survival = survival;
   return out;
 }
