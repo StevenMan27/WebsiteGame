@@ -33,8 +33,28 @@ export function HexBoardSvg({ board, selected, moves, lastConverted, onCellClick
   const selectedKey = selected ? HEX_KEY(selected.q, selected.r) : '';
 
   return (
-    <div className="mx-auto w-full max-w-[440px] border-2 border-[var(--border)] bg-[#0F172A] p-2 shadow-[4px_4px_0px_var(--shadow)]">
+    <div className="mx-auto w-full max-w-[440px] rounded-2xl border border-slate-700/70 bg-gradient-to-b from-[#0F172A] to-[#020617] p-3 shadow-[0_14px_32px_rgba(2,6,23,0.45)]">
       <svg viewBox="0 0 400 380" className="block w-full select-none" role="img" aria-label="Papan heksagonal wilayah">
+        <defs>
+          <radialGradient id="hex-p1" cx="0.34" cy="0.28" r="0.72">
+            <stop offset="0%" stopColor="#93C5FD" />
+            <stop offset="48%" stopColor="#2563EB" />
+            <stop offset="100%" stopColor="#1E3A8A" />
+          </radialGradient>
+          <radialGradient id="hex-p2" cx="0.34" cy="0.28" r="0.72">
+            <stop offset="0%" stopColor="#FCA5A5" />
+            <stop offset="48%" stopColor="#EF4444" />
+            <stop offset="100%" stopColor="#7F1D1D" />
+          </radialGradient>
+          <linearGradient id="hex-tile" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#273549" />
+            <stop offset="100%" stopColor="#162033" />
+          </linearGradient>
+          <filter id="hex-glow" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="2.6" result="b" />
+            <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+        </defs>
         {ALL_HEXES.map((cell) => {
           const k = HEX_KEY(cell.q, cell.r);
           const owner = board[k] ?? 0;
@@ -45,17 +65,17 @@ export function HexBoardSvg({ board, selected, moves, lastConverted, onCellClick
 
           const fill =
             moveKind === 'clone'
-              ? '#166534'
+              ? '#14532D'
               : moveKind === 'jump'
-                ? '#A16207'
-                : '#1E293B';
+                ? '#78350F'
+                : 'url(#hex-tile)';
           const stroke = isSelected
-            ? '#FACC15'
+            ? '#FDE047'
             : moveKind === 'clone'
               ? '#4ADE80'
               : moveKind === 'jump'
-                ? '#FDE047'
-                : '#475569';
+                ? '#FCD34D'
+                : '#334155';
 
           return (
             <g key={k} onClick={() => onCellClick(cell)} style={{ cursor: 'pointer' }}>
@@ -63,25 +83,27 @@ export function HexBoardSvg({ board, selected, moves, lastConverted, onCellClick
                 points={hexPolygon(x, y, HEX_R - 1.5)}
                 fill={fill}
                 stroke={stroke}
-                strokeWidth={isSelected ? 3.5 : 2}
+                strokeWidth={isSelected ? 2.6 : 1.3}
               />
               {owner !== 0 && (
-                <circle
-                  cx={x}
-                  cy={y}
-                  r={flipped ? 15 : 13.5}
-                  fill={owner === 1 ? '#2563EB' : '#DC2626'}
-                  stroke={flipped ? '#FACC15' : '#FFFFFF'}
-                  strokeWidth={flipped ? 3 : 2}
-                />
+                <g filter={flipped || isSelected ? 'url(#hex-glow)' : undefined}>
+                  <circle cx={x} cy={y + 2} r={flipped ? 14.5 : 13} fill="rgba(2,6,23,0.45)" />
+                  <circle
+                    cx={x}
+                    cy={y}
+                    r={flipped ? 15 : 13.5}
+                    fill={owner === 1 ? 'url(#hex-p1)' : 'url(#hex-p2)'}
+                    stroke={flipped ? '#FDE047' : 'rgba(255,255,255,0.5)'}
+                    strokeWidth={flipped ? 2.4 : 1.2}
+                  />
+                  <ellipse cx={x - 4} cy={y - 5} rx={4.5} ry={2.4} fill="#FFFFFF" opacity="0.38" />
+                </g>
               )}
               {owner === 0 && moveKind && (
-                <circle
-                  cx={x}
-                  cy={y}
-                  r="5"
-                  fill={moveKind === 'clone' ? '#4ADE80' : '#FDE047'}
-                />
+                <g filter="url(#hex-glow)">
+                  <circle cx={x} cy={y} r="7" fill={moveKind === 'clone' ? '#4ADE80' : '#FDE047'} opacity="0.28" />
+                  <circle cx={x} cy={y} r="3.8" fill={moveKind === 'clone' ? '#86EFAC' : '#FEF08A'} />
+                </g>
               )}
             </g>
           );
