@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 4 - Multi-Agent Fix-All + Migrasi Console Shelf x Soft Modern (Tahap 0 & 1 SELESAI) -> Tahap 2 Re-Audit READ-ONLY
 - **Total Game Selesai:** `70/70` (Tahap 1 migrasi per game berjalan)
-- **File Terakhir Di-Push:** `PROGRESS.md` (final gate Tahap 0-1: `npm run typecheck` 0 error, `npm run build` lulus 332ms, `npm audit --omit=dev` 0 vuln, scan banned 0)
+- **File Terakhir Di-Push:** `src/index.css` (tambah `@custom-variant dark` agar seluruh 16 class `dark:` sinkron dengan `[data-theme="dark"]`)
 - **Status Build & Security Audit:** typecheck 0 error, build lulus, npm audit --omit=dev 0 vuln (final gate Tahap 1, 70/70 game)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Tahap 2 re-audit UI/UX internasional READ-ONLY oleh auditor independen (tanpa edit kode), lalu laporan final A-D dan berhenti menunggu approval user.
+- **TUGAS PERSIS BERIKUTNYA:** Perbaiki kontras `#10B981` & `!` di `src/games/dark-patterns-museum/index.tsx`, lalu physics SI & blur cap di `the-deep-sea`, `space-elevator`, `universe-forecast`.
 
 ---
 
