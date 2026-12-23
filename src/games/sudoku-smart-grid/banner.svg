@@ -27,6 +27,7 @@
       0%, 100% { opacity: 0.45; }
       50% { opacity: 0.95; }
     }
+    @media (prefers-reduced-motion: reduce) { .hi, .pulse, .note { animation: none; } }
   </style>
   <rect width="400" height="225" fill="#F8FAFC"/>
   <g opacity="0.14" stroke="#0F172A" stroke-width="1">
