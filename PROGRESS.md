@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 3 — Visual Polish, Foto Asli & Soft Modern Overhaul (Fase 0–2 / `70/70` game selesai!)
 - **Total Game Selesai:** `70/70`
-- **File Terakhir Di-Push:** `src/games/sokoban-warehouse/index.tsx` (Soft Modern beveled tiles, crate shadow/snap OK, `layoutId` spring, `>=44px`, hapus 5 shadow/`!`/em dash)
+- **File Terakhir Di-Push:** `src/games/stimulation-clicker/index.tsx` (hapus 5 shadow & `border-2`, Soft Modern deck + spring press, `isFinite` guard, tab pause, `>=44px`)
 - **Status Build & Security Audit:** `typecheck` + `build` (`339ms`) + `npm audit --omit=dev` (`0 vulnerabilities`)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Upgrade `src/games/stimulation-clicker/index.tsx` (hapus 5 shadow & `border-2`, Soft Modern deck + spring press + guard `isFinite` + `>=44px`).
+- **TUGAS PERSIS BERIKUTNYA:** Lanjutkan prioritas 4-hit shadow: `src/games/speed-typing-terminal/index.tsx`, `kata-lima-huruf/index.tsx`, `nonogram-matrix/index.tsx`.
 
 ---
 
