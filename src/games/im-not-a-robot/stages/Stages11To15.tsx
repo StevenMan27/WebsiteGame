@@ -177,16 +177,27 @@ export function Stage14OddFace({ onPass, onFail }: StageProps) {
               type="button"
               onClick={() => pick(i)}
               aria-label={`Wajah ${i + 1}`}
-              className="aspect-square rounded-[8px] border-2 border-[var(--border-strong)] bg-[#FEF9C3] flex items-center justify-center transition-transform active:scale-95"
+              className="aspect-square rounded-xl border border-[#FCD34D]/60 bg-gradient-to-br from-[#FEF9C3] to-[#FEF08A] shadow-[var(--shadow-sm)] flex items-center justify-center transition-transform hover:scale-105 active:scale-95"
             >
               <svg viewBox="0 0 40 40" className="w-8 h-8" aria-hidden="true">
-                <circle cx="20" cy="20" r="15" fill="#FDE047" stroke="#0F172A" strokeWidth="2.5" />
-                <circle cx="14.5" cy="16" r="2" fill="#0F172A" />
-                <circle cx="25.5" cy="16" r="2" fill="#0F172A" />
+                <defs>
+                  <radialGradient id={`of-${i}`} cx="0.35" cy="0.3" r="0.72">
+                    <stop offset="0%" stopColor="#FEF08A" />
+                    <stop offset="70%" stopColor="#FACC15" />
+                    <stop offset="100%" stopColor="#CA8A04" />
+                  </radialGradient>
+                </defs>
+                <circle cx="20" cy="20" r="15.5" fill={`url(#of-${i})`} />
+                <ellipse cx="12.5" cy="22.5" rx="2.6" ry="1.5" fill="#FB7185" opacity="0.45" />
+                <ellipse cx="27.5" cy="22.5" rx="2.6" ry="1.5" fill="#FB7185" opacity="0.45" />
+                <circle cx="14.5" cy="16" r="2.1" fill="#451A03" />
+                <circle cx="13.8" cy="15.2" r="0.7" fill="#FFFFFF" />
+                <circle cx="25.5" cy="16" r="2.1" fill="#451A03" />
+                <circle cx="24.8" cy="15.2" r="0.7" fill="#FFFFFF" />
                 {isOdd ? (
-                  <path d="M14 27 Q20 22 26 27" fill="none" stroke="#0F172A" strokeWidth="2.5" strokeLinecap="round" />
+                  <path d="M14 27 Q20 22 26 27" fill="none" stroke="#451A03" strokeWidth="2.3" strokeLinecap="round" />
                 ) : (
-                  <path d="M14 24 Q20 30 26 24" fill="none" stroke="#0F172A" strokeWidth="2.5" strokeLinecap="round" />
+                  <path d="M14 24 Q20 29.5 26 24" fill="none" stroke="#451A03" strokeWidth="2.3" strokeLinecap="round" />
                 )}
               </svg>
             </button>
