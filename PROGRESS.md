@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 4 — Multi-Agent Fix-All + Migrasi Console Shelf x Soft Modern + Re-Audit UI/UX Internasional (Tahap 0 Foundation)
 - **Total Game Selesai:** `70/70` (Tahap 1 migrasi per game berjalan)
-- **File Terakhir Di-Push:** `src/app/PlayPage.tsx` (hapus shell ganda untuk 13 game yang merender `GameShell`/`ImmersiveShell` sendiri via `SELF_SHELLED_SLUGS`)
+- **File Terakhir Di-Push:** `src/app/components/FuzzySearchBar.tsx` + `fuzzySearchParts.tsx` (pecah helper agar <300 baris, `role=combobox` + `aria-activedescendant`, `border-2` -> `border`, target chip >= 44px, hover hanya di media query, `div[role=option]` agar tidak nested interactive)
 - **Status Build & Security Audit:** `typecheck` lulus (`0` error) setelah edit Tahap 0
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Lanjutkan Tahap 0 satu file per commit: `HubPage.tsx`, `GameCard.tsx`, `HeroCarousel.tsx`, `FuzzySearchBar.tsx` (`border-2` -> `border`, `role=combobox` `aria-activedescendant`, target 44px), `CategoryFilterBar.tsx`, `SaveSlotModal.tsx`, `InstructionModal.tsx`, `DESIGN_SYSTEM.md`, `MOTION_SYSTEM.md`, lalu aktifkan `touchNone: true` di 19 kanvas interaktif game.
+- **TUGAS PERSIS BERIKUTNYA:** Lanjutkan Tahap 0 satu file per commit: `HubPage.tsx` (tombol header 44px, target kategori 44px, `aria-pressed`), `GameCard.tsx`, `HeroCarousel.tsx` (auto-advance pause hover/focus/hidden + tombol Jeda/Putar aria-pressed), `CategoryFilterBar.tsx` (hapus / integrasikan ke Hub karena unused), `SaveSlotModal.tsx` (focus trap + Escape), `InstructionModal.tsx` (focus trap + Escape), `DESIGN_SYSTEM.md`, `MOTION_SYSTEM.md`, lalu aktifkan `touchNone: true` di 19 kanvas interaktif game.
 
 ---
 
