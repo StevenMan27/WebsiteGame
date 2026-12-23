@@ -1,6 +1,8 @@
-import { useEffect, useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { motion, type Transition } from 'framer-motion';
 import { drawRoundedRect, renderAndExportPng } from '../../engine/exportCanvasPng';
+import { resolveTransition } from '../../engine/motionPresets';
+import { sanitizeUserText } from '../../engine/security';
 import { useSound } from '../../engine/useSound';
 import { useAppContext } from '../../app/components/AppContext';
 import { DownloadIcon } from '../../app/components/Icons';
@@ -13,6 +15,17 @@ import {
   validateBirthDate,
 } from './logic';
 
+const HEART_TRANSITION: Transition = { duration: 0.833, repeat: Infinity, ease: 'easeInOut' };
+const DATE_MAX_LEN = 10;
+
+function buildAnnouncement(isoDate: string): string {
+  const nowMs = Date.now();
+  const parsed = validateBirthDate(isoDate, new Date(nowMs));
+  if (!parsed) return 'Tanggal lahir tidak valid.';
+  const stats = computeLifeStats(parsed, nowMs);
+  return `Usia ${stats.yearsExact.toFixed(2)} tahun, ${formatIntId(stats.heartbeats)} detak jantung, ${formatIntId(stats.daysAlive)} hari dijalani.`;
+}
+
 function HeartSvg({ reducedMotion }: { reducedMotion: boolean }) {
   return (
     <motion.svg
@@ -21,7 +34,7 @@ function HeartSvg({ reducedMotion }: { reducedMotion: boolean }) {
       fill="currentColor"
       aria-hidden="true"
       animate={reducedMotion ? undefined : { scale: [1, 1.18, 1] }}
-      transition={reducedMotion ? undefined : { duration: 0.833, repeat: Infinity, ease: 'easeInOut' }}
+      transition={resolveTransition(HEART_TRANSITION, reducedMotion)}
     >
       <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
     </motion.svg>
@@ -34,6 +47,8 @@ export default function LifeStatsGame() {
   const [isoInput, setIsoInput] = useState<string>('1995-08-17');
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
   const [exportMsg, setExportMsg] = useState<string | null>(null);
+  const [announcement, setAnnouncement] = useState<string>(() => buildAnnouncement('1995-08-17'));
+  const exportTimerRef = useRef<number>(0);
   const maxDate = useMemo(() => todayIsoString(), []);
 
   useEffect(() => {
@@ -42,6 +57,16 @@ export default function LifeStatsGame() {
     }, 100);
     return () => window.clearInterval(id);
   }, []);
+
+  useEffect(() => () => {
+    if (exportTimerRef.current !== 0) window.clearTimeout(exportTimerRef.current);
+  }, []);
+
+  const applyBirthDate = (raw: string): void => {
+    const next = sanitizeUserText(raw, DATE_MAX_LEN);
+    setIsoInput(next);
+    setAnnouncement(buildAnnouncement(next));
+  };
 
   const validBirth = useMemo(() => validateBirthDate(isoInput, new Date(nowMs)), [isoInput, nowMs]);
   const stats = useMemo(
@@ -115,12 +140,16 @@ export default function LifeStatsGame() {
     });
     setExportMsg(ok ? 'Kartu PNG berhasil diunduh.' : 'Gagal mengekspor gambar PNG.');
     sound.success();
-    window.setTimeout(() => setExportMsg(null), 2500);
+    if (exportTimerRef.current !== 0) window.clearTimeout(exportTimerRef.current);
+    exportTimerRef.current = window.setTimeout(() => {
+      exportTimerRef.current = 0;
+      setExportMsg(null);
+    }, 2500);
   };
 
   return (
     <div className="space-y-5">
-      <div className="rounded-[var(--radius-card)] border-2 border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[var(--shadow-md)] p-4 flex flex-wrap items-end justify-between gap-4">
+      <div className="rounded-[var(--radius-card)] border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[var(--shadow-md)] p-4 flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-wrap items-end gap-3">
           <div>
             <label htmlFor="ls-birth-date" className="block text-xs font-semibold text-[var(--text-secondary)] mb-1">
@@ -131,9 +160,10 @@ export default function LifeStatsGame() {
               type="date"
               min="1900-01-01"
               max={maxDate}
+              maxLength={DATE_MAX_LEN}
               value={isoInput}
-              onChange={(e) => setIsoInput(e.target.value)}
-              className="min-h-[44px] px-3 font-mono text-sm rounded-[var(--radius-control)] border-2 border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-primary)]"
+              onChange={(e) => applyBirthDate(e.target.value)}
+              className="min-h-[44px] touch-manipulation px-3 font-mono text-sm rounded-[var(--radius-control)] border border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-primary)]"
             />
           </div>
 
@@ -144,10 +174,10 @@ export default function LifeStatsGame() {
                 type="button"
                 aria-pressed={isoInput === preset.isoDate}
                 onClick={() => {
-                  setIsoInput(preset.isoDate);
+                  applyBirthDate(preset.isoDate);
                   sound.click();
                 }}
-                className={`tactile-btn-flat min-h-[44px] px-3 text-xs font-bold ${
+                className={`tactile-btn-flat touch-manipulation min-h-[44px] px-3 text-xs font-bold ${
                   isoInput === preset.isoDate
                     ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
                     : 'bg-[var(--bg-subtle)] text-[var(--text-primary)]'
@@ -163,12 +193,16 @@ export default function LifeStatsGame() {
           type="button"
           disabled={!stats}
           onClick={() => void handleExportPng()}
-          className="tactile-btn inline-flex items-center gap-1.5 min-h-[44px] px-4 text-xs sm:text-sm font-bold bg-[var(--bg-surface)] text-[var(--text-primary)]"
+          className="tactile-btn touch-manipulation inline-flex items-center gap-1.5 min-h-[44px] px-4 text-xs sm:text-sm font-bold bg-[var(--bg-surface)] text-[var(--text-primary)]"
         >
           <DownloadIcon className="w-4 h-4" />
           <span>Export Ringkasan PNG</span>
         </button>
       </div>
+
+      <p role="status" aria-live="polite" className="sr-only">
+        {announcement}
+      </p>
 
       {exportMsg && (
         <p role="status" className="text-xs font-semibold text-[var(--status-success)]">
@@ -177,7 +211,7 @@ export default function LifeStatsGame() {
       )}
 
       {!stats ? (
-        <div role="alert" className="rounded-[var(--radius-card)] border-2 border-[var(--status-danger)] bg-[var(--bg-surface)] p-5 text-sm font-semibold text-[var(--status-danger)]">
+        <div role="alert" className="rounded-[var(--radius-card)] border border-[var(--status-danger)] bg-[var(--bg-surface)] p-5 text-sm font-semibold text-[var(--status-danger)]">
           Masukkan tanggal lahir yang valid antara tahun 1900 hingga hari ini.
         </div>
       ) : (
@@ -196,7 +230,7 @@ export default function LifeStatsGame() {
             ].map((card) => (
               <article
                 key={card.id}
-                className="rounded-[var(--radius-card)] border-2 border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[var(--shadow-sm)] p-4 space-y-1.5"
+                className="rounded-[var(--radius-card)] border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[var(--shadow-sm)] p-4 space-y-1.5"
               >
                 <div className="flex items-center justify-between gap-2">
                   <h2 className="text-xs font-semibold text-[var(--text-secondary)]">{card.label}</h2>
@@ -210,7 +244,7 @@ export default function LifeStatsGame() {
 
           <section
             aria-label="Garis waktu peristiwa sejarah"
-            className="rounded-[var(--radius-card)] border-2 border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[var(--shadow-md)] p-4 sm:p-5 space-y-3"
+            className="rounded-[var(--radius-card)] border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[var(--shadow-md)] p-4 sm:p-5 space-y-3"
           >
             <div className="flex items-baseline justify-between gap-2">
               <h2 className="text-lg font-bold">Sejarah Selama Hidup Anda</h2>
