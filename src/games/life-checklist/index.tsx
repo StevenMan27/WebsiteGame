@@ -1,9 +1,9 @@
-import { useMemo, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useAppContext } from '../../app/components/AppContext';
 import { drawRoundedRect, renderAndExportPng } from '../../engine/exportCanvasPng';
+import { sanitizeUserText } from '../../engine/security';
 import { useSound } from '../../engine/useSound';
 import { updateBestScore, useStorageState } from '../../engine/useStorage';
-import { DownloadIcon, ResetIcon } from '../../app/components/Icons';
 import {
   CHECKLIST_CATEGORIES,
   CHECKLIST_ITEMS,
@@ -12,10 +12,16 @@ import {
   validateCheckedIds,
   type ChecklistCategoryId,
 } from './data';
-
-type StatusFilter = 'all' | 'done' | 'todo';
+import {
+  ChecklistCategoryTabs,
+  ChecklistHeader,
+  ChecklistItemCard,
+  type CategoryStat,
+  type StatusFilter,
+} from './ChecklistPanels';
 
 export default function LifeChecklistGame() {
+  const { reducedMotion } = useAppContext();
   const sound = useSound();
   const [checkedIds, setCheckedIds] = useStorageState<string[]>(
     CHECKLIST_STORAGE_KEY,
@@ -28,15 +34,29 @@ export default function LifeChecklistGame() {
   const [exportStatus, setExportStatus] = useState<string | null>(null);
   const streakRef = useRef(0);
   const lastCheckAtRef = useRef(0);
+  const exportTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (exportTimerRef.current !== null) {
+        window.clearTimeout(exportTimerRef.current);
+      }
+    };
+  }, []);
 
   const checkedSet = useMemo(() => new Set(checkedIds), [checkedIds]);
+  const categoryLabelById = useMemo(() => {
+    const map = new Map<ChecklistCategoryId, string>();
+    for (const cat of CHECKLIST_CATEGORIES) map.set(cat.id, cat.label);
+    return map;
+  }, []);
   const totalCount = CHECKLIST_ITEMS.length;
   const completedCount = checkedSet.size;
   const percent = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
   const rankTitle = getChecklistTitle(completedCount);
 
   const categoryCounts = useMemo(() => {
-    const map = new Map<ChecklistCategoryId, { done: number; total: number }>();
+    const map = new Map<ChecklistCategoryId, CategoryStat>();
     for (const cat of CHECKLIST_CATEGORIES) {
       map.set(cat.id, { done: 0, total: 0 });
     }
@@ -59,7 +79,9 @@ export default function LifeChecklistGame() {
     });
   }, [categoryFilter, statusFilter, checkedSet]);
 
-  const handleToggleItem = (id: string): void => {
+  const handleToggleItem = (rawId: string): void => {
+    const id = sanitizeUserText(rawId, 60);
+    if (!id) return;
     setConfirmReset(false);
     setCheckedIds((prev) => {
       const exists = prev.includes(id);
@@ -115,9 +137,8 @@ export default function LifeChecklistGame() {
 
       ctx.fillStyle = '#2563EB';
       ctx.font = '700 22px "JetBrains Mono", monospace';
-      ctx.fillText(`${completedCount} / ${totalCount} (${percent}%) — ${rankTitle}`, 84, 148);
+      ctx.fillText(`${completedCount} / ${totalCount} (${percent}%) - ${rankTitle}`, 84, 148);
 
-      // Overall progress track
       drawRoundedRect(ctx, 84, 174, w - 184, 24, 8);
       ctx.fillStyle = '#E2E8F0';
       ctx.fill();
@@ -131,7 +152,6 @@ export default function LifeChecklistGame() {
         ctx.fill();
       }
 
-      // 6 category breakdown bars
       CHECKLIST_CATEGORIES.forEach((cat, idx) => {
         const y = 236 + idx * 50;
         const stats = categoryCounts.get(cat.id) ?? { done: 0, total: 11 };
@@ -160,175 +180,58 @@ export default function LifeChecklistGame() {
 
       ctx.fillStyle = '#64748B';
       ctx.font = '600 14px "JetBrains Mono", monospace';
-      ctx.fillText(`WebsiteGame Playground • ${new Date().toLocaleDateString('id-ID')}`, 84, h - 76);
+      ctx.fillText(`WebsiteGame Playground - ${new Date().toLocaleDateString('id-ID')}`, 84, h - 76);
     });
     setExportStatus(ok ? 'Kartu PNG berhasil diunduh.' : 'Gagal membuat gambar PNG.');
     sound.success();
-    window.setTimeout(() => setExportStatus(null), 2600);
+    if (exportTimerRef.current !== null) {
+      window.clearTimeout(exportTimerRef.current);
+    }
+    exportTimerRef.current = window.setTimeout(() => {
+      exportTimerRef.current = null;
+      setExportStatus(null);
+    }, 2600);
   };
 
   return (
     <div className="space-y-5">
-      <div className="sticky top-[68px] z-20 rounded-[var(--radius-card)] border-2 border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[var(--shadow-md)] p-4 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <p className="text-xs font-semibold text-[var(--text-secondary)]">Gelar Saat Ini</p>
-            <h2 className="text-xl font-bold leading-tight">{rankTitle}</h2>
-          </div>
+      <ChecklistHeader
+        rankTitle={rankTitle}
+        completedCount={completedCount}
+        totalCount={totalCount}
+        percent={percent}
+        statusFilter={statusFilter}
+        onStatusFilterChange={setStatusFilter}
+        confirmReset={confirmReset}
+        onReset={handleReset}
+        onExport={() => void handleExportPng()}
+        exportStatus={exportStatus}
+      />
 
-          <div className="flex items-center gap-3">
-            <span className="font-mono text-2xl font-bold tabular-nums text-[var(--accent)]">
-              {completedCount}/{totalCount}
-            </span>
-            <span className="px-2.5 py-1 text-xs font-mono font-bold rounded-[var(--radius-badge)] border-2 border-[var(--border-strong)] bg-[var(--accent-soft)] text-[var(--accent-soft-ink)] tabular-nums">
-              {percent}%
-            </span>
-          </div>
-        </div>
-
-        <div className="h-3.5 w-full rounded-[6px] border-2 border-[var(--border-strong)] bg-[var(--bg-subtle)] overflow-hidden">
-          <div
-            className="h-full origin-left bg-[var(--status-success)] transition-transform duration-200"
-            style={{ transform: `scaleX(${completedCount / totalCount})` }}
-          />
-        </div>
-
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-          <div role="group" aria-label="Filter status checklist" className="inline-flex gap-1.5">
-            {(
-              [
-                ['all', 'Semua'],
-                ['done', 'Sudah'],
-                ['todo', 'Belum'],
-              ] as const
-            ).map(([key, label]) => (
-              <button
-                key={key}
-                type="button"
-                aria-pressed={statusFilter === key}
-                onClick={() => setStatusFilter(key)}
-                className={`tactile-btn-flat min-h-[38px] px-3 text-xs font-bold ${
-                  statusFilter === key
-                    ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
-                    : 'bg-[var(--bg-subtle)] text-[var(--text-primary)]'
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => void handleExportPng()}
-              className="tactile-btn inline-flex items-center gap-1.5 min-h-[40px] px-3.5 text-xs font-bold bg-[var(--bg-surface)] text-[var(--text-primary)]"
-            >
-              <DownloadIcon className="w-4 h-4" />
-              <span>Export Kartu PNG</span>
-            </button>
-            <button
-              type="button"
-              onClick={handleReset}
-              className={`tactile-btn-flat inline-flex items-center gap-1.5 min-h-[40px] px-3 text-xs font-bold ${
-                confirmReset
-                  ? 'bg-[var(--status-danger)] text-[#FFFFFF]'
-                  : 'bg-[var(--bg-subtle)] text-[var(--status-danger)] border-[var(--status-danger)]'
-              }`}
-            >
-              <ResetIcon className="w-4 h-4" />
-              <span>{confirmReset ? 'Konfirmasi Reset' : 'Reset'}</span>
-            </button>
-          </div>
-        </div>
-
-        {exportStatus && (
-          <p role="status" className="text-xs font-semibold text-[var(--status-success)]">
-            {exportStatus}
-          </p>
-        )}
-      </div>
-
-      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-        <button
-          type="button"
-          aria-pressed={categoryFilter === 'all'}
-          onClick={() => setCategoryFilter('all')}
-          className={`tactile-btn-flat min-h-[40px] px-3.5 text-xs font-bold whitespace-nowrap shrink-0 ${
-            categoryFilter === 'all'
-              ? 'bg-[var(--text-primary)] text-[var(--bg-canvas)]'
-              : 'bg-[var(--bg-surface)] text-[var(--text-primary)]'
-          }`}
-        >
-          Semua Kategori ({completedCount}/{totalCount})
-        </button>
-        {CHECKLIST_CATEGORIES.map((cat) => {
-          const stats = categoryCounts.get(cat.id) ?? { done: 0, total: 11 };
-          const active = categoryFilter === cat.id;
-          return (
-            <button
-              key={cat.id}
-              type="button"
-              aria-pressed={active}
-              onClick={() => setCategoryFilter(cat.id)}
-              className={`tactile-btn-flat min-h-[40px] px-3 text-xs font-bold whitespace-nowrap shrink-0 ${
-                active
-                  ? 'bg-[var(--accent-soft)] text-[var(--accent-soft-ink)] border-[var(--accent)]'
-                  : 'bg-[var(--bg-surface)] text-[var(--text-primary)]'
-              }`}
-            >
-              {cat.label} ({stats.done}/{stats.total})
-            </button>
-          );
-        })}
-      </div>
+      <ChecklistCategoryTabs
+        categoryFilter={categoryFilter}
+        onSelect={setCategoryFilter}
+        categoryCounts={categoryCounts}
+        completedCount={completedCount}
+        totalCount={totalCount}
+      />
 
       {visibleItems.length === 0 ? (
-        <div className="rounded-[var(--radius-card)] border-2 border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 text-center text-sm text-[var(--text-secondary)]">
+        <div className="rounded-[var(--radius-card)] border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 text-center text-sm text-[var(--text-secondary)]">
           Tidak ada item pada filter ini.
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          {visibleItems.map((item) => {
-            const done = checkedSet.has(item.id);
-            const cat = CHECKLIST_CATEGORIES.find((c) => c.id === item.category);
-            return (
-              <button
-                key={item.id}
-                type="button"
-                aria-pressed={done}
-                onClick={() => handleToggleItem(item.id)}
-                className={`tactile-btn-flat text-left p-3.5 flex items-start gap-3 min-h-[64px] ${
-                  done
-                    ? 'bg-[var(--accent-soft)] border-[var(--accent)] text-[var(--text-primary)]'
-                    : 'bg-[var(--bg-surface)] text-[var(--text-primary)]'
-                }`}
-              >
-                <span
-                  className={`mt-0.5 w-6 h-6 shrink-0 rounded-[6px] border-2 flex items-center justify-center ${
-                    done
-                      ? 'bg-[var(--status-success)] border-[#0F172A] text-[#FFFFFF]'
-                      : 'bg-[var(--bg-subtle)] border-[var(--border-strong)]'
-                  }`}
-                >
-                  <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <motion.path
-                      d="M20 6 9 17l-5-5"
-                      initial={false}
-                      animate={{ pathLength: done ? 1 : 0, opacity: done ? 1 : 0 }}
-                      transition={{ duration: 0.2 }}
-                    />
-                  </svg>
-                </span>
-                <span className="min-w-0 space-y-1">
-                  <span className="block text-sm font-semibold leading-snug">{item.title}</span>
-                  <span className="block text-[11px] font-mono font-semibold text-[var(--text-secondary)]">
-                    {cat?.label}
-                  </span>
-                </span>
-              </button>
-            );
-          })}
+          {visibleItems.map((item) => (
+            <ChecklistItemCard
+              key={item.id}
+              item={item}
+              done={checkedSet.has(item.id)}
+              categoryLabel={categoryLabelById.get(item.category)}
+              reducedMotion={reducedMotion}
+              onToggle={handleToggleItem}
+            />
+          ))}
         </div>
       )}
     </div>
