@@ -58,7 +58,8 @@ export function OscilloscopeCanvas({ getAnalyser }: Props) {
   return (
     <canvas
       ref={canvasRef}
-      className="block h-44 w-full border-2 border-[var(--border)] bg-[#070B14] shadow-[4px_4px_0px_var(--shadow)]"
+      className="block h-44 w-full border border-[var(--border)] bg-[#070B14] shadow-[var(--shadow-md)]"
+      role="img"
       aria-label="Layar osiloskop"
     />
   );
