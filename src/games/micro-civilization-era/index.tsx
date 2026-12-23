@@ -48,7 +48,7 @@ export default function MicroCivilizationEra() {
       const res = stepCivTick(stateRef.current, 0.5 * speed);
       setState(res.next);
       if (res.event) {
-        setNotice(`Event: ${res.event.title} — ${res.event.desc}`);
+        setNotice(`Event: ${res.event.title} - ${res.event.desc}`);
         sound.click();
       }
     }, 500);
@@ -80,7 +80,7 @@ export default function MicroCivilizationEra() {
     }
     const biome = cur.biomes[idx];
     if (biome === 'river' || biome === 'mountain') {
-      setNotice('Sungai & Gunung tidak bisa dibangun langsung — bangun di sebelahnya untuk bonus!');
+      setNotice('Sungai & Gunung tidak bisa dibangun langsung - bangun di sebelahnya untuk bonus!');
       sound.error();
       return;
     }
@@ -175,13 +175,13 @@ export default function MicroCivilizationEra() {
 
   const hud = (
     <>
-      <span className="px-2.5 py-1 rounded-[6px] border-2 border-[var(--border-strong)] bg-[var(--accent-soft)] text-[var(--accent-soft-ink)] font-bold">
+      <span className="px-2.5 py-1 rounded-[6px] border border-[var(--border-strong)] bg-[var(--accent-soft)] text-[var(--accent-soft-ink)] font-bold">
         Era {state.era}/8 · {activeEra?.name}
       </span>
-      <span className="px-2.5 py-1 rounded-[6px] border-2 border-[var(--border-strong)] bg-[var(--bg-subtle)] font-bold">
+      <span className="px-2.5 py-1 rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-subtle)] font-bold">
         Th {Math.floor(state.year)}
       </span>
-      <span className="hidden sm:inline px-2.5 py-1 rounded-[6px] border-2 border-[var(--border-strong)] bg-[var(--bg-subtle)]">
+      <span className="hidden sm:inline px-2.5 py-1 rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-subtle)]">
         Pop {Math.floor(state.pop)}/{ratesInfo.popCap}
       </span>
     </>
@@ -211,8 +211,10 @@ export default function MicroCivilizationEra() {
                 key={s}
                 type="button"
                 onClick={() => setSpeed(s)}
-                className={`tactile-btn-flat min-h-[40px] min-w-[40px] px-2 text-xs font-mono font-bold ${
-                  speed === s ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'bg-[var(--bg-subtle)]'
+                aria-pressed={speed === s}
+                aria-label={s === 0 ? 'Jeda' : `Tempo ${s} kali`}
+                className={`tactile-btn-flat min-h-[44px] min-w-[44px] touch-manipulation px-2 text-xs font-mono font-bold transition-colors duration-150 ease-[var(--ease-out-expo)] ${
+                  speed === s ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'bg-[var(--bg-subtle)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--bg-surface)]'
                 }`}
               >
                 {s === 0 ? 'II' : `${s}×`}
@@ -222,25 +224,25 @@ export default function MicroCivilizationEra() {
         </div>
 
         {(ratesInfo.warning || state.won) && (
-          <div className={`rounded-[8px] border-2 border-[var(--border-strong)] px-3.5 py-2 text-xs font-bold ${
+          <div className={`rounded-[8px] border border-[var(--border-strong)] px-3.5 py-2 text-xs font-bold ${
             state.won ? 'bg-[#DCFCE7] text-[#14532D]' : 'bg-[#FEF3C7] text-[#92400E]'
           }`}>
-            {state.won ? 'Kapal Koloni Antarbintang selesai! Peradabanmu mencapai bintang — teruskan bermain bebas.' : ratesInfo.warning}
+            {state.won ? 'Kapal Koloni Antarbintang selesai! Peradabanmu mencapai bintang - teruskan bermain bebas.' : ratesInfo.warning}
           </div>
         )}
 
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-4 items-start">
           <div className="tactile-card p-3.5 flex flex-col gap-2.5">
             <MapGridCanvas state={state} selectedBuildingId={selectedBld} onTileClick={handleTileClick} />
-            <p className="text-xs font-semibold text-center text-[var(--text-secondary)]">{notice}</p>
+            <p role="status" aria-live="polite" className="text-xs font-semibold text-center text-[var(--text-secondary)]">{notice}</p>
           </div>
 
           <aside className="tactile-card p-3.5 flex flex-col gap-3">
             <div className="grid grid-cols-2 gap-2">
-              <button type="button" onClick={() => setTechOpen(true)} className="tactile-btn min-h-[44px] px-3 bg-[var(--accent)] text-[var(--accent-ink)] text-xs font-bold">
+              <button type="button" onClick={() => setTechOpen(true)} className="tactile-btn min-h-[44px] touch-manipulation px-3 bg-[var(--accent)] text-[var(--accent-ink)] text-xs font-bold transition-colors duration-150 ease-[var(--ease-out-expo)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--accent-hover)]">
                 Tech ({state.techs.length}/45)
               </button>
-              <button type="button" onClick={handleExpedition} className="tactile-btn-flat min-h-[44px] px-3 bg-[var(--bg-subtle)] text-xs font-bold">
+              <button type="button" onClick={handleExpedition} className="tactile-btn-flat min-h-[44px] touch-manipulation px-3 bg-[var(--bg-subtle)] text-xs font-bold transition-colors duration-150 ease-[var(--ease-out-expo)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--bg-surface)]">
                 Ekspedisi (20g)
               </button>
             </div>
@@ -256,8 +258,9 @@ export default function MicroCivilizationEra() {
                     key={b.id}
                     type="button"
                     onClick={() => setSelectedBld(b.id)}
-                    className={`tactile-btn-flat p-2.5 text-left text-xs flex items-start justify-between gap-2 ${
-                      active ? 'bg-[var(--accent-soft)] border-[var(--accent)]' : 'bg-[var(--bg-subtle)]'
+                    aria-pressed={active}
+                    className={`tactile-btn-flat min-h-[44px] touch-manipulation p-2.5 text-left text-xs flex items-start justify-between gap-2 transition-colors duration-150 ease-[var(--ease-out-expo)] ${
+                      active ? 'bg-[var(--accent-soft)] border-[var(--accent)]' : 'bg-[var(--bg-subtle)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--bg-surface)]'
                     }`}
                   >
                     <div className="min-w-0">
