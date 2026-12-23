@@ -84,14 +84,14 @@ export default function AbsurdTrolleyProblems() {
     await renderAndExportPng(900, 520, 'profil-moral-trolley', (ctx, w, h) => {
       ctx.fillStyle = '#F8FAFC';
       ctx.fillRect(0, 0, w, h);
-      ctx.fillStyle = '#0F172A';
-      drawRoundedRect(ctx, 48, 48, w - 96, h - 96, 8);
+      ctx.fillStyle = '#E2E8F0';
+      drawRoundedRect(ctx, 36, 40, w - 72, h - 72, 24);
       ctx.fill();
       ctx.fillStyle = '#FFFFFF';
-      drawRoundedRect(ctx, 36, 36, w - 96, h - 96, 8);
+      drawRoundedRect(ctx, 36, 36, w - 72, h - 72, 24);
       ctx.fill();
-      ctx.lineWidth = 4;
-      ctx.strokeStyle = '#0F172A';
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#CBD5E1';
       ctx.stroke();
 
       ctx.fillStyle = '#2563EB';
@@ -118,10 +118,10 @@ export default function AbsurdTrolleyProblems() {
       items.forEach(([label, val], i) => {
         const bx = 78 + i * 185;
         ctx.fillStyle = '#EFF6FF';
-        drawRoundedRect(ctx, bx, 290, 165, 110, 6);
+        drawRoundedRect(ctx, bx, 290, 165, 110, 16);
         ctx.fill();
-        ctx.lineWidth = 2.5;
-        ctx.strokeStyle = '#0F172A';
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = '#BFDBFE';
         ctx.stroke();
         ctx.fillStyle = '#475569';
         ctx.font = '700 13px "JetBrains Mono", monospace';
@@ -137,7 +137,7 @@ export default function AbsurdTrolleyProblems() {
   if (isFinished) {
     return (
       <div className="mx-auto max-w-2xl space-y-5 p-4">
-        <section className="space-y-4 border-2 border-[var(--border)] bg-[var(--surface)] p-6 shadow-[4px_4px_0px_var(--shadow)]">
+        <section className="space-y-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-md)]">
           <p className="font-mono text-xs font-bold uppercase tracking-widest text-[var(--accent)]">
             28 / 28 Dilema Selesai
           </p>
@@ -153,7 +153,7 @@ export default function AbsurdTrolleyProblems() {
               ['Prinsip', `${profile.counts.deontologist}`],
               ['Chaos', `${profile.counts.chaos}`],
             ].map(([lbl, val]) => (
-              <div key={lbl} className="border-2 border-[var(--border)] bg-[var(--bg)] p-3 text-[var(--ink)]">
+              <div key={lbl} className="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3 text-[var(--ink)]">
                 <div className="text-[11px] uppercase text-[var(--muted)]">{lbl}</div>
                 <div className="text-2xl font-bold">{val}</div>
               </div>
@@ -163,14 +163,14 @@ export default function AbsurdTrolleyProblems() {
             <button
               type="button"
               onClick={() => void exportCard()}
-              className="flex items-center gap-2 border-2 border-[var(--border)] bg-[var(--accent)] px-4 py-2.5 font-bold text-[var(--accent-ink)] shadow-[4px_4px_0px_var(--shadow)]"
+              className="flex cursor-pointer items-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2.5 font-bold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:bg-[var(--accent-hover)] hover:shadow-[var(--shadow-md)]"
             >
               <DownloadIcon className="h-4 w-4" /> Export Kartu PNG
             </button>
             <button
               type="button"
               onClick={restartAll}
-              className="flex items-center gap-2 border-2 border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 font-bold text-[var(--ink)] shadow-[4px_4px_0px_var(--shadow)]"
+              className="flex cursor-pointer items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 font-bold text-[var(--ink)] shadow-[var(--shadow-sm)] transition-all hover:bg-[var(--bg)]"
             >
               <ResetIcon className="h-4 w-4" /> Ulangi 28 Level
             </button>
@@ -187,25 +187,25 @@ export default function AbsurdTrolleyProblems() {
   return (
     <div className="mx-auto max-w-3xl space-y-4 p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="border-2 border-[var(--border)] bg-[var(--surface)] px-3 py-1 font-mono text-sm font-bold tabular-nums text-[var(--ink)]">
+        <span className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 font-mono text-xs font-bold tabular-nums text-[var(--ink)] shadow-[var(--shadow-sm)]">
           Level {dilemma.id} / {total}
         </span>
-        <div className="h-3 flex-1 overflow-hidden border-2 border-[var(--border)] bg-[var(--surface)]">
+        <div className="h-2.5 flex-1 overflow-hidden rounded-full border border-[var(--border)] bg-[var(--surface)]">
           <div
-            className="h-full bg-[var(--accent)] transition-all duration-300"
+            className="h-full rounded-full bg-[var(--accent)] transition-all duration-300"
             style={{ width: `${(progress.index / total) * 100}%` }}
           />
         </div>
         <button
           type="button"
           onClick={restartAll}
-          className="flex items-center gap-1 border-2 border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-xs font-bold text-[var(--ink)]"
+          className="flex cursor-pointer items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-xs font-bold text-[var(--ink)] shadow-[var(--shadow-sm)] hover:bg-[var(--bg)]"
         >
           <ResetIcon className="h-3.5 w-3.5" /> Reset
         </button>
       </div>
 
-      <section className="space-y-3 border-2 border-[var(--border)] bg-[var(--surface)] p-4 shadow-[4px_4px_0px_var(--shadow)]">
+      <section className="space-y-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[var(--shadow-md)] sm:p-5">
         <h2 className="font-display text-2xl font-bold text-[var(--ink)]">{dilemma.title}</h2>
         <p className="text-sm leading-relaxed text-[var(--ink)] sm:text-base">{dilemma.prompt}</p>
         <TrackSceneSvg dilemma={dilemma} decision={decision} reducedMotion={reducedMotion} />
@@ -216,7 +216,7 @@ export default function AbsurdTrolleyProblems() {
               type="button"
               disabled={locked || decision !== null}
               onClick={() => choose('straight')}
-              className="border-2 border-[var(--border)] bg-[#FEE2E2] px-4 py-3 text-left font-bold text-[#0F172A] shadow-[4px_4px_0px_var(--shadow)] hover:bg-[#FECACA] disabled:opacity-50"
+              className="cursor-pointer rounded-xl border border-[#FCA5A5] bg-[#FEF2F2] px-4 py-3 text-left font-bold text-[#0F172A] shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:bg-[#FEE2E2] hover:shadow-[var(--shadow-md)] disabled:opacity-50"
             >
               <div className="font-mono text-xs uppercase text-[#B91C1C]">Jalur Lurus</div>
               <div className="text-lg">{dilemma.straight.label}</div>
@@ -225,14 +225,14 @@ export default function AbsurdTrolleyProblems() {
               type="button"
               disabled={locked || decision !== null}
               onClick={() => choose('branch')}
-              className="border-2 border-[var(--border)] bg-[var(--accent)] px-4 py-3 text-left font-bold text-[var(--accent-ink)] shadow-[4px_4px_0px_var(--shadow)] hover:bg-[var(--accent-hover)] disabled:opacity-50"
+              className="cursor-pointer rounded-xl bg-[var(--accent)] px-4 py-3 text-left font-bold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:bg-[var(--accent-hover)] hover:shadow-[var(--shadow-md)] disabled:opacity-50"
             >
               <div className="font-mono text-xs uppercase opacity-90">Jalur Cabang</div>
               <div className="text-lg">{dilemma.branch.label}</div>
             </button>
           </div>
         ) : (
-          <div className="space-y-3 border-2 border-[var(--border)] bg-[var(--bg)] p-4">
+          <div className="space-y-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4">
             <p className="font-bold text-[var(--ink)]">{picked?.outcome}</p>
             <p className="text-sm text-[var(--muted)]">{dilemma.insight}</p>
             <div className="space-y-1 font-mono text-xs tabular-nums">
@@ -240,7 +240,7 @@ export default function AbsurdTrolleyProblems() {
                 <span>Tarik Tuas (Referensi Filosofis): {pullPct}%</span>
                 <span>Biarkan: {straightPct}%</span>
               </div>
-              <div className="flex h-4 overflow-hidden border-2 border-[var(--border)]">
+              <div className="flex h-3.5 overflow-hidden rounded-full border border-[var(--border)]">
                 <div className="bg-[var(--accent)]" style={{ width: `${pullPct}%` }} />
                 <div className="bg-[#DC2626]" style={{ width: `${straightPct}%` }} />
               </div>
@@ -248,7 +248,7 @@ export default function AbsurdTrolleyProblems() {
             <button
               type="button"
               onClick={nextLevel}
-              className="border-2 border-[var(--border)] bg-[var(--accent)] px-5 py-2 font-bold text-[var(--accent-ink)] shadow-[3px_3px_0px_var(--shadow)]"
+              className="cursor-pointer rounded-xl bg-[var(--accent)] px-5 py-2.5 font-bold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:bg-[var(--accent-hover)] hover:shadow-[var(--shadow-md)]"
             >
               {progress.index + 1 >= total ? 'Lihat Profil Moral' : 'Lanjut Dilema Berikutnya'}
             </button>
