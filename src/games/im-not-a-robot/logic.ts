@@ -24,7 +24,7 @@ export const STAGE_TITLES: readonly string[] = [
   'Hentikan Bandul di Zona Hijau',
   'Ketik Kata Terbalik',
   'Cari 1 Wajah Berbeda',
-  'Tahan 4.0–5.0 Detik Tanpa Timer',
+  'Tahan 4.0-5.0 Detik Tanpa Timer',
 ];
 
 export const REVERSED_WORDS: readonly string[] = [
