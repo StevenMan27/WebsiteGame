@@ -1,4 +1,7 @@
 import { motion } from 'framer-motion';
+import { EASE_OUT_EXPO, resolveTransition } from '../../engine/motionPresets';
+
+const CABIN_TRANSITION = { duration: 0.45, repeat: Infinity, ease: EASE_OUT_EXPO };
 
 interface Props {
   moving: boolean;
@@ -11,10 +14,11 @@ export function CabinSvg({ moving, km, reducedMotion }: Props) {
   return (
     <motion.svg
       viewBox="0 0 180 260"
+      role="img"
       className="h-60 w-44 shrink-0 drop-shadow-[0_18px_32px_rgba(0,0,0,0.5)]"
-      aria-label="Kabin lift kaca"
+      aria-label={moving ? 'Kabin lift kaca sedang bergerak' : 'Kabin lift kaca berhenti'}
       animate={moving && !reducedMotion ? { y: [0, -2.5, 1.5, 0] } : { y: 0 }}
-      transition={{ duration: 0.45, repeat: Infinity, ease: 'easeInOut' }}
+      transition={resolveTransition(CABIN_TRANSITION, reducedMotion)}
     >
       <defs>
         <linearGradient id="cb-hull" x1="0" y1="0" x2="1" y2="1">
