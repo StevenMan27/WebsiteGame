@@ -87,7 +87,7 @@ export default function DarkPatternsMuseum() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border-2 border-[var(--border)] bg-[var(--surface)] px-4 py-3 shadow-[4px_4px_0px_var(--shadow)]">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 shadow-[var(--shadow-sm)]">
         <div className="flex flex-wrap items-center gap-4">
           <div>
             <span className="block text-[11px] font-semibold uppercase text-[var(--muted)]">Level</span>
@@ -103,21 +103,21 @@ export default function DarkPatternsMuseum() {
           </div>
         </div>
         <button type="button" onClick={startMuseum}
-          className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-lg border-2 border-[var(--border)] bg-[var(--accent)] px-4 py-1.5 text-xs font-bold text-[var(--accent-ink)] shadow-[3px_3px_0px_var(--shadow)] hover:bg-[var(--accent-hover)]">
+          className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-xl bg-[var(--accent)] px-4 py-1.5 text-xs font-bold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:bg-[var(--accent-hover)] hover:shadow-[var(--shadow-md)]">
           <ResetIcon className="h-3.5 w-3.5" />
           {phase === 'intro' ? 'Mulai' : 'Ulangi'}
         </button>
       </div>
 
       {phase === 'intro' && (
-        <div className="rounded-2xl border-2 border-[var(--border)] bg-[var(--surface)] p-6 text-center shadow-[4px_4px_0px_var(--shadow)] sm:p-8">
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 text-center shadow-[var(--shadow-md)] sm:p-8">
           <h2 className="font-display text-2xl font-bold text-[var(--ink)]">Museum 10 Dark Patterns UX</h2>
           <p className="mx-auto mt-2 max-w-xl text-sm text-[var(--muted)]">
             Selesaikan 10 simulasi jebakan desain antarmuka dunia nyata. Setiap jebakan yang terklik
             mengurangi Skor Ketahanan Manipulasi Anda.
           </p>
           <button type="button" onClick={startMuseum}
-            className="mt-5 inline-flex min-h-[48px] cursor-pointer items-center rounded-xl border-2 border-[var(--border)] bg-[var(--accent)] px-7 py-3 font-display text-base font-bold text-[var(--accent-ink)] shadow-[4px_4px_0px_var(--shadow)] hover:bg-[var(--accent-hover)]">
+            className="mt-5 inline-flex min-h-[48px] cursor-pointer items-center rounded-xl bg-[var(--accent)] px-7 py-3 font-display text-base font-bold text-[var(--accent-ink)] shadow-[var(--shadow-md)] transition-all hover:-translate-y-0.5 hover:bg-[var(--accent-hover)] hover:shadow-[var(--shadow-lg)]">
             Masuk Museum (10 Level)
           </button>
         </div>
@@ -125,14 +125,14 @@ export default function DarkPatternsMuseum() {
 
       {phase === 'playing' && (
         <motion.div key={currentLevel.id} initial={reducedMotion ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={spring}
-          className="space-y-3 rounded-2xl border-2 border-[var(--border)] bg-[var(--surface)] p-4 shadow-[4px_4px_0px_var(--shadow)] sm:p-5">
+          className="space-y-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[var(--shadow-md)] sm:p-5">
           <div>
             <span className="font-mono text-[11px] font-bold uppercase text-[var(--accent)]">Level {currentLevel.id} / 10</span>
             <h3 className="font-display text-lg font-bold text-[var(--ink)]">{currentLevel.goal}</h3>
           </div>
 
           {trapBanner && (
-            <div className="rounded-lg border-2 border-[#991B1B] bg-[#EF4444]/15 px-3 py-2 text-xs font-bold text-[#991B1B] dark:text-[#FCA5A5]">
+            <div className="rounded-xl border border-[#DC2626]/35 bg-[#EF4444]/10 px-3 py-2 text-xs font-bold text-[#991B1B] dark:text-[#FCA5A5]">
               {trapBanner}
             </div>
           )}
@@ -143,7 +143,7 @@ export default function DarkPatternsMuseum() {
 
       {phase === 'education' && (
         <motion.div initial={reducedMotion ? false : { opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} transition={spring}
-          className="rounded-2xl border-2 border-[#10B981] bg-[var(--surface)] p-6 shadow-[4px_4px_0px_var(--shadow)]">
+          className="rounded-2xl border border-[#10B981]/50 bg-[var(--surface)] p-6 shadow-[var(--shadow-md)]">
           <div className="inline-flex items-center gap-2 rounded-full bg-[#10B981]/20 px-3 py-1 text-xs font-bold text-[#059669] dark:text-[#34D399]">
             <CheckIcon className="h-3.5 w-3.5" />
             Lolos Level {currentLevel.id}!
@@ -154,7 +154,7 @@ export default function DarkPatternsMuseum() {
             Tips Nyata: {currentLevel.tip}
           </p>
           <button type="button" onClick={handleNext}
-            className="mt-5 inline-flex min-h-[44px] cursor-pointer items-center rounded-xl border-2 border-[var(--border)] bg-[var(--accent)] px-6 py-2.5 text-sm font-bold text-[var(--accent-ink)] shadow-[3px_3px_0px_var(--shadow)] hover:bg-[var(--accent-hover)]">
+            className="mt-5 inline-flex min-h-[44px] cursor-pointer items-center rounded-xl bg-[var(--accent)] px-6 py-2.5 text-sm font-bold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:bg-[var(--accent-hover)] hover:shadow-[var(--shadow-md)]">
             {levelIdx + 1 >= DARK_PATTERN_LEVELS.length ? 'Lihat Skor Akhir' : 'Level Berikutnya'}
           </button>
         </motion.div>
@@ -162,7 +162,7 @@ export default function DarkPatternsMuseum() {
 
       {phase === 'summary' && (
         <motion.div initial={reducedMotion ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={spring}
-          className="rounded-2xl border-2 border-[var(--border)] bg-[var(--surface)] p-6 text-center shadow-[4px_4px_0px_var(--shadow)] sm:p-8">
+          className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 text-center shadow-[var(--shadow-md)] sm:p-8">
           <TrophyIcon className="mx-auto h-10 w-10 text-[var(--accent)]" />
           <h2 className="mt-3 font-display text-2xl font-bold text-[var(--ink)]">
             {isNewBest ? 'Rekor Ketahanan Baru!' : getResistanceTitle(finalScore)}
@@ -173,7 +173,7 @@ export default function DarkPatternsMuseum() {
             <strong className="font-mono">{elapsedSec} dtk</strong>
           </p>
           <button type="button" onClick={startMuseum}
-            className="mt-6 inline-flex min-h-[46px] cursor-pointer items-center gap-2 rounded-xl border-2 border-[var(--border)] bg-[var(--accent)] px-6 py-2.5 font-display text-base font-bold text-[var(--accent-ink)] shadow-[4px_4px_0px_var(--shadow)] hover:bg-[var(--accent-hover)]">
+            className="mt-6 inline-flex min-h-[46px] cursor-pointer items-center gap-2 rounded-xl bg-[var(--accent)] px-6 py-2.5 font-display text-base font-bold text-[var(--accent-ink)] shadow-[var(--shadow-md)] transition-all hover:-translate-y-0.5 hover:bg-[var(--accent-hover)] hover:shadow-[var(--shadow-lg)]">
             <ResetIcon className="h-4 w-4" />
             Ulangi Museum
           </button>
