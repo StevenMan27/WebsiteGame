@@ -37,6 +37,14 @@ export function HeroCarousel({ games, reducedMotion }: HeroCarouselProps) {
   const dragStartXRef = useRef<number | null>(null);
   const didSwipeRef = useRef(false);
   const timerRef = useRef<number | null>(null);
+  const shelfRef = useRef<HTMLDivElement | null>(null);
+  const tileRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const shelfDragRef = useRef<{ active: boolean; startX: number; scrollLeft: number; moved: boolean }>({
+    active: false,
+    startX: 0,
+    scrollLeft: 0,
+    moved: false,
+  });
 
   const stopTimer = useCallback((): void => {
     if (timerRef.current !== null) {
@@ -59,6 +67,18 @@ export function HeroCarousel({ games, reducedMotion }: HeroCarouselProps) {
     startTimer();
     return stopTimer;
   }, [startTimer, stopTimer]);
+
+  useEffect(() => {
+    const activeTile = tileRefs.current[selected];
+    const container = shelfRef.current;
+    if (!activeTile || !container) return;
+    const targetLeft =
+      activeTile.offsetLeft - container.clientWidth / 2 + activeTile.clientWidth / 2;
+    container.scrollTo({
+      left: Math.max(0, targetLeft),
+      behavior: reducedMotion ? 'auto' : 'smooth',
+    });
+  }, [reducedMotion, selected]);
 
   const goTo = useCallback((idx: number): void => {
     if (shelf.length === 0) return;
@@ -154,14 +174,53 @@ export function HeroCarousel({ games, reducedMotion }: HeroCarouselProps) {
         </div>
       </div>
 
-      <div className="flex items-center gap-3 overflow-x-auto no-scrollbar pb-1 pt-0.5 px-0.5">
+      <div
+        ref={shelfRef}
+        onWheel={(e) => {
+          const el = shelfRef.current;
+          if (!el || el.scrollWidth <= el.clientWidth) return;
+          if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+            el.scrollLeft += e.deltaY;
+            e.preventDefault();
+          }
+        }}
+        onPointerDown={(e) => {
+          const el = shelfRef.current;
+          if (!el) return;
+          shelfDragRef.current = {
+            active: true,
+            startX: e.clientX,
+            scrollLeft: el.scrollLeft,
+            moved: false,
+          };
+        }}
+        onPointerMove={(e) => {
+          const el = shelfRef.current;
+          const d = shelfDragRef.current;
+          if (!el || !d.active) return;
+          const dx = e.clientX - d.startX;
+          if (Math.abs(dx) > 6) d.moved = true;
+          el.scrollLeft = d.scrollLeft - dx;
+        }}
+        onPointerUp={() => { shelfDragRef.current.active = false; }}
+        onPointerLeave={() => { shelfDragRef.current.active = false; }}
+        onPointerCancel={() => { shelfDragRef.current.active = false; }}
+        className="flex items-center gap-3 overflow-x-auto no-scrollbar pb-1 pt-0.5 px-0.5 cursor-grab active:cursor-grabbing select-none"
+      >
         {shelf.map((entry, idx) => {
           const isActive = idx === selected;
           return (
             <button
               key={entry.meta.slug}
+              ref={(el) => { tileRefs.current[idx] = el; }}
               type="button"
-              onClick={() => goTo(idx)}
+              onClick={() => {
+                if (shelfDragRef.current.moved) {
+                  shelfDragRef.current.moved = false;
+                  return;
+                }
+                goTo(idx);
+              }}
               aria-label={`Tampilkan ${entry.meta.title}`}
               aria-pressed={isActive}
               className={`shrink-0 w-36 sm:w-44 aspect-[16/10] rounded-[14px] overflow-hidden relative cursor-pointer transition-all duration-200 ${
