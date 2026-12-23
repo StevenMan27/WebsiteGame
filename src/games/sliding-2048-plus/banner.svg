@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" role="img" aria-label="2048 Tactical">
   <style>
-    .g{animation:pulse 2s ease-in-out infinite;transform-origin:290px 150px}
-    .s{animation:slide 3s ease-in-out infinite alternate}
-    @keyframes pulse{50%{transform:scale(1.08)}}
+    .g{animation:pulse 2s ease-out infinite alternate;transform-box:fill-box;transform-origin:center}
+    .s{animation:slide 3s ease-out infinite alternate;transform-box:fill-box;transform-origin:center}
+    @keyframes pulse{to{transform:scale(1.08)}}
     @keyframes slide{to{transform:translateX(52px)}}
-    @media (prefers-reduced-motion:reduce){.g,.s{animation:none}}
+    @media (prefers-reduced-motion: reduce){.g,.s{animation:none;transition:none}}
   </style>
   <rect width="400" height="225" fill="#F8FAFC"/>
   <rect x="100" y="20" width="200" height="190" fill="#E2E8F0" stroke="#0F172A" stroke-width="3"/>
