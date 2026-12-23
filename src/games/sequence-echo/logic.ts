@@ -48,3 +48,12 @@ export function mapKeyToPadId(key: string, mode: PadCountMode): number | null {
   }
   return null;
 }
+
+export function getStatusText(phase: EchoPhase, idx: number, total: number, paused: boolean): string {
+  if (paused) return 'Urutan dijeda karena tab tidak aktif. Tekan Lanjutkan untuk memutar ulang.';
+  if (phase === 'idle') return 'Tekan Mulai untuk mendengarkan urutan nada pertama.';
+  if (phase === 'playing') return 'Perhatikan dan dengarkan urutan. Input dikunci sementara.';
+  if (phase === 'input') return `Giliran Anda: langkah ${idx + 1} dari ${total}.`;
+  if (phase === 'round-clear') return 'Tepat. Bersiap ke urutan berikutnya.';
+  return 'Urutan salah. Pad bertanda Benar adalah langkah yang seharusnya.';
+}
