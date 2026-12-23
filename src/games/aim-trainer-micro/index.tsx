@@ -8,14 +8,14 @@ import type { AimMode, AimResult, AimStats } from './logic';
 const SLUG = 'aim-trainer-micro';
 type Phase = 'menu' | 'playing' | 'done';
 
-const btn =
-  'border-2 border-[var(--border)] px-5 py-2 font-bold shadow-[4px_4px_0px_var(--shadow)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_var(--shadow)]';
+const btnBase =
+  'min-h-[44px] touch-manipulation rounded-xl border px-5 py-2.5 text-sm font-semibold shadow-[var(--shadow-sm)] transition-[transform,background-color,box-shadow] duration-150 ease-[var(--ease-out-expo)] active:scale-[0.97]';
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="border-2 border-[var(--border)] bg-[var(--surface)] p-3 shadow-[4px_4px_0px_var(--shadow)]">
-      <div className="text-xs uppercase tracking-wider text-[var(--muted)]">{label}</div>
-      <div className="font-mono text-2xl font-bold tabular-nums text-[var(--ink)]">{value}</div>
+    <div className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-sm)]">
+      <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]">{label}</div>
+      <div className="mt-0.5 font-mono text-2xl font-bold tabular-nums text-[var(--text-primary)]">{value}</div>
     </div>
   );
 }
@@ -60,24 +60,34 @@ export default function AimTrainerMicro() {
   return (
     <div className="mx-auto max-w-3xl space-y-4 p-4">
       {phase === 'menu' && (
-        <section className="space-y-4 border-2 border-[var(--border)] bg-[var(--surface)] p-5 shadow-[4px_4px_0px_var(--shadow)]">
-          <h2 className="font-display text-2xl font-bold text-[var(--ink)]">Pilih mode</h2>
-          <div className="flex flex-wrap gap-3">
+        <section className="space-y-4 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 shadow-[var(--shadow-md)]">
+          <h2 className="font-display text-2xl font-bold text-[var(--text-primary)]">Pilih mode</h2>
+          <div className="flex flex-wrap gap-2.5">
             {MODES.map((m) => (
               <button
                 key={m.id}
                 type="button"
                 aria-pressed={mode === m.id}
                 onClick={() => setMode(m.id)}
-                className={`${btn} ${mode === m.id ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'bg-[var(--surface)] text-[var(--ink)]'}`}
+                className={`${btnBase} ${
+                  mode === m.id
+                    ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]'
+                    : 'border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-primary)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--bg-surface)]'
+                }`}
               >
                 {m.label}
               </button>
             ))}
           </div>
-          <p className="text-sm text-[var(--ink)]">{info?.desc}</p>
-          <p className="font-mono text-sm tabular-nums text-[var(--ink)]">Skor terbaik mode ini: {modeBest.toFixed(1)}</p>
-          <button type="button" onClick={start} className={`${btn} bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)]`}>
+          <p className="text-sm text-[var(--text-secondary)]">{info?.desc}</p>
+          <p className="font-mono text-sm tabular-nums text-[var(--text-secondary)]">
+            Skor terbaik mode ini: <strong className="text-[var(--text-primary)]">{modeBest.toFixed(1)}</strong>
+          </p>
+          <button
+            type="button"
+            onClick={start}
+            className={`${btnBase} border-transparent bg-[var(--accent)] text-[var(--accent-ink)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--accent-hover)]`}
+          >
             Mulai
           </button>
         </section>
@@ -85,15 +95,19 @@ export default function AimTrainerMicro() {
 
       {phase === 'playing' && (
         <>
-          <div className="flex items-center justify-between font-mono tabular-nums text-[var(--ink)]">
-            <span>Hit {hud.hits}</span>
-            <span>Tembakan {hud.shots}</span>
-            <span className="border-2 border-[var(--border)] bg-[var(--surface)] px-3 py-1 font-bold">
+          <div className="flex items-center justify-between rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 font-mono text-sm font-semibold tabular-nums text-[var(--text-primary)] shadow-[var(--shadow-sm)]">
+            <span>Hit <strong>{hud.hits}</strong></span>
+            <span>Tembakan <strong>{hud.shots}</strong></span>
+            <span className="rounded-lg bg-[var(--bg-subtle)] px-3 py-1 font-bold">
               {mode === 'precision' ? `Sisa ${hud.left}` : `${hud.left}s`}
             </span>
           </div>
           <AimCanvas key={round} mode={mode} onHud={onHud} onEnd={onEnd} />
-          <button type="button" onClick={() => setPhase('menu')} className="border-2 border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-sm font-bold text-[var(--ink)]">
+          <button
+            type="button"
+            onClick={() => setPhase('menu')}
+            className={`${btnBase} border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--bg-subtle)]`}
+          >
             Batal
           </button>
         </>
@@ -101,22 +115,34 @@ export default function AimTrainerMicro() {
 
       {phase === 'done' && result && (
         <section className="space-y-4">
-          <h2 className="font-display text-2xl font-bold text-[var(--ink)]">Hasil {info?.label}</h2>
+          <h2 className="font-display text-2xl font-bold text-[var(--text-primary)]">Hasil {info?.label}</h2>
           <div className="grid grid-cols-2 gap-3">
             <Stat label="Hits / detik" value={result.hitsPerSec.toFixed(2)} />
             <Stat label="Akurasi" value={`${result.accuracy.toFixed(1)}%`} />
             <Stat label="Rata-rata reaksi" value={`${result.avgReactionMs} ms`} />
             <Stat label="Skor" value={result.score.toFixed(1)} />
           </div>
-          <p className="flex items-center gap-2 font-mono text-sm tabular-nums text-[var(--ink)]">
-            <TrophyIcon className="h-4 w-4" /> Terbaik: {best.toFixed(1)}
-            {isNewBest ? <span className="bg-[var(--accent)] px-2 text-[var(--accent-ink)]">REKOR BARU</span> : null}
+          <p className="flex flex-wrap items-center gap-2 font-mono text-sm tabular-nums text-[var(--text-primary)]">
+            <TrophyIcon className="h-4 w-4 text-[#D97706]" /> Terbaik: <strong>{best.toFixed(1)}</strong>
+            {isNewBest ? (
+              <span className="rounded-full bg-[#047857] px-2.5 py-0.5 text-[11px] font-semibold text-white">
+                REKOR BARU
+              </span>
+            ) : null}
           </p>
-          <div className="flex gap-3">
-            <button type="button" onClick={start} className={`${btn} flex items-center gap-2 bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)]`}>
+          <div className="flex flex-wrap gap-3">
+            <button
+              type="button"
+              onClick={start}
+              className={`${btnBase} inline-flex items-center gap-2 border-transparent bg-[var(--accent)] text-[var(--accent-ink)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--accent-hover)]`}
+            >
               <ResetIcon className="h-4 w-4" /> Ulangi
             </button>
-            <button type="button" onClick={() => setPhase('menu')} className={`${btn} bg-[var(--surface)] text-[var(--ink)]`}>
+            <button
+              type="button"
+              onClick={() => setPhase('menu')}
+              className={`${btnBase} border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--bg-subtle)]`}
+            >
               Ganti Mode
             </button>
           </div>

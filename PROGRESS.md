@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 3 — Visual Polish, Foto Asli & Soft Modern Overhaul (Fase 0–2 / `70/70` game selesai!)
 - **Total Game Selesai:** `70/70`
-- **File Terakhir Di-Push:** `src/games/lofi-beat-sequencer/index.tsx` (hapus 3 shadow & `border-2`, hapus `!`, auto-pause hidden tab, BPM 60-180, Soft Modern MPC)
+- **File Terakhir Di-Push:** `src/games/aim-trainer-micro/index.tsx` (hapus 3 shadow & `border-2`, Soft Modern mode picker & HUD, `>=44px`)
 - **Status Build & Security Audit:** `typecheck` + `build` (`339ms`) + `npm audit --omit=dev` (`0 vulnerabilities`)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Upgrade `src/games/aim-trainer-micro/index.tsx` (hapus 3 shadow & `border-2`, Soft Modern HUD & mode picker, `>=44px`).
+- **TUGAS PERSIS BERIKUTNYA:** Upgrade `src/games/pixel-canvas-animator/index.tsx` (hapus 3 shadow & `border-2`, pause preview saat hidden, `>=44px`).
 
 ---
 
