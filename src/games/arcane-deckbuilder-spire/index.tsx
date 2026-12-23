@@ -96,7 +96,7 @@ export default function ArcaneDeckbuilderSpire() {
       return;
     }
     if (wasBoss) {
-      const nextAct = (afterSave.act + 1) as 2 | 3;
+      const nextAct: 2 | 3 = afterSave.act === 1 ? 2 : 3;
       const unowned = RELICS.filter((r) => !afterSave.relics.includes(r.id));
       const giftRelic = unowned[0]?.id;
       const relics = giftRelic ? [...afterSave.relics, giftRelic] : afterSave.relics;
@@ -171,9 +171,9 @@ export default function ArcaneDeckbuilderSpire() {
 
   const hud = (
     <>
-      <span className="px-2.5 py-1 rounded-[6px] border-2 border-[var(--border-strong)] bg-[var(--accent-soft)] text-[var(--accent-soft-ink)] font-bold">Act {save.act}/3</span>
-      <span className="px-2.5 py-1 rounded-[6px] border-2 border-[var(--border-strong)] bg-[#FEE2E2] text-[#7F1D1D] font-bold">HP {save.hp}/{save.maxHp}</span>
-      <span className="hidden sm:inline px-2.5 py-1 rounded-[6px] border-2 border-[var(--border-strong)] bg-[#FEF3C7] text-[#92400E] font-bold">{save.gold}g</span>
+      <span className="px-2.5 py-1 rounded-[6px] border border-[var(--border-strong)] bg-[var(--accent-soft)] text-[var(--accent-soft-ink)] font-bold">Act {save.act}/3</span>
+      <span className="px-2.5 py-1 rounded-[6px] border border-[var(--border-strong)] bg-[#FEE2E2] text-[#7F1D1D] font-bold">HP {save.hp}/{save.maxHp}</span>
+      <span className="hidden sm:inline px-2.5 py-1 rounded-[6px] border border-[var(--border-strong)] bg-[#FEF3C7] text-[#92400E] font-bold">{save.gold}g</span>
     </>
   );
 
@@ -182,12 +182,12 @@ export default function ArcaneDeckbuilderSpire() {
       <div className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="font-mono font-bold px-2.5 py-1 rounded bg-[var(--bg-subtle)] border border-[var(--border-strong)]">Asc {save.ascension} · Dek {save.deck.length} · Relik {save.relics.length}</span>
-            <button type="button" onClick={() => setView(view === 'compendium' ? (battle ? 'battle' : 'map') : 'compendium')} className="tactile-btn-flat min-h-[36px] px-3 bg-[var(--bg-subtle)] font-bold">
+            <span className="font-mono font-bold px-2.5 py-1 rounded bg-[var(--bg-subtle)] border border-[var(--border-strong)]">Asc {save.ascension} | Dek {save.deck.length} | Relik {save.relics.length}</span>
+            <button type="button" onClick={() => setView(view === 'compendium' ? (battle ? 'battle' : 'map') : 'compendium')} className="tactile-btn-flat min-h-[44px] touch-manipulation px-3 bg-[var(--bg-subtle)] font-bold">
               {view === 'compendium' ? 'Tutup Compendium' : `Compendium (${save.discoveredCards.length}/${CARDS.length})`}
             </button>
           </div>
-          <span className="font-semibold text-[var(--text-secondary)]">{msg}</span>
+          <span role="status" aria-live="polite" className="font-semibold text-[var(--text-secondary)]">{msg}</span>
         </div>
 
         {view === 'compendium' && (
@@ -197,7 +197,7 @@ export default function ArcaneDeckbuilderSpire() {
               return (
                 <div key={c.id} className={`rounded-[8px] border border-[var(--border-strong)] p-2 text-xs ${seen ? 'bg-[var(--bg-surface)]' : 'bg-[var(--bg-subtle)] opacity-55'}`}>
                   <div className="font-bold flex justify-between"><span>{seen ? c.name : '???'}</span><span className="font-mono">{c.cost}</span></div>
-                  <div className="text-[10px] font-mono uppercase text-[var(--text-secondary)]">{c.kind} · {c.rarity}</div>
+                  <div className="text-[10px] font-mono uppercase text-[var(--text-secondary)]">{c.kind} - {c.rarity}</div>
                 </div>
               );
             })}
@@ -206,7 +206,7 @@ export default function ArcaneDeckbuilderSpire() {
 
         {view === 'map' && (
           <div className="tactile-card p-4 flex flex-col gap-3">
-            <h2 className="text-base font-bold">Peta Act {save.act} — Pilih Node Berikutnya</h2>
+            <h2 className="text-base font-bold">Peta Act {save.act}: Pilih Node Berikutnya</h2>
             {[0, 1, 2, 3, 4, 5, 6].map((row) => {
               const nodes = actNodes.filter((n) => n.row === row);
               return (
@@ -216,7 +216,7 @@ export default function ArcaneDeckbuilderSpire() {
                     const visited = save.visitedNodeIds.includes(node.id);
                     const info = NODE_LABELS[node.kind];
                     return (
-                      <button key={node.id} type="button" disabled={!active} onClick={() => enterNode(node)} style={active ? { borderColor: info.color } : undefined} className={`tactile-btn-flat min-h-[44px] min-w-[96px] px-3 text-xs font-bold ${active ? 'bg-[var(--accent-soft)] text-[var(--accent-soft-ink)] border-2' : visited ? 'bg-[#DCFCE7] text-[#14532D] opacity-70' : 'bg-[var(--bg-subtle)] opacity-45'}`}>
+                      <button key={node.id} type="button" disabled={!active} onClick={() => enterNode(node)} style={active ? { borderColor: info.color } : undefined} className={`tactile-btn-flat min-h-[44px] min-w-[96px] touch-manipulation px-3 text-xs font-bold ${active ? 'bg-[var(--accent-soft)] text-[var(--accent-soft-ink)] border' : visited ? 'bg-[#DCFCE7] text-[#14532D] opacity-70' : 'bg-[var(--bg-subtle)] opacity-45'}`}>
                         {info.label}
                       </button>
                     );
@@ -236,13 +236,13 @@ export default function ArcaneDeckbuilderSpire() {
             <h2 className="text-lg font-bold">Pilih 1 Kartu Hadiah</h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 w-full">
               {rewards.map((c) => (
-                <button key={c.id} type="button" onClick={() => pickRewardCard(c)} className="tactile-btn-flat p-3 bg-[var(--bg-subtle)] text-left text-xs">
+                <button key={c.id} type="button" onClick={() => pickRewardCard(c)} className="tactile-btn-flat min-h-[44px] touch-manipulation p-3 bg-[var(--bg-subtle)] text-left text-xs">
                   <div className="font-bold flex justify-between"><span>{c.name}</span><span className="font-mono">{c.cost} En</span></div>
                   <div className="text-[11px] font-mono text-[var(--text-secondary)] mt-1">{c.dmg ? `${c.dmg} DMG ` : ''}{c.block ? `+${c.block} Blk ` : ''}{c.poison ? `${c.poison} Psn ` : ''}{c.draw ? `Draw ${c.draw}` : ''}</div>
                 </button>
               ))}
             </div>
-            <button type="button" onClick={() => pickRewardCard(null)} className="tactile-btn-flat min-h-[40px] px-4 bg-[var(--bg-surface)] text-xs font-bold">Lewati</button>
+            <button type="button" onClick={() => pickRewardCard(null)} className="tactile-btn-flat min-h-[44px] touch-manipulation px-4 bg-[var(--bg-surface)] text-xs font-bold">Lewati</button>
           </div>
         )}
 
@@ -250,7 +250,7 @@ export default function ArcaneDeckbuilderSpire() {
           <div className="tactile-card p-5 flex flex-col gap-3 items-center text-center">
             <h2 className="text-lg font-bold">Api Unggun</h2>
             <div className="flex flex-wrap gap-2 justify-center">
-              <button type="button" onClick={() => { persist({ ...save, hp: Math.min(save.maxHp, save.hp + Math.round(save.maxHp * 0.35)) }); setMsg('Istirahat memulihkan 35% HP.'); setView('map'); sound.success(); }} className="tactile-btn min-h-[44px] px-5 bg-[#16A34A] text-white text-xs font-bold">Istirahat (+35% HP)</button>
+              <button type="button" onClick={() => { persist({ ...save, hp: Math.min(save.maxHp, save.hp + Math.round(save.maxHp * 0.35)) }); setMsg('Istirahat memulihkan 35% HP.'); setView('map'); sound.success(); }} className="tactile-btn min-h-[44px] touch-manipulation px-5 bg-[#16A34A] text-white text-xs font-bold">Istirahat (+35% HP)</button>
               <button type="button" onClick={() => {
                 const idx = save.deck.findIndex((c) => !c.upgraded);
                 if (idx >= 0) {
@@ -259,24 +259,24 @@ export default function ArcaneDeckbuilderSpire() {
                   setMsg(`Upgrade: ${resolveCardStats(getCardDef(deck[idx]?.id ?? 'c01'), true).name}!`);
                 }
                 setView('map'); sound.milestone();
-              }} className="tactile-btn min-h-[44px] px-5 bg-[var(--accent)] text-[var(--accent-ink)] text-xs font-bold">Upgrade 1 Kartu</button>
+              }} className="tactile-btn min-h-[44px] touch-manipulation px-5 bg-[var(--accent)] text-[var(--accent-ink)] text-xs font-bold">Upgrade 1 Kartu</button>
             </div>
           </div>
         )}
 
         {view === 'shop' && (
           <div className="tactile-card p-5 flex flex-col gap-3">
-            <div className="flex justify-between items-center"><h2 className="text-lg font-bold">Toko Menara</h2><button type="button" onClick={() => setView('map')} className="tactile-btn-flat min-h-[38px] px-3 text-xs font-bold bg-[var(--bg-subtle)]">Keluar</button></div>
+            <div className="flex justify-between items-center"><h2 className="text-lg font-bold">Toko Menara</h2><button type="button" onClick={() => setView('map')} className="tactile-btn-flat min-h-[44px] touch-manipulation px-3 text-xs font-bold bg-[var(--bg-subtle)]">Keluar</button></div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               {shopCards.map((c) => (
-                <button key={c.id} type="button" disabled={save.gold < 45} onClick={() => { persist({ ...save, gold: save.gold - 45, deck: [...save.deck, { id: c.id, upgraded: false }], discoveredCards: Array.from(new Set([...save.discoveredCards, c.id])) }); setShopCards((p) => p.filter((x) => x.id !== c.id)); sound.success(); }} className="tactile-btn-flat p-3 bg-[var(--bg-subtle)] text-left text-xs disabled:opacity-40">
-                  <div className="font-bold">{c.name} — 45g</div><div className="font-mono text-[10px]">{c.kind} · {c.cost} En</div>
+                <button key={c.id} type="button" disabled={save.gold < 45} onClick={() => { persist({ ...save, gold: save.gold - 45, deck: [...save.deck, { id: c.id, upgraded: false }], discoveredCards: Array.from(new Set([...save.discoveredCards, c.id])) }); setShopCards((p) => p.filter((x) => x.id !== c.id)); sound.success(); }} className="tactile-btn-flat min-h-[44px] touch-manipulation p-3 bg-[var(--bg-subtle)] text-left text-xs disabled:opacity-40">
+                  <div className="font-bold">{c.name} - 45g</div><div className="font-mono text-[10px]">{c.kind} - {c.cost} En</div>
                 </button>
               ))}
             </div>
             {shopRelicId && (
-              <button type="button" disabled={save.gold < 95} onClick={() => { persist({ ...save, gold: save.gold - 95, relics: [...save.relics, shopRelicId] }); setShopRelicId(null); sound.milestone(); }} className="tactile-btn-flat p-3 bg-[#FEF3C7] text-[#92400E] text-xs font-bold disabled:opacity-40">
-                Beli Relik: {getRelicDef(shopRelicId)?.name} ({getRelicDef(shopRelicId)?.desc}) — 95g
+              <button type="button" disabled={save.gold < 95} onClick={() => { persist({ ...save, gold: save.gold - 95, relics: [...save.relics, shopRelicId] }); setShopRelicId(null); sound.milestone(); }} className="tactile-btn-flat min-h-[44px] touch-manipulation p-3 bg-[#FEF3C7] text-[#92400E] text-xs font-bold disabled:opacity-40">
+                Beli Relik: {getRelicDef(shopRelicId)?.name} ({getRelicDef(shopRelicId)?.desc}) - 95g
               </button>
             )}
           </div>
@@ -286,7 +286,7 @@ export default function ArcaneDeckbuilderSpire() {
           <div className="tactile-card p-6 text-center flex flex-col items-center gap-3">
             <h2 className="text-2xl font-bold">{view === 'victory' ? `VICTORY! Ascension ${save.ascension} Selesai` : 'Pendakian Gugur'}</h2>
             <p className="text-sm text-[var(--text-secondary)]">Best Ascension: <strong className="font-mono">{save.bestAscension}</strong></p>
-            <button type="button" onClick={() => handleReset(view === 'victory' ? Math.min(10, save.ascension + 1) : save.ascension)} className="tactile-btn min-h-[44px] px-5 bg-[var(--accent)] text-[var(--accent-ink)] text-sm font-bold">
+            <button type="button" onClick={() => handleReset(view === 'victory' ? Math.min(10, save.ascension + 1) : save.ascension)} className="tactile-btn min-h-[44px] touch-manipulation px-5 bg-[var(--accent)] text-[var(--accent-ink)] text-sm font-bold">
               {view === 'victory' ? `Lanjut Ascension ${Math.min(10, save.ascension + 1)}` : 'Coba Lagi'}
             </button>
           </div>
