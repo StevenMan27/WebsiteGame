@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useAppContext } from '../../app/components/AppContext';
 import { GameShell } from '../../app/components/GameShell';
 import { useSound } from '../../engine/useSound';
+import { sanitizeUserText } from '../../engine/security';
 import { updateBestScore, useStorageState } from '../../engine/useStorage';
 import { meta } from './meta';
 import {
@@ -164,13 +165,13 @@ export default function StaticAlchemyLab() {
 
   const hud = (
     <>
-      <span className="px-2.5 py-1 rounded-[6px] border-2 border-[var(--border-strong)] bg-[var(--accent-soft)] text-[var(--accent-soft-ink)] font-bold">
+      <span className="px-2.5 py-1 rounded-[6px] border border-[var(--border-strong)] bg-[var(--accent-soft)] text-[var(--accent-soft-ink)] font-bold">
         {discoveredCount}/{totalCount}
       </span>
-      <span className="hidden sm:inline px-2.5 py-1 rounded-[6px] border-2 border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-primary)] font-semibold">
+      <span className="hidden sm:inline px-2.5 py-1 rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-primary)] font-semibold">
         {progressPct}%
       </span>
-      <span className="hidden md:inline px-2.5 py-1 rounded-[6px] border-2 border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]">
+      <span className="hidden md:inline px-2.5 py-1 rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]">
         Coba {saved.attempts}
       </span>
     </>
@@ -201,10 +202,11 @@ export default function StaticAlchemyLab() {
             <input
               type="search"
               value={query}
-              onChange={(e) => setQuery(e.target.value.slice(0, 40))}
+              maxLength={40}
+              onChange={(e) => setQuery(sanitizeUserText(e.target.value, 40))}
               placeholder="Cari elemen..."
               aria-label="Cari elemen yang sudah ditemukan"
-              className="min-h-[44px] sm:w-64 px-3 rounded-[8px] border-2 border-[var(--border-strong)] bg-[var(--bg-subtle)] text-sm text-[var(--text-primary)]"
+              className="min-h-[44px] touch-manipulation sm:w-64 px-3 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-subtle)] text-sm text-[var(--text-primary)]"
             />
           </div>
 
@@ -218,7 +220,7 @@ export default function StaticAlchemyLab() {
               role="tab"
               aria-selected={category === 'all'}
               onClick={() => setCategory('all')}
-              className={`tactile-btn-flat min-h-[38px] px-3 text-xs font-bold whitespace-nowrap ${
+              className={`tactile-btn-flat min-h-[44px] touch-manipulation px-3 text-xs font-bold whitespace-nowrap ${
                 category === 'all'
                   ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
                   : 'bg-[var(--bg-subtle)] text-[var(--text-primary)]'
@@ -233,7 +235,7 @@ export default function StaticAlchemyLab() {
                 role="tab"
                 aria-selected={category === cat}
                 onClick={() => setCategory(cat)}
-                className={`tactile-btn-flat min-h-[38px] px-3 text-xs font-bold whitespace-nowrap ${
+                className={`tactile-btn-flat min-h-[44px] touch-manipulation px-3 text-xs font-bold whitespace-nowrap ${
                   category === cat
                     ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
                     : 'bg-[var(--bg-subtle)] text-[var(--text-primary)]'
