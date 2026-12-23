@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 4 — Multi-Agent Fix-All + Migrasi Console Shelf x Soft Modern + Re-Audit UI/UX Internasional (Tahap 0 Foundation)
 - **Total Game Selesai:** `70/70` (Tahap 1 migrasi per game berjalan)
-- **File Terakhir Di-Push:** `src/engine/floatingText.ts` (acquire slot idle dulu, guard NaN + clamp `size`/`duration`/teks 48 char, cache `ctx.font`)
+- **File Terakhir Di-Push:** `src/app/components/GameShell.tsx` (seluruh tombol header >= 44px, reset 2 langkah konfirmasi "Yakin?" dengan timeout 3,5 dtk + cleanup, tombol reset memakai token `--status-danger-solid`)
 - **Status Build & Security Audit:** `typecheck` lulus (`0` error) setelah edit Tahap 0
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Lanjutkan Tahap 0 satu file per commit: `GameShell.tsx` (target 44px), `ImmersiveShell.tsx` (target 44px, tanpa `#38BDF8`), `PlayPage.tsx` (dedupe shell ganda untuk 8 game non-immersive yang merender `GameShell` sendiri), `HubPage.tsx`, `GameCard.tsx`, `HeroCarousel.tsx`, `FuzzySearchBar.tsx` (`border-2` -> `border`, `role=combobox` `aria-activedescendant`, target 44px), `CategoryFilterBar.tsx`, `SaveSlotModal.tsx`, `InstructionModal.tsx`, `DESIGN_SYSTEM.md`, `MOTION_SYSTEM.md`, lalu aktifkan `touchNone: true` di 19 kanvas interaktif game.
+- **TUGAS PERSIS BERIKUTNYA:** Lanjutkan Tahap 0 satu file per commit: `ImmersiveShell.tsx` (target 44px, hapus `#38BDF8`, tambah kontrol tema/save? minimal tema), `PlayPage.tsx` (deteksi game yang merender `GameShell` sendiri agar tidak shell ganda), `HubPage.tsx`, `GameCard.tsx`, `HeroCarousel.tsx`, `FuzzySearchBar.tsx` (`border-2` -> `border`, `role=combobox` `aria-activedescendant`, target 44px), `CategoryFilterBar.tsx`, `SaveSlotModal.tsx`, `InstructionModal.tsx`, `DESIGN_SYSTEM.md`, `MOTION_SYSTEM.md`, lalu aktifkan `touchNone: true` di 19 kanvas interaktif game.
 
 ---
 
@@ -148,6 +148,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 
 ## Recent Activity Log (Max 15 Entries)
 
+- `2026-12-23` — `fix(shell)`: `GameShell.tsx` target tombol header >= 44px + reset 2 langkah konfirmasi dengan cleanup timer.
 - `2026-12-23` — `fix(engine)`: `floatingText.ts` acquire slot idle dulu, guard NaN, clamp teks 48 char, cache `ctx.font`.
 - `2026-12-23` — `fix(engine)`: `useCanvas.ts` (DPR change listener, skip redundant reset, opt-in `touchNone`) dan `useGameLoop.ts` (freeze saat hidden + guard disposed).
 - `2026-12-23` — `fix(audio)`: `useSound.ts` unlock AudioContext pada gesture pertama + auto-suspend saat tab hidden, anti-pop ramp `playExplosion`, guard `Number.isFinite`, cap harmonik +-12 semitone.
