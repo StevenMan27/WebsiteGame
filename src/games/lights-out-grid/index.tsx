@@ -2,7 +2,7 @@ import { useCallback, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useAppContext } from '../../app/components/AppContext';
 import { ResetIcon, TrophyIcon } from '../../app/components/Icons';
-import { SPRING_SNAPPY, resolveTransition } from '../../engine/motionPresets';
+import { EASE_OUT_EXPO, SPRING_SNAPPY, resolveTransition } from '../../engine/motionPresets';
 import { useSound } from '../../engine/useSound';
 import { readBestScore, updateBestScore } from '../../engine/useStorage';
 import {
@@ -15,6 +15,7 @@ import {
 } from './logic';
 
 const SLUG = 'lights-out-grid';
+const HOVER = '[@media(hover:hover)_and_(pointer:fine)]:hover:';
 
 export default function LightsOutGrid() {
   const { reducedMotion } = useAppContext();
@@ -31,6 +32,7 @@ export default function LightsOutGrid() {
   const [solved, setSolved] = useState<boolean>(false);
   const [bestDelta, setBestDelta] = useState<number | null>(() => readBestScore(SLUG)?.value ?? null);
   const [isNewBest, setIsNewBest] = useState<boolean>(false);
+  const [liveMessage, setLiveMessage] = useState<string>('Puzzle Lights Out siap dimainkan.');
 
   const startNewPuzzle = useCallback(
     (targetSize: GridSize = size) => {
@@ -45,6 +47,7 @@ export default function LightsOutGrid() {
       setHintsUsed(0);
       setSolved(false);
       setIsNewBest(false);
+      setLiveMessage(`Puzzle baru ${targetSize} kali ${targetSize} dimulai.`);
     },
     [size, sound],
   );
@@ -56,6 +59,7 @@ export default function LightsOutGrid() {
     setMoves(0);
     setHintIdx(null);
     setSolved(false);
+    setLiveMessage('Papan dikembalikan ke posisi awal.');
   }, [puzzle, sound]);
 
   const handleCellClick = useCallback(
@@ -78,9 +82,11 @@ export default function LightsOutGrid() {
         });
         setBestDelta(readBestScore(SLUG)?.value ?? delta);
         setIsNewBest(saved);
+        setLiveMessage(`Selamat! Semua lampu padam dalam ${nextMoves} langkah.`);
       } else {
         const pitch = result.board[idx] ? 440 : 280;
         sound.tone({ frequency: pitch, endFrequency: pitch * 0.88, durationSec: 0.055, volume: 0.1, type: 'triangle' });
+        setLiveMessage(`Langkah ${nextMoves}. Sisa langkah solusi ${result.solutionSet.size}.`);
       }
     },
     [board, moves, puzzle.optimalMoves, size, solutionSet, solved, sound],
@@ -93,12 +99,17 @@ export default function LightsOutGrid() {
     sound.click();
     setHintIdx(cell);
     setHintsUsed((prev) => prev + 1);
-  }, [solutionSet, solved, sound]);
+    setLiveMessage(`Hint disorot di baris ${Math.floor(cell / size) + 1} kolom ${(cell % size) + 1}.`);
+  }, [size, solutionSet, solved, sound]);
 
   const litCount = useMemo(() => board.filter(Boolean).length, [board]);
 
   return (
     <div className="space-y-4">
+      <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+        {liveMessage}
+      </div>
+
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 shadow-[var(--shadow-sm)]">
         <div className="flex flex-wrap items-center gap-4">
           <div>
@@ -124,24 +135,24 @@ export default function LightsOutGrid() {
         <div className="flex flex-wrap items-center gap-2">
           <div className="inline-flex rounded-xl border border-[var(--border)] bg-[var(--bg)] p-0.5">
             {GRID_SIZES.map((s) => (
-              <button key={s} type="button" onClick={() => startNewPuzzle(s)}
-                className={`min-h-[34px] cursor-pointer rounded-lg px-2.5 font-mono text-xs font-bold transition-colors ${
-                  size === s ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'text-[var(--ink)] hover:bg-[var(--surface)]'
+              <button key={s} type="button" onClick={() => startNewPuzzle(s)} aria-pressed={size === s}
+                className={`min-h-[44px] min-w-[44px] touch-manipulation cursor-pointer rounded-lg px-2.5 font-mono text-xs font-bold transition-colors duration-200 ease-[var(--ease-out-expo)] ${
+                  size === s ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : `text-[var(--ink)] ${HOVER}bg-[var(--surface)]`
                 }`}>
                 {s}×{s}
               </button>
             ))}
           </div>
           <button type="button" onClick={handleHint} disabled={solved}
-            className="min-h-[38px] cursor-pointer rounded-xl bg-[#F59E0B] px-3.5 py-1.5 text-xs font-bold text-[#0F172A] shadow-[var(--shadow-sm)] transition-all hover:bg-[#D97706] disabled:opacity-50">
+            className={`min-h-[44px] min-w-[44px] touch-manipulation cursor-pointer rounded-xl bg-[#F59E0B] px-3.5 py-1.5 text-xs font-bold text-[#0F172A] shadow-[var(--shadow-sm)] transition-colors duration-200 ease-[var(--ease-out-expo)] ${HOVER}bg-[#D97706] disabled:opacity-50`}>
             Hint
           </button>
           <button type="button" onClick={resetCurrent}
-            className="min-h-[38px] cursor-pointer rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-1.5 text-xs font-bold text-[var(--ink)] shadow-[var(--shadow-sm)] hover:bg-[var(--surface)]">
+            className={`min-h-[44px] min-w-[44px] touch-manipulation cursor-pointer rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-1.5 text-xs font-bold text-[var(--ink)] shadow-[var(--shadow-sm)] transition-colors duration-200 ease-[var(--ease-out-expo)] ${HOVER}bg-[var(--surface)]`}>
             Reset
           </button>
           <button type="button" onClick={() => startNewPuzzle(size)}
-            className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-xl bg-[var(--accent)] px-3.5 py-1.5 text-xs font-bold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:bg-[var(--accent-hover)]">
+            className={`inline-flex min-h-[44px] min-w-[44px] touch-manipulation cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[var(--accent)] px-3.5 py-1.5 text-xs font-bold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] transition-[transform,background-color,box-shadow] duration-200 ease-[var(--ease-out-expo)] ${HOVER}-translate-y-0.5 ${HOVER}bg-[var(--accent-hover)]`}>
             <ResetIcon className="h-3.5 w-3.5" />
             Acak Baru
           </button>
@@ -155,7 +166,7 @@ export default function LightsOutGrid() {
             maxWidth: size <= 4 ? '380px' : '460px',
             gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))`,
           }}
-          role="grid"
+          role="group"
           aria-label={`Papan Lights Out ${size} kali ${size}`}
         >
           {board.map((isOn, idx) => {
@@ -169,18 +180,32 @@ export default function LightsOutGrid() {
                 onClick={() => handleCellClick(idx)}
                 whileTap={!solved && !reducedMotion ? { scale: 0.92 } : undefined}
                 animate={solved && !reducedMotion ? { scale: [1, 1.08, 1] } : { scale: 1 }}
-                transition={solved ? { delay: (row + col) * 0.04, duration: 0.35 } : spring}
+                transition={solved && !reducedMotion
+                  ? { delay: (row + col) * 0.04, duration: 0.35, ease: EASE_OUT_EXPO }
+                  : spring}
+                aria-pressed={isOn}
                 aria-label={`Sel baris ${row + 1} kolom ${col + 1}, lampu ${isOn ? 'menyala' : 'mati'}${isHint ? ', disarankan hint' : ''}`}
-                className={`aspect-square min-h-[46px] cursor-pointer rounded-2xl border transition-all ${
+                className={`flex aspect-square min-h-[44px] min-w-[44px] touch-manipulation cursor-pointer items-center justify-center rounded-2xl border transition-[transform,background-color,box-shadow,border-color,filter] duration-200 ease-[var(--ease-out-expo)] ${
                   isHint
-                    ? 'border-[#FDE047] bg-gradient-to-br from-[#FCD34D] to-[#F59E0B] ring-4 ring-[#FCD34D]/50 shadow-[0_0_22px_rgba(245,158,11,0.5)]'
+                    ? 'border-[#FDE047] bg-gradient-to-br from-[#FCD34D] to-[#F59E0B] ring-4 ring-[#FCD34D]/50 shadow-[var(--shadow-md)]'
                     : isOn
-                      ? 'border-white/25 bg-gradient-to-br from-[#60A5FA] to-[#2563EB] shadow-[0_0_20px_rgba(37,99,235,0.48)] hover:brightness-110'
+                      ? `border-white/25 bg-gradient-to-br from-[#60A5FA] to-[#2563EB] shadow-[var(--shadow-md)] ${HOVER}brightness-110`
                       : solved
                         ? 'border-[#34D399]/60 bg-[#10B981]/20'
                         : 'border-slate-700/60 bg-gradient-to-br from-[#1E293B] to-[#0F172A] shadow-inner'
                 }`}
-              />
+              >
+                <span
+                  aria-hidden="true"
+                  className={`block transition-colors duration-200 ease-[var(--ease-out-expo)] ${
+                    isOn
+                      ? 'h-3.5 w-3.5 rounded-full bg-white shadow-[0_0_10px_rgba(255,255,255,0.9)]'
+                      : solved
+                        ? 'h-2.5 w-2.5 rounded-full border border-[#6EE7B7] bg-transparent'
+                        : 'h-2.5 w-2.5 rounded-full border border-slate-400/80 bg-transparent'
+                  }`}
+                />
+              </motion.button>
             );
           })}
         </div>
@@ -207,7 +232,7 @@ export default function LightsOutGrid() {
                 : `Selisih +${moves - puzzle.optimalMoves} langkah dari optimal.`}
             </p>
             <button type="button" onClick={() => startNewPuzzle(size)}
-              className="mt-4 inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-2 text-sm font-bold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] transition-all hover:bg-[var(--accent-hover)]">
+              className={`mt-4 inline-flex min-h-[44px] min-w-[44px] touch-manipulation cursor-pointer items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-2 text-sm font-bold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] transition-colors duration-200 ease-[var(--ease-out-expo)] ${HOVER}bg-[var(--accent-hover)]`}>
               <ResetIcon className="h-4 w-4" />
               Puzzle Berikutnya
             </button>
