@@ -17,9 +17,11 @@ function shuffled<T>(src: readonly T[]): T[] {
   const a = [...src];
   for (let i = a.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
-    const t = a[i] as T;
-    a[i] = a[j] as T;
-    a[j] = t;
+    const ai = a[i];
+    const aj = a[j];
+    if (ai === undefined || aj === undefined) continue;
+    a[i] = aj;
+    a[j] = ai;
   }
   return a;
 }
@@ -97,6 +99,11 @@ export function computeResult(t: Tracker, duration: Duration): Result {
     .slice(0, 3)
     .map(([ch, n2]) => ({ ch, n: n2 }));
   return { wpm, accuracy, series, topTypos };
+}
+
+/** Saring input ke ASCII cetak 32..126 (spasi ikut dipertahankan) dan batasi 40 karakter. */
+export function sanitizeTyped(raw: string): string {
+  return raw.replace(/[^\x20-\x7E]/g, '').slice(0, 40);
 }
 
 export function modeKey(lang: Lang, duration: Duration): string {
