@@ -126,9 +126,9 @@ export default function StimulationClicker() {
             <button
               type="button"
               onClick={restartAll}
-              className="inline-flex min-h-[44px] touch-manipulation items-center gap-2 rounded-xl border border-[#14532D]/30 bg-white px-5 py-2.5 text-sm font-semibold text-[#14532D] shadow-[var(--shadow-sm)] transition-colors [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#DCFCE7]"
+              className="inline-flex min-h-[44px] min-w-[44px] touch-manipulation items-center gap-2 rounded-xl border border-[#14532D]/30 bg-white px-5 py-2.5 text-sm font-semibold text-[#14532D] shadow-[var(--shadow-sm)] transition-colors [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#DCFCE7]"
             >
-              <ResetIcon className="h-4 w-4" /> Mulai Ulang dari Awal
+              <ResetIcon className="h-4 w-4" aria-hidden="true" /> Mulai Ulang dari Awal
             </button>
           </div>
         </section>
@@ -138,6 +138,9 @@ export default function StimulationClicker() {
 
   return (
     <div className="mx-auto max-w-4xl space-y-4 p-4">
+      <p className="sr-only" role="status" aria-live="polite">
+        Skor {formatScore(score)}. Upgrade aktif {owned.length} dari {UPGRADES.length}.
+      </p>
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 shadow-[var(--shadow-sm)]">
         <div className="font-mono text-xs font-semibold tabular-nums text-[var(--text-secondary)]">
           Upgrade aktif: <span className="font-bold text-[var(--text-primary)]">{owned.length} / {UPGRADES.length}</span>
@@ -148,17 +151,17 @@ export default function StimulationClicker() {
             type="button"
             onClick={toggleSound}
             aria-pressed={soundMuted}
-            className="inline-flex min-h-[44px] touch-manipulation items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3 text-xs font-semibold text-[var(--text-primary)] transition-colors [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--bg-surface)]"
+            className="inline-flex min-h-[44px] min-w-[44px] touch-manipulation items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3 text-xs font-semibold text-[var(--text-primary)] transition-colors [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--bg-surface)]"
           >
-            {soundMuted ? <VolumeOffIcon className="h-4 w-4" /> : <VolumeOnIcon className="h-4 w-4" />}
+            {soundMuted ? <VolumeOffIcon className="h-4 w-4" aria-hidden="true" /> : <VolumeOnIcon className="h-4 w-4" aria-hidden="true" />}
             {soundMuted ? 'Audio Mati' : 'Mute Audio'}
           </button>
           <button
             type="button"
             onClick={restartAll}
-            className="inline-flex min-h-[44px] touch-manipulation items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3 text-xs font-semibold text-[var(--text-primary)] transition-colors [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--bg-surface)]"
+            className="inline-flex min-h-[44px] min-w-[44px] touch-manipulation items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3 text-xs font-semibold text-[var(--text-primary)] transition-colors [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--bg-surface)]"
           >
-            <ResetIcon className="h-3.5 w-3.5" /> Reset
+            <ResetIcon className="h-3.5 w-3.5" aria-hidden="true" /> Reset
           </button>
         </div>
       </div>
@@ -241,7 +244,7 @@ export default function StimulationClicker() {
                 type="button"
                 disabled={!affordable}
                 onClick={() => buyUpgrade(u.id, u.cost)}
-                className={`flex min-h-[68px] touch-manipulation items-center justify-between gap-3 rounded-2xl border p-3.5 text-left shadow-[var(--shadow-sm)] transition-[transform,background-color,box-shadow] duration-150 ease-[var(--ease-out-expo)] ${
+                className={`flex min-h-[44px] min-w-[44px] touch-manipulation items-center justify-between gap-3 rounded-2xl border p-3.5 text-left shadow-[var(--shadow-sm)] transition-[transform,background-color,box-shadow] duration-150 ease-[var(--ease-out-expo)] ${
                   u.id === 'grass'
                     ? 'border-[#166534]/30 bg-[#DCFCE7] text-[#14532D]'
                     : affordable
