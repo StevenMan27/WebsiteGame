@@ -30,6 +30,17 @@
   --radius-control: 12px;
   --radius-badge: 8px;
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Legacy token aliases used across games #09-#70 */
+  --bg: var(--bg-canvas);
+  --bg-elevated: var(--bg-subtle);
+  --surface: var(--bg-surface);
+  --surface-card: var(--bg-surface);
+  --ink: var(--text-primary);
+  --muted: var(--text-secondary);
+  --text-muted: var(--text-secondary);
+  --border: var(--border-strong);
+  --border-subtle: #E2E8F0;
+  --shadow: var(--shadow-ink);
 }
 
 [data-theme="dark"] {
@@ -52,6 +63,7 @@
   --shadow-sm: 0 2px 8px rgba(2, 6, 23, 0.32);
   --shadow-md: 0 8px 22px rgba(2, 6, 23, 0.42);
   --shadow-lg: 0 16px 34px rgba(2, 6, 23, 0.56);
+  --border-subtle: #233046;
 }
 
 @layer base {
