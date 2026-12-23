@@ -109,7 +109,7 @@ export function MapGridCanvas({ state, selectedBuildingId, onTileClick }: MapGri
         ref={canvasRef}
         onClick={handleClick}
         aria-label="Peta peradaban 14 kali 14"
-        className="rounded-[10px] border-2 border-[var(--border-strong)] shadow-[var(--shadow-sm)] cursor-pointer max-w-full"
+        className="rounded-[10px] border border-[var(--border-strong)] shadow-[var(--shadow-sm)] cursor-pointer max-w-full touch-manipulation"
       />
       <div className="flex flex-wrap items-center justify-center gap-2 text-[11px] font-semibold">
         {Object.entries(BIOME_COLORS).map(([k, v]) => (
