@@ -53,7 +53,7 @@ Sertakan tag `<meta>` CSP kompatibel (tanpa direktif `frame-ancestors` karena br
 
 ### 4.1 Pengaturan di Azure Portal
 1. Buat resource baru **Static Web App** di Azure Portal dengan paket **Free (For hobby or personal projects)**.
-2. Hubungkan ke repositori GitHub `StevenMan27/WebsiteGame` pada branch `main`.
+2. Hubungkan ke repositori GitHub `StevenMan27/WebsiteGame` pada branch `phase-0-foundation`.
 3. Isi parameter Build Details:
    - **Build Presets:** `Custom`
    - **App location:** `/`
