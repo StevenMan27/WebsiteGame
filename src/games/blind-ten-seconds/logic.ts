@@ -1,6 +1,7 @@
 import { clampFinite } from '../../engine/security';
 
 export type TargetSeconds = 5 | 10 | 30;
+export type Phase = 'idle' | 'running' | 'revealed';
 
 export const TARGET_OPTIONS: readonly TargetSeconds[] = [5, 10, 30];
 export const HIDE_AT_RATIO = 0.3;
