@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { resolveTransition } from '../../engine/motionPresets';
 import type { TrolleyDilemma } from './data';
 import type { DecisionSide } from './logic';
 
@@ -89,7 +90,8 @@ function TargetGlyph({
 }
 
 export function TrackSceneSvg({ dilemma, decision, reducedMotion }: Props) {
-  const dur = reducedMotion ? 0.01 : 1.05;
+  const leverTransition = resolveTransition({ duration: 0.25, ease: 'easeOut' }, reducedMotion);
+  const tramTransition = resolveTransition({ duration: 1.05, ease: 'easeOut' }, reducedMotion);
   const tramAnimate =
     decision === 'straight'
       ? { x: [0, 340], y: [0, 0] }
@@ -165,7 +167,7 @@ export function TrackSceneSvg({ dilemma, decision, reducedMotion }: Props) {
           <rect x="-13" y="7" width="26" height="9" rx="4" fill="#334155" />
           <motion.g
             animate={{ rotate: decision === 'branch' ? -28 : 24 }}
-            transition={{ duration: reducedMotion ? 0 : 0.25 }}
+            transition={leverTransition}
             style={{ transformOrigin: '0px 8px' }}
           >
             <line x1="0" y1="8" x2="0" y2="-16" stroke="#475569" strokeWidth="4" strokeLinecap="round" />
@@ -173,7 +175,7 @@ export function TrackSceneSvg({ dilemma, decision, reducedMotion }: Props) {
           </motion.g>
         </g>
 
-        <motion.g animate={tramAnimate} transition={{ duration: dur, ease: 'easeInOut' }}>
+        <motion.g animate={tramAnimate} transition={tramTransition}>
           {decision && !reducedMotion && (
             <ellipse cx="14" cy="128" rx="12" ry="6" fill="#CBD5E1" opacity="0.58" />
           )}
