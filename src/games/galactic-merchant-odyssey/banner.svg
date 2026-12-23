@@ -2,7 +2,7 @@
   <defs>
     <style>
       .route { stroke-dasharray: 8 6; animation: flow 2.4s linear infinite; }
-      .ship { animation: glide 3.2s ease-in-out infinite; }
+      .ship { transform-box: fill-box; transform-origin: center; animation: glide 3.2s ease-in-out infinite; }
       @keyframes flow { to { stroke-dashoffset: -28; } }
       @keyframes glide { 0%, 100% { transform: translate(0px, 0px); } 50% { transform: translate(8px, -5px); } }
       @media (prefers-reduced-motion: reduce) { .route, .ship { animation: none; } }
