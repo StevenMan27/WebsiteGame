@@ -117,7 +117,7 @@ export function CanvasCosmos({ visual }: Props) {
     <canvas
       ref={canvasRef}
       className="pointer-events-none fixed inset-0 h-full w-full"
-      aria-hidden
+      aria-hidden={true}
     />
   );
 }
