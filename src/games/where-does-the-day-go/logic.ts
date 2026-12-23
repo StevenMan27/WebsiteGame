@@ -1,3 +1,5 @@
+import { clampFinite } from '../../engine/security';
+
 export const DAY_HOURS = 24;
 export const LIFESPAN_YEARS = 80;
 export const STEP_HOURS = 0.25;
@@ -83,7 +85,7 @@ export const DAY_PRESETS: readonly DayPreset[] = [
 ];
 
 export function roundQuarter(hours: number): number {
-  const safe = Number.isFinite(hours) ? Math.max(0, Math.min(DAY_HOURS, hours)) : 0;
+  const safe = clampFinite(hours, 0, DAY_HOURS, 0);
   return Math.round(safe * 4) / 4;
 }
 
