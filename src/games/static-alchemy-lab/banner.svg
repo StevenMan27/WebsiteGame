@@ -18,7 +18,7 @@
     .bubble {
       transform-box: fill-box;
       transform-origin: center;
-      animation: rise 2.4s ease-in infinite;
+      animation: rise 2.4s ease-out infinite;
     }
     .bubble2 { animation-delay: 0.9s; }
     @keyframes floatDrop {
@@ -37,6 +37,22 @@
       0% { transform: translateY(8px); opacity: 0; }
       35% { opacity: 0.95; }
       100% { transform: translateY(-28px); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .floatL,
+      .floatR,
+      .gem,
+      .bubble {
+        animation: none;
+      }
+      .floatL,
+      .floatR,
+      .gem {
+        transform: none;
+      }
+      .bubble {
+        opacity: 0.7;
+      }
     }
   </style>
   <rect width="400" height="225" fill="#F8FAFC"/>
