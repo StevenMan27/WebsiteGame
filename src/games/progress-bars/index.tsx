@@ -5,6 +5,7 @@ import { useSound } from '../../engine/useSound';
 import { useStorageState } from '../../engine/useStorage';
 import { sanitizeUserText } from '../../engine/security';
 import { TrashIcon } from '../../app/components/Icons';
+import { MoonPhaseSvg, ProgressBarFill } from './ProgressBar';
 import {
   computeTimeBars,
   CUSTOM_TARGETS_KEY,
@@ -14,46 +15,6 @@ import {
   validateCustomTargets,
   type CustomTarget,
 } from './logic';
-
-function MoonPhaseSvg({ phase }: { phase: number }) {
-  const p = ((phase % 1) + 1) % 1;
-  // Project illumination curve onto horizontal terminator ellipse radius.
-  const angle = p * Math.PI * 2;
-  const rx = Math.abs(Math.cos(angle)) * 11;
-  const waxing = p < 0.5;
-  const brightHalf = p > 0.25 && p < 0.75;
-  const sweepTerminator = brightHalf ? (waxing ? 0 : 1) : waxing ? 1 : 0;
-  const d = `M 14 3 A 11 11 0 0 ${waxing ? 1 : 0} 14 25 A ${rx.toFixed(2)} 11 0 0 ${sweepTerminator} 14 3 Z`;
-
-  return (
-    <svg viewBox="0 0 28 28" className="w-7 h-7 shrink-0" aria-hidden="true">
-      <circle cx="14" cy="14" r="11" fill="#1E293B" stroke="#0F172A" strokeWidth="1.5" />
-      <path d={d} fill="#FDE68A" />
-    </svg>
-  );
-}
-
-function ProgressBarFill({ percent, color }: { percent: number; color: string }) {
-  const clamped = Math.max(0, Math.min(100, percent));
-  return (
-    <div className="relative h-4 w-full rounded-[6px] border-2 border-[var(--border-strong)] bg-[var(--bg-subtle)] overflow-hidden">
-      <div
-        className="h-full origin-left"
-        style={{
-          backgroundColor: color,
-          transform: `scaleX(${clamped / 100})`,
-        }}
-      />
-      <div
-        className="absolute top-0 bottom-0 w-1.5 bg-white/70 pointer-events-none"
-        style={{
-          left: 0,
-          transform: `translateX(${Math.max(0, clamped - 1.5)}%)`,
-        }}
-      />
-    </div>
-  );
-}
 
 export default function ProgressBarsGame() {
   const sound = useSound();
@@ -125,10 +86,13 @@ export default function ProgressBarsGame() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-card)] border-2 border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[var(--shadow-md)] p-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-card)] border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[var(--shadow-md)] p-4">
         <div>
           <p className="text-xs font-semibold text-[var(--text-secondary)]">Waktu Sistem Lokal</p>
-          <p className="font-mono text-xl sm:text-2xl font-bold tabular-nums">
+          <p
+            aria-live="polite"
+            className="font-mono text-xl sm:text-2xl font-bold tabular-nums"
+          >
             {now.toLocaleTimeString('id-ID', { hour12: false })}
             <span className="text-sm font-medium text-[var(--text-secondary)] ml-2">
               {now.toLocaleDateString('id-ID', {
@@ -150,7 +114,7 @@ export default function ProgressBarsGame() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => handleTogglePrecision(digits)}
-                className={`tactile-btn-flat min-h-[44px] px-3.5 text-xs font-mono font-bold tabular-nums ${
+                className={`tactile-btn-flat min-h-[44px] touch-manipulation px-3.5 text-xs font-mono font-bold tabular-nums transition-colors duration-150 ease-[var(--ease-out-expo)] ${
                   active
                     ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
                     : 'bg-[var(--bg-subtle)] text-[var(--text-primary)]'
@@ -163,11 +127,14 @@ export default function ProgressBarsGame() {
         </div>
       </div>
 
-      <section aria-label="11 progress bar siklus waktu nyata" className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <section
+        aria-label="11 progress bar siklus waktu nyata"
+        className="grid grid-cols-1 md:grid-cols-2 gap-4"
+      >
         {bars.map((item) => (
           <article
             key={item.id}
-            className="rounded-[var(--radius-card)] border-2 border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[var(--shadow-sm)] p-4 space-y-2.5"
+            className="rounded-[var(--radius-card)] border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[var(--shadow-sm)] p-4 space-y-2.5"
           >
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-2.5 min-w-0">
@@ -184,7 +151,11 @@ export default function ProgressBarsGame() {
               </span>
             </div>
 
-            <ProgressBarFill percent={item.percent} color={item.accentColor} />
+            <ProgressBarFill
+              percent={item.percent}
+              color={item.accentColor}
+              label={item.label}
+            />
 
             <p className="text-xs font-mono text-[var(--text-secondary)] tabular-nums">
               {item.remainingText}
@@ -195,7 +166,7 @@ export default function ProgressBarsGame() {
 
       <section
         aria-label="Target countdown pribadi"
-        className="rounded-[var(--radius-card)] border-2 border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[var(--shadow-md)] p-4 sm:p-5 space-y-4"
+        className="rounded-[var(--radius-card)] border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[var(--shadow-md)] p-4 sm:p-5 space-y-4"
       >
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="text-lg font-bold">Target Countdown Pribadi</h2>
@@ -204,7 +175,10 @@ export default function ProgressBarsGame() {
           </span>
         </div>
 
-        <form onSubmit={handleAddTarget} className="grid grid-cols-1 sm:grid-cols-[1fr_220px_auto] gap-2.5">
+        <form
+          onSubmit={handleAddTarget}
+          className="grid grid-cols-1 sm:grid-cols-[1fr_220px_auto] gap-2.5"
+        >
           <div>
             <label htmlFor="pb-target-label" className="sr-only">
               Nama target countdown
@@ -214,9 +188,9 @@ export default function ProgressBarsGame() {
               type="text"
               maxLength={MAX_TARGET_LABEL_LEN}
               value={newLabel}
-              onChange={(e) => setNewLabel(e.target.value)}
+              onChange={(e) => setNewLabel(sanitizeUserText(e.target.value, MAX_TARGET_LABEL_LEN))}
               placeholder="Contoh: Ulang Tahun, Wisuda, Liburan..."
-              className="w-full min-h-[44px] px-3 text-sm rounded-[var(--radius-control)] border-2 border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-primary)]"
+              className="w-full min-h-[44px] touch-manipulation px-3 text-sm rounded-[var(--radius-control)] border border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-primary)]"
             />
           </div>
 
@@ -227,15 +201,16 @@ export default function ProgressBarsGame() {
             <input
               id="pb-target-date"
               type="datetime-local"
+              maxLength={32}
               value={newDate}
               onChange={(e) => setNewDate(e.target.value)}
-              className="w-full min-h-[44px] px-3 text-sm font-mono rounded-[var(--radius-control)] border-2 border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-primary)]"
+              className="w-full min-h-[44px] touch-manipulation px-3 text-sm font-mono rounded-[var(--radius-control)] border border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-primary)]"
             />
           </div>
 
           <button
             type="submit"
-            className="tactile-btn min-h-[44px] px-5 text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)] whitespace-nowrap"
+            className="tactile-btn min-h-[44px] touch-manipulation px-5 text-sm font-bold bg-[var(--accent)] text-[var(--accent-ink)] whitespace-nowrap"
           >
             Tambah Target
           </button>
@@ -252,7 +227,7 @@ export default function ProgressBarsGame() {
             {customStatuses.map(({ target, percent, reached, remainingText }) => (
               <div
                 key={target.id}
-                className="rounded-[var(--radius-control)] border-2 border-[var(--border-strong)] bg-[var(--bg-subtle)] p-3 space-y-2"
+                className="rounded-[var(--radius-control)] border border-[var(--border-strong)] bg-[var(--bg-subtle)] p-3 space-y-2"
               >
                 <div className="flex items-center justify-between gap-2">
                   <div className="min-w-0">
@@ -269,7 +244,7 @@ export default function ProgressBarsGame() {
                       type="button"
                       onClick={() => handleRemoveTarget(target.id)}
                       aria-label={`Hapus target ${target.label}`}
-                      className="tactile-btn-flat min-w-[40px] min-h-[40px] flex items-center justify-center bg-[var(--bg-surface)] text-[var(--status-danger)]"
+                      className="tactile-btn-flat min-w-[44px] min-h-[44px] touch-manipulation flex items-center justify-center bg-[var(--bg-surface)] text-[var(--status-danger)]"
                     >
                       <TrashIcon className="w-4 h-4" />
                     </button>
@@ -278,6 +253,7 @@ export default function ProgressBarsGame() {
                 <ProgressBarFill
                   percent={percent}
                   color={reached ? '#15803D' : '#2563EB'}
+                  label={`Progres target ${target.label}`}
                 />
               </div>
             ))}
