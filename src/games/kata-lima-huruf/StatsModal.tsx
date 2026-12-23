@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { useAppContext } from '../../app/components/AppContext';
 import { ResetIcon, TrophyIcon } from '../../app/components/Icons';
@@ -14,28 +14,69 @@ interface Props {
   isDaily: boolean;
 }
 
+const FOCUSABLE = 'button:not([disabled]), [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+
 export function StatsModal({ stats, target, phase, onClose, onPlayAgain, isDaily }: Props) {
   const { reducedMotion } = useAppContext();
   const winRate = stats.played === 0 ? 0 : Math.round((stats.won / stats.played) * 100);
   const maxBar = Math.max(1, ...stats.dist);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
   useEffect(() => {
+    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const node = dialogRef.current;
+    if (node) {
+      const first = node.querySelector<HTMLElement>(FOCUSABLE);
+      (first ?? node).focus();
+    }
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onCloseRef.current();
+        return;
+      }
+      if (e.key !== 'Tab' || !dialogRef.current) return;
+      const items = Array.from(dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE));
+      if (items.length === 0) {
+        e.preventDefault();
+        return;
+      }
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (!first || !last) return;
+      const active = document.activeElement;
+      if (e.shiftKey && (active === first || active === dialogRef.current)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && active === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [onClose]);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      if (previous && previous.isConnected) previous.focus();
+    };
+  }, []);
 
   return (
     <motion.div
+      ref={dialogRef}
       role="dialog"
-      aria-label="Statistik Kata Lima Huruf"
+      aria-modal="true"
+      aria-labelledby="k5-stats-title"
+      tabIndex={-1}
       initial={reducedMotion ? false : { opacity: 0, scale: 0.97, y: 6 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       transition={{ duration: reducedMotion ? 0 : 0.2, ease: EASE_OUT_EXPO }}
       className="space-y-4 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-md)]"
     >
+      <h2 id="k5-stats-title" className="sr-only">
+        Statistik Kata Lima Huruf
+      </h2>
       {phase !== 'stats' && (
         <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-subtle)] p-3.5 text-center">
           <p className="font-display text-xl font-bold text-[var(--text-primary)]">
@@ -56,7 +97,7 @@ export function StatsModal({ stats, target, phase, onClose, onPlayAgain, isDaily
         ].map((item) => (
           <div key={item.label} className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-subtle)] p-2.5">
             <div className="flex items-center justify-center gap-0.5 text-xl font-bold">
-              {item.trophy && <TrophyIcon className="h-4 w-4 text-[#D97706]" />}
+              {item.trophy && <TrophyIcon className="h-4 w-4 text-[#B45309]" aria-hidden="true" />}
               {item.value}
             </div>
             <div className="text-[10px] font-semibold uppercase text-[var(--text-secondary)]">{item.label}</div>
@@ -94,7 +135,7 @@ export function StatsModal({ stats, target, phase, onClose, onPlayAgain, isDaily
             onClick={onPlayAgain}
             className="inline-flex min-h-[44px] touch-manipulation items-center gap-1.5 rounded-xl bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] transition-colors [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--accent-hover)]"
           >
-            <ResetIcon className="h-4 w-4" />
+            <ResetIcon className="h-4 w-4" aria-hidden="true" />
             {isDaily ? 'Coba Mode Bebas' : 'Kata Baru'}
           </button>
         )}
