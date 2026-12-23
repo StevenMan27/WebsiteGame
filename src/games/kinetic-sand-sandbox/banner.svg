@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" role="img" aria-label="Falling Sand Sandbox">
   <style>
-    .drop{animation:fall 1.6s linear infinite}
+    .drop{animation:fall 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
     @keyframes fall{from{transform:translateY(-12px);opacity:1}to{transform:translateY(26px);opacity:.2}}
-    @media (prefers-reduced-motion:reduce){.drop{animation:none}}
+    @media (prefers-reduced-motion: reduce){.drop{animation:none}}
   </style>
   <rect width="400" height="225" fill="#0B1120"/>
   <path d="M150 28H250L210 108L250 186H150L190 108Z" fill="rgba(30,41,59,0.6)" stroke="#CBD5E1" stroke-width="3.5"/>
