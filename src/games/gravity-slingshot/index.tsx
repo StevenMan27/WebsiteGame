@@ -135,7 +135,7 @@ export default function GravitySlingshot() {
 
     const sx = metrics.width / WORLD_W;
     const sy = metrics.height / WORLD_H;
-    clear('#070B14');
+    clear();
     ctx.save();
     ctx.scale(sx, sy);
 
@@ -231,28 +231,34 @@ export default function GravitySlingshot() {
 
   return (
     <div className="mx-auto max-w-4xl space-y-3 p-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs font-bold tabular-nums text-[var(--ink)]">
-        <span className="border-2 border-[var(--border)] bg-[var(--surface)] px-3 py-1">Level {level.id}/15 — {level.name}</span>
-        <span className="flex items-center gap-1 border-2 border-[var(--border)] bg-[var(--surface)] px-3 py-1">
+      <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs font-bold tabular-nums text-[var(--text-primary)]">
+        <span className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5">Level {level.id}/15 · {level.name}</span>
+        <span className="flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5">
           <TrophyIcon className="h-3.5 w-3.5 text-[#EAB308]" /> {totalStars}/45
         </span>
-        <button type="button" onClick={() => selectLevel(levelIdx)} className="flex items-center gap-1 border-2 border-[var(--border)] bg-[var(--surface)] px-3 py-1">
+        <button type="button" onClick={() => selectLevel(levelIdx)} className="flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 cursor-pointer">
           <ResetIcon className="h-3.5 w-3.5" /> Reset
         </button>
       </div>
 
-      <div className="relative overflow-hidden border-2 border-[var(--border)] bg-[#070B14] shadow-[4px_4px_0px_var(--shadow)]" style={{ aspectRatio: `${WORLD_W} / ${WORLD_H}` }}>
+      <div className="relative overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[#070B14] shadow-[var(--shadow-md)]" style={{ aspectRatio: `${WORLD_W} / ${WORLD_H}` }}>
+        <img
+          src="./images/space/universe.jpg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-35 mix-blend-screen"
+        />
         <canvas
           ref={canvasRef}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
           onPointerCancel={onPointerUp}
-          className="block h-full w-full cursor-crosshair touch-none select-none"
+          className="relative z-10 block h-full w-full cursor-crosshair touch-none select-none"
           aria-label="Arena gravitasi"
         />
         {phase === 'win' && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#070B14]/75 text-white">
+          <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-[#070B14]/75 text-white backdrop-blur-[2px]">
             <h2 className="font-display text-3xl font-extrabold">{statusMsg}</h2>
             <div className="flex gap-1">
               {[1, 2, 3].map((s) => (
@@ -260,8 +266,8 @@ export default function GravitySlingshot() {
               ))}
             </div>
             <div className="flex gap-2">
-              <button type="button" onClick={() => selectLevel(levelIdx)} className="border-2 border-white px-4 py-2 font-bold">Ulangi</button>
-              <button type="button" onClick={() => selectLevel((levelIdx + 1) % SLINGSHOT_LEVELS.length)} className="border-2 border-white bg-[#2563EB] px-4 py-2 font-bold">
+              <button type="button" onClick={() => selectLevel(levelIdx)} className="rounded-full border border-white/40 px-5 py-2 font-bold cursor-pointer">Ulangi</button>
+              <button type="button" onClick={() => selectLevel((levelIdx + 1) % SLINGSHOT_LEVELS.length)} className="rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] px-5 py-2 font-bold cursor-pointer">
                 {levelIdx + 1 < SLINGSHOT_LEVELS.length ? 'Level Berikutnya' : 'Kembali ke Level 1'}
               </button>
             </div>
@@ -269,7 +275,7 @@ export default function GravitySlingshot() {
         )}
       </div>
 
-      <p className="text-center font-mono text-xs text-[var(--muted)]">{statusMsg} (Percobaan: {attempts})</p>
+      <p className="text-center font-mono text-xs text-[var(--text-secondary)]">{statusMsg} (Percobaan: {attempts})</p>
 
       <div className="flex flex-wrap gap-1.5">
         {SLINGSHOT_LEVELS.map((lv, idx) => (
@@ -277,8 +283,8 @@ export default function GravitySlingshot() {
             key={lv.id}
             type="button"
             onClick={() => selectLevel(idx)}
-            className={`border-2 border-[var(--border)] px-2.5 py-1 font-mono text-xs font-bold ${
-              idx === levelIdx ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : (starsMap[String(lv.id)] ?? 0) > 0 ? 'bg-[#DCFCE7] text-[#14532D]' : 'bg-[var(--surface)] text-[var(--ink)]'
+            className={`rounded-lg border px-2.5 py-1 font-mono text-xs font-bold cursor-pointer ${
+              idx === levelIdx ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]' : (starsMap[String(lv.id)] ?? 0) > 0 ? 'border-[#16A34A] bg-[#DCFCE7] text-[#14532D]' : 'border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)]'
             }`}
           >
             {lv.id}
