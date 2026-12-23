@@ -1,6 +1,7 @@
 import { COSMIC_ERAS } from '../data';
-import { MAX_OBJECT_INDEX, getEraForIndex, getObjectAt } from '../engine';
+import { MAX_OBJECT_INDEX, formatIdDistanceMeters, getEraForIndex, getObjectAt } from '../engine';
 import { SPACE_PHOTO_MAP } from '../photoMap';
+import { clampFinite } from '../../../engine/security';
 
 interface TimelineScrubberProps {
   currentIndex: number;
@@ -9,6 +10,8 @@ interface TimelineScrubberProps {
   onNext?: () => void;
   onToggleAutoTour?: () => void;
   onSelectIndex: (index: number) => void;
+  onPauseIntent?: () => void;
+  onResumeIntent?: () => void;
 }
 
 export function TimelineScrubber({
@@ -18,6 +21,8 @@ export function TimelineScrubber({
   onNext,
   onToggleAutoTour,
   onSelectIndex,
+  onPauseIntent,
+  onResumeIntent,
 }: TimelineScrubberProps) {
   const object = getObjectAt(currentIndex);
   const activeEra = getEraForIndex(currentIndex);
@@ -29,6 +34,10 @@ export function TimelineScrubber({
   return (
     <nav
       aria-label="Kontrol dan Timeline 8 Era Kosmik"
+      onPointerEnter={onPauseIntent}
+      onPointerLeave={onResumeIntent}
+      onFocus={onPauseIntent}
+      onBlur={onResumeIntent}
       className="fixed bottom-0 left-0 right-0 z-30 border-t border-white/10 bg-[#0B1120]/90 backdrop-blur-md px-3 sm:px-6 pt-2.5 pb-[max(0.65rem,env(safe-area-inset-bottom))]"
     >
       <div className="mx-auto flex max-w-[1160px] flex-col gap-1.5">
@@ -47,7 +56,7 @@ export function TimelineScrubber({
           <div className="relative flex flex-1 items-center">
             <div className="pointer-events-none absolute left-0 right-0 h-1.5 overflow-hidden rounded-full bg-white/15">
               <div
-                className="h-full origin-left rounded-full bg-[#3B82F6] transition-transform duration-150"
+                className="h-full origin-left rounded-full bg-[#3B82F6] transition-transform duration-150 ease-[var(--ease-out-expo)] motion-reduce:transition-none"
                 style={{ transform: `scaleX(${progress})` }}
               />
             </div>
@@ -57,9 +66,10 @@ export function TimelineScrubber({
               max={MAX_OBJECT_INDEX}
               step={1}
               value={currentIndex}
-              onChange={(e) => onSelectIndex(Number(e.target.value))}
+              onChange={(e) => onSelectIndex(Math.round(clampFinite(Number(e.target.value), 0, MAX_OBJECT_INDEX, currentIndex)))}
               aria-label="Geser indeks objek kosmik dari 1 hingga 56"
-              className="relative h-8 w-full cursor-pointer bg-transparent accent-[#3B82F6]"
+              aria-valuetext={`${object.name}, ${formatIdDistanceMeters(object.sizeMeters)}`}
+              className="relative min-h-[44px] w-full cursor-pointer touch-manipulation bg-transparent accent-[#3B82F6]"
             />
           </div>
 
@@ -69,7 +79,7 @@ export function TimelineScrubber({
               disabled={isFirst}
               onClick={onPrev}
               aria-label="Objek sebelumnya"
-              className="inline-flex min-h-[44px] min-w-[44px] touch-manipulation items-center justify-center rounded-xl border border-white/15 bg-white/5 text-base font-bold text-[#F8FAFC] transition-colors disabled:opacity-35 [@media(hover:hover)_and_(pointer:fine)]:enabled:hover:bg-white/12"
+              className="inline-flex min-h-[44px] min-w-[44px] touch-manipulation items-center justify-center rounded-xl border border-white/15 bg-white/5 text-base font-bold text-[#F8FAFC] transition-colors ease-[var(--ease-out-expo)] motion-reduce:transition-none disabled:opacity-35 [@media(hover:hover)_and_(pointer:fine)]:enabled:hover:bg-white/12"
             >
               ‹
             </button>
@@ -78,7 +88,7 @@ export function TimelineScrubber({
               onClick={onToggleAutoTour}
               aria-pressed={autoTour}
               aria-label={autoTour ? 'Jeda Auto-Tour' : 'Mulai Auto-Tour'}
-              className={`inline-flex min-h-[44px] touch-manipulation items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition-colors ${
+              className={`inline-flex min-h-[44px] min-w-[44px] touch-manipulation items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition-colors ease-[var(--ease-out-expo)] motion-reduce:transition-none ${
                 autoTour
                   ? 'border-[#3B82F6] bg-[#2563EB] text-white'
                   : 'border-white/15 bg-white/5 text-[#F8FAFC] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/12'
@@ -98,7 +108,7 @@ export function TimelineScrubber({
               disabled={isLast}
               onClick={onNext}
               aria-label="Objek berikutnya"
-              className="inline-flex min-h-[44px] min-w-[44px] touch-manipulation items-center justify-center rounded-xl border border-white/15 bg-white/5 text-base font-bold text-[#F8FAFC] transition-colors disabled:opacity-35 [@media(hover:hover)_and_(pointer:fine)]:enabled:hover:bg-white/12"
+              className="inline-flex min-h-[44px] min-w-[44px] touch-manipulation items-center justify-center rounded-xl border border-white/15 bg-white/5 text-base font-bold text-[#F8FAFC] transition-colors ease-[var(--ease-out-expo)] motion-reduce:transition-none disabled:opacity-35 [@media(hover:hover)_and_(pointer:fine)]:enabled:hover:bg-white/12"
             >
               ›
             </button>
@@ -115,7 +125,8 @@ export function TimelineScrubber({
                   type="button"
                   onClick={() => onSelectIndex(era.startIndex)}
                   aria-current={isActive ? 'step' : undefined}
-                  className={`min-h-[40px] shrink-0 touch-manipulation whitespace-nowrap rounded-lg border px-2.5 sm:px-3 text-[11px] font-semibold transition-colors ${
+                  aria-label={`Era ${era.id}: ${era.shortName}`}
+                  className={`min-h-[44px] min-w-[44px] shrink-0 touch-manipulation whitespace-nowrap rounded-lg border px-2.5 sm:px-3 text-[11px] font-semibold transition-colors ease-[var(--ease-out-expo)] motion-reduce:transition-none ${
                     isActive
                       ? 'border-[#3B82F6] bg-[#2563EB] text-white'
                       : 'border-white/12 bg-white/5 text-white/80 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/12'
