@@ -48,11 +48,21 @@ export const ACT_BOSSES: readonly SpireEnemyDef[] = [
   { id: 'boss3', name: 'Jantung Menara', act: 3, tier: 'boss', hp: 310, color: '#FDE047', intents: [{ type: 'attack', value: 26, label: 'Serang 26' }, { type: 'buff', value: 3, label: '+3 Strength' }, { type: 'attack', value: 30, label: 'Serang 30' }] },
 ];
 
+const FALLBACK_BOSS: SpireEnemyDef = {
+  id: 'boss1', name: 'Penjaga Gerbang Besi', act: 1, tier: 'boss', hp: 135, color: '#F59E0B',
+  intents: [{ type: 'attack', value: 14, label: 'Serang 14' }, { type: 'defend', value: 18, label: 'Block 18' }, { type: 'buff', value: 2, label: '+2 Strength' }],
+};
+
+const FALLBACK_ENEMY: SpireEnemyDef = {
+  id: 'e01', name: 'Lendir Gua', act: 1, tier: 'normal', hp: 38, color: '#22C55E',
+  intents: [{ type: 'attack', value: 7, label: 'Serang 7' }, { type: 'defend', value: 6, label: 'Block 6' }],
+};
+
 export function pickSpireEnemy(act: 1 | 2 | 3, tier: 'normal' | 'elite' | 'boss'): SpireEnemyDef {
   if (tier === 'boss') {
-    return ACT_BOSSES[act - 1] ?? (ACT_BOSSES[0] as SpireEnemyDef);
+    return ACT_BOSSES.find((b) => b.act === act) ?? FALLBACK_BOSS;
   }
   const pool = SPIRE_ENEMIES.filter((e) => e.act === act && e.tier === tier);
   const picked = pool[Math.floor(Math.random() * pool.length)];
-  return picked ?? (SPIRE_ENEMIES[0] as SpireEnemyDef);
+  return picked ?? FALLBACK_ENEMY;
 }
