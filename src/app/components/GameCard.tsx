@@ -61,7 +61,7 @@ export function GameCard({ entry, isFavorite, onToggleFavorite }: GameCardProps)
 
       <div className="px-3.5 py-3 flex items-center justify-between gap-2 min-w-0">
         <Link to={`/play/${meta.slug}`} className="min-w-0 flex-1">
-          <h3 className="text-sm font-bold leading-snug text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors truncate">
+          <h3 className="text-sm font-bold leading-snug text-[var(--text-primary)] transition-colors truncate [@media(hover:hover)_and_(pointer:fine)]:group-hover:text-[var(--accent)]">
             {meta.title}
           </h3>
           <p className="text-xs font-medium text-[var(--text-secondary)] truncate mt-0.5">
@@ -80,7 +80,7 @@ export function GameCard({ entry, isFavorite, onToggleFavorite }: GameCardProps)
           onClick={() => onToggleFavorite(meta.slug)}
           className={`shrink-0 min-w-[44px] min-h-[44px] touch-manipulation flex items-center justify-center rounded-full transition-colors ${
             isFavorite
-              ? 'bg-[#FEF3C7] text-[#B45309]'
+              ? 'bg-[var(--status-warning)] text-[var(--status-solid-ink)]'
               : 'text-[var(--text-secondary)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--bg-subtle)] [@media(hover:hover)_and_(pointer:fine)]:hover:text-[var(--text-primary)]'
           }`}
         >
