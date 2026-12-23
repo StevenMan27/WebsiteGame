@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 4 - Multi-Agent Fix-All + Migrasi Console Shelf x Soft Modern + Re-Audit UI/UX Internasional (Tahap 0 Foundation)
 - **Total Game Selesai:** `70/70` (Tahap 1 migrasi per game berjalan)
-- **File Terakhir Di-Push:** `src/games/mastermind-codebreaker/logic.ts` (hapus cast `as number`, kontras teks peg AA)
+- **File Terakhir Di-Push:** `src/games/mastermind-codebreaker/GameBoard.tsx` (baru: ekstrak papan; border-2 -> border, transition-all -> eksplisit, hover media query, target 44px)
 - **Status Build & Security Audit:** typecheck 0 error, build lulus, npm audit --omit=dev 0 vuln (QA final `synthmon-league`)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Commit `mastermind-codebreaker` GameBoard.tsx & index.tsx
+- **TUGAS PERSIS BERIKUTNYA:** Commit `mastermind-codebreaker` index.tsx
 
 ---
 
