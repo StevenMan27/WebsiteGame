@@ -85,7 +85,7 @@ export default function AbyssalRogueCrawler() {
     for (const msg of ai.logs) pushLog(msg);
     if (ai.totalDmg > 0) {
       spawnPopup(nextPos.x, nextPos.y, `-${ai.totalDmg}`, '#F87171');
-      if (ai.bossHit) setShakeUntil(performance.now() + 200);
+      if (ai.bossHit && !reducedMotion) setShakeUntil(performance.now() + 200);
       sound.error();
     }
     const visFloor = updateVisibility({ ...nextFloor, enemies: ai.nextEnemies }, nextPos, heroStats.vision);
@@ -98,7 +98,7 @@ export default function AbyssalRogueCrawler() {
       return;
     }
     setSave({ ...ticked, hp: nextHp });
-  }, [persist, pushLog, sound, spawnPopup]);
+  }, [persist, pushLog, reducedMotion, sound, spawnPopup]);
 
   const moveOrAttack = useCallback((dx: number, dy: number) => {
     const curSave = saveRef.current;
@@ -257,9 +257,14 @@ export default function AbyssalRogueCrawler() {
 
   const hud = (
     <>
-      <span className="px-2.5 py-1 rounded-[6px] border-2 border-[var(--border-strong)] bg-[var(--accent-soft)] text-[var(--accent-soft-ink)] font-bold">{save.runActive ? `Lt.${save.floor}` : 'Desa'}</span>
-      <span className="px-2.5 py-1 rounded-[6px] border-2 border-[var(--border-strong)] bg-[#FEE2E2] text-[#7F1D1D] font-bold">HP {save.hp}/{stats.maxHp}</span>
-      <span className="hidden sm:inline px-2.5 py-1 rounded-[6px] border-2 border-[var(--border-strong)] bg-[var(--bg-subtle)]">{save.soulShards} Shards</span>
+      <span className="px-2.5 py-1 rounded-[6px] border border-[var(--border-strong)] bg-[var(--accent-soft)] text-[var(--accent-soft-ink)] font-bold">{save.runActive ? `Lt.${save.floor}` : 'Desa'}</span>
+      <span className="px-2.5 py-1 rounded-[6px] border border-[var(--border-strong)] bg-[#FEE2E2] text-[#7F1D1D] font-bold">HP {save.hp}/{stats.maxHp}</span>
+      <span className="hidden sm:inline px-2.5 py-1 rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-subtle)]">{save.soulShards} Shards</span>
+      <span role="status" aria-live="polite" className="sr-only">
+        {save.runActive
+          ? `Lantai ${save.floor}, HP ${save.hp} dari ${stats.maxHp}. ${logs[0] ?? ''}`
+          : `Di Desa, ${save.soulShards} Soul Shards.`}
+      </span>
     </>
   );
 
