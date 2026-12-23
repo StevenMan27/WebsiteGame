@@ -8,22 +8,17 @@ import { useCanvas } from '../../engine/useCanvas';
 import { useGameLoop } from '../../engine/useGameLoop';
 import { useSound } from '../../engine/useSound';
 import { readBestScore, updateBestScore } from '../../engine/useStorage';
-import { brickRect, createBrickGame, stepBrickGame } from './engine';
-import type { BrickGameState, PowerUpKind } from './engine';
+import { createBrickGame, stepBrickGame } from './engine';
+import type { BrickGameState } from './engine';
+import { drawScene } from './render';
 import { TOTAL_STAGES } from './stages';
 
 const SLUG = 'brick-breaker-overdrive';
-const PU_BADGE: Record<PowerUpKind, { label: string; color: string }> = {
-  multi: { label: 'x3', color: '#38BDF8' },
-  wide: { label: 'W+', color: '#4ADE80' },
-  slow: { label: 'SL', color: '#FACC15' },
-  life: { label: '+1', color: '#F472B6' },
-};
 
 export default function BrickBreakerOverdrive() {
   const { reducedMotion } = useAppContext();
   const sound = useSound();
-  const { canvasRef, metrics, getContext, clear } = useCanvas();
+  const { canvasRef, metrics, getContext, clear } = useCanvas({ touchNone: true });
 
   const [phase, setPhase] = useState<'menu' | 'playing' | 'gameover'>('menu');
   const [hud, setHud] = useState({ score: 0, stage: 1, lives: 3 });
@@ -35,19 +30,30 @@ export default function BrickBreakerOverdrive() {
   const shakeRef = useRef<ScreenShake>(new ScreenShake());
   const hitStopRef = useRef<HitStop>(new HitStop());
   const keysRef = useRef<{ left: boolean; right: boolean }>({ left: false, right: false });
+  const draggingRef = useRef<number | null>(null);
   const hudKeyRef = useRef<string>('');
 
   const startGame = useCallback(() => {
     const w = metrics.width > 0 ? metrics.width : 520;
     const h = metrics.height > 0 ? metrics.height : 460;
     stateRef.current = createBrickGame(w, h, 1);
+    draggingRef.current = null;
     poolRef.current.clear();
+    shakeRef.current.reset();
+    hitStopRef.current.reset();
     hudKeyRef.current = '';
     setHud({ score: 0, stage: 1, lives: 3 });
     setIsNewBest(false);
     setPhase('playing');
     sound.click();
   }, [metrics.height, metrics.width, sound]);
+
+  useEffect(() => {
+    if (!reducedMotion) return;
+    poolRef.current.clear();
+    shakeRef.current.reset();
+    hitStopRef.current.reset();
+  }, [reducedMotion]);
 
   useEffect(() => {
     const onDown = (e: KeyboardEvent): void => {
@@ -58,11 +64,17 @@ export default function BrickBreakerOverdrive() {
       if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keysRef.current.left = false;
       if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keysRef.current.right = false;
     };
+    const onBlur = (): void => {
+      keysRef.current.left = false;
+      keysRef.current.right = false;
+    };
     window.addEventListener('keydown', onDown);
     window.addEventListener('keyup', onUp);
+    window.addEventListener('blur', onBlur);
     return () => {
       window.removeEventListener('keydown', onDown);
       window.removeEventListener('keyup', onUp);
+      window.removeEventListener('blur', onBlur);
     };
   }, []);
 
@@ -72,6 +84,40 @@ export default function BrickBreakerOverdrive() {
     const rect = e.currentTarget.getBoundingClientRect();
     const px = e.clientX - rect.left;
     st.paddleX = Math.max(0, Math.min(st.width - st.paddleW, px - st.paddleW / 2));
+  };
+
+  const handlePointerDown = (e: PointerEvent<HTMLCanvasElement>): void => {
+    if (phase !== 'playing') return;
+    draggingRef.current = e.pointerId;
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      // Capture can fail when the pointer is already gone.
+    }
+    movePaddleTo(e);
+  };
+
+  const handlePointerMove = (e: PointerEvent<HTMLCanvasElement>): void => {
+    if (phase !== 'playing') return;
+    const active = draggingRef.current;
+    if (active !== null) {
+      if (active !== e.pointerId) return;
+    } else if (e.pointerType !== 'mouse') {
+      return;
+    }
+    movePaddleTo(e);
+  };
+
+  const releaseDrag = (e: PointerEvent<HTMLCanvasElement>): void => {
+    if (draggingRef.current !== e.pointerId) return;
+    draggingRef.current = null;
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      try {
+        e.currentTarget.releasePointerCapture(e.pointerId);
+      } catch {
+        // Capture may already be released by the browser.
+      }
+    }
   };
 
   useGameLoop((dt) => {
@@ -99,7 +145,7 @@ export default function BrickBreakerOverdrive() {
           }
           if (hit.bomb) {
             hitStopRef.current.trigger(0.035);
-            shakeRef.current.trigger(6, 0.16);
+            shakeRef.current.trigger(6, 0.16, 0, 0, reducedMotion);
             sound.explosion();
           } else {
             sound.combo(Math.min(10, st.combo), 320);
@@ -113,6 +159,7 @@ export default function BrickBreakerOverdrive() {
           setIsNewBest(better);
           setBestScore(readBestScore(SLUG)?.value ?? st.score);
           setPhase('gameover');
+          draggingRef.current = null;
           sound.error();
         }
         const key = `${st.score}|${st.stage}|${st.lives}`;
@@ -123,102 +170,52 @@ export default function BrickBreakerOverdrive() {
       }
     }
 
-    const shake = reducedMotion ? { x: 0, y: 0 } : shakeRef.current.update(dt);
+    const shake = shakeRef.current.update(dt, reducedMotion);
     clear('#0B1120');
     ctx.save();
     ctx.translate(shake.x, shake.y);
-
-    if (st) {
-      for (const b of st.bricks) {
-        const r = brickRect(st, b);
-        ctx.fillStyle = b.color;
-        ctx.fillRect(r.x, r.y, r.w, r.h);
-        ctx.strokeStyle = b.kind === 'bomb' ? '#FEF08A' : '#0F172A';
-        ctx.lineWidth = b.kind === 'steel' ? 2.5 : 1.5;
-        ctx.strokeRect(r.x, r.y, r.w, r.h);
-        if (b.kind === 'steel' && b.hp > 0) {
-          ctx.fillStyle = '#FFFFFF';
-          ctx.font = '700 10px "JetBrains Mono", monospace';
-          ctx.textAlign = 'center';
-          ctx.fillText(String(b.hp), r.x + r.w / 2, r.y + r.h / 2 + 3.5);
-        } else if (b.kind === 'bomb') {
-          ctx.fillStyle = '#FEF08A';
-          ctx.font = '800 10px "JetBrains Mono", monospace';
-          ctx.textAlign = 'center';
-          ctx.fillText('!', r.x + r.w / 2, r.y + r.h / 2 + 3.5);
-        }
-      }
-
-      for (const p of st.powerUps) {
-        const badge = PU_BADGE[p.kind];
-        ctx.fillStyle = badge.color;
-        ctx.fillRect(p.x - 14, p.y - 9, 28, 18);
-        ctx.strokeStyle = '#0F172A';
-        ctx.lineWidth = 2;
-        ctx.strokeRect(p.x - 14, p.y - 9, 28, 18);
-        ctx.fillStyle = '#0F172A';
-        ctx.font = '800 10px "JetBrains Mono", monospace';
-        ctx.textAlign = 'center';
-        ctx.fillText(badge.label, p.x, p.y + 3.5);
-      }
-
-      // Paddle
-      ctx.fillStyle = st.wideTimer > 0 ? '#4ADE80' : '#2563EB';
-      ctx.fillRect(st.paddleX, st.height - 28, st.paddleW, st.paddleH);
-      ctx.strokeStyle = '#FFFFFF';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(st.paddleX, st.height - 28, st.paddleW, st.paddleH);
-
-      // Ball trails & balls
-      for (const ball of st.balls) {
-        ball.trail.forEach((pt, idx) => {
-          const alpha = (idx + 1) / (ball.trail.length + 2) * 0.45;
-          ctx.fillStyle = `rgba(56,189,248,${alpha.toFixed(2)})`;
-          ctx.beginPath();
-          ctx.arc(pt.x, pt.y, ball.r * 0.72, 0, Math.PI * 2);
-          ctx.fill();
-        });
-        ctx.fillStyle = '#FFFFFF';
-        ctx.beginPath();
-        ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = '#38BDF8';
-        ctx.lineWidth = 2;
-        ctx.stroke();
-      }
+    drawScene(ctx, st, reducedMotion);
+    if (!reducedMotion) {
+      poolRef.current.update(dt);
+      poolRef.current.render(ctx);
     }
-
-    poolRef.current.update(dt);
-    poolRef.current.render(ctx);
     ctx.restore();
   });
 
   return (
     <div className="mx-auto max-w-2xl space-y-3 p-4">
-      <div className="grid grid-cols-4 gap-2 font-mono tabular-nums">
-        <div className="border-2 border-[var(--border)] bg-[var(--surface)] px-2.5 py-2 text-[var(--ink)]">
+      <div
+        className="grid grid-cols-4 gap-2 font-mono tabular-nums"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        <div className="border border-[var(--border)] bg-[var(--surface)] px-2.5 py-2 text-[var(--ink)]">
           <div className="text-[10px] uppercase text-[var(--muted)]">Skor</div>
           <div className="text-lg font-bold">{hud.score}</div>
         </div>
-        <div className="border-2 border-[var(--border)] bg-[var(--surface)] px-2.5 py-2 text-[var(--ink)]">
+        <div className="border border-[var(--border)] bg-[var(--surface)] px-2.5 py-2 text-[var(--ink)]">
           <div className="text-[10px] uppercase text-[var(--muted)]">Stage</div>
           <div className="text-lg font-bold">{hud.stage > TOTAL_STAGES ? `∞${hud.stage}` : `${hud.stage}/${TOTAL_STAGES}`}</div>
         </div>
-        <div className="border-2 border-[var(--border)] bg-[var(--surface)] px-2.5 py-2 text-[var(--ink)]">
+        <div className="border border-[var(--border)] bg-[var(--surface)] px-2.5 py-2 text-[var(--ink)]">
           <div className="text-[10px] uppercase text-[var(--muted)]">Nyawa</div>
-          <div className="text-lg font-bold text-[#DC2626]">{hud.lives}</div>
+          <div className="text-lg font-bold text-[var(--status-danger)]">{hud.lives}</div>
         </div>
-        <div className="border-2 border-[var(--border)] bg-[var(--surface)] px-2.5 py-2 text-[var(--ink)]">
+        <div className="border border-[var(--border)] bg-[var(--surface)] px-2.5 py-2 text-[var(--ink)]">
           <div className="flex items-center gap-1 text-[10px] uppercase text-[var(--muted)]"><TrophyIcon className="h-3 w-3" /> Best</div>
           <div className="text-lg font-bold">{bestScore}</div>
         </div>
       </div>
 
-      <div className="relative h-[460px] w-full overflow-hidden border-2 border-[var(--border)] bg-[#0B1120] shadow-[4px_4px_0px_var(--shadow)]">
+      <div className="relative h-[460px] w-full overflow-hidden border border-[var(--border)] bg-[#0B1120] shadow-[var(--shadow-md)]">
         <canvas
           ref={canvasRef}
-          onPointerMove={movePaddleTo}
-          onPointerDown={movePaddleTo}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={releaseDrag}
+          onPointerCancel={releaseDrag}
+          onLostPointerCapture={releaseDrag}
           className="block h-full w-full cursor-none touch-none select-none"
           aria-label="Arena Brick Breaker"
         />
@@ -236,7 +233,7 @@ export default function BrickBreakerOverdrive() {
             <button
               type="button"
               onClick={startGame}
-              className="flex items-center gap-2 border-2 border-white bg-[#2563EB] px-6 py-3 font-bold text-white shadow-[4px_4px_0px_#FFFFFF]"
+              className="flex min-h-[44px] min-w-[44px] cursor-pointer touch-manipulation items-center gap-2 border border-white bg-[#2563EB] px-6 py-3 font-bold text-white shadow-[var(--shadow-md)] transition-[transform,background-color] duration-150 ease-[var(--ease-out-expo)] active:scale-[0.97] motion-reduce:transform-none motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#1D4ED8]"
             >
               <ResetIcon className="h-4 w-4" />
               {phase === 'menu' ? 'Mulai Stage 1' : 'Main Lagi'}
