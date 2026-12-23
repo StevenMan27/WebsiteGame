@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 4 - Multi-Agent Fix-All + Migrasi Console Shelf x Soft Modern + Re-Audit UI/UX Internasional (Tahap 0 Foundation)
 - **Total Game Selesai:** `70/70` (Tahap 1 migrasi per game berjalan)
-- **File Terakhir Di-Push:** `src/games/design-next-phone/PhoneCanvas.tsx` (border-2 -> border, transisi flip/pop via `resolveTransition`)
+- **File Terakhir Di-Push:** `src/games/design-next-phone/index.tsx` (hard-offset shadow -> token, target 44px + touch-manipulation, hover media query, aria-live ringkasan)
 - **Status Build & Security Audit:** `typecheck` lulus (`0` error) setelah edit Tahap 0
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Commit `design-next-phone` index.tsx
+- **TUGAS PERSIS BERIKUTNYA:** Commit hasil sub-agen `im-not-a-robot` per file, lalu lanjut game berikutnya.
 
 ---
 

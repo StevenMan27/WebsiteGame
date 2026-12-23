@@ -88,19 +88,22 @@ export default function DesignNextPhone() {
   return (
     <div className="mx-auto max-w-6xl space-y-4 p-4">
       <div className="grid grid-cols-3 gap-2 font-mono tabular-nums">
-        <div className="border-2 border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-[var(--ink)]">
+        <div className="border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-[var(--ink)]">
           <div className="text-[11px] uppercase text-[var(--muted)]">Harga Jual</div>
           <div className="text-xl font-bold text-[var(--accent)]">{formatUsd(totals.price)}</div>
         </div>
-        <div className="border-2 border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-[var(--ink)]">
+        <div className="border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-[var(--ink)]">
           <div className="text-[11px] uppercase text-[var(--muted)]">Berat</div>
           <div className="text-xl font-bold">{totals.weight} g</div>
         </div>
-        <div className="border-2 border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-[var(--ink)]">
+        <div className="border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-[var(--ink)]">
           <div className="text-[11px] uppercase text-[var(--muted)]">Baterai</div>
           <div className="text-xl font-bold">{totals.battery} mAh</div>
         </div>
       </div>
+      <p className="sr-only" role="status" aria-live="polite">
+        {parts.length} komponen terpasang. Harga jual {formatUsd(totals.price)}.
+      </p>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1.15fr_1fr]">
         <div className="space-y-3">
@@ -111,23 +114,42 @@ export default function DesignNextPhone() {
                 type="button"
                 aria-pressed={sizeId === b.id}
                 onClick={() => setSizeId(b.id)}
-                className={`border-2 border-[var(--border)] px-3 py-1 text-xs font-bold ${
+                className={`inline-flex min-h-[44px] touch-manipulation items-center justify-center border border-[var(--border)] px-3 py-1 text-xs font-bold ${
                   sizeId === b.id ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'bg-[var(--surface)] text-[var(--ink)]'
                 }`}
               >
                 {b.label}
               </button>
             ))}
-            <button type="button" onClick={flipSide} className="border-2 border-[var(--border)] bg-[#0F172A] px-3 py-1 text-xs font-bold text-white">
+            <button
+              type="button"
+              onClick={flipSide}
+              className="inline-flex min-h-[44px] touch-manipulation items-center justify-center border border-[var(--border)] bg-[#0F172A] px-3 py-1 text-xs font-bold text-white"
+            >
               Balik: {side === 'back' ? 'Belakang' : 'Depan'}
             </button>
-            <button type="button" disabled={history.length === 0} onClick={undo} className="border-2 border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-xs font-bold text-[var(--ink)] disabled:opacity-40">
+            <button
+              type="button"
+              disabled={history.length === 0}
+              onClick={undo}
+              className="inline-flex min-h-[44px] touch-manipulation items-center justify-center border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-xs font-bold text-[var(--ink)] disabled:opacity-40"
+            >
               Undo
             </button>
-            <button type="button" disabled={selectedUid === null} onClick={deleteSelected} aria-label="Hapus komponen terpilih" className="flex items-center gap-1 border-2 border-[var(--border)] bg-[#FEE2E2] px-3 py-1 text-xs font-bold text-[#0F172A] disabled:opacity-40">
+            <button
+              type="button"
+              disabled={selectedUid === null}
+              onClick={deleteSelected}
+              aria-label="Hapus komponen terpilih"
+              className="inline-flex min-h-[44px] touch-manipulation items-center justify-center gap-1 border border-[var(--border)] bg-[#FEE2E2] px-3 py-1 text-xs font-bold text-[#0F172A] disabled:opacity-40"
+            >
               <TrashIcon className="h-3.5 w-3.5" /> Hapus
             </button>
-            <button type="button" onClick={clearAll} className="flex items-center gap-1 border-2 border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-xs font-bold text-[var(--ink)]">
+            <button
+              type="button"
+              onClick={clearAll}
+              className="inline-flex min-h-[44px] touch-manipulation items-center justify-center gap-1 border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-xs font-bold text-[var(--ink)]"
+            >
               <ResetIcon className="h-3.5 w-3.5" /> Bersihkan
             </button>
           </div>
@@ -141,7 +163,9 @@ export default function DesignNextPhone() {
                 aria-label={`Warna ${c.label}`}
                 aria-pressed={colorHex === c.hex}
                 onClick={() => setColorHex(c.hex)}
-                className={`h-7 w-7 border-2 ${colorHex === c.hex ? 'border-[var(--accent)] ring-2 ring-[var(--border)]' : 'border-[var(--border)]'}`}
+                className={`h-11 w-11 min-h-[44px] min-w-[44px] touch-manipulation border ${
+                  colorHex === c.hex ? 'border-[var(--accent)] ring-2 ring-[var(--border)]' : 'border-[var(--border)]'
+                }`}
                 style={{ backgroundColor: c.hex }}
               />
             ))}
@@ -165,13 +189,13 @@ export default function DesignNextPhone() {
               sound.milestone();
               setShowKeynote(true);
             }}
-            className="w-full border-2 border-[var(--border)] bg-[var(--accent)] py-3 font-display text-lg font-extrabold text-[var(--accent-ink)] shadow-[4px_4px_0px_var(--shadow)] disabled:opacity-40"
+            className="min-h-[44px] w-full touch-manipulation border border-[var(--border)] bg-[var(--accent)] py-3 font-display text-lg font-extrabold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] disabled:opacity-40"
           >
             Keynote Launch ({parts.length} komponen)
           </button>
         </div>
 
-        <section className="space-y-3 border-2 border-[var(--border)] bg-[var(--surface)] p-4 shadow-[4px_4px_0px_var(--shadow)]">
+        <section className="space-y-3 border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[var(--shadow-sm)]">
           <h3 className="font-display text-lg font-bold text-[var(--ink)]">24 Komponen Perangkat Keras</h3>
           <div className="grid max-h-[520px] grid-cols-2 gap-2 overflow-y-auto pr-1">
             {HARDWARE_PARTS.map((def) => (
@@ -179,7 +203,7 @@ export default function DesignNextPhone() {
                 key={def.id}
                 type="button"
                 onClick={() => addPart(def)}
-                className="flex flex-col items-start gap-1 border-2 border-[var(--border)] bg-[var(--bg)] p-2.5 text-left transition-transform hover:-translate-y-0.5 active:translate-y-0"
+                className="flex min-h-[44px] touch-manipulation flex-col items-start gap-1 border border-[var(--border)] bg-[var(--bg)] p-2.5 text-left transition-transform [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-0.5 active:translate-y-0"
               >
                 <div className="flex w-full items-center justify-between">
                   <span className="h-3 w-3 border border-[#0F172A]" style={{ backgroundColor: def.accent }} />
