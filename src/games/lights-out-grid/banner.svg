@@ -4,6 +4,7 @@
     .c2 { animation: flipB 3.2s infinite ease-in-out; }
     @keyframes flipA { 0%, 42% { opacity: 1; } 50%, 92% { opacity: 0.16; } 100% { opacity: 1; } }
     @keyframes flipB { 0%, 42% { opacity: 0.16; } 50%, 92% { opacity: 1; } 100% { opacity: 0.16; } }
+    @media (prefers-reduced-motion: reduce) { .c1, .c2 { animation: none; } }
   </style>
   <rect width="400" height="225" fill="#F8FAFC" />
   <g stroke="#CBD5E1" stroke-width="1" opacity="0.5">
