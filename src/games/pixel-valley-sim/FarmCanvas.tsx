@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import type { MouseEvent } from 'react';
+import type { PointerEvent } from 'react';
 import { SEASONS } from './data';
 import { FARM_COLS, FARM_ROWS, getSeedDef, isCropMature, plotIndex, type FarmSaveState } from './farmEngine';
 
@@ -14,6 +14,7 @@ export function FarmCanvas({ state, reducedMotion, onTileClick }: FarmCanvasProp
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const stateRef = useRef({ state, reducedMotion });
   stateRef.current = { state, reducedMotion };
+  const pressRef = useRef<{ pointerId: number; x: number; y: number } | null>(null);
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -38,7 +39,10 @@ export function FarmCanvas({ state, reducedMotion, onTileClick }: FarmCanvasProp
     ro.observe(wrap);
 
     let rafId = 0;
+    let disposed = false;
     const render = (now: number): void => {
+      rafId = 0;
+      if (disposed || document.hidden) return;
       const { state: st, reducedMotion: rm } = stateRef.current;
       const season = SEASONS[st.seasonIdx % 4] ?? { id: 'spring', name: 'Semi', sky: '#BAE6FD', grass: '#4ADE80' };
       const cell = width / FARM_COLS;
@@ -106,25 +110,78 @@ export function FarmCanvas({ state, reducedMotion, onTileClick }: FarmCanvasProp
       rafId = window.requestAnimationFrame(render);
     };
 
-    rafId = window.requestAnimationFrame(render);
+    const start = (): void => {
+      if (rafId === 0 && !disposed && !document.hidden) {
+        rafId = window.requestAnimationFrame(render);
+      }
+    };
+    const onVisibility = (): void => {
+      if (document.hidden) {
+        if (rafId !== 0) {
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        pressRef.current = null;
+      } else {
+        start();
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    start();
+
     return () => {
-      window.cancelAnimationFrame(rafId);
+      disposed = true;
+      document.removeEventListener('visibilitychange', onVisibility);
+      if (rafId !== 0) window.cancelAnimationFrame(rafId);
       ro.disconnect();
+      pressRef.current = null;
     };
   }, []);
 
-  const handleClick = (e: MouseEvent<HTMLCanvasElement>): void => {
+  const tileFromEvent = (e: PointerEvent<HTMLCanvasElement>): { x: number; y: number } | null => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas) return null;
     const rect = canvas.getBoundingClientRect();
     const x = Math.floor(((e.clientX - rect.left) / rect.width) * FARM_COLS);
     const y = Math.floor(((e.clientY - rect.top) / rect.height) * FARM_ROWS);
-    if (x >= 0 && x < FARM_COLS && y >= 0 && y < FARM_ROWS) onTileClick(x, y);
+    if (x < 0 || x >= FARM_COLS || y < 0 || y >= FARM_ROWS) return null;
+    return { x, y };
+  };
+
+  const handlePointerDown = (e: PointerEvent<HTMLCanvasElement>): void => {
+    const tile = tileFromEvent(e);
+    if (!tile) return;
+    pressRef.current = { pointerId: e.pointerId, ...tile };
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      // Ignore synthetic capture error.
+    }
+  };
+
+  const handlePointerUp = (e: PointerEvent<HTMLCanvasElement>): void => {
+    const press = pressRef.current;
+    pressRef.current = null;
+    if (!press || press.pointerId !== e.pointerId) return;
+    const tile = tileFromEvent(e);
+    if (tile && tile.x === press.x && tile.y === press.y) onTileClick(tile.x, tile.y);
+  };
+
+  const handlePointerCancel = (): void => {
+    pressRef.current = null;
   };
 
   return (
-    <div ref={wrapRef} className="w-full rounded-[10px] border-2 border-[var(--border-strong)] overflow-hidden bg-[#15803D]">
-      <canvas ref={canvasRef} onClick={handleClick} aria-label="Kebun Pixel Valley 12 kali 10" className="w-full block cursor-pointer aspect-[6/5]" />
+    <div ref={wrapRef} className="w-full rounded-[10px] border border-[var(--border-strong)] overflow-hidden bg-[#15803D]">
+      <canvas
+        ref={canvasRef}
+        onPointerDown={handlePointerDown}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerCancel}
+        role="img"
+        aria-label="Kebun Pixel Valley 12 kali 10"
+        className="w-full block cursor-pointer touch-manipulation aspect-[6/5]"
+      />
     </div>
   );
 }
