@@ -12,8 +12,8 @@ export function generateChimpBoard(count: number): Map<number, number> {
   const indices = Array.from({ length: GRID_TOTAL_CELLS }, (_, idx) => idx);
   for (let i = indices.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
-    const tmp = indices[i] as number;
-    indices[i] = indices[j] as number;
+    const tmp = indices[i] ?? 0;
+    indices[i] = indices[j] ?? 0;
     indices[j] = tmp;
   }
 
@@ -35,7 +35,7 @@ export function getChimpComparison(highestCleared: number): string {
     return `Setara dengan rekor simpanse Ayumu (${CHIMP_BENCHMARK} angka)!`;
   }
   if (highestCleared >= 7) {
-    return `Sangat tajam — tinggal ${CHIMP_BENCHMARK - highestCleared} angka lagi menyamai Ayumu (${CHIMP_BENCHMARK}).`;
+    return `Sangat tajam: tinggal ${CHIMP_BENCHMARK - highestCleared} angka lagi menyamai Ayumu (${CHIMP_BENCHMARK}).`;
   }
   if (highestCleared >= 4) {
     return `Rata-rata manusia berada di sekitar 5-7 angka (Ayumu: ${CHIMP_BENCHMARK}).`;
