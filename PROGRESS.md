@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 4 - Multi-Agent Fix-All + Migrasi Console Shelf x Soft Modern + Re-Audit UI/UX Internasional (Tahap 0 Foundation)
 - **Total Game Selesai:** `70/70` (Tahap 1 migrasi per game berjalan)
-- **File Terakhir Di-Push:** `src/games/minesweeper-tactical/index.tsx` (timer pause saat hidden, cleanup pool/shake, konfirmasi 2 langkah reset, announcer aria-live)
+- **File Terakhir Di-Push:** `src/games/life-checklist/ChecklistPanels.tsx` (baru: ekstrak header/tab/kartu; border-2 -> border, tombol 44px + touch-manipulation, aria-pressed)
 - **Status Build & Security Audit:** typecheck 0 error, build lulus, npm audit --omit=dev 0 vuln (QA final `synthmon-league`)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Lanjut 2 game berikutnya (1 sub-agen per game).
+- **TUGAS PERSIS BERIKUTNYA:** Commit `life-checklist` index.tsx
 
 ---
 
