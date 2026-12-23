@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 3 — Visual Polish, Foto Asli & Soft Modern Overhaul (Fase 0–2 / `70/70` game selesai!)
 - **Total Game Selesai:** `70/70`
-- **File Terakhir Di-Push:** `src/games/pixel-canvas-animator/index.tsx` (hapus 3 shadow & `border-2`, pause preview hidden tab, Soft Modern studio & `>=44px`)
+- **File Terakhir Di-Push:** `src/games/size-of-space/spaceAnim.css` (sync `data-reduced-motion="true"`, `.space-no-scrollbar`, animasi halus compositor-only)
 - **Status Build & Security Audit:** `typecheck` + `build` (`339ms`) + `npm audit --omit=dev` (`0 vulnerabilities`)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Lanjutkan sisa `25 file / 36 titik` hard-offset shadow (prioritas 2-hit & 1-hit), lalu verifikasi milestone build & audit.
+- **TUGAS PERSIS BERIKUTNYA:** Overhaul `src/games/size-of-space/engine.ts` (hard-cap tetangga, hapus raksasa buram di belakang hero, format rasio `1 : N Bumi` Indonesia, hapus `!`).
 
 ---
 

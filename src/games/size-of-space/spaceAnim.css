@@ -5,33 +5,48 @@
 
 @keyframes space-gentle-float {
   0%, 100% { transform: translateY(0px) scale(1); }
-  50% { transform: translateY(-9px) scale(1.018); }
+  50% { transform: translateY(-7px) scale(1.012); }
 }
 
 @keyframes space-corona-pulse {
-  0%, 100% { transform: scale(0.98); opacity: 0.42; }
-  50% { transform: scale(1.06); opacity: 0.68; }
+  0%, 100% { transform: scale(0.985); opacity: 0.34; }
+  50% { transform: scale(1.04); opacity: 0.56; }
 }
 
 .space-anim-spin {
-  animation: space-slow-spin 96s linear infinite;
+  animation: space-slow-spin 110s linear infinite;
   will-change: transform;
 }
 
 .space-anim-float {
-  animation: space-gentle-float 6.5s ease-in-out infinite;
+  animation: space-gentle-float 7s ease-in-out infinite;
   will-change: transform;
 }
 
 .space-anim-pulse {
-  animation: space-corona-pulse 4.8s ease-in-out infinite;
+  animation: space-corona-pulse 5.2s ease-in-out infinite;
   will-change: transform, opacity;
+}
+
+.space-no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.space-no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .space-anim-spin,
   .space-anim-float,
   .space-anim-pulse {
-    animation: none;
+    animation: none !important;
   }
+}
+
+html[data-reduced-motion="true"] .space-anim-spin,
+html[data-reduced-motion="true"] .space-anim-float,
+html[data-reduced-motion="true"] .space-anim-pulse {
+  animation: none !important;
 }
