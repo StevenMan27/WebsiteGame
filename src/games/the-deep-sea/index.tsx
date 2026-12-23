@@ -6,6 +6,11 @@ import { MAX_DEPTH_M, OCEAN_ZONES, SEA_ENTRIES } from './data';
 import { WINDOW_RADIUS_M, depthToY, oceanBgColor, pressureAtm, yToDepth, zoneForDepth } from './logic';
 
 const SLUG = 'the-deep-sea';
+const OCEAN_PHOTO_IDS = new Set([
+  's1', 's2', 's5', 's6', 's7', 's10', 's12', 's15', 's19',
+  's20', 's25', 's27', 's29', 's30', 's33', 's50', 's56',
+]);
+const BLEND_PHOTO_IDS = new Set(['s12', 's15', 's25', 's27']);
 
 export default function TheDeepSea() {
   const { reducedMotion } = useAppContext();
@@ -66,19 +71,21 @@ export default function TheDeepSea() {
 
       {/* Sticky Depth HUD */}
       <div className="pointer-events-auto fixed inset-x-0 top-3 z-30 mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-2 px-4 pl-28 sm:pl-4">
-        <div className="flex items-center gap-3 border border-white/25 bg-[#020617]/80 px-3 py-1.5 font-mono text-xs tabular-nums backdrop-blur-sm">
+        <div className="flex items-center gap-3 rounded-full border border-white/20 bg-[#020617]/75 px-4 py-1.5 font-mono text-xs tabular-nums backdrop-blur-md">
           <span className="text-base font-extrabold text-[#38BDF8]">{depthM.toLocaleString('id-ID')} m</span>
           <span className="text-[#CBD5E1]">{zone.label}</span>
           <span className="text-[#FACC15]">{atm.toFixed(0)} ATM</span>
         </div>
-        <div className="hidden flex-wrap gap-1 sm:flex">
+        <div className="hidden flex-wrap gap-1.5 sm:flex">
           {OCEAN_ZONES.map((z) => (
             <button
               key={z.id}
               type="button"
               onClick={() => jumpToDepth(z.minM)}
-              className={`border border-white/25 px-2.5 py-1 font-mono text-[10px] font-bold backdrop-blur-sm ${
-                zone.id === z.id ? 'bg-[#2563EB] text-white' : 'bg-[#020617]/70 text-[#CBD5E1]'
+              className={`rounded-full border px-3 py-1 font-mono text-[11px] font-bold backdrop-blur-md transition-colors cursor-pointer ${
+                zone.id === z.id
+                  ? 'border-[#38BDF8] bg-[#2563EB] text-white'
+                  : 'border-white/20 bg-[#020617]/65 text-[#CBD5E1] hover:bg-[#0F172A]/85'
               }`}
             >
               {z.label}
@@ -101,28 +108,45 @@ export default function TheDeepSea() {
           {/* Windowed creatures */}
           {visibleEntries.map((entry) => {
             const top = 260 + depthToY(entry.depthM);
+            const hasPhoto = OCEAN_PHOTO_IDS.has(entry.id);
+            const blendScreen = BLEND_PHOTO_IDS.has(entry.id);
             return (
               <div
                 key={entry.id}
                 style={{ top }}
-                className={`absolute flex w-[92%] max-w-md items-center gap-3 px-4 ${
+                className={`absolute flex w-[92%] max-w-lg items-center gap-3.5 px-4 ${
                   entry.side === 'right' ? 'right-4 flex-row-reverse text-right' : 'left-4'
                 }`}
               >
-                <CreatureSvg shape={entry.shape} color={entry.color} reducedMotion={reducedMotion} />
-                <div className="border border-white/20 bg-[#020617]/60 p-3 backdrop-blur-sm">
-                  <p className="font-mono text-[10px] font-bold text-[#38BDF8]">{entry.depthM.toLocaleString('id-ID')} m</p>
-                  <h2 className="font-display text-base font-extrabold text-white">{entry.name}</h2>
-                  <p className="text-xs text-[#CBD5E1]">{entry.fact}</p>
+                {hasPhoto ? (
+                  <img
+                    src={`./images/ocean/${entry.id}.jpg`}
+                    alt={entry.name}
+                    width={168}
+                    height={112}
+                    loading="lazy"
+                    className={`w-36 sm:w-44 aspect-[3/2] shrink-0 object-cover transition-transform duration-500 ${
+                      blendScreen
+                        ? 'mix-blend-screen rounded-full'
+                        : 'rounded-2xl border border-white/20 shadow-[0_12px_28px_rgba(0,0,0,0.45)]'
+                    }`}
+                  />
+                ) : (
+                  <CreatureSvg shape={entry.shape} color={entry.color} reducedMotion={reducedMotion} />
+                )}
+                <div className="rounded-2xl border border-white/15 bg-[#020617]/60 px-4 py-3 backdrop-blur-md">
+                  <p className="font-mono text-[11px] font-bold text-[#38BDF8]">{entry.depthM.toLocaleString('id-ID')} m</p>
+                  <h2 className="font-display text-base sm:text-lg font-extrabold text-white">{entry.name}</h2>
+                  <p className="text-xs text-[#CBD5E1] leading-relaxed">{entry.fact}</p>
                 </div>
               </div>
             );
           })}
 
           {/* Ocean floor: Challenger Deep */}
-          <div className="absolute inset-x-0 bottom-0 flex h-[220px] flex-col items-center justify-center gap-3 border-t-4 border-[#334155] bg-[#0B1120] p-6 text-center">
+          <div className="absolute inset-x-0 bottom-0 flex h-[240px] flex-col items-center justify-center gap-3 border-t border-white/15 bg-[#0B1120] p-6 text-center">
             <p className="font-mono text-xs font-bold uppercase tracking-widest text-[#FACC15]">
-              Dasar Samudra — 10.924 Meter
+              Dasar Samudra · 10.924 Meter
             </p>
             <h2 className="font-display text-3xl font-extrabold">Challenger Deep (Trieste, 1960)</h2>
             <p className="max-w-md text-xs text-[#94A3B8]">
@@ -131,7 +155,7 @@ export default function TheDeepSea() {
             <button
               type="button"
               onClick={() => jumpToDepth(0)}
-              className="border-2 border-white bg-[#2563EB] px-5 py-2 font-bold text-white shadow-[3px_3px_0px_#FFFFFF]"
+              className="rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] px-6 py-2.5 text-sm font-bold text-white shadow-[0_8px_20px_rgba(37,99,235,0.35)] transition-colors cursor-pointer"
             >
               Kembali ke Permukaan
             </button>
