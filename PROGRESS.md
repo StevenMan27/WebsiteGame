@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 4 - Multi-Agent Fix-All + Migrasi Console Shelf x Soft Modern + Re-Audit UI/UX Internasional (Tahap 0 Foundation)
 - **Total Game Selesai:** `70/70` (Tahap 1 migrasi per game berjalan)
-- **File Terakhir Di-Push:** `src/games/lofi-beat-sequencer/index.tsx` (min-w 44px + touch-manipulation, easing eksplisit, span guard keyboard, announcer aria-live, clampFinite slider)
+- **File Terakhir Di-Push:** `src/games/sokoban-warehouse/Dpad.tsx` (baru: ekstrak dpad 48px + touch-manipulation + pointerdown/keyboard fallback)
 - **Status Build & Security Audit:** typecheck 0 error, build lulus, npm audit --omit=dev 0 vuln (QA final `synthmon-league`)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Commit `sokoban-warehouse` setelah selesai.
+- **TUGAS PERSIS BERIKUTNYA:** Commit `sokoban-warehouse` LevelPills.tsx
 
 ---
 
