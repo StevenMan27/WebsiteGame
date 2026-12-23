@@ -20,13 +20,17 @@ export interface DynastyEvent {
   right: EventChoice;
 }
 
+const DEFAULT_EVENT_DEF: DynastyEvent = {
+  id: 'ev_plague_01', title: 'Batuk Pelabuhan', category: 'Wabah',
+  text: 'Kapal dagang membawa demam misterius ke pelabuhan timur.',
+  left: { label: 'Karantina total', delta: { kas: -12, rakyat: -4, pangan: -6, sains: 4 }, setFlag: 'plague_contained', chainId: 'ev_plague_02', logText: 'Pelabuhan ditutup sementara untuk menahan wabah.' },
+  right: { label: 'Biarkan dagang jalan', delta: { kas: 14, rakyat: -14, pangan: -4 }, setFlag: 'plague_spread', chainId: 'ev_plague_02', logText: 'Kas penuh tetapi wabah menyebar ke kota dalam.' },
+};
+
+export const DEFAULT_EVENT: DynastyEvent = DEFAULT_EVENT_DEF;
+
 const CORE_CHAINED_EVENTS: readonly DynastyEvent[] = [
-  {
-    id: 'ev_plague_01', title: 'Batuk Pelabuhan', category: 'Wabah',
-    text: 'Kapal dagang membawa demam misterius ke pelabuhan timur.',
-    left: { label: 'Karantina total', delta: { kas: -12, rakyat: -4, pangan: -6, sains: 4 }, setFlag: 'plague_contained', chainId: 'ev_plague_02', logText: 'Pelabuhan ditutup sementara untuk menahan wabah.' },
-    right: { label: 'Biarkan dagang jalan', delta: { kas: 14, rakyat: -14, pangan: -4 }, setFlag: 'plague_spread', chainId: 'ev_plague_02', logText: 'Kas penuh tetapi wabah menyebar ke kota dalam.' },
-  },
+  DEFAULT_EVENT_DEF,
   {
     id: 'ev_plague_02', title: 'Dewan Tabib', category: 'Wabah', requiresFlag: 'plague_spread',
     text: 'Tabib istana meminta dana besar untuk meramu obat penawar.',

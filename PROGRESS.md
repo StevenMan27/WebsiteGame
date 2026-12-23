@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 4 - Multi-Agent Fix-All + Migrasi Console Shelf x Soft Modern + Re-Audit UI/UX Internasional (Tahap 0 Foundation)
 - **Total Game Selesai:** `70/70` (Tahap 1 migrasi per game berjalan)
-- **File Terakhir Di-Push:** `src/games/kingdom-chronicles-rpg/meta.ts` (hapus klaim ekspor PNG; hanya .txt yang tersedia)
+- **File Terakhir Di-Push:** `src/games/kingdom-chronicles-rpg/events.ts` (ekspor `DEFAULT_EVENT`, hapus cast `as DramaEvent`)
 - **Status Build & Security Audit:** typecheck 0 error, build lulus, npm audit --omit=dev 0 vuln (QA final `synthmon-league`)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Commit `kingdom-chronicles-rpg` events.ts, dynastyEngine.ts, KingdomTabs.tsx, index.tsx
+- **TUGAS PERSIS BERIKUTNYA:** Commit `kingdom-chronicles-rpg` dynastyEngine.ts
 
 ---
 
