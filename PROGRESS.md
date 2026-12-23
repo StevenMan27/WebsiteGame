@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 4 - Multi-Agent Fix-All + Migrasi Console Shelf x Soft Modern + Re-Audit UI/UX Internasional (Tahap 0 Foundation)
 - **Total Game Selesai:** `70/70` (Tahap 1 migrasi per game berjalan)
-- **File Terakhir Di-Push:** `src/games/synthmon-league/SynthTabs.tsx` (border-2 -> border, tab 44px + aria-pressed, hover media query)
+- **File Terakhir Di-Push:** `src/games/synthmon-league/index.tsx` (border-2 -> border, 44px + touch-manipulation, em dash di log dihapus, hover media query)
 - **Status Build & Security Audit:** `typecheck` lulus (`0` error) setelah edit Tahap 0
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Commit `synthmon-league` index.tsx
+- **TUGAS PERSIS BERIKUTNYA:** Commit final meal `synthmon-league` tanpa [skip ci] setelah build+audit; lanjut `pixel-valley-sim`.
 
 ---
 

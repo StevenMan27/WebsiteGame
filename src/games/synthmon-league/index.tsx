@@ -123,7 +123,7 @@ export default function SynthMonLeagueGame() {
         setSave(recovered);
         persist(recovered);
         setBattle(null);
-        setLog('Seluruh tim pingsan — otomatis pulih penuh di Pusat Medis (tanpa kehilangan monster).');
+        setLog('Seluruh tim pingsan - otomatis pulih penuh di Pusat Medis (tanpa kehilangan monster).');
         return;
       }
       const ns = { ...save, team };
@@ -160,7 +160,7 @@ export default function SynthMonLeagueGame() {
     const wiped = team.every((u) => u.hp <= 0);
     const next = { ...save, cores, team: wiped ? healTeam(team) : team };
     setSave(next); persist(next);
-    if (wiped) { setBattle(null); setLog('Core gagal & tim pingsan — otomatis pulih di Pusat Medis.'); }
+    if (wiped) { setBattle(null); setLog('Core gagal & tim pingsan - otomatis pulih di Pusat Medis.'); }
     else setLog(`Lepas! Peluang tadi ${Math.round(chance * 100)}%. Lawan membalas -${eAtk.dmg} HP.`);
   }, [battle, persist, save]);
 
@@ -204,7 +204,7 @@ export default function SynthMonLeagueGame() {
               const el = ELEMENT_META[sp.element];
               return (
                 <button key={dexId} type="button" onClick={() => chooseStarter(dexId)}
-                  className="rounded-[14px] border-2 border-[var(--border-strong)] bg-[var(--surface-card)] p-4 flex flex-col items-center gap-2 cursor-pointer">
+                  className="min-h-[44px] touch-manipulation rounded-[14px] border border-[var(--border-strong)] bg-[var(--surface-card)] p-4 flex flex-col items-center gap-2 cursor-pointer transition-[transform,background-color] duration-150 ease-[var(--ease-out-expo)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--bg-subtle)] active:scale-[0.98]">
                   <MonsterSvg dexId={dexId} size={108} />
                   <div className="text-base font-extrabold">{sp.name}</div>
                   <span className="px-2.5 py-0.5 rounded text-xs font-bold" style={{ backgroundColor: el.bg, color: el.color }}>{el.label}</span>
@@ -222,20 +222,20 @@ export default function SynthMonLeagueGame() {
       <div className="max-w-5xl mx-auto px-3 sm:px-6 py-4 flex flex-col gap-3">
         <div className="flex flex-wrap gap-1.5">
           {([['explore', 'Jelajah / Duel'], ['team', 'Tim & PC'], ['gym', '8 Gym & Liga'], ['dex', 'SynthDex']] as const).map(([id, label]) => (
-            <button key={id} type="button" onClick={() => setTab(id)}
-              className={`rounded-[8px] border-2 border-[var(--border-strong)] px-3 py-1.5 text-xs font-extrabold cursor-pointer ${tab === id ? 'bg-[#0F172A] text-white' : 'bg-[var(--surface-card)]'}`}>
+            <button key={id} type="button" aria-pressed={tab === id} onClick={() => setTab(id)}
+              className={`min-h-[44px] touch-manipulation rounded-[8px] border border-[var(--border-strong)] px-3 py-1.5 text-xs font-extrabold cursor-pointer transition-[transform,background-color] duration-150 ease-[var(--ease-out-expo)] active:scale-[0.98] ${tab === id ? 'bg-[#0F172A] text-white' : 'bg-[var(--surface-card)]'}`}>
               {label}
             </button>
           ))}
         </div>
-        <p className="text-xs font-bold text-[var(--text-secondary)] bg-[var(--bg-subtle)] border border-[var(--border-subtle)] rounded-[8px] px-3 py-1.5">{log}</p>
+        <p aria-live="polite" className="text-xs font-bold text-[var(--text-secondary)] bg-[var(--bg-subtle)] border border-[var(--border-subtle)] rounded-[8px] px-3 py-1.5">{log}</p>
         {tab === 'explore' && !battle && (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
             {BIOMES.map((b) => (
-              <div key={b.id} className="rounded-[12px] border-2 border-[var(--border-strong)] p-3 flex flex-col gap-2 text-[#0F172A]" style={{ backgroundColor: b.bgColor }}>
+              <div key={b.id} className="rounded-[12px] border border-[var(--border-strong)] p-3 flex flex-col gap-2 text-[#0F172A]" style={{ backgroundColor: b.bgColor }}>
                 <div className="flex justify-between items-center"><span className="text-sm font-extrabold">{b.name}</span><span className="text-xs font-bold">Lv.{b.minLevel}-{b.maxLevel}</span></div>
                 <div className="flex items-center gap-1">{b.wildDexIds.slice(0, 4).map((d) => <MonsterSvg key={d} dexId={d} size={40} />)}</div>
-                <button type="button" onClick={() => startWildBattle(b)} className="rounded-[8px] border-2 border-[#0F172A] bg-[#0F172A] py-1.5 text-xs font-extrabold text-white cursor-pointer">Cari Monster Liar</button>
+                <button type="button" onClick={() => startWildBattle(b)} className="min-h-[44px] touch-manipulation rounded-[8px] border border-[#0F172A] bg-[#0F172A] py-1.5 text-xs font-extrabold text-white cursor-pointer transition-transform duration-150 ease-[var(--ease-out-expo)] active:scale-[0.98]">Cari Monster Liar</button>
               </div>
             ))}
           </div>
