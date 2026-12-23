@@ -1,23 +1,41 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { GameShell } from '../../app/components/GameShell';
 import type { SaveSlotBridge } from '../../app/components/SaveSlotModal';
+import { useAppContext } from '../../app/components/AppContext';
 import { estimateSaveBytes, exportSaveCode, importSaveCode } from '../../engine/saveManager';
 import { useSound } from '../../engine/useSound';
 import { readStorageJson, removeStorageKey, updateBestScore, writeStorageJson } from '../../engine/useStorage';
 import { meta } from './meta';
 import { TD_MAPS, buildPathTileSet, getTdMap } from './maps';
-import { TARGET_PRIORITIES, TOWERS, getTowerDef, type TowerTypeId } from './towers';
+import { getTowerDef, type TowerTypeId, type TargetPriority } from './towers';
 import { buildWaveQueue } from './enemies';
 import {
   SAVE_SCHEMA_VERSION, createInitialTdSave, createSimFromSave, stepTdSim,
-  toSaveSnapshot, validateTdSave, type TdSaveState, type TdSimState,
+  toSaveSnapshot, validateTdSave, type PlacedTower, type TdSaveState, type TdSimState,
 } from './tdEngine';
 import { TdCanvas } from './TdCanvas';
+import { TdSidebar } from './TdSidebar';
 
 const SAVE_KEY = 'save_bastion-tower-defense';
 
+function computeRefund(tower: PlacedTower): number {
+  const def = getTowerDef(tower.type);
+  let spent = 0;
+  for (let i = 0; i <= tower.tier; i += 1) {
+    const tierStat = def.tiers[i];
+    if (tierStat) spent += tierStat.cost;
+  }
+  return Math.round(spent * 0.7);
+}
+
+function nextTierOf(tower: PlacedTower): 1 | 2 | null {
+  if (tower.tier >= 2) return null;
+  return tower.tier === 0 ? 1 : 2;
+}
+
 export default function BastionTowerDefense() {
   const sound = useSound();
+  const { reducedMotion } = useAppContext();
   const initialSave = useMemo(
     () => readStorageJson<TdSaveState | null>(SAVE_KEY, null, validateTdSave) ?? createInitialTdSave(),
     [],
@@ -33,8 +51,10 @@ export default function BastionTowerDefense() {
   const [status, setStatus] = useState('Ketuk petak kosong 2× untuk meninjau & membangun menara.');
   const speedRef = useRef(speed);
   const autoRef = useRef(autoWave);
+  const reducedRef = useRef(reducedMotion);
   speedRef.current = speed;
   autoRef.current = autoWave;
+  reducedRef.current = reducedMotion;
 
   const persistCurrent = useCallback(() => {
     const snap = toSaveSnapshot(simRef.current);
@@ -59,32 +79,41 @@ export default function BastionTowerDefense() {
     let uiTimer = 0;
     let rafId = 0;
     const loop = (now: number): void => {
+      if (document.hidden) {
+        last = now;
+        rafId = window.requestAnimationFrame(loop);
+        return;
+      }
       const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
       last = now;
-      if (!document.hidden) {
-        const res = stepTdSim(simRef.current, dt * speedRef.current);
-        if (res.lostLife) sound.error();
-        if (res.waveCleared) {
-          sound.milestone();
-          persistCurrent();
-          if (simRef.current.save.wave === 51 && !simRef.current.victoryNotified) {
-            simRef.current.victoryNotified = true;
-            setStatus('VICTORY Wave 50! Lanjut ke mode Endless.');
-          } else {
-            setStatus(`Wave ${simRef.current.save.wave - 1} bersih! Auto-save tersimpan.`);
-          }
-          if (autoRef.current && !simRef.current.gameOver) launchWave();
+      const res = stepTdSim(simRef.current, dt * speedRef.current, !reducedRef.current);
+      if (res.lostLife) sound.error();
+      if (res.waveCleared) {
+        sound.milestone();
+        persistCurrent();
+        if (simRef.current.save.wave === 51 && !simRef.current.victoryNotified) {
+          simRef.current.victoryNotified = true;
+          setStatus('VICTORY Wave 50! Lanjut ke mode Endless.');
+        } else {
+          setStatus(`Wave ${simRef.current.save.wave - 1} bersih! Auto-save tersimpan.`);
         }
-        uiTimer += dt;
-        if (uiTimer >= 0.15) { uiTimer = 0; setTick((n) => n + 1); }
+        if (autoRef.current && !simRef.current.gameOver) launchWave();
       }
+      uiTimer += dt;
+      if (uiTimer >= 0.15) { uiTimer = 0; setTick((n) => n + 1); }
       rafId = window.requestAnimationFrame(loop);
     };
     rafId = window.requestAnimationFrame(loop);
-    return () => window.cancelAnimationFrame(rafId);
+    const onVisibility = (): void => { last = performance.now(); };
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.cancelAnimationFrame(rafId);
+    };
   }, [launchWave, persistCurrent, sound]);
 
-  const pathSet = useMemo(() => buildPathTileSet(getTdMap(simRef.current.save.mapId)), [simRef.current.save.mapId]);
+  const mapId = simRef.current.save.mapId;
+  const pathSet = useMemo(() => buildPathTileSet(getTdMap(mapId)), [mapId]);
 
   const handleTileClick = useCallback((x: number, y: number) => {
     const sim = simRef.current;
@@ -105,7 +134,9 @@ export default function BastionTowerDefense() {
       const cost = def.tiers[0].cost;
       if (sim.save.gold < cost) { setStatus(`Emas kurang untuk ${def.name} (${cost}g).`); sound.error(); return; }
       sim.save.gold -= cost;
-      const placed = { id: sim.nextEntityId++, type: buildType, x, y, tier: 0 as const, priority: 'first' as const, cooldown: 0 };
+      const placed: PlacedTower = {
+        id: sim.nextEntityId++, type: buildType, x, y, tier: 0, priority: 'first', cooldown: 0,
+      };
       sim.towers.push(placed);
       setPreviewTile(null);
       setSelectedTowerId(placed.id);
@@ -122,9 +153,10 @@ export default function BastionTowerDefense() {
   const selectedTower = simRef.current.towers.find((t) => t.id === selectedTowerId);
 
   const handleUpgrade = useCallback(() => {
-    if (!selectedTower || selectedTower.tier >= 2) return;
+    if (!selectedTower) return;
+    const nextTier = nextTierOf(selectedTower);
+    if (nextTier === null) return;
     const def = getTowerDef(selectedTower.type);
-    const nextTier = (selectedTower.tier + 1) as 1 | 2;
     const cost = def.tiers[nextTier].cost;
     if (simRef.current.save.gold < cost) { sound.error(); return; }
     simRef.current.save.gold -= cost;
@@ -136,10 +168,7 @@ export default function BastionTowerDefense() {
 
   const handleSell = useCallback(() => {
     if (!selectedTower) return;
-    const def = getTowerDef(selectedTower.type);
-    let spent = 0;
-    for (let i = 0; i <= selectedTower.tier; i += 1) spent += def.tiers[i as 0 | 1 | 2].cost;
-    const refund = Math.round(spent * 0.7);
+    const refund = computeRefund(selectedTower);
     simRef.current.save.gold += refund;
     simRef.current.towers = simRef.current.towers.filter((t) => t.id !== selectedTower.id);
     setSelectedTowerId(null);
@@ -148,6 +177,13 @@ export default function BastionTowerDefense() {
     persistCurrent();
     setTick((n) => n + 1);
   }, [persistCurrent, selectedTower, sound]);
+
+  const handlePriority = useCallback((priority: TargetPriority) => {
+    if (!selectedTower) return;
+    selectedTower.priority = priority;
+    persistCurrent();
+    setTick((n) => n + 1);
+  }, [persistCurrent, selectedTower]);
 
   const handleMeteor = useCallback(() => {
     const sim = simRef.current;
@@ -170,13 +206,13 @@ export default function BastionTowerDefense() {
     setTick((n) => n + 1);
   }, [sound]);
 
-  const handleNewGame = useCallback((mapId: string, diff: 'normal' | 'veteran') => {
-    const fresh = createInitialTdSave(mapId, diff);
+  const handleNewGame = useCallback((newMapId: string, diff: 'normal' | 'veteran') => {
+    const fresh = createInitialTdSave(newMapId, diff);
     simRef.current = createSimFromSave(fresh);
     removeStorageKey(SAVE_KEY);
     writeStorageJson(SAVE_KEY, fresh);
     setPreviewTile(null); setSelectedTowerId(null); setLastSavedAt(Date.now());
-    setStatus(`Peta ${getTdMap(mapId).name} (${diff}) siap dimainkan.`);
+    setStatus(`Peta ${getTdMap(newMapId).name} (${diff}) siap dimainkan.`);
     setTick((n) => n + 1);
   }, []);
 
@@ -199,11 +235,11 @@ export default function BastionTowerDefense() {
 
   const sim = simRef.current;
   const hud = (
-    <>
-      <span className="px-2.5 py-1 rounded-[6px] border-2 border-[var(--border-strong)] bg-[var(--accent-soft)] text-[var(--accent-soft-ink)] font-bold">Wave {sim.save.wave}</span>
-      <span className="px-2.5 py-1 rounded-[6px] border-2 border-[var(--border-strong)] bg-[#FEF3C7] text-[#92400E] font-bold">{sim.save.gold}g</span>
-      <span className="px-2.5 py-1 rounded-[6px] border-2 border-[var(--border-strong)] bg-[#FEE2E2] text-[#7F1D1D] font-bold">HP {sim.save.lives}</span>
-    </>
+    <div role="status" aria-live="polite" className="flex items-center gap-2 flex-wrap">
+      <span className="px-2.5 py-1 rounded-[6px] border border-[var(--border-strong)] bg-[var(--accent-soft)] text-[var(--accent-soft-ink)] font-bold">Wave {sim.save.wave}</span>
+      <span className="px-2.5 py-1 rounded-[6px] border border-[var(--border-strong)] bg-[#FEF3C7] text-[#92400E] font-bold">{sim.save.gold}g</span>
+      <span className="px-2.5 py-1 rounded-[6px] border border-[var(--border-strong)] bg-[#FEE2E2] text-[#7F1D1D] font-bold">HP {sim.save.lives}</span>
+    </div>
   );
 
   return (
@@ -213,50 +249,46 @@ export default function BastionTowerDefense() {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
               {TD_MAPS.map((m) => (
-                <button key={m.id} type="button" onClick={() => handleNewGame(m.id, sim.save.difficulty)} className={`tactile-btn-flat min-h-[38px] px-2.5 text-xs font-bold whitespace-nowrap ${sim.save.mapId === m.id ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'bg-[var(--bg-subtle)]'}`}>{m.name}</button>
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => handleNewGame(m.id, sim.save.difficulty)}
+                  aria-pressed={sim.save.mapId === m.id}
+                  className={`tactile-btn-flat min-h-[44px] touch-manipulation px-2.5 text-xs font-bold whitespace-nowrap ${sim.save.mapId === m.id ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'bg-[var(--bg-subtle)]'}`}
+                >
+                  {m.name}
+                </button>
               ))}
             </div>
-            <button type="button" onClick={() => handleNewGame(sim.save.mapId, sim.save.difficulty === 'normal' ? 'veteran' : 'normal')} className="tactile-btn-flat min-h-[38px] px-2.5 text-xs font-mono font-bold bg-[var(--bg-subtle)] uppercase">{sim.save.difficulty}</button>
+            <button
+              type="button"
+              onClick={() => handleNewGame(sim.save.mapId, sim.save.difficulty === 'normal' ? 'veteran' : 'normal')}
+              aria-label={`Tingkat kesulitan ${sim.save.difficulty}, ketuk untuk mengganti`}
+              className="tactile-btn-flat min-h-[44px] touch-manipulation px-2.5 text-xs font-mono font-bold bg-[var(--bg-subtle)] uppercase"
+            >
+              {sim.save.difficulty}
+            </button>
           </div>
-          <TdCanvas simRef={simRef} previewTile={previewTile} selectedTowerId={selectedTowerId} buildType={buildType} onTileClick={handleTileClick} />
-          <p className="text-xs font-semibold text-[var(--text-secondary)] text-center">{sim.gameOver ? 'Benteng runtuh! Tekan Reset untuk mencoba strategi baru.' : status}</p>
+          <TdCanvas simRef={simRef} previewTile={previewTile} selectedTowerId={selectedTowerId} buildType={buildType} onTileClick={handleTileClick} reducedMotion={reducedMotion} />
+          <p role="status" aria-live="polite" className="text-xs font-semibold text-[var(--text-secondary)] text-center">{sim.gameOver ? 'Benteng runtuh! Tekan Reset untuk mencoba strategi baru.' : status}</p>
         </div>
 
-        <aside className="tactile-card p-3.5 flex flex-col gap-3">
-          <div className="grid grid-cols-3 gap-1.5">
-            <button type="button" disabled={sim.waveActive || sim.gameOver} onClick={launchWave} className="tactile-btn min-h-[44px] col-span-2 bg-[#16A34A] text-white text-xs font-bold disabled:opacity-45">{sim.waveActive ? `Wave ${sim.save.wave} Jalan...` : `Mulai Wave ${sim.save.wave}`}</button>
-            <button type="button" onClick={() => setSpeed((s) => (s === 1 ? 2 : 1))} className="tactile-btn-flat min-h-[44px] font-mono text-xs font-bold bg-[var(--bg-subtle)]">{speed}×</button>
-          </div>
-          <div className="grid grid-cols-3 gap-1.5">
-            <button type="button" onClick={() => setAutoWave((a) => !a)} className={`tactile-btn-flat min-h-[40px] text-[11px] font-bold ${autoWave ? 'bg-[var(--accent-soft)] text-[var(--accent-soft-ink)]' : 'bg-[var(--bg-subtle)]'}`}>Auto: {autoWave ? 'ON' : 'OFF'}</button>
-            <button type="button" disabled={sim.meteorCd > 0} onClick={handleMeteor} className="tactile-btn-flat min-h-[40px] text-[11px] font-bold bg-[#FEE2E2] text-[#7F1D1D] disabled:opacity-45">{sim.meteorCd > 0 ? `Met ${Math.ceil(sim.meteorCd)}s` : 'Meteor'}</button>
-            <button type="button" disabled={sim.overclockCd > 0} onClick={handleOverclock} className="tactile-btn-flat min-h-[40px] text-[11px] font-bold bg-[#DBEAFE] text-[#1D4ED8] disabled:opacity-45">{sim.overclockCd > 0 ? `OC ${Math.ceil(sim.overclockCd)}s` : 'Overclock'}</button>
-          </div>
-
-          <div className="grid grid-cols-2 gap-1.5">
-            {TOWERS.map((t) => (
-              <button key={t.id} type="button" onClick={() => { setBuildType(t.id); setSelectedTowerId(null); }} className={`tactile-btn-flat p-2 text-left text-xs ${buildType === t.id ? 'bg-[var(--accent-soft)] border-[var(--accent)]' : 'bg-[var(--bg-subtle)]'}`}>
-                <div className="font-bold flex items-center justify-between"><span>{t.name}</span><span className="font-mono text-[10px]">{t.tiers[0].cost}g</span></div>
-                <div className="text-[10px] text-[var(--text-secondary)] truncate">{t.desc}</div>
-              </button>
-            ))}
-          </div>
-
-          {selectedTower && (
-            <div className="rounded-[8px] border-2 border-[var(--border-strong)] bg-[var(--bg-subtle)] p-2.5 flex flex-col gap-2 text-xs">
-              <div className="font-bold flex justify-between"><span>{getTowerDef(selectedTower.type).name} Tier {selectedTower.tier + 1}/3</span></div>
-              <div className="grid grid-cols-4 gap-1">
-                {TARGET_PRIORITIES.map((pr) => (
-                  <button key={pr.id} type="button" onClick={() => { selectedTower.priority = pr.id; persistCurrent(); setTick((n) => n + 1); }} className={`min-h-[32px] rounded border border-[var(--border-strong)] text-[10px] font-bold ${selectedTower.priority === pr.id ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'bg-[var(--bg-surface)]'}`}>{pr.label}</button>
-                ))}
-              </div>
-              <div className="grid grid-cols-2 gap-1.5">
-                <button type="button" disabled={selectedTower.tier >= 2} onClick={handleUpgrade} className="tactile-btn-flat min-h-[38px] bg-[var(--accent)] text-[var(--accent-ink)] font-bold disabled:opacity-40">{selectedTower.tier >= 2 ? 'MAX' : `Upgrade (${getTowerDef(selectedTower.type).tiers[(selectedTower.tier + 1) as 1 | 2].cost}g)`}</button>
-                <button type="button" onClick={handleSell} className="tactile-btn-flat min-h-[38px] bg-[#FEE2E2] text-[#7F1D1D] font-bold">Jual</button>
-              </div>
-            </div>
-          )}
-        </aside>
+        <TdSidebar
+          sim={sim}
+          buildType={buildType}
+          onSelectBuild={(id) => { setBuildType(id); setSelectedTowerId(null); }}
+          speed={speed}
+          onToggleSpeed={() => setSpeed((s) => (s === 1 ? 2 : 1))}
+          autoWave={autoWave}
+          onToggleAuto={() => setAutoWave((a) => !a)}
+          onLaunchWave={launchWave}
+          onMeteor={handleMeteor}
+          onOverclock={handleOverclock}
+          selectedTower={selectedTower}
+          onPriorityChange={handlePriority}
+          onUpgrade={handleUpgrade}
+          onSell={handleSell}
+        />
       </div>
     </GameShell>
   );
