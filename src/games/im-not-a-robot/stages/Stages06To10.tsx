@@ -23,15 +23,29 @@ export function Stage06RotateAnimal({ onPass, onFail }: StageProps) {
       <p className="text-sm font-semibold text-[var(--text-secondary)]">
         Putar ikon kucing hingga berdiri tegak (telinga di atas, 0°).
       </p>
-      <div className="w-36 h-36 rounded-[12px] border-2 border-[var(--border-strong)] bg-[var(--bg-subtle)] flex items-center justify-center">
+      <div className="w-36 h-36 rounded-2xl border border-[var(--border-strong)] bg-gradient-to-br from-[#FFF7ED] to-[#FFEDD5] shadow-[var(--shadow-sm)] flex items-center justify-center">
         <svg viewBox="0 0 100 100" className="w-24 h-24 transition-transform duration-150" style={{ transform: `rotate(${angle}deg)` }} aria-label={`Ikon kucing pada sudut ${angle} derajat`}>
-          <polygon points="22,42 28,14 46,32" fill="#F97316" stroke="#0F172A" strokeWidth="3.5" strokeLinejoin="round" />
-          <polygon points="78,42 72,14 54,32" fill="#F97316" stroke="#0F172A" strokeWidth="3.5" strokeLinejoin="round" />
-          <circle cx="50" cy="56" r="28" fill="#FB923C" stroke="#0F172A" strokeWidth="3.5" />
-          <circle cx="40" cy="52" r="4" fill="#0F172A" /><circle cx="60" cy="52" r="4" fill="#0F172A" />
-          <polygon points="46,60 54,60 50,66" fill="#0F172A" />
-          <path d="M40 70 Q50 78 60 70" fill="none" stroke="#0F172A" strokeWidth="3" strokeLinecap="round" />
-          <path d="M18 58 H32 M18 66 H32 M68 58 H82 M68 66 H82" stroke="#0F172A" strokeWidth="2.5" strokeLinecap="round" />
+          <defs>
+            <radialGradient id="cat-fur" cx="0.38" cy="0.32" r="0.72">
+              <stop offset="0%" stopColor="#FDBA74" />
+              <stop offset="65%" stopColor="#FB923C" />
+              <stop offset="100%" stopColor="#C2410C" />
+            </radialGradient>
+          </defs>
+          <path d="M22 48 L24 14 Q36 22 47 34 Z" fill="#EA580C" />
+          <path d="M27 42 L28 21 Q36 27 42 35 Z" fill="#FECDD3" opacity="0.85" />
+          <path d="M78 48 L76 14 Q64 22 53 34 Z" fill="#EA580C" />
+          <path d="M73 42 L72 21 Q64 27 58 35 Z" fill="#FECDD3" opacity="0.85" />
+          <ellipse cx="50" cy="57" rx="30" ry="27" fill="url(#cat-fur)" />
+          <ellipse cx="35" cy="61" rx="5.5" ry="3.2" fill="#FDA4AF" opacity="0.52" />
+          <ellipse cx="65" cy="61" rx="5.5" ry="3.2" fill="#FDA4AF" opacity="0.52" />
+          <circle cx="39" cy="52" r="4.5" fill="#1E293B" />
+          <circle cx="37.6" cy="50.5" r="1.5" fill="#FFFFFF" />
+          <circle cx="61" cy="52" r="4.5" fill="#1E293B" />
+          <circle cx="59.6" cy="50.5" r="1.5" fill="#FFFFFF" />
+          <ellipse cx="50" cy="60.5" rx="3.4" ry="2.2" fill="#FB7185" />
+          <path d="M41 67 Q46 72 50 66 Q54 72 59 67" fill="none" stroke="#7C2D12" strokeWidth="2.4" strokeLinecap="round" />
+          <path d="M16 56 L30 59 M16 64 L30 63 M84 56 L70 59 M84 64 L70 63" stroke="#9A3412" strokeWidth="1.8" strokeLinecap="round" opacity="0.72" />
         </svg>
       </div>
       <div className="flex items-center gap-2">
@@ -181,7 +195,7 @@ export function Stage08MovingHold({ onPass, reducedMotion }: StageProps) {
           onPointerLeave={() => setHolding(false)}
           onPointerCancel={() => setHolding(false)}
           style={{ transform: `translate(${pos.x.toFixed(1)}px, ${pos.y.toFixed(1)}px)` }}
-          className={`w-20 h-20 rounded-full border-[3px] border-[var(--border-strong)] font-mono font-bold text-sm shadow-[3px_3px_0_var(--shadow-ink)] select-none ${
+          className={`w-20 h-20 rounded-full border-2 border-white/50 font-mono font-bold text-sm shadow-[var(--shadow-md)] select-none transition-colors ${
             holding ? 'bg-[#16A34A] text-white' : 'bg-[var(--accent)] text-[var(--accent-ink)]'
           }`}
         >
@@ -238,10 +252,11 @@ export function Stage10CountTriangles({ onPass, onFail }: StageProps) {
       <p className="text-sm font-semibold text-[var(--text-secondary)]">
         Berapa <strong>total segitiga</strong> (termasuk gabungan) pada diagram ini?
       </p>
-      <svg viewBox="0 0 220 155" className="w-[240px] rounded-[10px] border-2 border-[var(--border-strong)] bg-[#F8FAFC]" aria-label="Segitiga dibagi menjadi tiga bagian dari puncak ke alas">
-        <polygon points="110,16 20,138 200,138" fill="#DBEAFE" stroke="#0F172A" strokeWidth="3.5" strokeLinejoin="round" />
-        <line x1="110" y1="16" x2="80" y2="138" stroke="#0F172A" strokeWidth="3" />
-        <line x1="110" y1="16" x2="140" y2="138" stroke="#0F172A" strokeWidth="3" />
+      <svg viewBox="0 0 220 155" className="w-[240px] rounded-2xl border border-[var(--border-strong)] bg-gradient-to-b from-[#EFF6FF] to-[#F8FAFC] shadow-[var(--shadow-sm)]" aria-label="Segitiga dibagi menjadi tiga bagian dari puncak ke alas">
+        <polygon points="110,16 20,138 200,138" fill="#BFDBFE" stroke="#1D4ED8" strokeWidth="2.5" strokeLinejoin="round" />
+        <polygon points="110,16 80,138 140,138" fill="#93C5FD" opacity="0.45" />
+        <line x1="110" y1="16" x2="80" y2="138" stroke="#1E40AF" strokeWidth="2.2" />
+        <line x1="110" y1="16" x2="140" y2="138" stroke="#1E40AF" strokeWidth="2.2" />
       </svg>
       <div className="flex gap-2 w-full max-w-[240px]">
         <input
