@@ -59,6 +59,7 @@ function Chart({ series }: { series: number[] }) {
 export function ResultsPanel({ result, best, isNewBest, onRetry, onMenu }: Props) {
   return (
     <div className="space-y-4">
+      <h2 className="font-display text-xl font-bold text-[var(--text-primary)]">Hasil</h2>
       <div className="grid grid-cols-2 gap-3">
         <Stat label="Net WPM" value={result.wpm.toFixed(1)} />
         <Stat label="Akurasi" value={`${result.accuracy.toFixed(1)}%`} />
@@ -90,7 +91,7 @@ export function ResultsPanel({ result, best, isNewBest, onRetry, onMenu }: Props
         )}
       </div>
       <p className="flex flex-wrap items-center gap-2 font-mono text-sm tabular-nums text-[var(--text-primary)]">
-        <TrophyIcon className="h-4 w-4 text-[#D97706]" /> Best WPM mode ini: <strong>{best.toFixed(1)}</strong>
+        <TrophyIcon aria-hidden="true" className="h-4 w-4 text-[#B45309]" /> Best WPM mode ini: <strong>{best.toFixed(1)}</strong>
         {isNewBest ? (
           <span className="rounded-full bg-[#047857] px-2.5 py-0.5 text-[11px] font-semibold text-white">
             REKOR BARU
@@ -101,14 +102,14 @@ export function ResultsPanel({ result, best, isNewBest, onRetry, onMenu }: Props
         <button
           type="button"
           onClick={onRetry}
-          className="inline-flex min-h-[44px] touch-manipulation items-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] transition-[transform,background-color,box-shadow] duration-150 ease-[var(--ease-out-expo)] active:scale-[0.97] [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-px [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--accent-hover)]"
+          className="inline-flex min-h-[44px] min-w-[44px] touch-manipulation items-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] transition-[transform,background-color,box-shadow] duration-150 ease-[var(--ease-out-expo)] motion-reduce:transition-none active:scale-[0.97] [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-px [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--accent-hover)]"
         >
-          <ResetIcon className="h-4 w-4" /> Ulangi
+          <ResetIcon aria-hidden="true" className="h-4 w-4" /> Ulangi
         </button>
         <button
           type="button"
           onClick={onMenu}
-          className="min-h-[44px] touch-manipulation rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 py-2.5 text-sm font-semibold text-[var(--text-primary)] shadow-[var(--shadow-sm)] transition-colors [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--bg-subtle)]"
+          className="min-h-[44px] min-w-[44px] touch-manipulation rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 py-2.5 text-sm font-semibold text-[var(--text-primary)] shadow-[var(--shadow-sm)] transition-colors duration-150 ease-[var(--ease-out-expo)] motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--bg-subtle)]"
         >
           Ganti Mode
         </button>
