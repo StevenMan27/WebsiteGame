@@ -107,7 +107,7 @@ export function ChartCanvas({ history, avgCost, lots, flash }: Props) {
   return (
     <canvas
       ref={canvasRef}
-      className="block h-[260px] w-full border-2 border-[var(--border)] bg-[#0B1120] shadow-[4px_4px_0px_var(--shadow)] sm:h-[300px]"
+      className="block h-[260px] w-full border border-[var(--border)] bg-[#0B1120] shadow-[var(--shadow-md)] sm:h-[300px]"
       aria-label="Grafik harga saham live"
     />
   );

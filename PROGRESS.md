@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 4 - Multi-Agent Fix-All + Migrasi Console Shelf x Soft Modern + Re-Audit UI/UX Internasional (Tahap 0 Foundation)
 - **Total Game Selesai:** `70/70` (Tahap 1 migrasi per game berjalan)
-- **File Terakhir Di-Push:** `src/games/mini-market-panic/banner.svg` (media query reduced-motion dirapikan, ease-out -> cubic-bezier)
+- **File Terakhir Di-Push:** `src/games/mini-market-panic/ChartCanvas.tsx` (border-2 -> border)
 - **Status Build & Security Audit:** typecheck 0 error, build lulus, npm audit --omit=dev 0 vuln (QA final `synthmon-league`)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Commit `mini-market-panic` ChartCanvas.tsx & index.tsx; commit `static-alchemy-lab` per file.
+- **TUGAS PERSIS BERIKUTNYA:** Commit `mini-market-panic` index.tsx
 
 ---
 
