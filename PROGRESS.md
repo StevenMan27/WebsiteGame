@@ -4,7 +4,7 @@
 
 - **Fase Aktif:** FASE 4 — Multi-Agent Fix-All + Migrasi Console Shelf x Soft Modern + Re-Audit UI/UX Internasional (Tahap 0 Foundation)
 - **Total Game Selesai:** `70/70` (Tahap 1 migrasi per game berjalan)
-- **File Terakhir Di-Push:** `MOTION_SYSTEM.md` (sinkron Console Shelf x Soft Modern: presets lengkap SPRING_TACTILE_PAD/DETENT/EASE_OUT_QUINT, larangan hard-offset & `transition: all`, MAX_PARTICLES 280, audio unlock/suspend, `touchNone`, reduced transparency/contrast)
+- **File Terakhir Di-Push:** `DESIGN_SYSTEM.md` (palet `#EFF3F8`/`#0B1120`, radius 16/12/8, border 1px + soft shadow, token status solid, reset 2 langkah, focus trap modal, spesifikasi FuzzySearch/CategoryFilter/Hero terbaru)
 - **Status Build & Security Audit:** `typecheck` lulus (`0` error) setelah edit Tahap 0
 - **Daftar Blocked:** Tidak ada
 - **TUGAS PERSIS BERIKUTNYA:** Lanjutkan Tahap 0 satu file per commit: `HubPage.tsx` (tambah 1 `h1` sr-only agar hierarki heading tepat satu), `HeroCarousel.tsx` (auto-advance pause hover/focus/hidden + tombol Jeda/Putar aria-pressed), `CategoryFilterBar.tsx` (hapus / integrasikan ke Hub karena unused), `SaveSlotModal.tsx` (focus trap + Escape), `InstructionModal.tsx` (focus trap + Escape), `DESIGN_SYSTEM.md`, `MOTION_SYSTEM.md`, lalu aktifkan `touchNone: true` di 19 kanvas interaktif game.

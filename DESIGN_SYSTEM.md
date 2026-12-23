@@ -1,120 +1,121 @@
 # Design System and UI Component Specification
 
-## 1. Visual Identity: Clean Tactile Editorial / Modern Neo-Brutalism
+## 1. Visual Identity: Console Shelf x Soft Modern
 
-Platform Hub dan Game Shell memakai bahasa visual **Clean Tactile Editorial / Modern Neo-Brutalism**:
-- Permukaan bersih berstruktur tegas, garis batas tajam `2px`, bayangan solid bergaya cetak (hard offset shadow), dan satu warna aksen utama **Biru Kobalt** sehingga 70 ilustrasi `banner.svg` menjadi pusat perhatian visual tanpa bertabrakan dengan warna chrome UI.
-- **Immersive Exception:** Game bertanda `immersive: true` (`#32 draw-a-perfect-circle`, `#48 the-deep-sea`, `#49 space-elevator`, `#50 universe-forecast`, `#60 size-of-space`) mengambil palet tematik penuhnya sendiri (hitam kosmik `#05070E`, gradasi laut dalam, atmosfer bumi) di dalam `ImmersiveShell`.
+Bahasa visual resmi platform (menggantikan total warisan Neo-Brutalism):
+- **Konsep:** rak konsol yang tenang. Permukaan bersih dengan `border 1px` rapi, radius bertingkat, dan elevasi soft shadow bertingkat. `banner.svg` tetap menjadi pusat perhatian; chrome UI tenang tanpa garis hitam tebal atau hard offset shadow.
+- **Mode Eksplorasi / Museum (standar `#60 size-of-space`):** ruang kosong bernapas > 70% layar, header maksimal 3 baris tanpa pill soup, dock bawah 1 strip kompak.
+- **Immersive Exception:** Game `immersive: true` mengambil palet tematik sendiri (hitam kosmik `#05070E`) di dalam `ImmersiveShell`, dengan kontrol utilitas tetap >= 44px.
 
-## 2. Color Tokens (CSS Custom Properties)
+## 2. Color Tokens (`src/index.css`)
 
-Seluruh warna didefinisikan di `:root` dan `[data-theme="dark"]` di `src/index.css` untuk menjamin kontras WCAG `>= 4.5:1` (teks normal) dan `>= 3:1` (teks besar, border, fokus).
+Token didefinisikan di `:root` dan `[data-theme="dark"]` (BUKAN class `.dark`), menjamin WCAG AA+.
 
-| Token | Light Mode (Default) | Dark Mode (Controlled) | Penggunaan |
+| Token | Light | Dark | Penggunaan |
 | :--- | :--- | :--- | :--- |
-| `--bg-canvas` | `#F8FAFC` | `#0B1120` | Latar halaman Hub & Shell |
-| `--bg-surface` | `#FFFFFF` | `#1E293B` | Permukaan kartu, modal, panel HUD |
-| `--bg-subtle` | `#F1F5F9` | `#0F172A` | Chip filter, input area, slot sekunder |
-| `--text-primary` | `#0F172A` | `#F8FAFC` | Judul, label utama, isi penting |
-| `--text-secondary` | `#475569` | `#94A3B8` | Tagline, keterangan kontrol, metadata |
-| `--border-strong` | `#0F172A` | `#475569` | Border kartu, tombol, modal (`2px solid`) |
-| `--shadow-ink` | `#0F172A` | `#020617` | Warna bayangan offset solid |
-| `--accent` | `#2563EB` | `#3B82F6` | Aksi utama, tombol aktif, focus ring, highlight |
-| `--accent-hover` | `#1D4ED8` | `#60A5FA` | Status hover tombol aksen |
-| `--accent-soft` | `#DBEAFE` | `#1E3A5F` | Latar chip aktif & sorotan kata pencarian |
-| `--status-success` | `#15803D` | `#22C55E` | Menang, valid, target tercapai |
-| `--status-warning` | `#B45309` | `#F59E0B` | Peringatan, combo aktif, favorit |
-| `--status-danger` | `#DC2626` | `#EF4444` | Salah, nyawa kritis, tombol reset/bahaya |
+| `--bg-canvas` | `#EFF3F8` | `#0B1120` | Latar Hub & Shell (immersive: `#05070E`) |
+| `--bg-surface` | `#FFFFFF` | `#162033` | Kartu, modal, panel HUD |
+| `--bg-subtle` | `#E6ECF4` | `#1E293B` | Chip netral, deck kontrol, area cekung |
+| `--text-primary` | `#0F172A` | `#F8FAFC` | Judul & isi utama |
+| `--text-secondary` | `#475569` | `#94A3B8` | Tagline, metadata |
+| `--border-strong` | `#D6DFEC` | `#2C3A52` | Garis `1px` kartu/tombol/modal |
+| `--accent` | `#2563EB` | `#3B82F6` | Aksi utama, focus ring, highlight |
+| `--accent-hover` | `#1D4ED8` | `#60A5FA` | Hover aksen |
+| `--accent-soft` | `#DBEAFE` | `#1E3A5F` | Chip aktif & sorotan pencarian |
+| `--status-success` | `#15803D` | `#4ADE80` | Menang / valid |
+| `--status-warning` | `#B45309` | `#FBBF24` | Peringatan / favorit |
+| `--status-danger` | `#DC2626` | `#F87171` | Salah / reset |
+| `--status-*-solid` + `--status-solid-ink` | `#047857`/`#B45309`/`#B91C1C` + putih | `#4ADE80`/`#FBBF24`/`#F87171` + `#0F172A` | Badge & tombol status solid (kontras AA+) |
 
-### Tactile Shadow & Elevation Scale
-- `--shadow-sm`: `2px 2px 0px var(--shadow-ink)` (status ditekan / badge)
-- `--shadow-md`: `4px 4px 0px var(--shadow-ink)` (default kartu & tombol)
-- `--shadow-lg`: `6px 6px 0px var(--shadow-ink)` (hover kartu & modal fokus)
+### Elevation Scale (Soft Modern)
+- `--shadow-sm`: `0 2px 6px rgba(15, 23, 42, 0.05)`
+- `--shadow-md`: `0 6px 18px rgba(15, 23, 42, 0.06)`
+- `--shadow-lg`: `0 14px 30px rgba(37, 99, 235, 0.14)`
+
+### Aturan Kontras
+- Teks normal `>= 4.5:1`; teks besar (`>= 18px bold` / `>= 24px`) & ikon UI `>= 3:1`.
+- DILARANG `#10B981` di atas `#E6ECF4`; gunakan `#047857` + putih.
+- Teks di atas foto/pad terang memakai scrim `bg-slate-950/72` (`>= 8.54:1`).
+- Sinkronkan `<meta name="theme-color">`: Light `#F8FAFC`, Dark `#0B1120`.
 
 ## 3. Typography, Radii, and Layout Grid
 
-### 3.1 Font Families (Dimuat dari Google Fonts di `index.html`)
-- **Display & Headings (`--font-display`):** `'Space Grotesk', sans-serif` — bobot `600`, `700`, `text-wrap: balance`, tracking `-0.02em`.
-- **Body & Interface (`--font-sans`):** `'Plus Jakarta Sans', sans-serif` — bobot `400`, `500`, `600`, ukuran body utama `16px`, panjang baris baca `65-75ch`.
-- **Numbers, Timers, Scores & Terminal (`--font-mono`):** `'JetBrains Mono', monospace` — bobot `500`, `700`, selalu aktifkan `font-variant-numeric: tabular-nums`.
+### 3.1 Font Families (Google Fonts di `index.html`)
+- **Display (`--font-display`):** `'Space Grotesk'` `600/700`, tracking `-0.02em`, `text-wrap: balance`.
+- **Body (`--font-sans`):** `'Plus Jakarta Sans'` `400/500/600`, body `16px`, panjang baris `65-75ch`.
+- **Angka (`--font-mono`):** `'JetBrains Mono'` `500/700`, selalu `font-variant-numeric: tabular-nums`.
+- Format angka Indonesia konsisten (`13,2 m`, `3,57x`, `1 : 965.303 Bumi`); DILARANG menulis `0% Bumi`.
 
-### 3.2 Corner Radius Scale (Terkunci & Konsisten)
-- Kartu & Modal: `12px` (`rounded-xl`)
-- Tombol, Input, Panel HUD: `8px` (`rounded-lg`)
-- Badge & Chip: `6px` (`rounded-md`)
-- Tidak menggunakan gaya all-pill berlebihan untuk elemen struktural.
+### 3.2 Radius Scale (Terkunci)
+- Container/deck besar: `16px` (`rounded-2xl`), hero `24px`.
+- Kartu & tombol: `12px` (`rounded-xl`).
+- Chip/tag/badge: `8px` (`rounded-lg`); pill `rounded-full` hanya untuk elemen ringkas.
 
 ### 3.3 Responsive Layout Rules
-- `html, body { overflow-x: clip; }` (dilarang `overflow-x: hidden` pada root atau lebar `100vw` yang memicu scrollbar horizontal).
-- Tinggi layar penuh memakai `100dvh` / `min-h-[100dvh]`, bukan `100vh` mentah.
-- Kontainer Hub berpusat dengan `max-width: 1360px`, padding horizontal `16px` (mobile) s.d. `32px` (desktop).
-- Grid kartu Hub: `grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr))` dengan `gap: 24px`.
-- Target sentuh seluruh tombol, tab, chip, dan kontrol game di layar sentuh minimal `44x44px`.
-- Browser surface details: `::selection` memakai `--accent` & putih, `caret-color: var(--accent)`, `:focus-visible` menampilkan `outline: 2px solid var(--accent); outline-offset: 2px;`.
+- `html, body { overflow-x: clip; }` (bukan `overflow-x: hidden` / `100vw`).
+- `min-h-[100dvh]`, `env(safe-area-inset-bottom)` di dock bawah.
+- Kontainer Hub `max-width: 1320-1360px`, padding `16px` (mobile) s.d. `32px`.
+- Target sentuh minimal `44x44px` + `touch-manipulation`; hover hanya di `@media (hover: hover) and (pointer: fine)`.
+- Glassmorphism maks 1-2 permukaan utama (header sticky, 1 dock), DILARANG menumpuk blur di setiap kartu/chip.
+- Hierarki heading: tepat 1 `<h1>` terlihat per view (Hub memakai `<h1 class="sr-only">`).
 
 ## 4. Core Component Specifications (`src/app/components/`)
 
 ### 4.1 `GameCard.tsx`
-Setiap kartu di Hub menampilkan struktur konsisten berikut (tanpa nested card di dalam kartu):
-1. **Animated Banner Frame (16:9):** Container `aspect-video` di puncak kartu (`overflow-hidden`, border bawah `2px solid var(--border-strong)`), memuat `banner.svg`. Pojok kiri atas menampilkan badge nomor `#01`..`#70` (khusus flagship `#60 size-of-space` menampilkan badge tegas `FEATURED #1`).
-2. **Header Baris Judul:** Judul game (`Space Grotesk` 18px bold) di kiri dan tombol Favorit ikon bintang SVG (`aria-label`, `aria-pressed`, target `44x44px`) di kanan.
-3. **Tagline:** Maksimal 2 baris singkat (`Plus Jakarta Sans` 14px, `--text-secondary`) menjelaskan premis inti secara lugas.
-4. **Footer Metadata:**
-   - Badge Kategori (`Eksplorasi`, `Eksperimen`, `Refleks`, `Puzzle`, `Fisika`, `Sandbox`, `Marathon`)
-   - Badge Durasi (`Quick`, `Medium`, `Endless`, `Marathon`)
-   - Indikator Best Score lokal dalam `JetBrains Mono` (hanya muncul jika pemain sudah memiliki rekor tersimpan di `pg70_best_<slug>`).
-5. **Interaksi:** Hover mengangkat kartu `(-2px, -2px)` dengan `--shadow-lg`; klik/tekan memipihkan `(+2px, +2px)` dengan `--shadow-sm`.
+1. **Banner Frame (16:9):** `aspect-video`, `overflow-hidden`, border `1px`; `<img>` `width/height` eksplisit, `loading="lazy"` (kecuali featured `eager` + `fetchPriority="high"`), `decoding="async"`.
+2. **Judul & Favorit:** judul `Space Grotesk` + tombol bintang `44x44px` (`aria-label`, `aria-pressed`), aktif memakai `--status-warning` + `--status-solid-ink`.
+3. **Metadata:** kategori, durasi, dan best score lokal (`JetBrains Mono`, hanya jika ada rekor).
+4. **Interaksi:** hover `translateY(-3px)` + `--shadow-lg` hanya di pointer fine; press `scale(0.97)`.
 
-### 4.2 `FuzzySearchBar.tsx`
-- **Input & Shortcut:** Input teks dengan ikon kaca pembesar SVG, placeholder konkret (`Cari 70 game, kategori, atau kata kunci...`), lencana shortcut `/` atau `Ctrl+K` (tersembunyi di mobile sempit), tombol Clear saat terisi, `maxLength={80}`.
-- **Reaktivitas 0ms Lag:** Memanfaatkan `useDeferredValue` dari React 19 untuk memisahkan input ketikan dari kalkulasi hasil pencarian.
-- **Navigasi Keyboard Penuh:** `/` atau `Ctrl+K` / `Cmd+K` memfokuskan bar; `ArrowUp` / `ArrowDown` memindahkan sorotan hasil; `Enter` langsung membuka game tersorot; `Escape` menutup dropdown atau membersihkan fokus.
-- **State Kosong (Saat Fokus):** Menampilkan 3 riwayat pencarian terakhir (`pg70_search_history`) + 5 chip populer (`Space`, `Marathon`, `Puzzle`, `Password`, `Alchemy`).
-- **Indikator Koreksi Typo & Highlight:** Jika hasil terbaik berasal dari Damerau-Levenshtein typo tolerance (misal `"spcae"` -> `"Size of Space"`), tampilkan chip koreksi halus dan sorot segmen huruf cocok.
-- **Smart Fallback:** Ketika 0 hasil melewati ambang skor cocok, tampilkan panel rapi berisi **4 game terdekat** beserta tombol reset filter agar pengguna tidak pernah menemui layar kosong buntu.
+### 4.2 `FuzzySearchBar.tsx` (+ `fuzzySearchParts.tsx`)
+- `role="combobox"`, `aria-expanded`, `aria-autocomplete="list"`, `aria-controls`, `aria-activedescendant` menunjuk `role="option"` aktif.
+- `maxLength={80}` + `sanitizeUserText`; shortcut `/` & `Ctrl+K`; `ArrowUp/Down/Home/End`, `Enter`, `Escape`.
+- Panel saran: 3 riwayat (`pg70_search_history`) + chip populer; fallback 4 game terdekat; highlight segmen cocok; semua target `44px`, `border 1px`.
 
 ### 4.3 `CategoryFilterBar.tsx`
-- Baris filter horizontal (scroll menyamping mulus di mobile tanpa memicu overflow halaman) berisi:
-  - Tab Kategori (`Semua`, `Eksplorasi`, `Eksperimen`, `Refleks`, `Puzzle`, `Fisika`, `Sandbox`, `Marathon`) dengan indikator aktif Framer Motion `layoutId="active-category-tab"`.
-  - Filter Durasi (`Semua Durasi`, `Quick`, `Medium`, `Endless`, `Marathon`) dengan `layoutId="active-duration-tab"`.
-  - Toggle `Favorit` dan dropdown urutan (`Featured Default`, `Ringan -> Berat (#01-#70)`, `Berat -> Ringan (#70-#01)`, `Judul A-Z`).
-- Menampilkan counter hasil real-time (`Menampilkan X dari 70 game` dalam `tabular-nums`).
+- Grup toggle (`role="group"` + `aria-pressed`, BUKAN `tablist` karena memfilter konten), roving `ArrowLeft/Right/Home/End`.
+- Toggle Favorit, dropdown urutan dengan type guard (`isSortValue`), counter `tabular-nums`, indikator `layoutId` saat motion aktif.
 
 ### 4.4 `GameShell.tsx`
-Bingkai standar untuk seluruh game dengan `immersive: false`:
-- **Top Bar (`border-b-2`, sticky opsional di desktop):**
-  - Kiri: Tombol kembali `<- Hub` (`<Link to="/">`), nomor & judul game, badge kategori.
-  - Tengah/Kanan: Slot HUD opsional yang dikirim game (skor, timer, level, nyawa) + grup tombol utilitas (`Panduan`, `Audio On/Off`, `Motion Normal/Reduced`, `Tema Light/Dark`, `Save Slot` khusus `supportsSaveExport: true`, `Reset`).
-- **Stage Area:** Kontainer terpusat responsif tempat game dirender dengan ruang napas konsisten dan dukungan tinggi layar dinamis (`dvh`).
-- **Mobile Adaptation:** Tombol utilitas yang kurang sering dipakai diringkas rapi agar stage game tetap memaksimalkan ruang layar ponsel `390px`.
+- Header sticky `border-b 1px`, `backdrop-blur` tunggal.
+- Kiri: `<- Hub` (`44px`), judul `<h1>`, badge kategori.
+- Kanan: HUD opsional + grup utilitas `44x44px` (Panduan, Audio, Motion, Tema, Save Slot, Reset).
+- **Reset 2 langkah:** klik pertama mengubah tombol menjadi konfirmasi `Yakin?` (`--status-danger-solid`) dengan timeout 3,5 detik; klik kedua mengeksekusi `onReset`.
+- `InstructionModal` & `SaveSlotModal` di-mount di sini (hanya untuk game yang tidak merender shell sendiri).
 
 ### 4.5 `ImmersiveShell.tsx`
-Bingkai layar penuh untuk game dengan `immersive: true` (`#32`, `#48`, `#49`, `#50`, `#60`):
-- Stage game menguasai `100%` lebar dan `min-h-[100dvh]` dengan latar penuh milik game.
-- **Floating Top-Left Back Button:** Tombol melayang minimalis `"<- Hub"` di pojok kiri atas (`fixed top-4 left-4 z-50`), memakai kontras tinggi (latar `#0F172A/85`, border `1.5px solid #CBD5E1/40`, teks `#F8FAFC`) agar tetap terbaca di atas latar terang maupun gelap.
-- **Floating Top-Right Utility Pill:** Tombol ringkas `Info`, `Audio`, dan `Reduced Motion` yang tidak menghalangi interaksi kanvas.
+- Stage penuh `min-h-[100dvh]` milik game.
+- Kiri atas: tombol `Hub` `44px`, latar `#0B1120/70` + `border-white/15` + `backdrop-blur-md`.
+- Kanan atas: pill utilitas `44x44px` (Info, Audio, Motion `--accent` `#3B82F6` saat aktif, Tema, Save Slot bila `supportsSaveExport`).
+- Mendukung `saveBridge` sehingga game immersive marathon dapat memakai `SaveSlotModal`.
 
-### 4.6 `SaveSlotModal.tsx`
-Modal manajemen progres untuk 10 game Marathon (`#61`-`#70`):
-- **Status Save Lokal:** Menampilkan waktu auto-save terakhir, versi skema, dan ukuran payload.
-- **Tab Export:** Menghasilkan kode Base64 ber-checksum dari `saveManager.ts`, tombol `Salin Kode` dengan feedback status tersalin + tombol `Unduh .txt`.
-- **Tab Import:** Textarea terkontrol (`maxLength={65536}`), tombol `Validasi & Muat`, menampilkan pesan error spesifik (ukuran berlebih, format rusak, checksum tidak cocok, game berbeda) tanpa mengubah progres aktif jika gagal.
-- **Reset Progres:** Memerlukan konfirmasi eksplisit 2 klik (`Hapus Save` -> `Konfirmasi Hapus Permanen`) agar tidak tertekan tidak sengaja.
+### 4.6 `SaveSlotModal.tsx` (+ `SaveSlotPanels.tsx`, `useFocusTrap.ts`)
+- Status save: waktu auto-save terakhir, versi skema, ukuran payload.
+- Tab `export`/`import` (`role="tablist"`, roving `ArrowLeft/Right`, target `44px`).
+- Export: kode Base64 ber-checksum, tombol Salin (timer feedback dibersihkan saat unmount) + Unduh `.txt` (object URL di-revoke segera setelah klik).
+- Import: textarea `maxLength={MAX_SAVE_BYTES}`, pesan error spesifik tanpa mengubah progres aktif.
+- Reset: konfirmasi 2 langkah, token `--status-danger-solid`.
+- Focus trap + restore focus + `Escape` via `useFocusTrap`.
 
 ### 4.7 `InstructionModal.tsx`
-Modal ringkas saat tombol `Panduan` dibuka:
-- Ringkasan tujuan game (2-3 poin konkret).
-- Tabel 2 kolom: **Kontrol Desktop** (Mouse + Keyboard) dan **Kontrol Mobile** (Touch / Swipe / Tombol Virtual).
-- Statistik tersimpan lokal (skor terbaik / pencapaian tertinggi).
+- `role="dialog"`, `aria-modal="true"`, `aria-labelledby`, focus trap, `Escape`, restore focus.
+- Tabel 2 kolom Kontrol Desktop / Mobile + statistik lokal.
 
-## 5. Hub Default Ordering & Featured Flagship
+### 4.8 `HeroCarousel.tsx`
+- `aria-roledescription="carousel"`, heading stabil `h2` (tidak berganti tag saat slide berubah).
+- Auto-advance `5000ms` pause saat hover, fokus, tab hidden, dan tombol Jeda/Putar `aria-pressed` (WCAG 2.2.2).
+- Swipe hanya bila `|dx| > |dy|`; wheel horizontal berhenti di ujung scroll.
 
-- Di halaman beranda `HubPage.tsx`, urutan default (`Featured Default`) mem-pin flagship **`#60 size-of-space` (The Size of Space)** di posisi pertama (`featuredOrder: 1`) lengkap dengan kartu tampilan menonjol atau badge `FEATURED #1`, diikuti daftar game yang sudah dirilis sesuai urutan katalog `#01` s.d. `#70`.
-- Kartu tidak pernah menampilkan game yang belum diimplementasikan sebagai tombol mati: hanya game yang sudah terdaftar penuh di `src/registry/gamesRegistry.ts` yang tampil dan dapat langsung dimainkan 100%.
+## 5. Hub Ordering
+
+- Urutan default `featured` mengikuti `sortGames` di `gamesRegistry.ts`; hanya game terdaftar penuh yang tampil, tanpa tombol mati.
+- Tidak ada badge promosi klise (`Flagship #01`, `Revolutionary`).
 
 ## 6. Anti-AI-Slop Visual Guardrails
 
-1. Tidak ada gradien ungu-pink/cyan neon sebagai latar halaman atau kartu Hub.
-2. Tidak ada emoji mentah (`🚀`, `🔥`, `🎮`) sebagai pengganti ikon tombol UI atau ilustrasi kartu; gunakan ikon SVG stroke konsisten (`2px` stroke, `stroke-linecap="round"`).
-3. Tidak ada kartu bersarang (card di dalam card) atau garis dekoratif samping tanpa fungsi semantik.
-4. Tidak ada teks marketing kosong, angka pengunjung palsu, atau label tombol generik (`Learn More`, `Try Now`). Gunakan label aksi spesifik (`Mainkan`, `Mulai Eksplorasi`, `Salin Kode Save`, `Ulangi Ronde`).
+1. Tidak ada gradien ungu-pink/cyan neon sebagai latar utama.
+2. Tidak ada emoji mentah sebagai ikon UI; gunakan `Icons.tsx` (stroke `2px`, `stroke-linecap="round"`).
+3. Tidak ada kartu bersarang atau garis dekoratif samping tanpa fungsi semantik.
+4. Tidak ada teks marketing kosong atau label tombol generik; gunakan label aksi spesifik.
+5. Tidak ada karakter em dash (`U+2014`) di UI copy; gunakan `:`, `.`, atau koma.
+6. Tidak ada `border-2` hitam tebal, `shadow-[Npx_Npx_0...]`, `transition-all`, atau `ease-in`.
