@@ -16,6 +16,7 @@ interface Props {
   resetSignal: number;
   clearTrailSignal: number;
   onTelemetry: (sec: number, energy: number, diffDeg: number) => void;
+  reducedMotion: boolean;
 }
 
 export function PendulumCanvas({
@@ -25,8 +26,10 @@ export function PendulumCanvas({
   resetSignal,
   clearTrailSignal,
   onTelemetry,
+  reducedMotion,
 }: Props) {
   const { canvasRef, metrics, getContext, clear } = useCanvas();
+  const reducedMotionRef = useRef<boolean>(reducedMotion);
   const p1Ref = useRef<PendulumState>(createPendulum(params.theta1Deg, params.theta2Deg));
   const p2Ref = useRef<PendulumState>(createPendulum(params.theta1Deg + 0.01, params.theta2Deg));
   const elapsedRef = useRef<number>(0);
@@ -36,6 +39,7 @@ export function PendulumCanvas({
 
   useEffect(() => { paramsRef.current = params; }, [params]);
   useEffect(() => { dualRef.current = dual; }, [dual]);
+  useEffect(() => { reducedMotionRef.current = reducedMotion; }, [reducedMotion]);
 
   useEffect(() => {
     p1Ref.current = createPendulum(paramsRef.current.theta1Deg, paramsRef.current.theta2Deg);
@@ -118,10 +122,12 @@ export function PendulumCanvas({
     ctx.beginPath(); ctx.moveTo(0, oy); ctx.lineTo(w, oy); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(ox, 0); ctx.lineTo(ox, h); ctx.stroke();
 
-    if (dualRef.current) {
-      drawTrail(ctx, p2Ref.current.trail, '251,146,60', ox, oy);
+    if (!reducedMotionRef.current) {
+      if (dualRef.current) {
+        drawTrail(ctx, p2Ref.current.trail, '251,146,60', ox, oy);
+      }
+      drawTrail(ctx, p1Ref.current.trail, '56,189,248', ox, oy);
     }
-    drawTrail(ctx, p1Ref.current.trail, '56,189,248', ox, oy);
 
     if (dualRef.current) {
       drawArm(ctx, p2Ref.current, p, scale, ox, oy, '#FB923C');
@@ -137,7 +143,7 @@ export function PendulumCanvas({
   return (
     <canvas
       ref={canvasRef}
-      className="block h-[420px] w-full border-2 border-[var(--border)] bg-[#070B14] shadow-[4px_4px_0px_var(--shadow)]"
+      className="block h-[420px] w-full border border-[var(--border)] bg-[#070B14] shadow-[var(--shadow-sm)]"
       aria-label="Simulasi pendulum ganda RK4"
     />
   );
