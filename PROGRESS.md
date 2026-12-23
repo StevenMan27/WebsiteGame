@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 4 - Multi-Agent Fix-All + Migrasi Console Shelf x Soft Modern + Re-Audit UI/UX Internasional (Tahap 0 Foundation)
 - **Total Game Selesai:** `70/70` (Tahap 1 migrasi per game berjalan)
-- **File Terakhir Di-Push:** `src/games/design-next-phone/data.ts` (em dash pada kutipan ulasan diganti dua kalimat)
+- **File Terakhir Di-Push:** `src/games/design-next-phone/KeynoteModal.tsx` (border-2 -> border, hard-offset shadow -> token, target 44px, input `sanitizeUserText` + `maxLength 40`, `resolveTransition`)
 - **Status Build & Security Audit:** `typecheck` lulus (`0` error) setelah edit Tahap 0
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Commit `design-next-phone` KeynoteModal.tsx, PhoneCanvas.tsx, index.tsx
+- **TUGAS PERSIS BERIKUTNYA:** Commit `design-next-phone` PhoneCanvas.tsx, index.tsx
 
 ---
 

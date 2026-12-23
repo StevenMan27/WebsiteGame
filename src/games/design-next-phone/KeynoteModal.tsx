@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { CloseIcon, DownloadIcon } from '../../app/components/Icons';
 import { drawRoundedRect, renderAndExportPng } from '../../engine/exportCanvasPng';
 import { formatUsd } from '../../engine/mathUtils';
+import { resolveTransition, TRANSITION_FAST } from '../../engine/motionPresets';
 import { sanitizeUserText } from '../../engine/security';
 import { buildReviews } from './data';
 
@@ -80,13 +81,14 @@ export function KeynoteModal({
       <motion.div
         initial={reducedMotion ? false : { scale: 0.92, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
-        className="relative max-h-[90vh] w-full max-w-2xl space-y-4 overflow-y-auto border-2 border-white bg-[#0B1120] p-6 text-white shadow-[6px_6px_0px_#2563EB]"
+        transition={resolveTransition(TRANSITION_FAST, reducedMotion)}
+        className="relative max-h-[90vh] w-full max-w-2xl space-y-4 overflow-y-auto border border-white bg-[#0B1120] p-6 text-white shadow-[var(--shadow-md)]"
       >
         <button
           type="button"
           onClick={onClose}
           aria-label="Tutup"
-          className="absolute right-4 top-4 border-2 border-white/40 p-1 text-white hover:bg-white/10"
+          className="absolute right-4 top-4 inline-flex h-11 w-11 min-h-[44px] min-w-[44px] touch-manipulation items-center justify-center border border-white/40 p-1 text-white transition-colors [@media(hover:hover)_and_(pointer:fine)]:hover:bg-white/10"
         >
           <CloseIcon className="h-4 w-4" />
         </button>
@@ -99,21 +101,21 @@ export function KeynoteModal({
           <div className="space-y-4">
             <h2 className="font-display text-3xl font-extrabold">Beri Nama Ponsel Anda</h2>
             <p className="text-sm text-[#CBD5E1]">
-              {partCount} komponen terpasang • Estimasi {formatUsd(price)} • {weight}g • {battery} mAh
+              {partCount} komponen terpasang | Estimasi {formatUsd(price)} | {weight}g | {battery} mAh
             </p>
             <input
               type="text"
               maxLength={40}
               value={rawName}
-              onChange={(e) => setRawName(e.target.value)}
+              onChange={(e) => setRawName(sanitizeUserText(e.target.value, 40))}
               placeholder="Contoh: MegaPhone 16 Pro Max"
               aria-label="Nama produk"
-              className="w-full border-2 border-white bg-[#1E293B] px-4 py-3 font-display text-lg font-bold text-white outline-none focus:border-[#60A5FA]"
+              className="min-h-[44px] w-full touch-manipulation border border-white bg-[#1E293B] px-4 py-3 font-display text-lg font-bold text-white outline-none focus:border-[#60A5FA]"
             />
             <button
               type="button"
               onClick={launchNow}
-              className="border-2 border-white bg-[#2563EB] px-6 py-3 font-bold text-white shadow-[4px_4px_0px_#FFFFFF]"
+              className="min-h-[44px] touch-manipulation border border-white bg-[#2563EB] px-6 py-3 font-bold text-white shadow-[var(--shadow-sm)] transition-colors"
             >
               Luncurkan Sekarang
             </button>
@@ -121,13 +123,13 @@ export function KeynoteModal({
         ) : (
           <div className="space-y-5">
             <div
-              className="border-2 border-white/30 p-5 text-center"
+              className="border border-white/30 p-5 text-center"
               style={{ background: 'radial-gradient(circle at center, rgba(37,99,235,0.45), rgba(15,23,42,0.95))' }}
             >
               <h2 className="font-display text-3xl font-extrabold sm:text-4xl">{productName}</h2>
               <p className="mt-2 font-mono text-2xl font-bold text-[#FBBF24]">{formatUsd(price)}</p>
               <p className="mt-1 font-mono text-xs text-[#CBD5E1]">
-                {partCount} komponen  •  {weight} gram  •  {battery} mAh
+                {partCount} komponen | {weight} gram | {battery} mAh
               </p>
             </div>
 
@@ -136,7 +138,7 @@ export function KeynoteModal({
                 Ulasan Media Teknologi
               </h3>
               {reviews.map((rev) => (
-                <div key={rev.outlet} className="border-2 border-white/25 bg-[#1E293B] p-3">
+                <div key={rev.outlet} className="border border-white/25 bg-[#1E293B] p-3">
                   <div className="flex items-center justify-between font-mono text-xs">
                     <span className="font-bold text-[#60A5FA]">{rev.outlet}</span>
                     <span className="bg-[#FBBF24] px-2 py-0.5 font-extrabold text-[#0F172A]">{rev.score}</span>
@@ -150,14 +152,14 @@ export function KeynoteModal({
               <button
                 type="button"
                 onClick={() => void exportPoster()}
-                className="flex items-center gap-2 border-2 border-white bg-[#2563EB] px-4 py-2 font-bold text-white"
+                className="inline-flex min-h-[44px] touch-manipulation items-center gap-2 border border-white bg-[#2563EB] px-4 py-2 font-bold text-white transition-colors"
               >
                 <DownloadIcon className="h-4 w-4" /> Export Poster PNG
               </button>
               <button
                 type="button"
                 onClick={onClose}
-                className="border-2 border-white/50 px-4 py-2 font-bold text-white"
+                className="min-h-[44px] touch-manipulation border border-white/50 px-4 py-2 font-bold text-white transition-colors"
               >
                 Kembali Merakit
               </button>
