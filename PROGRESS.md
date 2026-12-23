@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 4 - Multi-Agent Fix-All + Migrasi Console Shelf x Soft Modern + Re-Audit UI/UX Internasional (Tahap 0 Foundation)
 - **Total Game Selesai:** `70/70` (Tahap 1 migrasi per game berjalan)
-- **File Terakhir Di-Push:** `src/games/hex-territory-capture/HexBoardSvg.tsx` (label kepemilikan non-warna, aria-pressed sel, reduced-motion glow, shadow token)
+- **File Terakhir Di-Push:** `src/games/hex-territory-capture/index.tsx` (border-2 -> border, hard shadow -> token, hover media query, 44px + touch-manipulation, em dash/bullet dibersihkan, kontras AA)
 - **Status Build & Security Audit:** typecheck 0 error, build lulus, npm audit --omit=dev 0 vuln (QA final `synthmon-league`)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Commit `hex-territory-capture` index.tsx
+- **TUGAS PERSIS BERIKUTNYA:** Tunggu `brick-breaker-overdrive`, lalu lanjut 2 game berikutnya.
 
 ---
 

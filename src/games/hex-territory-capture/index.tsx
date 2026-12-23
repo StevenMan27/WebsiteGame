@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useAppContext } from '../../app/components/AppContext';
 import { ResetIcon, TrophyIcon } from '../../app/components/Icons';
 import { useSound } from '../../engine/useSound';
 import { readBestScore, updateBestScore } from '../../engine/useStorage';
@@ -18,7 +19,12 @@ import type { Axial, HexBoard } from './hexMath';
 const SLUG = 'hex-territory-capture';
 type GameMode = 'ai-normal' | 'ai-tactical' | '2p';
 
+const BTN_BASE =
+  'inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-[var(--border)] px-3 text-xs font-bold touch-manipulation transition-colors duration-150 ease-[var(--ease-out-expo)]';
+const HOVER_SURFACE = '[@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--bg-subtle)]';
+
 export default function HexTerritoryCapture() {
+  const { reducedMotion } = useAppContext();
   const sound = useSound();
   const [mode, setMode] = useState<GameMode>('ai-normal');
   const [board, setBoard] = useState<HexBoard>(() => createInitialBoard());
@@ -130,6 +136,7 @@ export default function HexTerritoryCapture() {
   }, [board, finishIfNeeded, gameOver, mode, sound, turn]);
 
   const winnerText = counts.p1 > counts.p2 ? 'Biru Menang!' : counts.p2 > counts.p1 ? 'Merah Menang!' : 'Seri!';
+  const turnLabel = turn === 1 ? 'Biru' : mode === '2p' ? 'Merah' : 'AI (Merah)';
 
   return (
     <div className="mx-auto max-w-xl space-y-3 p-4">
@@ -144,27 +151,42 @@ export default function HexTerritoryCapture() {
             type="button"
             aria-pressed={mode === id}
             onClick={() => resetGame(id)}
-            className={`border-2 border-[var(--border)] px-3 py-1.5 text-xs font-bold shadow-[2px_2px_0px_var(--shadow)] ${
-              mode === id ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'bg-[var(--surface)] text-[var(--ink)]'
+            className={`${BTN_BASE} shadow-[var(--shadow-sm)] ${
+              mode === id
+                ? 'bg-[var(--accent)] text-[var(--accent-ink)]'
+                : `bg-[var(--surface)] text-[var(--ink)] ${HOVER_SURFACE}`
             }`}
           >
             {label}
           </button>
         ))}
-        <button type="button" onClick={() => resetGame(mode)} className="ml-auto flex items-center gap-1 border-2 border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-bold text-[var(--ink)]">
+        <button
+          type="button"
+          aria-label="Reset permainan"
+          onClick={() => resetGame(mode)}
+          className={`ml-auto ${BTN_BASE} bg-[var(--surface)] text-[var(--ink)] shadow-[var(--shadow-sm)] ${HOVER_SURFACE}`}
+        >
           <ResetIcon className="h-3.5 w-3.5" /> Reset
         </button>
       </div>
 
       <div className="grid grid-cols-3 gap-2 font-mono text-sm font-bold tabular-nums">
-        <div className={`border-2 border-[var(--border)] bg-[#DBEAFE] px-3 py-2 text-[#1E3A8A] ${turn === 1 && !gameOver ? 'ring-2 ring-[#2563EB]' : ''}`}>
+        <div
+          className={`border border-[var(--border)] bg-[#DBEAFE] px-3 py-2 text-[#1E3A8A] ${
+            turn === 1 && !gameOver ? 'ring-2 ring-[#2563EB]' : ''
+          }`}
+        >
           Biru: {counts.p1}
         </div>
-        <div className={`border-2 border-[var(--border)] bg-[#FEE2E2] px-3 py-2 text-[#991B1B] ${turn === 2 && !gameOver ? 'ring-2 ring-[#DC2626]' : ''}`}>
+        <div
+          className={`border border-[var(--border)] bg-[#FEE2E2] px-3 py-2 text-[#991B1B] ${
+            turn === 2 && !gameOver ? 'ring-2 ring-[#DC2626]' : ''
+          }`}
+        >
           Merah: {counts.p2}
         </div>
-        <div className="flex items-center gap-1 border-2 border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-[var(--ink)]">
-          <TrophyIcon className="h-3.5 w-3.5 text-[#EAB308]" /> +{bestDiff}
+        <div className="flex items-center gap-1 border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-[var(--ink)]">
+          <TrophyIcon className="h-3.5 w-3.5 text-[#B45309]" /> +{bestDiff}
         </div>
       </div>
 
@@ -174,23 +196,30 @@ export default function HexTerritoryCapture() {
         moves={moves}
         lastConverted={lastConverted}
         onCellClick={onCellClick}
+        reducedMotion={reducedMotion}
       />
 
-      {gameOver ? (
-        <div className="flex items-center justify-between border-2 border-[var(--border)] bg-[#DCFCE7] p-4 text-[#14532D] shadow-[4px_4px_0px_var(--shadow)]">
-          <div>
-            <p className="font-display text-2xl font-extrabold">{winnerText}</p>
-            <p className="font-mono text-xs">Skor akhir: Biru {counts.p1} — Merah {counts.p2}</p>
+      <div role="status" aria-live="polite">
+        {gameOver ? (
+          <div className="flex flex-wrap items-center justify-between gap-3 border border-[var(--border)] bg-[#DCFCE7] p-4 text-[#14532D] shadow-[var(--shadow-md)]">
+            <div>
+              <p className="font-display text-2xl font-extrabold">{winnerText}</p>
+              <p className="font-mono text-xs">Skor akhir: Biru {counts.p1} - Merah {counts.p2}</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => resetGame(mode)}
+              className={`${BTN_BASE} border-[#14532D] bg-[#15803D] px-4 text-white shadow-[var(--shadow-sm)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#166534]`}
+            >
+              Main Lagi
+            </button>
           </div>
-          <button type="button" onClick={() => resetGame(mode)} className="border-2 border-[#14532D] bg-[#16A34A] px-4 py-2 font-bold text-white">
-            Main Lagi
-          </button>
-        </div>
-      ) : (
-        <p className="text-center font-mono text-xs text-[var(--muted)]">
-          Giliran: <strong>{turn === 1 ? 'Biru' : mode === '2p' ? 'Merah' : 'AI (Merah)'}</strong> • Hijau = kloning, Kuning = lompat.
-        </p>
-      )}
+        ) : (
+          <p className="text-center font-mono text-xs text-[var(--muted)]">
+            Giliran: <strong>{turnLabel}</strong> - Hijau (tanda plus) = kloning, Kuning (wajik) = lompat.
+          </p>
+        )}
+      </div>
     </div>
   );
 }
