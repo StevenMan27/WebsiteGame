@@ -8,7 +8,7 @@ import { updateBestScore } from '../../engine/useStorage';
 import { meta } from './meta';
 import {
   AUTO_TOUR_INTERVAL_MS, MAX_OBJECT_INDEX, clampIndex,
-  computeHeroSizePx, computeStageLayouts, getEraForIndex, getObjectAt, stepCameraPos,
+  computeHeroSizePx, computeStageLayouts, formatObjectMetrics, getEraForIndex, getObjectAt, stepCameraPos,
 } from './engine';
 import { SPACE_PHOTO_MAP } from './photoMap';
 import { SpaceObjectVisual } from './SpaceObjectVisual';
@@ -31,6 +31,7 @@ export default function SizeOfSpace() {
   const [started, setStarted] = useState(false);
   const [targetIndex, setTargetIndex] = useState(0);
   const [autoTour, setAutoTour] = useState(false);
+  const [tourPaused, setTourPaused] = useState(false);
   const [viewport, setViewport] = useState(() => ({
     w: typeof window !== 'undefined' ? window.innerWidth : 1280,
     h: typeof window !== 'undefined' ? window.innerHeight : 720,
@@ -126,9 +127,12 @@ export default function SizeOfSpace() {
   useEffect(() => {
     if (!started) return;
     const onKeyDown = (e: KeyboardEvent): void => {
+      const target = e.target;
+      if (target instanceof HTMLElement && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable)) return;
+      if (e.key === ' ' && target instanceof HTMLButtonElement) return;
       if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { e.preventDefault(); selectIndex(targetRef.current + 1); }
       else if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { e.preventDefault(); selectIndex(targetRef.current - 1); }
-      else if (e.key === ' ') { e.preventDefault(); setAutoTour((prev) => !prev); }
+      else if (e.key === ' ') { e.preventDefault(); setAutoTour((prev) => !prev); setTourPaused(false); }
       else if (e.key === 'Home') { e.preventDefault(); selectIndex(0); }
       else if (e.key === 'End') { e.preventDefault(); selectIndex(MAX_OBJECT_INDEX); }
     };
@@ -137,14 +141,14 @@ export default function SizeOfSpace() {
   }, [selectIndex, started]);
 
   useEffect(() => {
-    if (!started || !autoTour) return;
+    if (!started || !autoTour || tourPaused) return;
     const id = window.setInterval(() => {
       if (document.hidden) return;
       if (targetRef.current >= MAX_OBJECT_INDEX) { setAutoTour(false); return; }
       selectIndex(targetRef.current + 1, false);
     }, AUTO_TOUR_INTERVAL_MS);
     return () => window.clearInterval(id);
-  }, [autoTour, selectIndex, started]);
+  }, [autoTour, selectIndex, started, tourPaused]);
 
   useEffect(() => {
     const cache = preloadCacheRef.current;
@@ -160,17 +164,20 @@ export default function SizeOfSpace() {
   }, [targetIndex]);
 
   const handlePointerDown = (e: PointerEvent<HTMLDivElement>): void => {
-    if ((e.target as HTMLElement | null)?.closest('button, input, a, [role="slider"]')) return;
+    if (e.target instanceof Element && e.target.closest('button, input, a, [role="slider"]')) return;
     pointerRef.current = { x: e.clientX, y: e.clientY };
     try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* ignore */ }
   };
 
   const handlePointerUp = (e: PointerEvent<HTMLDivElement>): void => {
-    try { e.currentTarget.releasePointerCapture(e.pointerId); } catch { /* ignore */ }
-    if (!started || !pointerRef.current) return;
-    const dx = e.clientX - pointerRef.current.x;
-    const dy = e.clientY - pointerRef.current.y;
+    const start = pointerRef.current;
     pointerRef.current = null;
+    try {
+      if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
+    } catch { /* ignore */ }
+    if (!started || !start) return;
+    const dx = e.clientX - start.x;
+    const dy = e.clientY - start.y;
     if (Math.abs(dx) < 42 || Math.abs(dx) <= Math.abs(dy)) return;
     selectIndex(targetRef.current + (dx < 0 ? 1 : -1));
   };
@@ -188,6 +195,9 @@ export default function SizeOfSpace() {
   const layouts = useMemo(() => computeStageLayouts(targetIndex, viewport.w, viewport.h), [targetIndex, viewport.h, viewport.w]);
   const heroSizePx = computeHeroSizePx(viewport.w, viewport.h);
   const activeEra = getEraForIndex(targetIndex);
+  const activeObject = getObjectAt(targetIndex);
+  const activeMetrics = formatObjectMetrics(targetIndex);
+  const liveAnnouncement = `${activeObject.name}. ${activeMetrics.diameterLabel}, ${activeMetrics.earthRatioLabel}. Era ${activeEra.name}. Indeks ${targetIndex + 1} dari 56.`;
 
   return (
     <ImmersiveShell meta={meta}>
@@ -195,22 +205,23 @@ export default function SizeOfSpace() {
         onPointerDown={handlePointerDown}
         onPointerUp={handlePointerUp}
         onPointerCancel={() => { pointerRef.current = null; }}
+        onLostPointerCapture={() => { pointerRef.current = null; }}
         onWheel={handleWheel}
         className="relative min-h-[100dvh] w-full overflow-hidden bg-[#05070E] text-[#F8FAFC] select-none touch-pan-y"
       >
         <canvas ref={canvasRef} className="fixed inset-0 h-full w-full pointer-events-none" aria-hidden="true" />
-        <div aria-hidden="true" className="fixed inset-0 pointer-events-none transition-[background] duration-700"
+        <div aria-hidden="true" className={`fixed inset-0 pointer-events-none ${reducedMotion ? '' : 'transition-[background] duration-300 ease-[var(--ease-out-expo)] motion-reduce:transition-none'}`}
           style={{ background: `radial-gradient(ellipse 58% 48% at 50% 48%, ${activeEra.accent}18 0%, transparent 72%)` }} />
 
         {!started ? (
           <div className="relative z-20 flex min-h-[100dvh] flex-col items-center justify-center gap-5 overflow-hidden px-6 text-center">
             <div aria-hidden="true" className="pointer-events-none absolute -right-24 -bottom-24 aspect-square w-[300px] sm:w-[440px] rounded-full bg-[#05070E]">
-              <img src="./images/space/earth.jpg" alt="" decoding="async"
+              <img src="./images/space/earth.jpg" alt="" width={440} height={440} loading="eager" fetchPriority="high" decoding="async"
                 className={`h-full w-full rounded-full object-cover opacity-70 ${reducedMotion ? '' : 'space-anim-spin'}`}
                 style={{ maskImage: 'radial-gradient(circle, #000 76%, transparent 100%)', WebkitMaskImage: 'radial-gradient(circle, #000 76%, transparent 100%)' }} />
             </div>
             <div aria-hidden="true" className="pointer-events-none absolute -left-24 top-12 w-[240px] sm:w-[360px] rounded-2xl bg-[#05070E]">
-              <img src="./images/space/saturn.jpg" alt="" decoding="async"
+              <img src="./images/space/saturn.jpg" alt="" width={360} height={360} loading="lazy" decoding="async"
                 className={`w-full object-contain opacity-65 ${reducedMotion ? '' : 'space-anim-float'}`}
                 style={{ maskImage: 'radial-gradient(ellipse 48% 46% at 50% 50%, #000 72%, transparent 100%)', WebkitMaskImage: 'radial-gradient(ellipse 48% 46% at 50% 50%, #000 72%, transparent 100%)' }} />
             </div>
@@ -222,12 +233,13 @@ export default function SizeOfSpace() {
               Bandingkan skala nyata alam semesta dalam kamera logaritmik, dari Astronaut (1,8 m) hingga Observable Universe (93 miliar tahun cahaya).
             </p>
             <button type="button" onClick={() => { setStarted(true); sound.milestone(); updateBestScore(meta.slug, 1, { mode: 'higher', label: '1/56' }); }}
-              className="relative z-10 min-h-[48px] touch-manipulation rounded-xl bg-[#2563EB] px-7 text-sm sm:text-base font-semibold text-white shadow-[0_10px_28px_rgba(37,99,235,0.38)] transition-colors [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#1D4ED8]">
+              className="relative z-10 min-h-[48px] min-w-[44px] touch-manipulation rounded-xl bg-[#2563EB] px-7 text-sm sm:text-base font-semibold text-white shadow-[var(--shadow-md)] transition-colors ease-[var(--ease-out-expo)] motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#1D4ED8]">
               Mulai Eksplorasi
             </button>
           </div>
         ) : (
           <>
+            <p role="status" aria-live="polite" aria-atomic="true" className="sr-only">{liveAnnouncement}</p>
             <div className="fixed inset-x-0 top-[148px] bottom-[156px] z-10 flex items-center justify-center overflow-hidden">
               {layouts.map((item) => (
                 <div
@@ -238,27 +250,29 @@ export default function SizeOfSpace() {
                 >
                   {item.role === 'next' ? (
                     <button type="button" onClick={() => selectIndex(item.index)} aria-label={`Lanjut ke ${item.object.name}`}
-                      className="flex flex-col items-center gap-1.5 rounded-2xl border border-white/12 bg-[#0B1120]/75 p-2 text-center transition-colors [@media(hover:hover)_and_(pointer:fine)]:hover:border-[#3B82F6]/60">
-                      <div style={{ width: `${item.sizePx}px`, height: `${item.sizePx}px` }} className="flex items-center justify-center">
-                        <SpaceObjectVisual object={item.object} reducedMotion={reducedMotion} className="h-full w-full" />
+                      className="flex min-h-[44px] min-w-[44px] touch-manipulation flex-col items-center gap-1.5 rounded-2xl border border-white/12 bg-[#0B1120]/75 p-2 text-center transition-colors ease-[var(--ease-out-expo)] motion-reduce:transition-none [@media(hover:hover)_and_(pointer:fine)]:hover:border-[#3B82F6]/60">
+                      <div style={{ width: `${item.sizePx}px`, height: `${item.sizePx}px` }} className="relative flex items-center justify-center">
+                        <span aria-hidden="true" className="absolute inset-[6%] rounded-full bg-[#05070E]" />
+                        <SpaceObjectVisual object={item.object} reducedMotion={reducedMotion} className="relative h-full w-full" />
                       </div>
                       <span className="max-w-[132px] truncate font-mono text-[10px] font-semibold text-[#E2E8F0]">{item.object.name}</span>
                       <span className="font-mono text-[10px] tabular-nums text-[#93C5FD]">{item.shortSizeLabel} · {item.ratioLabel}</span>
                     </button>
                   ) : item.isTinyMarker ? (
                     <button type="button" onClick={() => selectIndex(item.index)} aria-label={`Kembali ke ${item.object.name}`}
-                      className="flex flex-col items-center gap-1.5 text-center">
-                      <span className="h-2.5 w-2.5 rounded-full bg-[#3B82F6] shadow-[0_0_12px_rgba(59,130,246,0.9)]" />
+                      className="flex min-h-[44px] min-w-[44px] touch-manipulation flex-col items-center gap-1.5 p-1 text-center">
+                      <span className="h-2.5 w-2.5 rounded-full bg-[#3B82F6] shadow-[var(--shadow-sm)]" />
                       <span className="whitespace-nowrap font-mono text-[10px] font-semibold text-[#E2E8F0]">{item.object.name}</span>
                       <span className="whitespace-nowrap font-mono text-[10px] tabular-nums text-white/65">{item.shortSizeLabel}</span>
                     </button>
                   ) : (
                     <>
-                      <div style={{ width: `${item.sizePx}px`, height: `${item.sizePx}px` }} className="pointer-events-none flex items-center justify-center">
-                        <SpaceObjectVisual object={item.object} reducedMotion={reducedMotion} className="h-full w-full" />
+                      <div style={{ width: `${item.sizePx}px`, height: `${item.sizePx}px` }} className="pointer-events-none relative flex items-center justify-center">
+                        <span aria-hidden="true" className="absolute inset-[6%] rounded-full bg-[#05070E]" />
+                        <SpaceObjectVisual object={item.object} reducedMotion={reducedMotion} className="relative h-full w-full" />
                       </div>
                       {item.role === 'prev' && (
-                        <button type="button" onClick={() => selectIndex(item.index)} className="flex flex-col items-center text-center font-mono text-[10px] leading-tight text-white/75">
+                        <button type="button" onClick={() => selectIndex(item.index)} className="flex min-h-[44px] min-w-[44px] touch-manipulation flex-col items-center justify-center text-center font-mono text-[10px] leading-tight text-white/75 transition-colors ease-[var(--ease-out-expo)] motion-reduce:transition-none">
                           <span className="font-semibold text-[#E2E8F0]">{item.object.name}</span>
                           <span className="tabular-nums text-white/60">{item.shortSizeLabel}</span>
                         </button>
@@ -270,7 +284,8 @@ export default function SizeOfSpace() {
             </div>
             <ComparisonHud currentIndex={targetIndex} heroSizePx={heroSizePx} onRestart={() => selectIndex(0)} />
             <TimelineScrubber currentIndex={targetIndex} autoTour={autoTour} onPrev={() => selectIndex(targetIndex - 1)}
-              onNext={() => selectIndex(targetIndex + 1)} onToggleAutoTour={() => setAutoTour((prev) => !prev)} onSelectIndex={(idx) => selectIndex(idx)} />
+              onNext={() => selectIndex(targetIndex + 1)} onToggleAutoTour={() => { setAutoTour((prev) => !prev); setTourPaused(false); }} onSelectIndex={(idx) => selectIndex(idx)}
+              onPauseIntent={() => setTourPaused(true)} onResumeIntent={() => setTourPaused(false)} />
           </>
         )}
       </div>
