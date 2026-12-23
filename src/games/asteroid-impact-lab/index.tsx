@@ -86,8 +86,8 @@ export default function AsteroidImpactLab() {
             key={city.id}
             type="button"
             onClick={() => pickPoint(city.x, city.y, city.name)}
-            className={`border-2 border-[var(--border)] px-2.5 py-1 font-mono text-xs font-bold ${
-              target.name === city.name ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'bg-[var(--surface)] text-[var(--ink)]'
+            className={`rounded-full border px-3 py-1 font-mono text-xs font-bold cursor-pointer transition-colors ${
+              target.name === city.name ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]' : 'border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)]'
             }`}
           >
             {city.name}
@@ -95,10 +95,19 @@ export default function AsteroidImpactLab() {
         ))}
       </div>
 
-      <section className="grid grid-cols-1 gap-4 border-2 border-[var(--border)] bg-[var(--surface)] p-4 shadow-[4px_4px_0px_var(--shadow)] md:grid-cols-2">
+      <section className="grid grid-cols-1 gap-4 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-4 sm:p-5 shadow-[var(--shadow-md)] md:grid-cols-2">
         <div className="space-y-3">
-          <div className="flex items-center justify-between">
-            <h3 className="font-display text-lg font-bold text-[var(--ink)]">Parameter Asteroid</h3>
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2.5">
+              <img
+                src="./images/space/bennu.jpg"
+                alt="Asteroid Bennu (NASA OSIRIS-REx)"
+                width={40}
+                height={40}
+                className="w-10 h-10 rounded-full object-cover bg-[#05070E] shrink-0"
+              />
+              <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">Parameter Asteroid</h3>
+            </div>
             <span className="font-mono text-xs font-bold text-[var(--accent)]">{target.name}</span>
           </div>
 
@@ -109,8 +118,8 @@ export default function AsteroidImpactLab() {
                 type="button"
                 aria-pressed={materialId === m.id}
                 onClick={() => setMaterialId(m.id)}
-                className={`border-2 border-[var(--border)] py-1.5 text-xs font-bold ${
-                  materialId === m.id ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'bg-[var(--bg)] text-[var(--ink)]'
+                className={`rounded-xl border py-1.5 text-xs font-bold cursor-pointer transition-colors ${
+                  materialId === m.id ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]' : 'border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-primary)]'
                 }`}
               >
                 {m.label}
