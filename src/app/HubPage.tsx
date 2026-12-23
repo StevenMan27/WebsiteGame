@@ -158,6 +158,7 @@ export function HubPage() {
       </header>
 
       <main id="main-content" className="flex-1 max-w-[1320px] w-full mx-auto px-4 sm:px-6 py-5 space-y-6">
+        <h1 className="sr-only">WebsiteGame: {GAMES_REGISTRY.length} game dan eksperimen web interaktif</h1>
         {showHero && (
           <HeroCarousel games={GAMES_REGISTRY} reducedMotion={reducedMotion} />
         )}
