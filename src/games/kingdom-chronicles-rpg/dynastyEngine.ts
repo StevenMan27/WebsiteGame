@@ -1,10 +1,11 @@
 import { clampFinite, isRecord, sanitizeUserText } from '../../engine/security';
-import { ALL_EVENTS, type DynastyEvent, type EventChoice, type PillarKey } from './events';
+import { readStorageJson, writeStorageJson } from '../../engine/useStorage';
+import { ALL_EVENTS, DEFAULT_EVENT, type DynastyEvent, type EventChoice, type PillarKey } from './events';
 import { createInitialProvinces, type ProvinceState } from './mapProvinces';
 
 export const SAVE_SCHEMA_VERSION = 1;
 export const MAX_SEASONS = 400; // 100 years x 4 seasons
-export const ENDINGS_KEY = 'pg70_endings_kingdom-chronicles-rpg';
+export const ENDINGS_KEY = 'endings_kingdom-chronicles-rpg';
 
 export const SEASONS_KC: readonly { name: string; bg: string; accent: string }[] = [
   { name: 'Semi', bg: '#ECFDF5', accent: '#16A34A' },
@@ -70,7 +71,7 @@ export function pickNextEvent(save: Pick<DynastySave, 'season' | 'flags' | 'pend
     return true;
   });
   const list = pool.length > 0 ? pool : ALL_EVENTS;
-  return list[Math.floor(Math.random() * list.length)] ?? (ALL_EVENTS[0] as DynastyEvent);
+  return list[Math.floor(Math.random() * list.length)] ?? DEFAULT_EVENT;
 }
 
 export function createInitialDynasty(): DynastySave {
@@ -80,7 +81,7 @@ export function createInitialDynasty(): DynastySave {
     provinces: createInitialProvinces(),
     flags: [], pendingChainId: null,
     chronicle: [{ season: 1, year: 1, text: 'Arjuna I naik tahta memulai dinasti 100 tahun.' }],
-    activeEventId: ALL_EVENTS[0]?.id ?? 'ev_plague_01',
+    activeEventId: ALL_EVENTS[0]?.id ?? DEFAULT_EVENT.id,
     endedId: null,
   };
   return base;
@@ -146,27 +147,35 @@ export function applyDecision(save: DynastySave, choice: EventChoice): { next: D
   return { next: { ...draft, endedId, activeEventId: nextEv.id }, heirChanged };
 }
 
+export function validateUnlockedEndings(raw: unknown): string[] {
+  if (!Array.isArray(raw)) return [];
+  const valid = new Set(SECRET_ENDINGS.map((e) => e.id));
+  const out: string[] = [];
+  for (const item of raw) {
+    if (typeof item !== 'string') continue;
+    const clean = sanitizeUserText(item, 48);
+    if (valid.has(clean) && !out.includes(clean)) out.push(clean);
+  }
+  return out;
+}
+
 export function loadUnlockedEndings(): string[] {
-  try {
-    const raw = window.localStorage.getItem(ENDINGS_KEY);
-    if (!raw) return [];
-    const parsed: unknown = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-    const valid = new Set(SECRET_ENDINGS.map((e) => e.id));
-    return Array.from(new Set(parsed.filter((s): s is string => typeof s === 'string' && valid.has(s))));
-  } catch { return []; }
+  const stored = readStorageJson<unknown>(ENDINGS_KEY, [], validateUnlockedEndings);
+  return validateUnlockedEndings(stored);
 }
 
 export function saveUnlockedEnding(id: string): string[] {
   const list = loadUnlockedEndings();
-  if (!list.includes(id)) list.push(id);
-  try { window.localStorage.setItem(ENDINGS_KEY, JSON.stringify(list)); } catch { /* ignore quota */ }
+  const cleanId = sanitizeUserText(id, 48);
+  const valid = SECRET_ENDINGS.some((e) => e.id === cleanId);
+  if (valid && !list.includes(cleanId)) list.push(cleanId);
+  writeStorageJson(ENDINGS_KEY, list);
   return list;
 }
 
 export function exportChronicleText(save: DynastySave): void {
   const lines = [
-    `KINGDOM CHRONICLES — ${save.rulerName} (Gen ${save.generation})`,
+    `KINGDOM CHRONICLES - ${save.rulerName} (Gen ${save.generation})`,
     `Tahun ${Math.floor((save.season - 1) / 4) + 1} · Musim ${save.season}/${MAX_SEASONS}`,
     `Pilar: Kas=${save.pillars.kas} Pangan=${save.pillars.pangan} Rakyat=${save.pillars.rakyat} Militer=${save.pillars.militer} Sains=${save.pillars.sains}`,
     '',
@@ -185,7 +194,7 @@ export function validateDynastySave(raw: unknown): DynastySave | null {
   if (!isRecord(raw)) return null;
   const pRaw = isRecord(raw['pillars']) ? raw['pillars'] : {};
   const bonus = raw['traitBonus'];
-  const traitBonus: PillarKey = PILLAR_KEYS.includes(bonus as PillarKey) ? (bonus as PillarKey) : 'sains';
+  const traitBonus: PillarKey = PILLAR_KEYS.find((k) => k === bonus) ?? 'sains';
   const provinces = Array.isArray(raw['provinces']) && raw['provinces'].length === 12
     ? raw['provinces'].map((item, idx): ProvinceState => {
         if (!isRecord(item)) return { id: idx + 1, tax: 'normal', building: 'none', level: 0 };
@@ -221,7 +230,7 @@ export function validateDynastySave(raw: unknown): DynastySave | null {
           text: sanitizeUserText(typeof c['text'] === 'string' ? c['text'] : '', 140),
         }))
       : [],
-    activeEventId: typeof raw['activeEventId'] === 'string' ? raw['activeEventId'] : (ALL_EVENTS[0]?.id ?? 'ev_plague_01'),
+    activeEventId: typeof raw['activeEventId'] === 'string' ? raw['activeEventId'] : DEFAULT_EVENT.id,
     endedId: typeof raw['endedId'] === 'string' ? raw['endedId'] : null,
   };
 }
