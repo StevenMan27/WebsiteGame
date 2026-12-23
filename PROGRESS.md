@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 4 - Multi-Agent Fix-All + Migrasi Console Shelf x Soft Modern + Re-Audit UI/UX Internasional (Tahap 0 Foundation)
 - **Total Game Selesai:** `70/70` (Tahap 1 migrasi per game berjalan)
-- **File Terakhir Di-Push:** `src/games/asteroid-impact-lab/banner.svg` (ease-in -> ease-out, reduced-motion, transform-box + origin tengah)
+- **File Terakhir Di-Push:** `src/games/asteroid-impact-lab/WorldMapSvg.tsx` (transisi framer via `resolveTransition`)
 - **Status Build & Security Audit:** typecheck 0 error, build lulus, npm audit --omit=dev 0 vuln (QA final `synthmon-league`)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Commit `asteroid-impact-lab` WorldMapSvg.tsx & index.tsx
+- **TUGAS PERSIS BERIKUTNYA:** Commit `asteroid-impact-lab` index.tsx
 
 ---
 

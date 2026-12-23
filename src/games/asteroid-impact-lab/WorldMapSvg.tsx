@@ -1,7 +1,11 @@
 import { useRef } from 'react';
 import type { MouseEvent } from 'react';
 import { motion } from 'framer-motion';
+import { EASE_OUT_EXPO, resolveTransition } from '../../engine/motionPresets';
 import type { ImpactResult } from './physics';
+
+const RING_TRANSITION = { duration: 0.45, ease: EASE_OUT_EXPO };
+const METEOR_TRANSITION = { duration: 0.45, ease: EASE_OUT_EXPO };
 
 export interface CityPin {
   id: string;
@@ -56,7 +60,7 @@ export function WorldMapSvg({ target, launched, result, reducedMotion, onPickPoi
         ref={svgRef}
         viewBox="0 0 800 400"
         onClick={onMapClick}
-        className="block w-full cursor-crosshair select-none"
+        className="block w-full touch-manipulation cursor-crosshair select-none"
         role="img"
         aria-label="Peta dunia sasaran asteroid"
       >
@@ -133,7 +137,7 @@ export function WorldMapSvg({ target, launched, result, reducedMotion, onPickPoi
                     cy={target.y}
                     initial={reducedMotion ? { r: ring.r } : { r: 2, opacity: 0.9 }}
                     animate={{ r: ring.r, opacity: 1 }}
-                    transition={{ duration: reducedMotion ? 0 : 0.45 + idx * 0.12 }}
+                    transition={resolveTransition({ ...RING_TRANSITION, duration: 0.45 + idx * 0.12 }, reducedMotion)}
                     fill={ring.fill}
                     stroke={ring.stroke}
                     strokeWidth="1.6"
@@ -157,7 +161,7 @@ export function WorldMapSvg({ target, launched, result, reducedMotion, onPickPoi
               filter="url(#wm-glow)"
               initial={{ pathLength: 0, opacity: 1 }}
               animate={{ pathLength: 1, opacity: 0 }}
-              transition={{ duration: 0.45 }}
+              transition={resolveTransition(METEOR_TRANSITION, reducedMotion)}
             />
           )}
 
