@@ -124,7 +124,7 @@ export default function MiniMarketPanic() {
   if (phase === 'menu') {
     return (
       <div className="mx-auto max-w-2xl space-y-4 p-4">
-        <section className="space-y-4 border-2 border-[var(--border)] bg-[var(--surface)] p-6 shadow-[4px_4px_0px_var(--shadow)]">
+        <section className="space-y-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-md)]">
           <h2 className="font-display text-2xl font-bold text-[var(--ink)]">Sesi Perdagangan 3 Menit</h2>
           <p className="text-sm text-[var(--muted)]">
             Modal awal {formatIdr(START_CASH)}. Baca ticker berita, beli saat harga terdiskon, jual sebelum panik melanda.
@@ -135,7 +135,7 @@ export default function MiniMarketPanic() {
           <button
             type="button"
             onClick={startSession}
-            className="border-2 border-[var(--border)] bg-[var(--accent)] px-6 py-3 font-bold text-[var(--accent-ink)] shadow-[4px_4px_0px_var(--shadow)]"
+            className="cursor-pointer rounded-xl bg-[var(--accent)] px-6 py-3 font-bold text-[var(--accent-ink)] shadow-[var(--shadow-md)] transition-all hover:-translate-y-0.5 hover:bg-[var(--accent-hover)]"
           >
             Mulai Trading
           </button>
@@ -147,16 +147,16 @@ export default function MiniMarketPanic() {
   if (phase === 'done') {
     return (
       <div className="mx-auto max-w-2xl space-y-4 p-4">
-        <section className="space-y-4 border-2 border-[var(--border)] bg-[var(--surface)] p-6 shadow-[4px_4px_0px_var(--shadow)]">
+        <section className="space-y-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-md)]">
           <h2 className="flex items-center gap-2 font-display text-3xl font-extrabold text-[var(--ink)]">
             <TrophyIcon className="h-7 w-7 text-[#EAB308]" /> Bel Penutupan!
           </h2>
           <div className="grid grid-cols-2 gap-3 font-mono tabular-nums">
-            <div className="border-2 border-[var(--border)] bg-[var(--bg)] p-3 text-[var(--ink)]">
+            <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3 text-[var(--ink)]">
               <div className="text-[11px] uppercase text-[var(--muted)]">Kekayaan Akhir</div>
               <div className="text-xl font-bold">{formatIdr(worth)}</div>
             </div>
-            <div className="border-2 border-[var(--border)] bg-[var(--bg)] p-3 text-[var(--ink)]">
+            <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3 text-[var(--ink)]">
               <div className="text-[11px] uppercase text-[var(--muted)]">ROI Sesi</div>
               <div className={`text-xl font-bold ${roi >= 0 ? 'text-[#16A34A]' : 'text-[#DC2626]'}`}>
                 {roi >= 0 ? '+' : ''}{roi.toFixed(2)}%
@@ -165,12 +165,12 @@ export default function MiniMarketPanic() {
           </div>
           <p className="font-mono text-sm tabular-nums text-[var(--ink)]">
             Transaksi: {state.trades}  •  Terbaik: {formatIdr(bestWorth)}
-            {isNewBest ? <span className="ml-2 bg-[var(--accent)] px-2 text-xs font-bold text-[var(--accent-ink)]">REKOR BARU</span> : null}
+            {isNewBest ? <span className="ml-2 rounded-full bg-[var(--accent)] px-2.5 py-0.5 text-xs font-bold text-[var(--accent-ink)]">REKOR BARU</span> : null}
           </p>
           <button
             type="button"
             onClick={startSession}
-            className="flex items-center gap-2 border-2 border-[var(--border)] bg-[var(--accent)] px-5 py-2.5 font-bold text-[var(--accent-ink)] shadow-[4px_4px_0px_var(--shadow)]"
+            className="flex cursor-pointer items-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-2.5 font-bold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:bg-[var(--accent-hover)]"
           >
             <ResetIcon className="h-4 w-4" /> Sesi Baru
           </button>
@@ -181,26 +181,26 @@ export default function MiniMarketPanic() {
 
   return (
     <div className="mx-auto max-w-4xl space-y-3 p-4">
-      <div className={`flex flex-wrap items-center justify-between gap-2 border-2 border-[var(--border)] px-3 py-2 font-mono text-xs font-bold ${newsToneColor}`}>
+      <div className={`flex flex-wrap items-center justify-between gap-2 rounded-2xl px-4 py-2.5 font-mono text-xs font-bold shadow-[var(--shadow-sm)] ${newsToneColor}`}>
         <span className="uppercase">{state.activeNews?.tone === 'bull' ? 'BULLISH' : state.activeNews?.tone === 'bear' ? 'BEARISH' : 'VOLATIL'}</span>
         <span className="flex-1 text-center font-sans text-sm font-bold">{state.activeNews?.headline}</span>
         <span>{formatClock(SESSION_SECONDS - state.elapsedSec)}</span>
       </div>
 
-      <div className="grid grid-cols-2 gap-2 font-mono tabular-nums sm:grid-cols-4">
-        <div className="border-2 border-[var(--border)] bg-[var(--surface)] p-2.5 text-[var(--ink)]">
+      <div className="grid grid-cols-2 gap-2.5 font-mono tabular-nums sm:grid-cols-4">
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 text-[var(--ink)] shadow-[var(--shadow-sm)]">
           <div className="text-[10px] uppercase text-[var(--muted)]">Harga / Lembar</div>
           <div className="text-lg font-bold">{formatIdr(state.price)}</div>
         </div>
-        <div className="border-2 border-[var(--border)] bg-[var(--surface)] p-2.5 text-[var(--ink)]">
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 text-[var(--ink)] shadow-[var(--shadow-sm)]">
           <div className="text-[10px] uppercase text-[var(--muted)]">Kas Tersedia</div>
           <div className="text-lg font-bold">{formatIdr(state.cash, true)}</div>
         </div>
-        <div className="border-2 border-[var(--border)] bg-[var(--surface)] p-2.5 text-[var(--ink)]">
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 text-[var(--ink)] shadow-[var(--shadow-sm)]">
           <div className="text-[10px] uppercase text-[var(--muted)]">Lot / Avg</div>
           <div className="text-sm font-bold">{state.lots} lot / {state.lots > 0 ? Math.round(state.avgCost).toLocaleString('id-ID') : '-'}</div>
         </div>
-        <div className="border-2 border-[var(--border)] bg-[var(--surface)] p-2.5 text-[var(--ink)]">
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3 text-[var(--ink)] shadow-[var(--shadow-sm)]">
           <div className="text-[10px] uppercase text-[var(--muted)]">Total Aset ({roi >= 0 ? '+' : ''}{roi.toFixed(1)}%)</div>
           <div className={`text-lg font-bold ${worth >= START_CASH ? 'text-[#16A34A]' : 'text-[#DC2626]'}`}>{formatIdr(worth, true)}</div>
         </div>
@@ -208,17 +208,17 @@ export default function MiniMarketPanic() {
 
       <ChartCanvas history={state.history} avgCost={state.avgCost} lots={state.lots} flash={state.flash} />
 
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-        <button type="button" disabled={!canBuyOneLot} onClick={() => actBuy(0.25)} className="border-2 border-[var(--border)] bg-[#DCFCE7] py-2.5 font-mono text-xs font-extrabold text-[#14532D] shadow-[3px_3px_0px_var(--shadow)] disabled:opacity-40">
+      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+        <button type="button" disabled={!canBuyOneLot} onClick={() => actBuy(0.25)} className="cursor-pointer rounded-xl border border-[#86EFAC] bg-[#DCFCE7] py-2.5 font-mono text-xs font-extrabold text-[#14532D] shadow-[var(--shadow-sm)] transition-all hover:brightness-95 active:scale-95 disabled:opacity-40">
           [1] Beli 25%
         </button>
-        <button type="button" disabled={!canBuyOneLot} onClick={() => actBuy(1)} className="border-2 border-[var(--border)] bg-[#16A34A] py-2.5 font-mono text-xs font-extrabold text-white shadow-[3px_3px_0px_var(--shadow)] disabled:opacity-40">
+        <button type="button" disabled={!canBuyOneLot} onClick={() => actBuy(1)} className="cursor-pointer rounded-xl bg-[#16A34A] py-2.5 font-mono text-xs font-extrabold text-white shadow-[var(--shadow-sm)] transition-all hover:bg-[#15803D] active:scale-95 disabled:opacity-40">
           [2] All-In
         </button>
-        <button type="button" disabled={state.lots === 0} onClick={() => actSell(0.5)} className="border-2 border-[var(--border)] bg-[#FEE2E2] py-2.5 font-mono text-xs font-extrabold text-[#7F1D1D] shadow-[3px_3px_0px_var(--shadow)] disabled:opacity-40">
+        <button type="button" disabled={state.lots === 0} onClick={() => actSell(0.5)} className="cursor-pointer rounded-xl border border-[#FCA5A5] bg-[#FEE2E2] py-2.5 font-mono text-xs font-extrabold text-[#7F1D1D] shadow-[var(--shadow-sm)] transition-all hover:brightness-95 active:scale-95 disabled:opacity-40">
           [3] Jual 50%
         </button>
-        <button type="button" disabled={state.lots === 0} onClick={() => actSell(1)} className="border-2 border-[var(--border)] bg-[#DC2626] py-2.5 font-mono text-xs font-extrabold text-white shadow-[3px_3px_0px_var(--shadow)] disabled:opacity-40">
+        <button type="button" disabled={state.lots === 0} onClick={() => actSell(1)} className="cursor-pointer rounded-xl bg-[#DC2626] py-2.5 font-mono text-xs font-extrabold text-white shadow-[var(--shadow-sm)] transition-all hover:bg-[#B91C1C] active:scale-95 disabled:opacity-40">
           [4] Jual Semua
         </button>
       </div>
