@@ -2,6 +2,7 @@
   <style>
     .now { transform-box: fill-box; transform-origin: center; animation: pulseNow 1.6s infinite ease-in-out; }
     @keyframes pulseNow { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.38); opacity: 0.78; } }
+    @media (prefers-reduced-motion: reduce) { .now { animation: none; } }
   </style>
   <rect width="400" height="225" fill="#F8FAFC" />
   <g stroke="#CBD5E1" stroke-width="1" opacity="0.5">
