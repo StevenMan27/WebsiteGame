@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useAppContext } from '../../app/components/AppContext';
 import { ResetIcon, VolumeOffIcon, VolumeOnIcon } from '../../app/components/Icons';
 import { updateBestScore } from '../../engine/useStorage';
 import { VisualizerCanvas } from './VisualizerCanvas';
@@ -6,6 +7,9 @@ import { AMBIENT_PRESETS, AmbientMixerEngine, SOUND_CHANNELS } from './audioEngi
 import type { AmbientPreset, SoundChannelId } from './audioEngine';
 
 const SLUG = 'ambient-chaos';
+const CONTROL_BASE =
+  'min-h-[44px] touch-manipulation cursor-pointer transition-colors duration-200 ease-[var(--ease-out-expo)]';
+const HOVER = '[@media(hover:hover)_and_(pointer:fine)]:hover:';
 
 function emptyLevels(): Record<SoundChannelId, number> {
   return {
@@ -19,6 +23,7 @@ export default function AmbientChaos() {
   const [levels, setLevels] = useState<Record<SoundChannelId, number>>(() => emptyLevels());
   const [master, setMaster] = useState<number>(0.75);
   const [muted, setMuted] = useState<boolean>(false);
+  const { reducedMotion } = useAppContext();
 
   useEffect(() => {
     const engine = new AmbientMixerEngine();
@@ -80,27 +85,32 @@ export default function AmbientChaos() {
 
   return (
     <div className="mx-auto max-w-5xl space-y-4 p-4">
-      <VisualizerCanvas getAnalyser={getAnalyser} activeCount={muted ? 0 : activeCount} />
+      <VisualizerCanvas
+        getAnalyser={getAnalyser}
+        activeCount={muted ? 0 : activeCount}
+        reducedMotion={reducedMotion}
+      />
 
-      <div className="flex flex-wrap items-center justify-between gap-3 border-2 border-[var(--border)] bg-[var(--surface)] p-3 shadow-[4px_4px_0px_var(--shadow)]">
+      <div className="flex flex-wrap items-center justify-between gap-3 border border-[var(--border)] bg-[var(--surface)] p-3 shadow-[var(--shadow-md)]">
         <div className="flex flex-wrap gap-2">
           {AMBIENT_PRESETS.map((preset) => (
             <button
               key={preset.id}
               type="button"
               onClick={() => applyPreset(preset)}
-              className="border-2 border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 text-xs font-bold text-[var(--ink)] hover:bg-[var(--accent)] hover:text-[var(--accent-ink)]"
+              className={`${CONTROL_BASE} border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 text-xs font-bold text-[var(--ink)] ${HOVER}bg-[var(--accent)] ${HOVER}text-[var(--accent-ink)]`}
             >
               {preset.label}
             </button>
           ))}
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <button
             type="button"
+            aria-pressed={muted}
             onClick={toggleMuteAll}
-            className="flex items-center gap-1 border-2 border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-bold text-[var(--ink)]"
+            className={`${CONTROL_BASE} flex items-center gap-1 border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-bold text-[var(--ink)] ${HOVER}bg-[var(--bg)]`}
           >
             {muted ? <VolumeOffIcon className="h-4 w-4" /> : <VolumeOnIcon className="h-4 w-4" />}
             {muted ? 'Buka Suara' : 'Mute'}
@@ -112,12 +122,22 @@ export default function AmbientChaos() {
             step={0.05}
             value={muted ? 0 : master}
             onChange={(e) => onMasterChange(Number(e.target.value))}
-            aria-label="Master Volume"
-            className="w-24 accent-[#2563EB]"
+            aria-label="Volume Utama"
+            className="min-h-[44px] w-24 cursor-pointer touch-manipulation accent-[#2563EB]"
           />
-          <button type="button" onClick={stopAll} className="flex items-center gap-1 border-2 border-[var(--border)] bg-[#FEE2E2] px-3 py-1.5 text-xs font-bold text-[#991B1B]">
+          <button
+            type="button"
+            onClick={stopAll}
+            className={`${CONTROL_BASE} flex items-center gap-1 border border-[var(--border)] bg-[#FEE2E2] px-3 py-1.5 text-xs font-bold text-[#991B1B] ${HOVER}bg-[#FECACA]`}
+          >
             <ResetIcon className="h-3.5 w-3.5" /> Hentikan
           </button>
+          <span
+            aria-live="polite"
+            className="font-mono text-[11px] font-bold text-[var(--muted)]"
+          >
+            {muted ? 'Bisu: 0 kanal aktif' : `${activeCount} kanal aktif`}
+          </span>
         </div>
       </div>
 
@@ -128,7 +148,7 @@ export default function AmbientChaos() {
           return (
             <div
               key={ch.id}
-              className={`space-y-2 border-2 border-[var(--border)] p-3 shadow-[3px_3px_0px_var(--shadow)] ${
+              className={`space-y-2 border border-[var(--border)] p-3 shadow-[var(--shadow-sm)] ${
                 on ? 'bg-[var(--surface)]' : 'bg-[var(--bg)] opacity-85'
               }`}
             >
@@ -144,9 +164,9 @@ export default function AmbientChaos() {
                   type="button"
                   aria-pressed={on}
                   onClick={() => setChannelLevel(ch.id, on ? 0 : 0.5)}
-                  className={`border-2 border-[var(--border)] px-2.5 py-1 font-mono text-[11px] font-bold ${
+                  className={`${CONTROL_BASE} min-w-[52px] border border-[var(--border)] px-2.5 py-1 font-mono text-[11px] font-bold ${
                     on ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'bg-[var(--surface)] text-[var(--ink)]'
-                  }`}
+                  } ${HOVER}bg-[var(--accent)] ${HOVER}text-[var(--accent-ink)]`}
                 >
                   {on ? 'ON' : 'OFF'}
                 </button>
@@ -159,7 +179,7 @@ export default function AmbientChaos() {
                 value={val}
                 aria-label={`Volume ${ch.label}`}
                 onChange={(e) => setChannelLevel(ch.id, Number(e.target.value))}
-                className="w-full accent-[#2563EB]"
+                className="min-h-[44px] w-full cursor-pointer touch-manipulation accent-[#2563EB]"
               />
             </div>
           );
