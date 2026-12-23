@@ -18,8 +18,14 @@ export function StarMapCanvas({
   const current = getStarSystem(currentSystemId);
 
   return (
-    <div className="relative w-full rounded-[10px] border-2 border-[var(--border-strong)] bg-[#05070E] overflow-hidden">
-      <svg viewBox="0 0 100 100" className="w-full block aspect-[5/4] max-h-[420px]" role="img" aria-label="Peta galaksi 20 sistem bintang">
+    <div className="relative w-full rounded-2xl border border-[var(--border-strong)] bg-[#05070E] overflow-hidden shadow-[var(--shadow-md)]">
+      <img
+        src="./images/space/milky_way.jpg"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-32 mix-blend-screen"
+      />
+      <svg viewBox="0 0 100 100" className="relative z-10 w-full block aspect-[5/4] max-h-[420px]" role="img" aria-label="Peta galaksi 20 sistem bintang">
         {/* Nearby route lines */}
         {STAR_SYSTEMS.map((sys) => {
           if (sys.id === current.id) return null;
