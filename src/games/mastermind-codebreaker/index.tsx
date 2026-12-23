@@ -144,7 +144,7 @@ export default function MastermindCodebreaker() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border-2 border-[var(--border)] bg-[var(--surface)] px-4 py-3 shadow-[4px_4px_0px_var(--shadow)]">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 shadow-[var(--shadow-sm)]">
         <div className="flex flex-wrap items-center gap-4">
           <div>
             <span className="block text-[11px] font-semibold uppercase text-[var(--muted)]">Percobaan</span>
@@ -161,28 +161,28 @@ export default function MastermindCodebreaker() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-lg border-2 border-[var(--border)] bg-[var(--bg)] p-0.5">
+          <div className="inline-flex rounded-xl border border-[var(--border)] bg-[var(--bg)] p-0.5">
             {(['classic', 'expert'] as const).map((m) => (
               <button key={m} type="button" onClick={() => startNewGame(m, allowDuplicates)}
-                className={`min-h-[34px] cursor-pointer rounded-md px-3 text-xs font-bold ${mode === m ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'text-[var(--ink)]'}`}>
+                className={`min-h-[34px] cursor-pointer rounded-lg px-3 text-xs font-bold transition-colors ${mode === m ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'text-[var(--ink)] hover:bg-[var(--surface)]'}`}>
                 {m === 'classic' ? 'Klasik 4/6' : 'Ahli 5/8'}
               </button>
             ))}
           </div>
-          <label className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-lg border-2 border-[var(--border)] bg-[var(--bg)] px-2.5 text-xs font-bold">
+          <label className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 text-xs font-bold">
             <input type="checkbox" checked={allowDuplicates} onChange={(e) => startNewGame(mode, e.target.checked)} className="accent-[var(--accent)]" />
             Duplikat
           </label>
           <button type="button" onClick={() => startNewGame(mode, allowDuplicates)}
-            className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-lg border-2 border-[var(--border)] bg-[var(--accent)] px-3.5 py-1.5 text-xs font-bold text-[var(--accent-ink)] shadow-[3px_3px_0px_var(--shadow)] hover:bg-[var(--accent-hover)]">
+            className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-xl bg-[var(--accent)] px-3.5 py-1.5 text-xs font-bold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] transition-all hover:bg-[var(--accent-hover)]">
             <ResetIcon className="h-3.5 w-3.5" />
             Kode Baru
           </button>
         </div>
       </div>
 
-      <div className="mx-auto max-w-lg space-y-3 rounded-2xl border-2 border-[var(--border)] bg-[var(--surface)] p-4 shadow-[4px_4px_0px_var(--shadow)]">
-        <div className="flex items-center justify-between rounded-xl border-2 border-[var(--border)] bg-[#0B1120] px-4 py-2.5 text-white">
+      <div className="mx-auto max-w-lg space-y-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[var(--shadow-md)]">
+        <div className="flex items-center justify-between rounded-2xl border border-slate-700/60 bg-gradient-to-r from-[#0B1120] to-[#1E293B] px-4 py-2.5 text-white shadow-inner">
           <span className="text-xs font-bold uppercase tracking-wider text-slate-300">Kode Rahasia</span>
           <div className="flex items-center gap-2">
             {secret.map((colorId, idx) => {
@@ -219,8 +219,8 @@ export default function MastermindCodebreaker() {
                       <button key={sIdx} type="button" disabled={!isActive} onClick={() => clearSlot(sIdx)}
                         style={peg ? { backgroundColor: peg.hex, color: peg.textHex } : undefined}
                         aria-label={peg ? `Slot ${sIdx + 1}: ${peg.name}` : `Slot ${sIdx + 1} kosong`}
-                        className={`flex h-9 w-9 items-center justify-center rounded-full border-2 font-mono text-xs font-bold transition-transform sm:h-10 sm:w-10 ${
-                          peg ? 'border-[#0F172A] shadow-[2px_2px_0px_var(--shadow)]' : 'border-dashed border-[var(--border)]/40 bg-transparent'
+                        className={`flex h-9 w-9 items-center justify-center rounded-full border font-mono text-xs font-bold transition-all sm:h-10 sm:w-10 ${
+                          peg ? 'border-white/50 shadow-[inset_0_2px_4px_rgba(255,255,255,0.45),0_3px_8px_rgba(15,23,42,0.28)]' : 'border-dashed border-[var(--border)]/60 bg-transparent'
                         } ${isActive ? 'cursor-pointer hover:scale-105' : 'cursor-default'}`}>
                         {peg ? peg.id + 1 : ''}
                       </button>
@@ -255,7 +255,7 @@ export default function MastermindCodebreaker() {
                   <button key={peg.id} type="button" disabled={blocked} onClick={() => pickColor(peg.id)}
                     style={{ backgroundColor: peg.hex, color: peg.textHex }}
                     aria-label={`Pilih warna ${peg.name}`}
-                    className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border-2 border-[#0F172A] font-mono text-sm font-bold shadow-[3px_3px_0px_var(--shadow)] transition-transform hover:-translate-y-0.5 active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-30">
+                    className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/50 font-mono text-sm font-bold shadow-[inset_0_2px_5px_rgba(255,255,255,0.45),0_4px_10px_rgba(15,23,42,0.25)] transition-transform hover:-translate-y-0.5 hover:scale-105 active:scale-95 disabled:cursor-not-allowed disabled:opacity-30">
                     {peg.id + 1}
                   </button>
                 );
@@ -263,24 +263,24 @@ export default function MastermindCodebreaker() {
             </div>
             <div className="flex items-center justify-center gap-2">
               <button type="button" onClick={backspaceDraft}
-                className="min-h-[42px] cursor-pointer rounded-xl border-2 border-[var(--border)] bg-[var(--bg)] px-4 text-xs font-bold text-[var(--ink)] shadow-[2px_2px_0px_var(--shadow)]">
+                className="min-h-[42px] cursor-pointer rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 text-xs font-bold text-[var(--ink)] shadow-[var(--shadow-sm)] hover:bg-[var(--surface)]">
                 Hapus
               </button>
               <button type="button" disabled={!isDraftFull} onClick={submitGuess}
-                className="min-h-[42px] cursor-pointer rounded-xl border-2 border-[var(--border)] bg-[var(--accent)] px-6 text-sm font-bold text-[var(--accent-ink)] shadow-[3px_3px_0px_var(--shadow)] hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-45">
+                className="min-h-[42px] cursor-pointer rounded-xl bg-[var(--accent)] px-6 text-sm font-bold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] transition-all hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-45">
                 Cek Tebakan
               </button>
             </div>
           </div>
         ) : (
           <motion.div initial={reducedMotion ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={spring}
-            className="rounded-xl border-2 border-[var(--border)] bg-[var(--bg)] p-4 text-center">
+            className="rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-4 text-center shadow-[var(--shadow-sm)]">
             <div className="inline-flex items-center gap-2 font-display text-lg font-bold text-[var(--ink)]">
               <TrophyIcon className="h-5 w-5 text-[var(--accent)]" />
               {phase === 'won' ? `Kode Terpecahkan dalam ${history.length} Tebakan!` : 'Kesempatan Habis'}
             </div>
             <button type="button" onClick={() => startNewGame(mode, allowDuplicates)}
-              className="mt-3 inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-lg border-2 border-[var(--border)] bg-[var(--accent)] px-5 py-2 text-sm font-bold text-[var(--accent-ink)] shadow-[3px_3px_0px_var(--shadow)] hover:bg-[var(--accent-hover)]">
+              className="mt-3 inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-2 text-sm font-bold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] hover:bg-[var(--accent-hover)]">
               <ResetIcon className="h-4 w-4" />
               Main Lagi
             </button>
