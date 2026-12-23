@@ -108,7 +108,7 @@ export default function MicroDriftCircuit() {
     ctx.save();
     ctx.scale(metrics.width / WORLD_W, metrics.height / WORLD_H);
 
-    // Track border + asphalt
+    // Track kerb + asphalt
     const traceLoop = (): void => {
       ctx.beginPath();
       track.points.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
@@ -117,9 +117,19 @@ export default function MicroDriftCircuit() {
     ctx.lineJoin = 'round';
     ctx.lineCap = 'round';
     traceLoop();
-    ctx.strokeStyle = '#FFFFFF';
+    ctx.strokeStyle = 'rgba(15, 23, 42, 0.28)';
+    ctx.lineWidth = track.roadWidth + 18;
+    ctx.stroke();
+    traceLoop();
+    ctx.strokeStyle = '#F8FAFC';
     ctx.lineWidth = track.roadWidth + 10;
     ctx.stroke();
+    traceLoop();
+    ctx.strokeStyle = '#DC2626';
+    ctx.lineWidth = track.roadWidth + 10;
+    ctx.setLineDash([22, 22]);
+    ctx.stroke();
+    ctx.setLineDash([]);
     traceLoop();
     ctx.strokeStyle = '#334155';
     ctx.lineWidth = track.roadWidth;
@@ -174,20 +184,29 @@ export default function MicroDriftCircuit() {
     poolRef.current.update(dt);
     poolRef.current.render(ctx);
 
-    // Player car
+    // Player car with contact shadow and rounded body
     ctx.save();
     ctx.translate(car.x, car.y);
     ctx.rotate(car.angle);
-    ctx.fillStyle = '#DC2626';
-    ctx.strokeStyle = '#0F172A';
-    ctx.lineWidth = 2;
-    ctx.fillRect(-16, -9, 32, 18);
-    ctx.strokeRect(-16, -9, 32, 18);
+    ctx.fillStyle = 'rgba(2, 6, 23, 0.35)';
+    ctx.beginPath();
+    ctx.roundRect(-16, -7, 34, 18, 6);
+    ctx.fill();
+    ctx.fillStyle = '#EF4444';
+    ctx.beginPath();
+    ctx.roundRect(-16, -9, 32, 18, 6);
+    ctx.fill();
+    ctx.fillStyle = '#991B1B';
+    ctx.beginPath();
+    ctx.roundRect(-16, -9, 5, 18, 2);
+    ctx.fill();
     ctx.fillStyle = '#BAE6FD';
-    ctx.fillRect(-4, -6, 12, 12);
-    ctx.fillStyle = '#FACC15';
-    ctx.fillRect(12, -7, 4, 4);
-    ctx.fillRect(12, 3, 4, 4);
+    ctx.beginPath();
+    ctx.roundRect(-4, -6, 12, 12, 3);
+    ctx.fill();
+    ctx.fillStyle = '#FEF08A';
+    ctx.fillRect(13, -6.5, 3, 4);
+    ctx.fillRect(13, 2.5, 3, 4);
     ctx.restore();
 
     ctx.restore();
@@ -209,51 +228,51 @@ export default function MicroDriftCircuit() {
             type="button"
             aria-pressed={i === trackIdx}
             onClick={() => loadTrack(i)}
-            className={`border-2 border-[var(--border)] px-3 py-1 text-xs font-bold ${
-              i === trackIdx ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'bg-[var(--surface)] text-[var(--ink)]'
+            className={`min-h-[40px] cursor-pointer rounded-xl border px-3 py-1.5 text-xs font-semibold transition-[background-color,color,box-shadow] duration-150 ease-[var(--ease-out-expo)] ${
+              i === trackIdx ? 'border-transparent bg-[var(--accent)] text-[var(--accent-ink)] shadow-[var(--shadow-sm)]' : 'border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--bg-subtle)]'
             }`}
           >
             {i + 1}. {tr.name}
           </button>
         ))}
-        <button type="button" onClick={() => loadTrack(trackIdx)} className="ml-auto flex items-center gap-1 border-2 border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-xs font-bold text-[var(--ink)]">
+        <button type="button" onClick={() => loadTrack(trackIdx)} className="ml-auto flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--text-primary)] shadow-[var(--shadow-sm)] transition-[background-color] duration-150 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[var(--bg-subtle)]">
           <ResetIcon className="h-3.5 w-3.5" /> Reset
         </button>
       </div>
 
-      <div className="grid grid-cols-4 gap-2 font-mono text-xs tabular-nums">
-        <div className="border-2 border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-[var(--ink)]">Lap <strong>{hud.lap}/{TOTAL_LAPS}</strong></div>
-        <div className="border-2 border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-[var(--ink)]">Waktu <strong>{hud.elapsed.toFixed(2)}s</strong></div>
-        <div className="border-2 border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-[var(--ink)]">Kecepatan <strong>{hud.speed}</strong></div>
-        <div className="flex items-center gap-1 border-2 border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-[var(--ink)]">
+      <div className="grid grid-cols-2 gap-2 font-mono text-xs tabular-nums sm:grid-cols-4">
+        <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-[var(--text-primary)] shadow-[var(--shadow-sm)]">Lap <strong>{hud.lap}/{TOTAL_LAPS}</strong></div>
+        <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-[var(--text-primary)] shadow-[var(--shadow-sm)]">Waktu <strong>{hud.elapsed.toFixed(2)}s</strong></div>
+        <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-[var(--text-primary)] shadow-[var(--shadow-sm)]">Kecepatan <strong>{hud.speed}</strong></div>
+        <div className="flex items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-[var(--text-primary)] shadow-[var(--shadow-sm)]">
           <TrophyIcon className="h-3.5 w-3.5 text-[#EAB308]" /> {hud.bestLap !== null ? `${hud.bestLap.toFixed(2)}s` : '--'}
         </div>
       </div>
 
-      <div className="relative overflow-hidden border-2 border-[var(--border)] bg-[#16A34A] shadow-[4px_4px_0px_var(--shadow)]" style={{ aspectRatio: `${WORLD_W} / ${WORLD_H}` }}>
+      <div className="relative overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[#15803D] shadow-[var(--shadow-md)]" style={{ aspectRatio: `${WORLD_W} / ${WORLD_H}` }}>
         <canvas ref={canvasRef} className="block h-full w-full touch-none select-none" aria-label="Arena balap drift" />
         {finishTimes && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#0F172A]/85 p-5 text-white">
-            <h2 className="font-display text-3xl font-extrabold">Garis Finish!</h2>
-            {isNewRecord && <span className="bg-[#FACC15] px-3 py-0.5 font-mono text-xs font-extrabold text-[#0F172A]">NEW BEST LAP!</span>}
-            <div className="flex gap-3 font-mono text-sm tabular-nums">
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#0F172A]/82 p-5 text-white backdrop-blur-xs">
+            <h2 className="font-display text-3xl font-extrabold">Garis Finish</h2>
+            {isNewRecord && <span className="rounded-full bg-[#FACC15] px-3 py-0.5 font-mono text-xs font-extrabold text-[#0F172A]">REKOR LAP BARU</span>}
+            <div className="flex flex-wrap justify-center gap-2.5 font-mono text-sm tabular-nums">
               {finishTimes.map((t, i) => (
-                <span key={i} className="border border-white/30 px-3 py-1">L{i + 1}: {t.toFixed(2)}s</span>
+                <span key={i} className="rounded-lg border border-white/25 bg-white/10 px-3 py-1">L{i + 1}: {t.toFixed(2)}s</span>
               ))}
             </div>
             <div className="flex gap-2">
-              <button type="button" onClick={() => loadTrack(trackIdx)} className="border-2 border-white px-4 py-2 font-bold">Ulangi</button>
-              <button type="button" onClick={() => loadTrack((trackIdx + 1) % DRIFT_TRACKS.length)} className="border-2 border-white bg-[#2563EB] px-4 py-2 font-bold">Sirkuit Berikutnya</button>
+              <button type="button" onClick={() => loadTrack(trackIdx)} className="min-h-[44px] cursor-pointer rounded-xl border border-white/40 bg-white/10 px-4 py-2 font-semibold transition-[background-color] duration-150 hover:bg-white/20">Ulangi</button>
+              <button type="button" onClick={() => loadTrack((trackIdx + 1) % DRIFT_TRACKS.length)} className="min-h-[44px] cursor-pointer rounded-xl bg-[#2563EB] px-4 py-2 font-semibold shadow-[var(--shadow-sm)] transition-[background-color] duration-150 hover:bg-[#1D4ED8]">Sirkuit Berikutnya</button>
             </div>
           </div>
         )}
       </div>
 
-      <div className="grid grid-cols-4 gap-2">
-        <button type="button" {...bindKey('left')} className="border-2 border-[var(--border)] bg-[var(--surface)] py-3 font-mono text-sm font-extrabold text-[var(--ink)] shadow-[2px_2px_0px_var(--shadow)]">← Kiri</button>
-        <button type="button" {...bindKey('right')} className="border-2 border-[var(--border)] bg-[var(--surface)] py-3 font-mono text-sm font-extrabold text-[var(--ink)] shadow-[2px_2px_0px_var(--shadow)]">Kanan →</button>
-        <button type="button" {...bindKey('down')} className="border-2 border-[var(--border)] bg-[#FEE2E2] py-3 font-mono text-sm font-extrabold text-[#991B1B] shadow-[2px_2px_0px_var(--shadow)]">Rem/Drift</button>
-        <button type="button" {...bindKey('up')} className="border-2 border-[var(--border)] bg-[#16A34A] py-3 font-mono text-sm font-extrabold text-white shadow-[2px_2px_0px_var(--shadow)]">Gas</button>
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <button type="button" {...bindKey('left')} className="min-h-[48px] cursor-pointer touch-manipulation rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] py-3 font-mono text-sm font-bold text-[var(--text-primary)] shadow-[var(--shadow-sm)] transition-[transform,background-color] duration-100 active:scale-[0.96]">Kiri</button>
+        <button type="button" {...bindKey('right')} className="min-h-[48px] cursor-pointer touch-manipulation rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] py-3 font-mono text-sm font-bold text-[var(--text-primary)] shadow-[var(--shadow-sm)] transition-[transform,background-color] duration-100 active:scale-[0.96]">Kanan</button>
+        <button type="button" {...bindKey('down')} className="min-h-[48px] cursor-pointer touch-manipulation rounded-xl border border-[#FCA5A5] bg-[#FEE2E2] py-3 font-mono text-sm font-bold text-[#991B1B] shadow-[var(--shadow-sm)] transition-[transform,background-color] duration-100 active:scale-[0.96]">Rem / Drift</button>
+        <button type="button" {...bindKey('up')} className="min-h-[48px] cursor-pointer touch-manipulation rounded-xl border border-transparent bg-[#15803D] py-3 font-mono text-sm font-bold text-white shadow-[var(--shadow-sm)] transition-[transform,background-color] duration-100 active:scale-[0.96]">Gas</button>
       </div>
     </div>
   );

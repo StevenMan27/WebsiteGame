@@ -4,10 +4,10 @@
 
 - **Fase Aktif:** FASE 3 — Visual Polish, Foto Asli & Soft Modern Overhaul (Fase 0–2 / `70/70` game selesai!)
 - **Total Game Selesai:** `70/70`
-- **File Terakhir Di-Push:** `src/games/printing-money/index.tsx` (Soft Modern, GPU `scaleX` progress bars, `>= 44px` tap targets)
+- **File Terakhir Di-Push:** `src/games/micro-drift-circuit/index.tsx` (Soft Modern, racing kerbs, rounded car body + contact shadow, `>= 44px` pedals)
 - **Status Build & Security Audit:** `typecheck` + `build` (`339ms`) + `npm audit --omit=dev` (`0 vulnerabilities`)
 - **Daftar Blocked:** Tidak ada
-- **TUGAS PERSIS BERIKUTNYA:** Baca `ANTI_AI_SLOP.md`; lanjutkan pembersihan sisa `36 file / 78 titik` hard-offset shadow (berikutnya: `src/games/micro-drift-circuit/index.tsx`).
+- **TUGAS PERSIS BERIKUTNYA:** Baca `ANTI_AI_SLOP.md`; lanjutkan pembersihan sisa `35 file / 73 titik` hard-offset shadow (berikutnya: `src/games/sokoban-warehouse/index.tsx`).
 
 ---
 
@@ -142,7 +142,7 @@ Legenda Effort: `[M]` = Medium, `[H]` = High, `[XH]` = Extra High
 - [x] **Shared Modal & Shell**: `GameShell.tsx`, `ImmersiveShell.tsx`, `InstructionModal.tsx` (`da6f1a9`), `SaveSlotModal.tsx` (`d293e22`)
 - [x] **Redesain SVG In-Game**: `SpaceSvgCosmic.tsx` (`fe25a58`), `CreatureSvg.tsx`, `CabinSvg.tsx`, `PaperStackSvg.tsx`, `MonsterSvg.tsx`, `TrackSceneSvg.tsx` (`ce5619e`), `WorldMapSvg.tsx` (`0771466`), `ArtworkFrame` (`c9b7887`), `ItemSvg.tsx` (`f2fc65f`), `HexBoardSvg.tsx` (`a777fa0`), `circuit-flow-connect` (`12155fc`), `laser-mirror-labyrinth` (`7311ba5`), `im-not-a-robot` Stages 01–15 (`96114f7`, `d4df4d6`, `54716df`), `PhoneCanvas.tsx` (`3c8aed0`), `networkMap.tsx` (`5a7b2ac`)
 - [x] **Soft Modern UI Overhaul (Batch 1–2)**: hard-offset shadow turun dari `60 file / 210 titik` → `38 file / 88 titik` (**-122 titik dihapus**)
-- [ ] **Sisa**: `36 file / 78 titik` shadow minor & `47 banner.svg` tersisa
+- [ ] **Sisa**: `35 file / 73 titik` shadow minor & `47 banner.svg` tersisa
 
 ---
 
