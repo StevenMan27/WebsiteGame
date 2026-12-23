@@ -18,52 +18,78 @@ type Stage = 'menu' | 'bid' | 'gavel' | 'reveal' | 'summary';
 
 function ArtworkFrame({ art }: { art: Artwork }) {
   const [bg, c1, c2] = art.palette;
+  const gId = `art-${art.id}`;
   return (
-    <div className="mx-auto w-full max-w-[240px] border-4 border-[#B45309] bg-[#FDE68A] p-2.5 shadow-[5px_5px_0px_var(--shadow)]">
-      <svg viewBox="0 0 180 180" className="block w-full border-2 border-[#0F172A]" role="img" aria-label={art.title}>
-        <rect width="180" height="180" fill={bg} />
-        {art.motif === 'grid' && (
-          <>
-            <rect x="20" y="20" width="66" height="86" fill={c1} stroke="#0F172A" strokeWidth="3" />
-            <rect x="96" y="20" width="64" height="50" fill={c2} stroke="#0F172A" strokeWidth="3" />
-            <rect x="96" y="80" width="64" height="80" fill="#FFFFFF" stroke="#0F172A" strokeWidth="3" />
-            <rect x="20" y="116" width="66" height="44" fill="#0F172A" />
-          </>
-        )}
-        {art.motif === 'sun' && (
-          <>
-            <circle cx="90" cy="76" r="38" fill={c2} stroke="#0F172A" strokeWidth="3" />
-            <rect x="0" y="116" width="180" height="64" fill={c1} />
-            <line x1="0" y1="116" x2="180" y2="116" stroke="#0F172A" strokeWidth="3" />
-          </>
-        )}
-        {art.motif === 'waves' && (
-          <>
-            {[60, 92, 124, 156].map((y, i) => (
-              <path key={y} d={`M0 ${y}Q45 ${y - 24} 90 ${y}T180 ${y}V180H0Z`} fill={i % 2 === 0 ? c1 : c2} stroke="#0F172A" strokeWidth="2.5" />
-            ))}
-          </>
-        )}
-        {art.motif === 'prism' && (
-          <>
-            <polygon points="90,22 156,144 24,144" fill={c1} stroke="#0F172A" strokeWidth="3" />
-            <polygon points="90,22 156,144 90,118" fill={c2} stroke="#0F172A" strokeWidth="3" />
-          </>
-        )}
-        {art.motif === 'peak' && (
-          <>
-            <polygon points="10,150 68,54 128,150" fill={c1} stroke="#0F172A" strokeWidth="3" />
-            <polygon points="62,150 122,38 174,150" fill={c2} stroke="#0F172A" strokeWidth="3" />
-          </>
-        )}
-        {art.motif === 'spiral' && (
-          <>
-            {[62, 46, 30, 14].map((r, i) => (
-              <circle key={r} cx="90" cy="90" r={r} fill="none" stroke={i % 2 === 0 ? c1 : c2} strokeWidth="7" />
-            ))}
-          </>
-        )}
-      </svg>
+    <div className="mx-auto w-full max-w-[244px] rounded-2xl border border-[#D4A373]/60 bg-gradient-to-br from-[#FEF3C7] via-[#FDE68A] to-[#D97706]/35 p-3 shadow-[0_14px_28px_rgba(15,23,42,0.18)]">
+      <div className="overflow-hidden rounded-lg bg-white p-1.5 shadow-inner">
+        <svg viewBox="0 0 180 180" className="block w-full rounded-sm" role="img" aria-label={art.title}>
+          <defs>
+            <linearGradient id={`${gId}-bg`} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor={bg} />
+              <stop offset="100%" stopColor={c1} stopOpacity="0.22" />
+            </linearGradient>
+            <radialGradient id={`${gId}-spot`} cx="0.35" cy="0.25" r="0.85">
+              <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.26" />
+              <stop offset="100%" stopColor="#0F172A" stopOpacity="0.16" />
+            </radialGradient>
+            <linearGradient id={`${gId}-c1`} x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor={c1} />
+              <stop offset="100%" stopColor={c2} />
+            </linearGradient>
+          </defs>
+          <rect width="180" height="180" fill={`url(#${gId}-bg)`} />
+          {art.motif === 'grid' && (
+            <>
+              <rect x="18" y="18" width="68" height="88" rx="4" fill={c1} />
+              <rect x="96" y="18" width="66" height="52" rx="4" fill={c2} />
+              <rect x="96" y="80" width="66" height="82" rx="4" fill="#F8FAFC" opacity="0.92" />
+              <rect x="18" y="116" width="68" height="46" rx="4" fill="#1E293B" />
+              <path d="M18 111 H162 M91 18 V162" stroke="#0F172A" strokeOpacity="0.55" strokeWidth="4" />
+            </>
+          )}
+          {art.motif === 'sun' && (
+            <>
+              <circle cx="90" cy="78" r="56" fill={c2} opacity="0.26" />
+              <circle cx="90" cy="78" r="36" fill={c2} />
+              <rect x="0" y="116" width="180" height="64" fill={c1} />
+              <ellipse cx="90" cy="126" rx="42" ry="4" fill={c2} opacity="0.5" />
+              <ellipse cx="90" cy="138" rx="28" ry="2.5" fill={c2} opacity="0.34" />
+            </>
+          )}
+          {art.motif === 'waves' && (
+            <>
+              {[56, 86, 118, 150].map((y, i) => (
+                <path key={y} d={`M0 ${y} C45 ${y - 26} 135 ${y + 22} 180 ${y - 6} V180 H0 Z`} fill={i % 2 === 0 ? c1 : c2} opacity={0.72 + i * 0.08} />
+              ))}
+            </>
+          )}
+          {art.motif === 'prism' && (
+            <>
+              <polygon points="90,20 158,148 22,148" fill={c1} />
+              <polygon points="90,20 158,148 90,120" fill={c2} opacity="0.88" />
+              <polygon points="90,20 22,148 90,120" fill="#FFFFFF" opacity="0.16" />
+              <ellipse cx="90" cy="154" rx="58" ry="5" fill="#0F172A" opacity="0.2" />
+            </>
+          )}
+          {art.motif === 'peak' && (
+            <>
+              <path d="M-4 156 Q48 86 72 52 Q98 92 142 156 Z" fill={c1} />
+              <path d="M46 156 Q102 68 122 36 Q148 82 186 156 Z" fill={c2} />
+              <path d="M122 36 L106 66 L124 62 L134 72 Z" fill="#FFFFFF" opacity="0.72" />
+              <rect x="0" y="150" width="180" height="30" fill="#0F172A" opacity="0.22" />
+            </>
+          )}
+          {art.motif === 'spiral' && (
+            <>
+              {[68, 52, 36, 20].map((r, i) => (
+                <circle key={r} cx="90" cy="90" r={r} fill="none" stroke={i % 2 === 0 ? c1 : c2} strokeWidth="7.5" strokeOpacity={0.62 + i * 0.1} strokeDasharray={i === 1 ? '44 12' : undefined} />
+              ))}
+              <circle cx="90" cy="90" r="8" fill={`url(#${gId}-c1)`} />
+            </>
+          )}
+          <rect width="180" height="180" fill={`url(#${gId}-spot)`} />
+        </svg>
+      </div>
     </div>
   );
 }
@@ -200,17 +226,17 @@ export default function AuctionBluffDuel() {
   if (stage === 'menu') {
     return (
       <div className="mx-auto max-w-2xl space-y-4 p-4">
-        <section className="space-y-4 border-2 border-[var(--border)] bg-[var(--surface)] p-6 shadow-[4px_4px_0px_var(--shadow)]">
+        <section className="space-y-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-md)]">
           <h2 className="font-display text-2xl font-bold text-[var(--ink)]">Pilih Mode Lelang</h2>
           <p className="text-sm text-[var(--muted)]">
             10 ronde dari 20 artefak terkurasi. Tebak nilai aslinya atau kalahkan 3 AI bot (Vito Agresif, Nadia Konservatif, Raka Penggertak).
           </p>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <button type="button" onClick={() => startGame('duel')} className="border-2 border-[var(--border)] bg-[var(--accent)] p-4 text-left font-bold text-[var(--accent-ink)] shadow-[4px_4px_0px_var(--shadow)]">
+            <button type="button" onClick={() => startGame('duel')} className="cursor-pointer rounded-xl bg-[var(--accent)] p-4 text-left font-bold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:bg-[var(--accent-hover)] hover:shadow-[var(--shadow-md)]">
               <div className="text-lg">Duel vs 3 AI Bot</div>
               <div className="text-xs opacity-90">Modal $100K, adu strategi & gertakan</div>
             </button>
-            <button type="button" onClick={() => startGame('classic')} className="border-2 border-[var(--border)] bg-[var(--surface)] p-4 text-left font-bold text-[var(--ink)] shadow-[4px_4px_0px_var(--shadow)]">
+            <button type="button" onClick={() => startGame('classic')} className="cursor-pointer rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4 text-left font-bold text-[var(--ink)] shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:bg-[var(--surface)] hover:shadow-[var(--shadow-md)]">
               <div className="text-lg">Tebak Harga Klasik</div>
               <div className="text-xs text-[var(--muted)]">Uji insting kurator tanpa lawan</div>
             </button>
@@ -227,7 +253,7 @@ export default function AuctionBluffDuel() {
     ].sort((a, b) => b.wealth - a.wealth);
     return (
       <div className="mx-auto max-w-2xl space-y-4 p-4">
-        <section className="space-y-4 border-2 border-[var(--border)] bg-[var(--surface)] p-6 shadow-[4px_4px_0px_var(--shadow)]">
+        <section className="space-y-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-md)]">
           <h2 className="flex items-center gap-2 font-display text-3xl font-extrabold text-[var(--ink)]">
             <TrophyIcon className="h-7 w-7 text-[#EAB308]" />
             {mode === 'duel' ? collectorTitle(totalPlayerWealth, START_CASH) : 'Penilaian Selesai'}
@@ -239,14 +265,14 @@ export default function AuctionBluffDuel() {
           ) : (
             <div className="space-y-2 font-mono text-sm tabular-nums">
               {standings.map((row, idx) => (
-                <div key={row.name} className={`flex justify-between border-2 border-[var(--border)] p-3 ${idx === 0 ? 'bg-[#FEF9C3] text-[#0F172A] font-extrabold' : 'bg-[var(--bg)] text-[var(--ink)]'}`}>
+                <div key={row.name} className={`flex justify-between rounded-xl border p-3 ${idx === 0 ? 'border-[#FDE047] bg-[#FEF9C3] text-[#0F172A] font-extrabold' : 'border-[var(--border)] bg-[var(--bg)] text-[var(--ink)]'}`}>
                   <span>#{idx + 1} {row.name}</span>
                   <span>{formatUsd(row.wealth)}</span>
                 </div>
               ))}
             </div>
           )}
-          <button type="button" onClick={() => setStage('menu')} className="flex items-center gap-2 border-2 border-[var(--border)] bg-[var(--accent)] px-5 py-2 font-bold text-[var(--accent-ink)] shadow-[3px_3px_0px_var(--shadow)]">
+          <button type="button" onClick={() => setStage('menu')} className="flex cursor-pointer items-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-2.5 font-bold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:bg-[var(--accent-hover)]">
             <ResetIcon className="h-4 w-4" /> Main Lagi
           </button>
         </section>
@@ -257,15 +283,15 @@ export default function AuctionBluffDuel() {
   return (
     <div className="mx-auto max-w-3xl space-y-4 p-4">
       <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-sm font-bold tabular-nums text-[var(--ink)]">
-        <span className="border-2 border-[var(--border)] bg-[var(--surface)] px-3 py-1">Ronde {roundIdx + 1} / {TOTAL_ROUNDS}</span>
+        <span className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 shadow-[var(--shadow-sm)]">Ronde {roundIdx + 1} / {TOTAL_ROUNDS}</span>
         {mode === 'duel' ? (
-          <span className="border-2 border-[var(--border)] bg-[var(--surface)] px-3 py-1">Kas: {formatUsd(playerCash)} | Aset: {formatUsd(assetValue)}</span>
+          <span className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 shadow-[var(--shadow-sm)]">Kas: {formatUsd(playerCash)} | Aset: {formatUsd(assetValue)}</span>
         ) : (
-          <span className="border-2 border-[var(--border)] bg-[var(--surface)] px-3 py-1">Skor: {classicScore.toLocaleString('id-ID')}</span>
+          <span className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 shadow-[var(--shadow-sm)]">Skor: {classicScore.toLocaleString('id-ID')}</span>
         )}
       </div>
 
-      <section className="grid grid-cols-1 gap-5 border-2 border-[var(--border)] bg-[var(--surface)] p-5 shadow-[4px_4px_0px_var(--shadow)] md:grid-cols-[240px_1fr]">
+      <section className="grid grid-cols-1 gap-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-md)] md:grid-cols-[244px_1fr]">
         <ArtworkFrame art={art} />
         <div className="flex flex-col justify-between space-y-3">
           <div>
@@ -296,7 +322,7 @@ export default function AuctionBluffDuel() {
                     type="button"
                     disabled={mode === 'duel' && preset > playerCash}
                     onClick={() => setBid(preset)}
-                    className="border-2 border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 font-mono text-xs font-bold text-[var(--ink)] disabled:opacity-40"
+                    className="cursor-pointer rounded-full border border-[var(--border)] bg-[var(--bg)] px-3 py-1 font-mono text-xs font-bold text-[var(--ink)] hover:bg-[var(--surface)] disabled:opacity-40"
                   >
                     {formatUsd(preset, true)}
                   </button>
@@ -306,7 +332,7 @@ export default function AuctionBluffDuel() {
                 type="button"
                 disabled={mode === 'duel' && bid > playerCash}
                 onClick={submitBid}
-                className="w-full border-2 border-[var(--border)] bg-[var(--accent)] py-2.5 font-bold text-[var(--accent-ink)] shadow-[4px_4px_0px_var(--shadow)] disabled:opacity-40"
+                className="w-full cursor-pointer rounded-xl bg-[var(--accent)] py-2.5 font-bold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:bg-[var(--accent-hover)] hover:shadow-[var(--shadow-md)] disabled:opacity-40"
               >
                 {mode === 'duel' ? 'Ajukan Tawaran!' : 'Tebak Nilai!'}
               </button>
@@ -314,7 +340,7 @@ export default function AuctionBluffDuel() {
           )}
 
           {stage === 'gavel' && (
-            <div className="border-2 border-[var(--border)] bg-[#FEF3C7] p-5 text-center font-display text-3xl font-extrabold text-[#0F172A]">
+            <div className="rounded-xl border border-[#FCD34D] bg-[#FEF3C7] p-5 text-center font-display text-3xl font-extrabold text-[#0F172A] shadow-[var(--shadow-sm)]">
               {gavelStep === 1 ? 'Satu...' : gavelStep === 2 ? 'Dua...' : 'Terjual!'}
             </div>
           )}
@@ -323,7 +349,7 @@ export default function AuctionBluffDuel() {
             <motion.div
               initial={reducedMotion ? false : { scale: 0.92, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              className="space-y-3 border-2 border-[var(--border)] bg-[var(--bg)] p-4"
+              className="space-y-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4"
             >
               <div className="font-mono text-xs uppercase text-[var(--muted)]">Nilai Asli Terverifikasi</div>
               <div className="font-mono text-3xl font-extrabold tabular-nums text-[#16A34A]">{formatUsd(art.trueValue)}</div>
@@ -331,7 +357,7 @@ export default function AuctionBluffDuel() {
               {mode === 'duel' && (
                 <div className="grid grid-cols-3 gap-1.5 text-center font-mono text-[11px]">
                   {botBids.map((b) => (
-                    <div key={b.botId} className="border border-[var(--border)] bg-[var(--surface)] p-1.5 text-[var(--ink)]">
+                    <div key={b.botId} className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-1.5 text-[var(--ink)]">
                       <div className="font-bold">{b.name}</div>
                       <div className="text-[var(--accent)]">{formatUsd(b.bid, true)}</div>
                       <div className="truncate text-[9px] text-[var(--muted)]">{b.line}</div>
@@ -339,7 +365,7 @@ export default function AuctionBluffDuel() {
                   ))}
                 </div>
               )}
-              <button type="button" onClick={nextRound} className="w-full border-2 border-[var(--border)] bg-[var(--accent)] py-2 font-bold text-[var(--accent-ink)]">
+              <button type="button" onClick={nextRound} className="w-full cursor-pointer rounded-xl bg-[var(--accent)] py-2.5 font-bold text-[var(--accent-ink)] shadow-[var(--shadow-sm)] hover:bg-[var(--accent-hover)]">
                 {roundIdx + 1 >= TOTAL_ROUNDS ? 'Lihat Klasemen Akhir' : 'Artefak Berikutnya'}
               </button>
             </motion.div>
