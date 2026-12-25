@@ -4,7 +4,7 @@
 
 - **Fase Aktif:** FASE 4 - Multi-Agent Fix-All + Migrasi Console Shelf x Soft Modern (Tahap 0 & 1 SELESAI) -> Tahap 2 Re-Audit READ-ONLY
 - **Total Game Selesai:** `70/70` (Tahap 1 migrasi per game berjalan)
-- **File Terakhir Di-Push:** `src/games/universe-forecast/index.tsx` (rapikan `backdrop-blur` 3->1, hapus `!`, `width`/`height`/`decoding="async"`, gate final lulus)
+- **File Terakhir Di-Push:** `.github/workflows/deploy-pages.yml` (workflow otomatis deploy GitHub Pages dari branch `phase-0-foundation`)
 - **Status Build & Security Audit:** typecheck 0 error, build lulus, npm audit --omit=dev 0 vuln (final gate Tahap 1, 70/70 game)
 - **Daftar Blocked:** Tidak ada
 - **TUGAS PERSIS BERIKUTNYA:** Uji visual langsung di browser (`1920x1080`, `1280x720`, `390x844`) dan opsional ganti sisa `47 banner.svg` ke cover studio `.webp`.
