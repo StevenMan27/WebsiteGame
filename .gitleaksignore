@@ -1,3 +1,4 @@
 # False positive: localStorage key names, not API keys.
 856f4a9b133f80d03982a7dd468e6f39d4e1af61:src/app/components/AppContext.tsx:generic-api-key:16
 faa4a43ca249c053330e870e7647a7fbfe955a5b:src/engine/useSound.ts:generic-api-key:4
+732a2ae18e56637086c4db6af388a3132aa20f52:.env.example:generic-api-key:1
