@@ -2,11 +2,11 @@
 
 ## Fragmen v2: rewrite dari nol
 
-- **Fase aktif:** Fase 0, fondasi Fragmen. Seluruh `src/` v1 sudah dihapus, kerangka v2 sudah berdiri.
+- **Fase aktif:** Fase 1, aset, selesai. Seluruh 71 game masih placeholder di registry, gambar sampul dan hero sudah terpasang.
 - **Total game target:** 0/71 tertulis (71 entri registry sudah ada, semua masih placeholder).
-- **File terakhir di-push:** `PROGRESS.md` (status Fase 0).
-- **Status gate:** tsc 0 error, build lulus, unit 6/6, e2e 10/10, npm audit --omit=dev 0 vuln, lint:slop bersih, check:csp sinkron, check:contrast lulus.
-- **Tugas persis berikutnya:** Fase 1, buat `.env` berisi `UNSPLASH_KEY` lalu tulis `src/data/asset-requests.json`.
+- **File terakhir di-push:** `PROGRESS.md` (status Fase 1).
+- **Status gate:** tsc 0 error, build lulus, unit 11/11, e2e 18/18, npm audit --omit=dev 0 vuln, lint:slop bersih, check:csp sinkron, check:contrast lulus, check:assets lulus.
+- **Tugas persis berikutnya:** Fase 2, tulis ulang 8 game flagship batch 1 (satu subagent satu game, satu commit per game).
 
 ### Fase 0, Fondasi
 
@@ -27,12 +27,18 @@
 - [x] Test: `tests/unit/engine.test.ts`, `tests/e2e/smoke.spec.ts`, `playwright.config.ts`
 - [x] Hapus seluruh kode v1: `src/games`, `src/app` lama, `src/engine` lama, `public/images`, dokumen root lama, `docs/specs`
 
-### Fase 1, Aset (berikutnya)
+### Fase 1, Aset (selesai)
 
-- [ ] `.env` lokal dengan `UNSPLASH_KEY` (tidak boleh berawalan `VITE_`)
-- [ ] `src/data/asset-requests.json` (Unsplash) dan `commons-requests.json` (Wikimedia/NASA)
-- [ ] `scripts/fetch-unsplash.mjs`, `fetch-commons.mjs`, `optimize-images.mjs`, `check-assets.mjs`
-- [ ] `src/data/assets.manifest.json`, `src/data/credits.json`, gambar di `public/images/`
+- [x] `.env` lokal dengan `UNSPLASH_KEY` (tidak berawalan `VITE_`, di-ignore git)
+- [x] `src/data/asset-requests.json` (78 permintaan Unsplash: 64 cover, 14 hero) dan `commons-requests.json` (31 permintaan Wikimedia/NASA)
+- [x] `scripts/lib/assets.mjs`, `scripts/lib/commons-sources.mjs`, `scripts/lib/procedural-cover.mjs`
+- [x] `scripts/fetch-unsplash.mjs` (hotlink, ixid dipertahankan, kredit + UTM, batas 40 per run), `scripts/fetch-commons.mjs` (lisensi CC0/PD/CC BY/CC BY-SA, tolak NC/ND, judul Commons kurasi eksplisit, fallback SVG prosedural)
+- [x] `scripts/optimize-images.mjs`, `scripts/check-assets.mjs`, `scripts/gen-asset-map.mjs`, `scripts/gen-credits.mjs`, `scripts/gen-sitemap.mjs`
+- [x] `src/data/assets.manifest.json` (78 Unsplash + 31 Commons/NASA), `src/data/credits.json`, `src/data/assetMap.json`
+- [x] `public/images/`: 31 WebP (covers/heroes/details), semua di bawah 180 KB, total 2,74 MB
+- [x] Runtime: `src/lib/assets.ts` (URL Unsplash ber-ixid, hotlink, srcSet), `src/lib/useGameAsset.ts`, `src/lib/credits.ts`
+- [x] UI: `GameCard` pakai sampul asli + fallback inisial, `GameHero` di shell studio, `CreditsPage` nyata, `GamePage` memilih shell sesuai `meta.shell`
+- [x] `npm run check:assets` lulus: 71 slug bersampul, 78/78 Unsplash, 31/31 Commons/NASA
 
 ### Fase 2-5, Game (0/71)
 

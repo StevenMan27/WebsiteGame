@@ -43,3 +43,28 @@ test('tema bisa diganti lewat tombol header', async ({ page }) => {
   const after = await page.evaluate(() => document.documentElement.dataset.theme);
   expect(after).not.toBe(before);
 });
+
+test('shell immersive dipakai game kanvas', async ({ page }) => {
+  await page.goto('/g/size-of-space');
+  await expect(page.locator('.shell-immersive')).toBeVisible();
+  await expect(page.locator('.shell-studio')).toHaveCount(0);
+});
+
+test('shell reader dipakai game refleksi', async ({ page }) => {
+  await page.goto('/g/life-stats');
+  await expect(page.locator('.shell-reader')).toBeVisible();
+  await expect(page.locator('.reader-body')).toBeVisible();
+});
+
+test('shell studio menampilkan hero dan kartu game', async ({ page }) => {
+  await page.goto('/g/kata-lima-huruf');
+  await expect(page.locator('.shell-studio')).toBeVisible();
+  await expect(page.locator('.game-hero')).toBeVisible();
+});
+
+test('halaman kredit memuat daftar fotografer', async ({ page }) => {
+  await page.goto('/tentang/kredit');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Kredit');
+  await expect(page.getByText(/foto oleh \d+ fotografer/)).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Foto Unsplash' })).toBeVisible();
+});
