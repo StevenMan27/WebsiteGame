@@ -5,7 +5,7 @@ import { useGameLoop } from '../../engine/loop';
 import { createFpsMonitor } from '../../engine/perf';
 import { countCells, makeNoise, paintSegment, stepGrid } from './sim';
 import { BG_RGB, CELL_RGB, GRID_H, GRID_W } from './types';
-import type { ElementDef } from './types';
+import type { ElementDef, SandStats } from './types';
 
 const STEP = 1 / 60;
 

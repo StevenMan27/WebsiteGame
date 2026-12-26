@@ -2,11 +2,11 @@
 
 ## Fragmen v2: rewrite dari nol
 
-- **Fase aktif:** Fase 1, aset, selesai. Seluruh 71 game masih placeholder di registry, gambar sampul dan hero sudah terpasang.
-- **Total game target:** 0/71 tertulis (71 entri registry sudah ada, semua masih placeholder).
-- **File terakhir di-push:** `PROGRESS.md` (status Fase 1).
-- **Status gate:** tsc 0 error, build lulus, unit 11/11, e2e 18/18, npm audit --omit=dev 0 vuln, lint:slop bersih, check:csp sinkron, check:contrast lulus, check:assets lulus.
-- **Tugas persis berikutnya:** Fase 2, tulis ulang 8 game flagship batch 1 (satu subagent satu game, satu commit per game).
+- **Fase aktif:** Fase 2-5, penulisan ulang 71 game. Batch 1 (flagship) sedang berjalan.
+- **Total game target:** 3/71 tertulis (`size-of-space`, `the-deep-sea`, `kata-lima-huruf` selesai dan ter-commit; `campur`, `rhythm-pulse-tapper`, `kinetic-sand-sandbox` sedang ditulis subagent).
+- **File terakhir di-push:** commit `feat(kata-lima-huruf)` dan `test(registry)`.
+- **Status gate:** tsc 0 error (folder siap), build lulus, unit 12/12, e2e 18/18, npm audit --omit=dev 0 vuln, lint:slop bersih, check:csp sinkron, check:contrast lulus, check:assets lulus.
+- **Tugas persis berikutnya:** selesaikan batch 1 (8 flagship), satu game satu subagent, satu game satu commit, lalu batch 2-7.
 
 ### Fase 0, Fondasi
 
