@@ -1,0 +1,196 @@
+﻿/* Campur - part three. Banners, hints, help/confirm modals, status bar, motion
+   and layout. Loaded after campur-parts.css via the @import chain below. */
+
+/* ---------- Banner and hint ---------- */
+.campur-banner {
+  margin-top: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-left: 3px solid #fdba74;
+  border-radius: var(--radius-sm);
+  background: rgb(15 13 11 / 0.7);
+  font: 400 var(--text-sm) / var(--leading-snug) var(--font-ui);
+  color: #f4efe6;
+}
+.campur-banner[data-kind='none'],
+.campur-banner[data-kind='same'],
+.campur-banner[data-kind='full'] {
+  border-left-color: #fca5a5;
+}
+.campur-banner[data-kind='known'] {
+  border-left-color: #7dd3fc;
+}
+.campur-banner[data-kind='new'] {
+  border-left-color: #fdba74;
+  animation: campur-pop var(--dur-4) var(--ease-out);
+}
+
+.campur-hint {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  margin-top: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid rgb(125 211 252 / 0.4);
+  border-radius: var(--radius-sm);
+  background: rgb(8 47 73 / 0.55);
+  font: 400 var(--text-sm) / var(--leading-snug) var(--font-ui);
+  color: #e0f2fe;
+}
+.campur-hint-icon {
+  flex: none;
+  margin-top: 2px;
+  color: #7dd3fc;
+}
+
+/* ---------- Help and confirm modals ---------- */
+.campur-help {
+  display: grid;
+  gap: var(--space-3);
+  font: 400 var(--text-sm) / var(--leading-normal) var(--font-ui);
+}
+.campur-help-intro {
+  font: 600 var(--text-md) / var(--leading-snug) var(--font-display);
+}
+.campur-help-list {
+  display: grid;
+  gap: var(--space-2);
+  padding-left: var(--space-4);
+  list-style: disc;
+}
+.campur-help-keys,
+.campur-help-base {
+  color: var(--ink-3);
+  font: 500 var(--text-xs) / var(--leading-snug) var(--font-mono);
+}
+.campur-help-hint {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-sm);
+  background: var(--paper-2);
+  font-weight: 600;
+}
+.campur-confirm {
+  display: grid;
+  gap: var(--space-4);
+  font: 400 var(--text-sm) / var(--leading-normal) var(--font-ui);
+}
+.campur-confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  justify-content: flex-end;
+}
+
+/* ---------- Status bar ---------- */
+.campur-status {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  border-top: 1px solid rgb(244 239 230 / 0.1);
+}
+.campur-status-line {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: rgb(244 239 230 / 0.12);
+}
+.campur-status-bar {
+  display: block;
+  height: 100%;
+  background: #fdba74;
+}
+.campur-status-meta {
+  display: flex;
+  justify-content: space-between;
+  font: 500 var(--text-2xs) / 1 var(--font-mono);
+  color: #a99f90;
+}
+
+/* ---------- Motion ---------- */
+@keyframes campur-drop {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes campur-pop {
+  0% {
+    transform: scale(0.82);
+  }
+  60% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes campur-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- Layout ---------- */
+@media (min-width: 900px) {
+  .campur-content {
+    grid-template-columns: 320px minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas:
+      'top top'
+      'side bench';
+    gap: var(--space-4);
+    padding: var(--space-4);
+    flex: 1;
+    min-height: 0;
+  }
+  .campur-side {
+    grid-template-rows: auto minmax(0, 1fr) auto auto auto;
+    height: 100%;
+    overflow-y: auto;
+  }
+  .campur-bench {
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .campur-board-item[data-in='true'],
+  .campur-result-item[data-pop='true'],
+  .campur-banner[data-kind='new'] {
+    animation: campur-fade var(--dur-2) ease-out;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .campur-top,
+  .campur-slots,
+  .campur-panel,
+  .campur-bench,
+  .campur-banner,
+  .campur-result {
+    background: #171410;
+    backdrop-filter: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .campur-item,
+  .campur-slot,
+  .campur-mix,
+  .campur-tool,
+  .campur-pip {
+    forced-color-adjust: none;
+    border-color: ButtonText;
+    color: ButtonText;
+  }
+  .campur-mix[data-ready='true'] {
+    background: ButtonFace;
+  }
+}
