@@ -7,7 +7,13 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "lint:dead": "knip --no-progress",
+    "audit:sec": "trivy fs --scanners vuln,secret,misconfig --quiet .",
+    "audit:secrets": "gitleaks git --no-banner --redact .",
+    "audit:sast": "semgrep scan --config p/typescript --config p/react --config p/owasp-top-ten --metrics=off --error --quiet src",
+    "pack:ctx": "repomix --compress",
+    "audit:all": "node scripts/audit-all.mjs"
   },
   "dependencies": {
     "framer-motion": "^15.0.3",
@@ -16,10 +22,12 @@
     "react-router-dom": "^7.18.8"
   },
   "devDependencies": {
+    "@knip/mcp": "^0.0.44",
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
+    "knip": "^6.58.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.1.2",
     "vite": "^8.4.5"

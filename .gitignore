@@ -21,3 +21,9 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 .idea/
+
+# Tooling archives and audit artifacts
+Skill/**/node_modules/
+.repomix/
+codeql-db/
+codeql.sarif
