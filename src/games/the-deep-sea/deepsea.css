@@ -1,0 +1,125 @@
+/* Kedalaman - deep sea descent. Scoped under .sea-root; text always light on dark water. */
+
+.sea-root {
+  position: relative; flex: 1; min-height: 0; overflow: hidden; isolation: isolate;
+  color: #f0f9ff; touch-action: pan-y; user-select: none; outline: none;
+}
+
+.sea-canvas, .sea-water-glow { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sea-canvas { z-index: 0; }
+.sea-water-glow { z-index: 1; pointer-events: none; box-shadow: inset 0 0 140px rgb(0 0 0 / 0.42); }
+
+/* HUD */
+.sea-hud {
+  position: absolute; top: var(--space-3); left: var(--space-3); z-index: 4;
+  display: flex; flex-direction: column; gap: 2px; padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md); background: rgb(2 12 22 / 0.55); backdrop-filter: blur(var(--blur));
+}
+.sea-depth { font: 600 var(--text-2xl) / var(--leading-tight) var(--font-mono); font-variant-numeric: tabular-nums; color: #ffffff; }
+.sea-depth-unit { margin-left: 2px; font-size: var(--text-sm); color: #bae6fd; }
+.sea-zone { font: 600 var(--text-xs) / var(--leading-snug) var(--font-ui); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: #e0f2fe; }
+.sea-zone-note { max-width: 24ch; font: 400 var(--text-xs) / var(--leading-snug) var(--font-ui); color: #bae6fd; }
+
+/* Zone markers */
+.sea-markers {
+  position: absolute; top: 50%; right: var(--space-2); z-index: 4; display: flex; flex-direction: column;
+  gap: var(--space-1); transform: translateY(-50%);
+}
+.sea-marker {
+  display: inline-flex; align-items: center; gap: var(--space-2); min-height: 32px; padding: 0 var(--space-2);
+  border: 1px solid transparent; border-radius: var(--radius-sm); background: transparent;
+  font: 500 var(--text-2xs) / 1 var(--font-ui); letter-spacing: var(--tracking-wide); color: #bae6fd; cursor: pointer;
+}
+.sea-marker:hover { background: rgb(255 255 255 / 0.1); color: #ffffff; }
+.sea-marker[aria-current='true'] { border-color: #e0f2fe; background: rgb(255 255 255 / 0.16); color: #ffffff; }
+.sea-marker-index { font-family: var(--font-mono); color: #7dd3fc; }
+.sea-marker[aria-current='true'] .sea-marker-index { color: #ffffff; }
+
+/* Creature hit targets */
+.sea-hotspots { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.sea-hotspot {
+  position: absolute; display: grid; place-items: center; width: 60px; height: 60px; margin: -30px 0 0 -30px;
+  padding: 0; border: none; border-radius: 9999px; background: transparent; pointer-events: auto; cursor: pointer;
+}
+.sea-hotspot::after { content: ''; position: absolute; inset: -6px; border: 1px dashed transparent; border-radius: 9999px; }
+.sea-hotspot:hover::after, .sea-hotspot:focus-visible::after { border-color: #e0f2fe; }
+.sea-hotspot:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+
+/* Fact card */
+.sea-card {
+  position: absolute; left: 50%; bottom: calc(var(--space-4) + env(safe-area-inset-bottom)); z-index: 6;
+  display: grid; gap: var(--space-2); width: min(340px, calc(100% - var(--space-6))); padding: var(--space-4);
+  border: 1px solid rgb(224 242 254 / 0.28); border-radius: var(--radius-lg); background: rgb(2 10 20 / 0.82);
+  backdrop-filter: blur(var(--blur)); box-shadow: 0 16px 40px rgb(0 0 0 / 0.45); transform: translateX(-50%);
+  animation: sea-card-in var(--dur-3) var(--ease-out);
+}
+@keyframes sea-card-in {
+  from { opacity: 0; transform: translate(-50%, 12px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+.sea-card-head { display: flex; align-items: center; justify-content: space-between; }
+.sea-card-count { font: 500 var(--text-2xs) / 1 var(--font-mono); letter-spacing: var(--tracking-wide); color: #7dd3fc; }
+.sea-card-close {
+  display: grid; place-items: center; width: 44px; height: 44px; margin: -8px -8px -8px 0;
+  border: none; border-radius: var(--radius-sm); background: transparent; color: #e0f2fe; cursor: pointer;
+}
+.sea-card-close:hover { background: rgb(255 255 255 / 0.12); }
+.sea-card-art { width: 120px; height: 120px; margin: 0 auto; }
+.sea-card-photo { width: 100%; height: 132px; object-fit: cover; border-radius: var(--radius-md); }
+.sea-card-title { font: 600 var(--text-2xl) / var(--leading-snug) var(--font-display); color: #ffffff; }
+.sea-card-depth { display: flex; align-items: center; gap: var(--space-2); font: 600 var(--text-sm) / 1 var(--font-mono); color: #bae6fd; }
+.sea-card-zone {
+  padding: 2px var(--space-2); border: 1px solid #7dd3fc; border-radius: 9999px;
+  font: 600 var(--text-2xs) / 1.4 var(--font-ui); letter-spacing: var(--tracking-wide); text-transform: uppercase; color: #ffffff;
+}
+.sea-card-fact { font: 400 var(--text-sm) / var(--leading-normal) var(--font-ui); color: #e0f2fe; }
+.sea-card-nav { display: flex; gap: var(--space-2); }
+.sea-card-step {
+  flex: 1; min-height: 44px; border: 1px solid rgb(224 242 254 / 0.34); border-radius: var(--radius-sm);
+  background: transparent; font: 600 var(--text-sm) / 1 var(--font-ui); color: #e0f2fe; cursor: pointer;
+}
+.sea-card-step:hover { background: rgb(255 255 255 / 0.1); color: #ffffff; }
+
+/* Controls and overlays */
+.sea-controls {
+  position: absolute; right: var(--space-3); bottom: calc(var(--space-3) + env(safe-area-inset-bottom));
+  z-index: 5; display: flex; gap: var(--space-2);
+}
+.sea-btn {
+  display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgb(224 242 254 / 0.3);
+  border-radius: var(--radius-sm); background: rgb(2 12 22 / 0.55); color: #e0f2fe; cursor: pointer;
+  backdrop-filter: blur(var(--blur));
+}
+.sea-btn:hover { background: rgb(255 255 255 / 0.14); color: #ffffff; }
+.sea-btn-word { font: 600 var(--text-2xs) / 1 var(--font-ui); }
+.sea-scroll-hint {
+  position: absolute; left: 50%; top: 64px; z-index: 4; transform: translateX(-50%);
+  font: 500 var(--text-xs) / 1 var(--font-ui); letter-spacing: var(--tracking-wide); color: #e0f2fe;
+  pointer-events: none; animation: sea-hint-bob 2.4s var(--ease-in-out) infinite;
+}
+@keyframes sea-hint-bob {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, 6px); }
+}
+.sea-done {
+  position: absolute; inset: auto 0 0 0; z-index: 5; display: grid; justify-items: center; gap: var(--space-2);
+  padding: var(--space-4) var(--space-4) calc(var(--space-4) + env(safe-area-inset-bottom));
+  text-align: center; background: rgb(0 4 10 / 0.55);
+}
+.sea-done-title { font: 600 var(--text-xl) / var(--leading-snug) var(--font-display); color: #ffffff; }
+.sea-done-note { font: 400 var(--text-sm) / var(--leading-normal) var(--font-ui); color: #bae6fd; }
+
+@media (min-width: 768px) {
+  .sea-hud { top: var(--space-5); left: var(--space-5); }
+  .sea-depth { font-size: var(--text-3xl); }
+  .sea-card { left: var(--space-5); bottom: var(--space-5); width: 340px; transform: none; animation-name: sea-card-in-left; }
+  .sea-controls { right: var(--space-5); bottom: var(--space-5); }
+  .sea-markers { right: var(--space-4); }
+}
+@keyframes sea-card-in-left {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sea-scroll-hint { animation: none; }
+}
