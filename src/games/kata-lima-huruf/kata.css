@@ -1,0 +1,151 @@
+/* Kata: tebak kata lima huruf, enam percobaan. Semua di bawah .kata-root. */
+
+.kata-root {
+  --tile: clamp(46px, 12vw, 64px);
+  --tile-gap: clamp(4px, 1.6vw, 8px);
+  --tile-radius: clamp(8px, 1.8vw, 12px);
+  --tile-font: clamp(20px, 5.2vw, 30px);
+  --key: clamp(24px, 6.8vw, 40px);
+  --key-font: clamp(13px, 3.8vw, 20px);
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-4);
+  padding: var(--space-4) 0 var(--space-6); touch-action: manipulation; user-select: none;
+}
+
+.kata-head { width: min(100%, 520px); display: grid; gap: var(--space-1); text-align: center; }
+.kata-kicker { font: 600 var(--text-2xs) / 1.4 var(--font-ui); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--cat); }
+.kata-sub { font: 400 var(--text-sm) / var(--leading-normal) var(--font-ui); color: var(--ink-3); }
+
+.kata-board-wrap { position: relative; width: min(100%, 520px); display: grid; justify-items: center; gap: var(--space-2); }
+.kata-board { display: grid; gap: var(--tile-gap); padding: var(--space-2); border-radius: var(--radius-lg); background: var(--paper-1); }
+.kata-board.is-shaking { animation: kata-shake var(--dur-3) var(--ease-in-out); }
+.kata-row { display: grid; grid-template-columns: repeat(5, var(--tile)); gap: var(--tile-gap); }
+.kata-row .kata-tile:nth-child(1) { --i: 0; }
+.kata-row .kata-tile:nth-child(2) { --i: 1; }
+.kata-row .kata-tile:nth-child(3) { --i: 2; }
+.kata-row .kata-tile:nth-child(4) { --i: 3; }
+.kata-row .kata-tile:nth-child(5) { --i: 4; }
+
+.kata-tile {
+  position: relative; display: grid; place-items: center; width: var(--tile); height: var(--tile);
+  border: 1.5px solid var(--line-3); border-radius: var(--tile-radius); background: var(--paper-0); color: var(--ink-1);
+  transition: background-color var(--dur-3) var(--ease-out), border-color var(--dur-3) var(--ease-out), color var(--dur-3) var(--ease-out), transform var(--dur-1) var(--ease-out);
+}
+.kata-tile-letter { font: 700 var(--tile-font) / 1 var(--font-display); text-transform: uppercase; }
+.kata-tile-mark { position: absolute; right: 3px; bottom: 3px; opacity: 0.92; }
+.kata-row.is-active .kata-tile.is-filled { border-color: var(--ink-2); }
+.kata-tile.is-typed { animation: kata-pop var(--dur-1) var(--ease-out); }
+.kata-tile.is-correct, .kata-tile.is-flip-correct { --flip-bg: var(--ok); --flip-border: var(--ok); --flip-fg: #ffffff; }
+.kata-tile.is-present, .kata-tile.is-flip-present { --flip-bg: var(--warn); --flip-border: var(--warn); --flip-fg: #ffffff; }
+.kata-tile.is-absent, .kata-tile.is-flip-absent { --flip-bg: var(--ink-4); --flip-border: var(--ink-4); --flip-fg: #1c1917; }
+.kata-tile.is-correct, .kata-tile.is-present, .kata-tile.is-absent { background: var(--flip-bg); border-color: var(--flip-border); color: var(--flip-fg); }
+.kata-tile.is-flip { animation: kata-flip 400ms var(--ease-in-out) both; animation-delay: calc(var(--i, 0) * 60ms); }
+.kata-tile.is-flip .kata-tile-mark { animation: kata-mark-in var(--dur-2) var(--ease-out) both; animation-delay: calc(var(--i, 0) * 60ms + 190ms); }
+.kata-row.is-solved .kata-tile-letter { animation: kata-dance 460ms var(--ease-out) both; animation-delay: calc(700ms + var(--i, 0) * 30ms); }
+
+.kata-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); width: min(100%, 520px); }
+.kata-legend-item { display: inline-flex; align-items: center; gap: var(--space-1); font: 500 var(--text-2xs) / 1.3 var(--font-ui); color: var(--ink-3); }
+.kata-legend-swatch { display: grid; place-items: center; width: 18px; height: 18px; border-radius: var(--radius-sm); color: #ffffff; }
+.kata-legend-swatch.is-correct { background: var(--ok); }
+.kata-legend-swatch.is-present { background: var(--warn); }
+.kata-legend-swatch.is-absent { background: var(--ink-4); color: #1c1917; }
+
+.kata-msg { min-height: 1.5em; font: 600 var(--text-sm) / 1.4 var(--font-ui); color: var(--ink-1); text-align: center; }
+.kata-msg.is-warn { color: var(--danger); }
+
+.kata-keys { display: grid; gap: clamp(4px, 1.4vw, 6px); width: 100%; }
+.kata-keys-row { display: flex; justify-content: center; gap: clamp(3px, 1.1vw, 6px); }
+.kata-key {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px; flex: 0 1 var(--key); min-width: 0; height: var(--key);
+  padding: 0; border: 1px solid var(--line-2); border-radius: var(--radius-sm); background: var(--paper-0); color: var(--ink-1);
+  font: 600 var(--key-font) / 1 var(--font-ui); text-transform: uppercase; cursor: pointer;
+  transition: background-color var(--dur-1) var(--ease-out), border-color var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out);
+}
+.kata-key:hover:not(:disabled) { border-color: var(--line-3); }
+.kata-key:active:not(:disabled) { transform: translateY(1px); }
+.kata-key:disabled { opacity: 0.5; cursor: default; }
+.kata-key-wide { flex-basis: calc(var(--key) * 1.6); flex-grow: 1; }
+.kata-key.is-enter { background: var(--cat); border-color: var(--cat); color: #ffffff; }
+.kata-key.is-enter:disabled { opacity: 1; background: var(--paper-3); border-color: var(--line-2); color: var(--ink-3); }
+.kata-key.is-correct { background: var(--ok); border-color: var(--ok); color: #ffffff; }
+.kata-key.is-present { background: var(--warn); border-color: var(--warn); color: #ffffff; }
+.kata-key.is-absent { background: var(--ink-4); border-color: var(--ink-4); color: #1c1917; }
+.kata-key-word { font-size: var(--text-2xs); text-transform: none; }
+
+.kata-overlay {
+  position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; padding: var(--space-3);
+  background: var(--backdrop); backdrop-filter: blur(var(--blur)); border-radius: var(--radius-lg);
+  animation: kata-fade var(--dur-3) var(--ease-out) 720ms both;
+}
+.kata-result {
+  display: grid; gap: var(--space-2); width: min(100%, 360px); padding: var(--space-4);
+  border: 1px solid var(--line-2); border-radius: var(--radius-lg); background: var(--paper-0);
+  box-shadow: var(--shadow-float); text-align: center;
+}
+.kata-result-title { font: 600 var(--text-xl) / var(--leading-snug) var(--font-display); color: var(--ink-1); }
+.kata-result-sub { font: 400 var(--text-sm) / var(--leading-normal) var(--font-ui); color: var(--ink-3); }
+.kata-answer { font: 700 var(--text-2xl) / 1 var(--font-display); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--ok); }
+.kata-result-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); margin-top: var(--space-1); }
+
+.kata-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); width: min(100%, 420px); }
+.kata-stat { display: grid; gap: 2px; padding: var(--space-2); border: 1px solid var(--line-1); border-radius: var(--radius-sm); background: var(--paper-0); text-align: center; }
+.kata-stat-value { font: 600 var(--text-xl) / 1.1 var(--font-mono); font-variant-numeric: tabular-nums; color: var(--ink-1); }
+.kata-stat-label { font: 500 var(--text-2xs) / 1.3 var(--font-ui); color: var(--ink-3); }
+
+.kata-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-2); }
+
+.kata-help { display: grid; gap: var(--space-2); font: 400 var(--text-sm) / var(--leading-normal) var(--font-ui); color: var(--ink-2); }
+.kata-help-list { display: grid; gap: var(--space-2); }
+.kata-help-list li { display: flex; align-items: flex-start; gap: var(--space-2); }
+
+.kata-toast {
+  position: fixed; left: 50%; top: var(--space-4); z-index: 30; max-width: min(420px, calc(100vw - var(--space-8)));
+  padding: var(--space-2) var(--space-4); border-radius: var(--radius-sm); background: var(--ink-1); color: var(--paper-0);
+  font: 600 var(--text-sm) / 1.4 var(--font-ui); text-align: center; box-shadow: var(--shadow-float);
+  transform: translateX(-50%); animation: kata-toast-in var(--dur-3) var(--ease-out);
+}
+
+@keyframes kata-flip {
+  0% { transform: rotateX(0); background-color: var(--paper-0); border-color: var(--line-3); color: var(--ink-1); }
+  49% { transform: rotateX(90deg); background-color: var(--paper-0); border-color: var(--line-3); color: var(--ink-1); }
+  50% { transform: rotateX(90deg); background-color: var(--flip-bg); border-color: var(--flip-border); color: var(--flip-fg); }
+  100% { transform: rotateX(0); background-color: var(--flip-bg); border-color: var(--flip-border); color: var(--flip-fg); }
+}
+@keyframes kata-flip-fade {
+  0% { opacity: 0.4; background-color: var(--paper-0); border-color: var(--line-3); color: var(--ink-1); }
+  40% { opacity: 1; background-color: var(--paper-0); border-color: var(--line-3); color: var(--ink-1); }
+  100% { opacity: 1; background-color: var(--flip-bg); border-color: var(--flip-border); color: var(--flip-fg); }
+}
+@keyframes kata-mark-in { from { opacity: 0; transform: scale(0.6); } to { opacity: 0.92; transform: scale(1); } }
+@keyframes kata-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+@keyframes kata-pop { 0% { transform: scale(1); } 45% { transform: scale(1.08); } 100% { transform: scale(1); } }
+@keyframes kata-dance {
+  0% { transform: translateY(0); }
+  35% { transform: translateY(-8px); }
+  100% { transform: translateY(0); }
+}
+@keyframes kata-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes kata-toast-in { from { opacity: 0; transform: translate(-50%, -6px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+@media (min-width: 768px) {
+  .kata-root { padding: var(--space-5) 0 var(--space-8); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kata-tile.is-flip { animation: kata-flip-fade var(--dur-3) var(--ease-out) both; animation-delay: calc(var(--i, 0) * 30ms); }
+  .kata-tile.is-flip .kata-tile-mark { animation: none; }
+  .kata-tile.is-typed, .kata-row.is-solved .kata-tile-letter, .kata-board.is-shaking { animation: none; }
+  .kata-overlay { animation-delay: 0ms; }
+}
+
+html[data-reduced-motion='1'] .kata-tile.is-flip { animation: kata-flip-fade var(--dur-3) var(--ease-out) both; animation-delay: calc(var(--i, 0) * 30ms); }
+html[data-reduced-motion='1'] .kata-tile.is-flip .kata-tile-mark { animation: none; }
+html[data-reduced-motion='1'] .kata-tile.is-typed,
+html[data-reduced-motion='1'] .kata-row.is-solved .kata-tile-letter,
+html[data-reduced-motion='1'] .kata-board.is-shaking { animation: none; }
+html[data-reduced-motion='1'] .kata-overlay { animation-delay: 0ms; }
