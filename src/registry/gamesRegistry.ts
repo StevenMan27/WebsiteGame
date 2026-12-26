@@ -1,499 +1,135 @@
-import type { GameRegistryEntry, SortOption } from './types';
-import { meta as progressBarsMeta } from '../games/progress-bars/meta';
-import progressBarsBanner from '../games/progress-bars/banner.svg';
-import { meta as lifeChecklistMeta } from '../games/life-checklist/meta';
-import lifeChecklistBanner from '../games/life-checklist/banner.svg';
-import { meta as blindTenMeta } from '../games/blind-ten-seconds/meta';
-import blindTenBanner from '../games/blind-ten-seconds/banner.svg';
-import { meta as reflexMeta } from '../games/millisecond-reflex/meta';
-import reflexBanner from '../games/millisecond-reflex/banner.svg';
-import { meta as paperFoldMeta } from '../games/paper-fold-to-moon/meta';
-import { meta as earthSpeedMeta } from '../games/earth-speed/meta';
-import { meta as dayGoMeta } from '../games/where-does-the-day-go/meta';
-import dayGoBanner from '../games/where-does-the-day-go/banner.svg';
-import { meta as lifeStatsMeta } from '../games/life-stats/meta';
-import lifeStatsBanner from '../games/life-stats/banner.svg';
-import { meta as oddHueMeta } from '../games/odd-hue-spotter/meta';
-import oddHueBanner from '../games/odd-hue-spotter/banner.svg';
-import { meta as stroopMeta } from '../games/stroop-color-clash/meta';
-import stroopBanner from '../games/stroop-color-clash/banner.svg';
-import { meta as chimpMeta } from '../games/chimp-memory-grid/meta';
-import chimpBanner from '../games/chimp-memory-grid/banner.svg';
-import { meta as echoMeta } from '../games/sequence-echo/meta';
-import echoBanner from '../games/sequence-echo/banner.svg';
-import { meta as mathMeta } from '../games/mental-math-blitz/meta';
-import mathBanner from '../games/mental-math-blitz/banner.svg';
-import { meta as radarMeta } from '../games/peripheral-vision-radar/meta';
-import radarBanner from '../games/peripheral-vision-radar/banner.svg';
-import { meta as lightsOutMeta } from '../games/lights-out-grid/meta';
-import lightsOutBanner from '../games/lights-out-grid/banner.svg';
-import { meta as mastermindMeta } from '../games/mastermind-codebreaker/meta';
-import mastermindBanner from '../games/mastermind-codebreaker/banner.svg';
-import { meta as hanoiMeta } from '../games/tower-of-hanoi-speedrun/meta';
-import hanoiBanner from '../games/tower-of-hanoi-speedrun/banner.svg';
-import { meta as weeksMeta } from '../games/life-in-weeks/meta';
-import weeksBanner from '../games/life-in-weeks/banner.svg';
-import { meta as printMoneyMeta } from '../games/printing-money/meta';
-import printMoneyBanner from '../games/printing-money/banner.svg';
-import { meta as darkPatternsMeta } from '../games/dark-patterns-museum/meta';
-import darkPatternsBanner from '../games/dark-patterns-museum/banner.svg';
-import { meta as speedTypingMeta } from '../games/speed-typing-terminal/meta';
-import speedTypingBanner from '../games/speed-typing-terminal/banner.svg';
-import { meta as aimMeta } from '../games/aim-trainer-micro/meta';
-import aimBanner from '../games/aim-trainer-micro/banner.svg';
-import { meta as s2048Meta } from '../games/sliding-2048-plus/meta';
-import s2048Banner from '../games/sliding-2048-plus/banner.svg';
-import { meta as minesweeperMeta } from '../games/minesweeper-tactical/meta';
-import minesweeperBanner from '../games/minesweeper-tactical/banner.svg';
-import { meta as kataLimaMeta } from '../games/kata-lima-huruf/meta';
-import kataLimaBanner from '../games/kata-lima-huruf/banner.svg';
-import { meta as trolleyMeta } from '../games/absurd-trolley-problems/meta';
-import { meta as spendMeta } from '../games/spend-one-trillion/meta';
-import spendBanner from '../games/spend-one-trillion/banner.svg';
-import { meta as phoneMeta } from '../games/design-next-phone/meta';
-import phoneBanner from '../games/design-next-phone/banner.svg';
-import { meta as stimMeta } from '../games/stimulation-clicker/meta';
-import stimBanner from '../games/stimulation-clicker/banner.svg';
-import { meta as auctionMeta } from '../games/auction-bluff-duel/meta';
-import auctionBanner from '../games/auction-bluff-duel/banner.svg';
-import { meta as marketMeta } from '../games/mini-market-panic/meta';
-import marketBanner from '../games/mini-market-panic/banner.svg';
-import { meta as circleMeta } from '../games/draw-a-perfect-circle/meta';
-import circleBanner from '../games/draw-a-perfect-circle/banner.svg';
-import { meta as stackerMeta } from '../games/pendulum-stacker/meta';
-import stackerBanner from '../games/pendulum-stacker/banner.svg';
-import { meta as brickMeta } from '../games/brick-breaker-overdrive/meta';
-import brickBanner from '../games/brick-breaker-overdrive/banner.svg';
-import { meta as slingMeta } from '../games/gravity-slingshot/meta';
-import { meta as landerMeta } from '../games/zero-g-lander/meta';
-import { meta as laserMeta } from '../games/laser-mirror-labyrinth/meta';
-import laserBanner from '../games/laser-mirror-labyrinth/banner.svg';
-import { meta as nonoMeta } from '../games/nonogram-matrix/meta';
-import nonoBanner from '../games/nonogram-matrix/banner.svg';
-import { meta as flowMeta } from '../games/circuit-flow-connect/meta';
-import flowBanner from '../games/circuit-flow-connect/banner.svg';
-import { meta as sokoMeta } from '../games/sokoban-warehouse/meta';
-import sokoBanner from '../games/sokoban-warehouse/banner.svg';
-import { meta as hexMeta } from '../games/hex-territory-capture/meta';
-import hexBanner from '../games/hex-territory-capture/banner.svg';
-import { meta as asteroidMeta } from '../games/asteroid-impact-lab/meta';
-import { meta as ambientMeta } from '../games/ambient-chaos/meta';
-import ambientBanner from '../games/ambient-chaos/banner.svg';
-import { meta as synthMeta } from '../games/sound-wave-lab/meta';
-import synthBanner from '../games/sound-wave-lab/banner.svg';
-import { meta as pixelMeta } from '../games/pixel-canvas-animator/meta';
-import pixelBanner from '../games/pixel-canvas-animator/banner.svg';
-import { meta as lifeMeta } from '../games/game-of-life-studio/meta';
-import lifeBanner from '../games/game-of-life-studio/banner.svg';
-import { meta as boidsMeta } from '../games/boids-flock-simulator/meta';
-import boidsBanner from '../games/boids-flock-simulator/banner.svg';
-import { meta as deepSeaMeta } from '../games/the-deep-sea/meta';
-import { meta as elevatorMeta } from '../games/space-elevator/meta';
-import { meta as universeMeta } from '../games/universe-forecast/meta';
-import { meta as pendulumMeta } from '../games/double-pendulum-chaos/meta';
-import pendulumBanner from '../games/double-pendulum-chaos/banner.svg';
-import { meta as sandMeta } from '../games/kinetic-sand-sandbox/meta';
-import { meta as driftMeta } from '../games/micro-drift-circuit/meta';
-import driftBanner from '../games/micro-drift-circuit/banner.svg';
-import { meta as rhythmMeta } from '../games/rhythm-pulse-tapper/meta';
-import rhythmBanner from '../games/rhythm-pulse-tapper/banner.svg';
-import { meta as lofiMeta } from '../games/lofi-beat-sequencer/meta';
-import lofiBanner from '../games/lofi-beat-sequencer/banner.svg';
-import { meta as sudokuMeta } from '../games/sudoku-smart-grid/meta';
-import sudokuBanner from '../games/sudoku-smart-grid/banner.svg';
-import { meta as alchemyMeta } from '../games/static-alchemy-lab/meta';
-import { meta as captchaMeta } from '../games/im-not-a-robot/meta';
-import { meta as passwordMeta } from '../games/the-password-game/meta';
-import passwordBanner from '../games/the-password-game/banner.svg';
-import { meta as sizeOfSpaceMeta } from '../games/size-of-space/meta';
-import { meta as orbitalFactoryMeta } from '../games/orbital-factory-idle/meta';
-import { meta as abyssalMeta } from '../games/abyssal-rogue-crawler/meta';
-import { meta as microCivMeta } from '../games/micro-civilization-era/meta';
-import { meta as bastionMeta } from '../games/bastion-tower-defense/meta';
-import { meta as spireMeta } from '../games/arcane-deckbuilder-spire/meta';
-import { meta as merchantMeta } from '../games/galactic-merchant-odyssey/meta';
-import { meta as pixelValleyMeta } from '../games/pixel-valley-sim/meta';
-import { meta as netRunnerMeta } from '../games/netrunner-cyber-campaign/meta';
-import { meta as synthMonMeta } from '../games/synthmon-league/meta';
-import { meta as kingdomMeta } from '../games/kingdom-chronicles-rpg/meta';
+import { lazy } from 'react';
+import type { ComponentType } from 'react';
+import type { GameMeta, GameModule, Category, ShellKind, Priority, Duration } from './types';
 
-// Each completed game (#01..#70) is appended here with a lazy component import.
-export const GAMES_REGISTRY: readonly GameRegistryEntry[] = [
-  {
-    meta: progressBarsMeta,
-    bannerUrl: progressBarsBanner,
-    load: () => import('../games/progress-bars/index'),
-  },
-  {
-    meta: lifeChecklistMeta,
-    bannerUrl: lifeChecklistBanner,
-    load: () => import('../games/life-checklist/index'),
-  },
-  {
-    meta: blindTenMeta,
-    bannerUrl: blindTenBanner,
-    load: () => import('../games/blind-ten-seconds/index'),
-  },
-  {
-    meta: reflexMeta,
-    bannerUrl: reflexBanner,
-    load: () => import('../games/millisecond-reflex/index'),
-  },
-  {
-    meta: paperFoldMeta,
-    bannerUrl: './images/space/moon.jpg',
-    load: () => import('../games/paper-fold-to-moon/index'),
-  },
-  {
-    meta: earthSpeedMeta,
-    bannerUrl: './images/space/earth.jpg',
-    load: () => import('../games/earth-speed/index'),
-  },
-  {
-    meta: dayGoMeta,
-    bannerUrl: dayGoBanner,
-    load: () => import('../games/where-does-the-day-go/index'),
-  },
-  {
-    meta: lifeStatsMeta,
-    bannerUrl: lifeStatsBanner,
-    load: () => import('../games/life-stats/index'),
-  },
-  {
-    meta: oddHueMeta,
-    bannerUrl: oddHueBanner,
-    load: () => import('../games/odd-hue-spotter/index'),
-  },
-  {
-    meta: stroopMeta,
-    bannerUrl: stroopBanner,
-    load: () => import('../games/stroop-color-clash/index'),
-  },
-  {
-    meta: chimpMeta,
-    bannerUrl: chimpBanner,
-    load: () => import('../games/chimp-memory-grid/index'),
-  },
-  {
-    meta: echoMeta,
-    bannerUrl: echoBanner,
-    load: () => import('../games/sequence-echo/index'),
-  },
-  {
-    meta: mathMeta,
-    bannerUrl: mathBanner,
-    load: () => import('../games/mental-math-blitz/index'),
-  },
-  {
-    meta: radarMeta,
-    bannerUrl: radarBanner,
-    load: () => import('../games/peripheral-vision-radar/index'),
-  },
-  {
-    meta: lightsOutMeta,
-    bannerUrl: lightsOutBanner,
-    load: () => import('../games/lights-out-grid/index'),
-  },
-  {
-    meta: mastermindMeta,
-    bannerUrl: mastermindBanner,
-    load: () => import('../games/mastermind-codebreaker/index'),
-  },
-  {
-    meta: hanoiMeta,
-    bannerUrl: hanoiBanner,
-    load: () => import('../games/tower-of-hanoi-speedrun/index'),
-  },
-  {
-    meta: weeksMeta,
-    bannerUrl: weeksBanner,
-    load: () => import('../games/life-in-weeks/index'),
-  },
-  {
-    meta: printMoneyMeta,
-    bannerUrl: printMoneyBanner,
-    load: () => import('../games/printing-money/index'),
-  },
-  {
-    meta: darkPatternsMeta,
-    bannerUrl: darkPatternsBanner,
-    load: () => import('../games/dark-patterns-museum/index'),
-  },
-  {
-    meta: speedTypingMeta,
-    bannerUrl: speedTypingBanner,
-    load: () => import('../games/speed-typing-terminal/index'),
-  },
-  {
-    meta: aimMeta,
-    bannerUrl: aimBanner,
-    load: () => import('../games/aim-trainer-micro/index'),
-  },
-  {
-    meta: s2048Meta,
-    bannerUrl: s2048Banner,
-    load: () => import('../games/sliding-2048-plus/index'),
-  },
-  {
-    meta: minesweeperMeta,
-    bannerUrl: minesweeperBanner,
-    load: () => import('../games/minesweeper-tactical/index'),
-  },
-  {
-    meta: kataLimaMeta,
-    bannerUrl: kataLimaBanner,
-    load: () => import('../games/kata-lima-huruf/index'),
-  },
-  {
-    meta: trolleyMeta,
-    bannerUrl: './images/banners/absurd-trolley-problems.jpg',
-    load: () => import('../games/absurd-trolley-problems/index'),
-  },
-  {
-    meta: spendMeta,
-    bannerUrl: spendBanner,
-    load: () => import('../games/spend-one-trillion/index'),
-  },
-  {
-    meta: phoneMeta,
-    bannerUrl: phoneBanner,
-    load: () => import('../games/design-next-phone/index'),
-  },
-  {
-    meta: stimMeta,
-    bannerUrl: stimBanner,
-    load: () => import('../games/stimulation-clicker/index'),
-  },
-  {
-    meta: auctionMeta,
-    bannerUrl: auctionBanner,
-    load: () => import('../games/auction-bluff-duel/index'),
-  },
-  {
-    meta: marketMeta,
-    bannerUrl: marketBanner,
-    load: () => import('../games/mini-market-panic/index'),
-  },
-  {
-    meta: circleMeta,
-    bannerUrl: circleBanner,
-    load: () => import('../games/draw-a-perfect-circle/index'),
-  },
-  {
-    meta: stackerMeta,
-    bannerUrl: stackerBanner,
-    load: () => import('../games/pendulum-stacker/index'),
-  },
-  {
-    meta: brickMeta,
-    bannerUrl: brickBanner,
-    load: () => import('../games/brick-breaker-overdrive/index'),
-  },
-  {
-    meta: slingMeta,
-    bannerUrl: './images/space/saturn.jpg',
-    load: () => import('../games/gravity-slingshot/index'),
-  },
-  {
-    meta: landerMeta,
-    bannerUrl: './images/space/astronaut.jpg',
-    load: () => import('../games/zero-g-lander/index'),
-  },
-  {
-    meta: laserMeta,
-    bannerUrl: laserBanner,
-    load: () => import('../games/laser-mirror-labyrinth/index'),
-  },
-  {
-    meta: nonoMeta,
-    bannerUrl: nonoBanner,
-    load: () => import('../games/nonogram-matrix/index'),
-  },
-  {
-    meta: flowMeta,
-    bannerUrl: flowBanner,
-    load: () => import('../games/circuit-flow-connect/index'),
-  },
-  {
-    meta: sokoMeta,
-    bannerUrl: sokoBanner,
-    load: () => import('../games/sokoban-warehouse/index'),
-  },
-  {
-    meta: hexMeta,
-    bannerUrl: hexBanner,
-    load: () => import('../games/hex-territory-capture/index'),
-  },
-  {
-    meta: asteroidMeta,
-    bannerUrl: './images/space/bennu.jpg',
-    load: () => import('../games/asteroid-impact-lab/index'),
-  },
-  {
-    meta: ambientMeta,
-    bannerUrl: ambientBanner,
-    load: () => import('../games/ambient-chaos/index'),
-  },
-  {
-    meta: synthMeta,
-    bannerUrl: synthBanner,
-    load: () => import('../games/sound-wave-lab/index'),
-  },
-  {
-    meta: pixelMeta,
-    bannerUrl: pixelBanner,
-    load: () => import('../games/pixel-canvas-animator/index'),
-  },
-  {
-    meta: lifeMeta,
-    bannerUrl: lifeBanner,
-    load: () => import('../games/game-of-life-studio/index'),
-  },
-  {
-    meta: boidsMeta,
-    bannerUrl: boidsBanner,
-    load: () => import('../games/boids-flock-simulator/index'),
-  },
-  {
-    meta: deepSeaMeta,
-    bannerUrl: './images/ocean/s25.jpg',
-    load: () => import('../games/the-deep-sea/index'),
-  },
-  {
-    meta: elevatorMeta,
-    bannerUrl: './images/space/iss.jpg',
-    load: () => import('../games/space-elevator/index'),
-  },
-  {
-    meta: universeMeta,
-    bannerUrl: './images/space/universe.jpg',
-    load: () => import('../games/universe-forecast/index'),
-  },
-  {
-    meta: pendulumMeta,
-    bannerUrl: pendulumBanner,
-    load: () => import('../games/double-pendulum-chaos/index'),
-  },
-  {
-    meta: sandMeta,
-    bannerUrl: './images/banners/kinetic-sand-sandbox.jpg',
-    load: () => import('../games/kinetic-sand-sandbox/index'),
-  },
-  {
-    meta: driftMeta,
-    bannerUrl: driftBanner,
-    load: () => import('../games/micro-drift-circuit/index'),
-  },
-  {
-    meta: rhythmMeta,
-    bannerUrl: rhythmBanner,
-    load: () => import('../games/rhythm-pulse-tapper/index'),
-  },
-  {
-    meta: lofiMeta,
-    bannerUrl: lofiBanner,
-    load: () => import('../games/lofi-beat-sequencer/index'),
-  },
-  {
-    meta: sudokuMeta,
-    bannerUrl: sudokuBanner,
-    load: () => import('../games/sudoku-smart-grid/index'),
-  },
-  {
-    meta: alchemyMeta,
-    bannerUrl: './images/banners/static-alchemy-lab.jpg',
-    load: () => import('../games/static-alchemy-lab/index'),
-  },
-  {
-    meta: captchaMeta,
-    bannerUrl: './images/banners/im-not-a-robot.jpg',
-    load: () => import('../games/im-not-a-robot/index'),
-  },
-  {
-    meta: passwordMeta,
-    bannerUrl: passwordBanner,
-    load: () => import('../games/the-password-game/index'),
-  },
-  {
-    meta: sizeOfSpaceMeta,
-    bannerUrl: './images/space/andromeda.jpg',
-    load: () => import('../games/size-of-space/index'),
-  },
-  {
-    meta: orbitalFactoryMeta,
-    bannerUrl: './images/banners/orbital-factory-idle.jpg',
-    load: () => import('../games/orbital-factory-idle/index'),
-  },
-  {
-    meta: abyssalMeta,
-    bannerUrl: './images/banners/abyssal-rogue-crawler.jpg',
-    load: () => import('../games/abyssal-rogue-crawler/index'),
-  },
-  {
-    meta: microCivMeta,
-    bannerUrl: './images/banners/micro-civilization-era.jpg',
-    load: () => import('../games/micro-civilization-era/index'),
-  },
-  {
-    meta: bastionMeta,
-    bannerUrl: './images/banners/bastion-tower-defense.jpg',
-    load: () => import('../games/bastion-tower-defense/index'),
-  },
-  {
-    meta: spireMeta,
-    bannerUrl: './images/banners/arcane-deckbuilder-spire.jpg',
-    load: () => import('../games/arcane-deckbuilder-spire/index'),
-  },
-  {
-    meta: merchantMeta,
-    bannerUrl: './images/banners/galactic-merchant-odyssey.jpg',
-    load: () => import('../games/galactic-merchant-odyssey/index'),
-  },
-  {
-    meta: pixelValleyMeta,
-    bannerUrl: './images/banners/pixel-valley-sim.jpg',
-    load: () => import('../games/pixel-valley-sim/index'),
-  },
-  {
-    meta: netRunnerMeta,
-    bannerUrl: './images/banners/netrunner-cyber-campaign.jpg',
-    load: () => import('../games/netrunner-cyber-campaign/index'),
-  },
-  {
-    meta: synthMonMeta,
-    bannerUrl: './images/banners/synthmon-league.jpg',
-    load: () => import('../games/synthmon-league/index'),
-  },
-  {
-    meta: kingdomMeta,
-    bannerUrl: './images/banners/kingdom-chronicles-rpg.jpg',
-    load: () => import('../games/kingdom-chronicles-rpg/index'),
-  },
-];
+type GameLoader = () => Promise<{ default: ComponentType }>;
 
-export function getGameBySlug(slug: string): GameRegistryEntry | undefined {
-  return GAMES_REGISTRY.find((entry) => entry.meta.slug === slug);
+const Empty: ComponentType = () => null;
+const ADDED = '2026-12-26';
+const VERSION = '2.0.0';
+
+function entry(
+  slug: string,
+  name: string,
+  tagline: string,
+  description: string,
+  category: Category,
+  shell: ShellKind,
+  priority: Priority,
+  batch: number,
+  duration: Duration,
+  controls: GameMeta['controls'],
+  options: { audio?: boolean; keyboard?: boolean; touch?: boolean; hero?: boolean } = {},
+  load?: GameLoader,
+): GameModule {
+  const meta: GameMeta = {
+    slug,
+    name,
+    tagline,
+    description,
+    category,
+    shell,
+    priority,
+    batch,
+    cover: `images/covers/${slug}.webp`,
+    ...(options.hero ? { hero: `images/heroes/${slug}.webp` } : {}),
+    controls,
+    duration,
+    hasAudio: options.audio ?? true,
+    supportsKeyboard: options.keyboard ?? true,
+    supportsTouch: options.touch ?? true,
+    addedAt: ADDED,
+    version: VERSION,
+  };
+  const Component = load ? lazy(load) : Empty;
+  return load ? { meta, Component, load } : { meta, Component };
 }
 
-export function sortGames(
-  games: readonly GameRegistryEntry[],
-  sort: SortOption,
-): GameRegistryEntry[] {
-  const copy = [...games];
-  switch (sort) {
-    case 'id-asc':
-      return copy.sort((a, b) => a.meta.id - b.meta.id);
-    case 'id-desc':
-      return copy.sort((a, b) => b.meta.id - a.meta.id);
-    case 'title-asc':
-      return copy.sort((a, b) => a.meta.title.localeCompare(b.meta.title, 'id'));
-    case 'featured':
-    default:
-      return copy.sort((a, b) => {
-        const orderA = a.meta.featuredOrder ?? Number.MAX_SAFE_INTEGER;
-        const orderB = b.meta.featuredOrder ?? Number.MAX_SAFE_INTEGER;
-        if (orderA !== orderB) return orderA - orderB;
-        return a.meta.id - b.meta.id;
-      });
-  }
+export const GAMES: readonly GameModule[] = [
+  entry('size-of-space', 'Skala', 'Dari sebutir debu ke seluruh semesta.', 'Geser satu penggaris raksasa dari atom ke galaksi dan rasakan betapa sempitnya tempat kita.', 'ruang', 'immersive', 'A', 1, 'medium', [{ action: 'Zoom', keys: ['Gulir', 'Cubit'] }, { action: 'Pilih objek', keys: ['Klik', 'Ketuk'] }], { hero: true }),
+  entry('the-deep-sea', 'Kedalaman', 'Turun 11 km, temui yang tanpa cahaya.', 'Turuni palung laut lapis demi lapis dan bertemu makhluk yang hidup tanpa cahaya matahari.', 'ruang', 'immersive', 'A', 1, 'medium', [{ action: 'Turun', keys: ['Gulir', 'Seret'] }], { hero: true }),
+  entry('kinetic-sand-sandbox', 'Pasir', 'Tumpahkan, bakar, beku, larutkan.', 'Kotak pasir fisika partikel: tuang pasir, nyalakan api, bekukan air, dan lihat reaksi berantai.', 'alam', 'immersive', 'A', 1, 'medium', [{ action: 'Gambar partikel', keys: ['Seret', 'Sentuh'] }, { action: 'Pilih elemen', keys: ['1-9'] }], { hero: true }),
+  entry('campur', 'Campur', 'Dua masuk, satu keluar. Selamanya.', 'Gabungkan dua benda sederhana menjadi benda baru, lalu campur lagi sampai muncul kejutan.', 'kreasi', 'immersive', 'A', 7, 'long', [{ action: 'Pilih benda', keys: ['Klik', 'Ketuk'] }, { action: 'Campur', keys: ['Seret', 'Tombol'] }], { hero: true }),
+  entry('kata-lima-huruf', 'Kata', 'Satu kata, lima huruf, enam nyawa.', 'Tebak kata lima huruf dalam enam percobaan dengan petunjuk warna yang jujur.', 'kata', 'studio', 'A', 1, 'quick', [{ action: 'Ketik huruf', keys: ['A-Z'] }, { action: 'Kirim', keys: ['Enter'] }]),
+  entry('rhythm-pulse-tapper', 'Denyut', 'Ikuti irama, jangan lewat.', 'Ketuk nada yang jatuh tepat di garis waktu dan jaga kombo tetap hidup.', 'refleks', 'studio', 'A', 1, 'quick', [{ action: 'Ketuk', keys: ['D', 'F', 'J', 'K'] }]),
+  entry('pixel-valley-sim', 'Lembah', 'Kebun, ternak, dan tetangga.', 'Kelola sepetak lembah: tanam, panen, rawat ternak, dan bangun rumah yang nyaman.', 'cerita', 'studio', 'A', 1, 'long', [{ action: 'Pilih petak', keys: ['Klik', 'Ketuk'] }, { action: 'Aksi', keys: ['Spasi'] }]),
+  entry('dark-patterns-museum', 'Museum Gelap', 'Koleksi trik desain yang merugikanmu.', 'Galeri interaktif berisi pola desain manipulatif dan cara mengenalinya sebelum kena.', 'refleksi', 'reader', 'A', 1, 'medium', [{ action: 'Jelajah', keys: ['Gulir', 'Panah'] }], { audio: false }),
+  entry('space-elevator', 'Lift ke Langit', 'Naik 36.000 km dengan satu tombol.', 'Naiki lift luar angkasa melewati awan, orbit rendah, dan sabuk radiasi tanpa kehilangan tekanan.', 'ruang', 'immersive', 'A', 2, 'medium', [{ action: 'Naik', keys: ['Tahan Spasi', 'Tahan'] }], { hero: true }),
+  entry('boids-flock-simulator', 'Kawanan', 'Seribu burung, tiga aturan sederhana.', 'Atur tiga aturan dasar dan saksikan kawanan burung membentuk pola yang tak pernah sama.', 'alam', 'immersive', 'A', 2, 'medium', [{ action: 'Ganggu kawanan', keys: ['Klik', 'Seret'] }], { hero: true }),
+  entry('sudoku-smart-grid', 'Sembilan', 'Isi 81 kotak tanpa berpikir dua kali.', 'Sudoku dengan catatan pensil, sorotan otomatis, dan petunjuk terbatas untuk tiga tingkat kesulitan.', 'pikiran', 'studio', 'A', 2, 'long', [{ action: 'Isi angka', keys: ['1-9'] }, { action: 'Tandai', keys: ['N'] }]),
+  entry('brick-breaker-overdrive', 'Pecah', 'Bola, papan, batu bata.', 'Breakout dengan papan responsif, bata berlapis, dan tempo yang makin cepat tiap level.', 'refleks', 'immersive', 'A', 2, 'medium', [{ action: 'Gerak', keys: ['Panah', 'A D'] }, { action: 'Luncurkan', keys: ['Spasi'] }]),
+  entry('kingdom-chronicles-rpg', 'Kerajaan', 'Bangun dinasti, jangan biarkan runtuh.', 'Ambil keputusan kerajaan, kelola pajak dan rakyat, lalu lihat dinastimu bertahan atau jatuh.', 'cerita', 'studio', 'A', 2, 'long', [{ action: 'Pilih', keys: ['Klik', '1-4'] }]),
+  entry('printing-money', 'Cetak Uang', 'Semakin banyak, semakin tidak berharga.', 'Cetak uang sebanyak mungkin sambil menjaga inflasi, kepercayaan, dan harga barang tetap masuk akal.', 'kreasi', 'studio', 'A', 2, 'medium', [{ action: 'Cetak', keys: ['Spasi', 'Klik'] }]),
+  entry('lofi-beat-sequencer', 'Irama', 'Empat ketuk, satu suasana.', 'Susun pola drum, bass, dan akor sederhana lalu dengarkan satu putaran lo-fi yang menenangkan.', 'kreasi', 'studio', 'A', 2, 'medium', [{ action: 'Nyalakan langkah', keys: ['Klik', 'Spasi'] }]),
+  entry('asteroid-impact-lab', 'Hantaman', 'Jatuhkan batu, lihat kotanya.', 'Atur ukuran, sudut, dan kecepatan asteroid lalu saksikan energi tumbukan terhadap kota kecil.', 'ruang', 'studio', 'B', 2, 'quick', [{ action: 'Luncurkan', keys: ['Spasi', 'Klik'] }]),
+  entry('earth-speed', 'Seberapa Cepat Kita', 'Bumi bergerak. Kamu juga, diam-diam.', 'Lihat kecepatanmu terhadap pusat Bumi, Matahari, dan galaksi hanya dengan berdiri diam.', 'ruang', 'studio', 'B', 3, 'quick', [{ action: 'Ubah tempat', keys: ['Klik', 'Ketuk'] }]),
+  entry('universe-forecast', 'Prakiraan Semesta', 'Cuaca besok, diukur dalam miliar tahun.', 'Ramalan cuaca kosmik yang serius secara fisika dan konyol secara tampilan.', 'ruang', 'reader', 'B', 3, 'quick', [{ action: 'Ganti hari', keys: ['Klik', 'Panah'] }], { audio: false }),
+  entry('paper-fold-to-moon', 'Lipat ke Bulan', '42 kali lipat, sampai menyentuh Bulan.', 'Lipat selembar kertas dan lihat ketebalannya menyalip gunung, atmosfer, lalu Bulan.', 'ruang', 'immersive', 'B', 3, 'quick', [{ action: 'Lipat', keys: ['Spasi', 'Klik'] }]),
+  entry('zero-g-lander', 'Pendarat', 'Turun tanpa gravitasi, tanpa panik.', 'Kendalikan pendarat di medan gravitasi rendah dengan bahan bakar terbatas dan pendaratan lembut.', 'ruang', 'immersive', 'B', 3, 'medium', [{ action: 'Dorong', keys: ['Spasi', 'Panah'] }]),
+  entry('gravity-slingshot', 'Ketapel Gravitasi', 'Manfaatkan planet, jangan tabrak.', 'Rencanakan lintasan roket yang memanfaatkan gravitasi planet untuk mencapai target.', 'ruang', 'immersive', 'B', 3, 'medium', [{ action: 'Arahkan', keys: ['Seret', 'Panah'] }]),
+  entry('galactic-merchant-odyssey', 'Kapal Dagang', 'Beli murah, jual mahal antar bintang.', 'Bawa kargo antar planet, hitung bahan bakar, dan hindari perompak di rute dagang.', 'ruang', 'studio', 'B', 3, 'long', [{ action: 'Pilih rute', keys: ['Klik', '1-6'] }]),
+  entry('game-of-life-studio', 'Sel', 'Aturan yang lahirkan pola tak terduga.', 'Taman automata seluler: gambar sel awal, pilih aturan, dan simpan pola favoritmu.', 'alam', 'studio', 'B', 3, 'medium', [{ action: 'Gambar sel', keys: ['Klik', 'Seret'] }, { action: 'Jalan', keys: ['Spasi'] }]),
+  entry('double-pendulum-chaos', 'Ayun', 'Dua bandul, satu kekacauan.', 'Dua bandul ganda dengan sudut hampir sama yang perlahan berpisah total karena kekacauan.', 'alam', 'immersive', 'B', 3, 'quick', [{ action: 'Seret bandul', keys: ['Seret', 'Panah'] }]),
+  entry('sound-wave-lab', 'Getar', 'Lihat suara sebelum kamu dengar.', 'Campur dua gelombang, ubah frekuensi dan amplitudo, lalu lihat bentuk interferensinya.', 'alam', 'studio', 'B', 3, 'quick', [{ action: 'Ubah nilai', keys: ['Panah'] }]),
+  entry('mastermind-codebreaker', 'Kode', 'Empat warna, sepuluh tebakan.', 'Tebak kombinasi empat warna dengan petunjuk pin hitam dan putih yang jujur.', 'pikiran', 'studio', 'B', 4, 'quick', [{ action: 'Isi warna', keys: ['1-8'] }, { action: 'Kirim', keys: ['Enter'] }]),
+  entry('nonogram-matrix', 'Pola', 'Angka di tepi, gambar di tengah.', 'Picross 10 kali 10: petunjuk baris dan kolom menentukan gambar piksel yang tersembunyi.', 'pikiran', 'studio', 'B', 4, 'medium', [{ action: 'Isi', keys: ['Klik', 'Seret'] }, { action: 'Tandai', keys: ['Klik kanan', 'X'] }]),
+  entry('lights-out-grid', 'Padam', 'Matikan semua, satu klik ubah lima.', 'Matikan semua lampu dengan menekan kotak yang mengubah tetangganya, dijamin selalu bisa selesai.', 'pikiran', 'studio', 'B', 4, 'quick', [{ action: 'Tekan kotak', keys: ['Klik', 'Ketuk'] }]),
+  entry('sokoban-warehouse', 'Gudang', 'Dorong kotak, jangan terjepit.', 'Dorong semua kotak ke target di gudang sempit dengan level yang dijamin bisa diselesaikan.', 'pikiran', 'studio', 'B', 4, 'medium', [{ action: 'Gerak', keys: ['Panah', 'WASD'] }, { action: 'Urungkan', keys: ['Z'] }]),
+  entry('tower-of-hanoi-speedrun', 'Menara', 'Pindahkan 8 cakram, secepat mungkin.', 'Pindahkan menara cakram dari tiang kiri ke kanan dengan jumlah langkah seminimal mungkin.', 'pikiran', 'studio', 'B', 4, 'quick', [{ action: 'Pilih tiang', keys: ['1-3', 'Klik'] }]),
+  entry('laser-mirror-labyrinth', 'Pantul', 'Arahkan cahaya ke target.', 'Putar cermin di labirin untuk memantulkan sinar laser hingga mengenai semua target.', 'pikiran', 'studio', 'B', 4, 'medium', [{ action: 'Putar cermin', keys: ['Klik', 'R'] }]),
+  entry('circuit-flow-connect', 'Sirkuit', 'Sambungkan semua, tanpa putus.', 'Putar potongan kabel agar sumber daya mengalir ke semua lampu sebelum waktu habis.', 'pikiran', 'studio', 'B', 4, 'medium', [{ action: 'Putar', keys: ['Klik', 'Ketuk'] }]),
+  entry('hex-territory-capture', 'Wilayah', 'Re but enam sisi, ambil lebih banyak.', 'Permainan papan heksagonal: klaim wilayah dengan rantai batu yang saling terhubung.', 'pikiran', 'studio', 'B', 4, 'medium', [{ action: 'Pasang batu', keys: ['Klik', 'Ketuk'] }]),
+  entry('sliding-2048-plus', 'Geser', 'Gabungkan angka sampai 2048.', 'Geser ubin angka, gabungkan yang sama, dan bertahan sampai papan penuh.', 'pikiran', 'studio', 'B', 4, 'quick', [{ action: 'Geser', keys: ['Panah', 'WASD'] }]),
+  entry('minesweeper-tactical', 'Ranah', 'Bersihkan ladang ranjau dengan logika.', 'Sapu ranjau dengan klik pertama yang dijamin aman dan area tiga kali tiga kosong.', 'pikiran', 'studio', 'B', 4, 'medium', [{ action: 'Buka', keys: ['Klik', 'Ketuk'] }, { action: 'Bendera', keys: ['Klik kanan', 'F'] }]),
+  entry('aim-trainer-micro', 'Bidik', '30 detik, seberapa akurat?', 'Latihan membidik target yang muncul cepat, dengan skor akurasi dan reaksi per sesi.', 'refleks', 'immersive', 'B', 5, 'quick', [{ action: 'Bidik', keys: ['Klik', 'Ketuk'] }]),
+  entry('millisecond-reflex', 'Milidetik', 'Secepat apa kamu bereaksi?', 'Tunggu warna berubah lalu tekan secepat mungkin, tanpa mendahului.', 'refleks', 'studio', 'B', 5, 'quick', [{ action: 'Reaksi', keys: ['Spasi', 'Ketuk'] }]),
+  entry('peripheral-vision-radar', 'Pinggir', 'Lihat tanpa menoleh.', 'Jaga pandangan di tengah sambil menangkap target yang muncul di sudut pandang.', 'refleks', 'immersive', 'B', 5, 'quick', [{ action: 'Tangkap', keys: ['Klik', 'Ketuk'] }]),
+  entry('chimp-memory-grid', 'Ingat', 'Ingat posisi, ulangi urutan.', 'Angka di kotak hilang satu per satu; klik ulang dari angka terkecil ke terbesar.', 'refleks', 'studio', 'B', 5, 'quick', [{ action: 'Pilih kotak', keys: ['Klik', '1-9'] }]),
+  entry('micro-drift-circuit', 'Drift', 'Belok sempit, jangan melintir.', 'Balap mobil kecil dari atas di sirkuit sempit; jaga kecepatan tanpa menabrak.', 'refleks', 'immersive', 'B', 5, 'medium', [{ action: 'Kemudi', keys: ['Panah', 'A D'] }, { action: 'Gas', keys: ['Spasi'] }]),
+  entry('draw-a-perfect-circle', 'Lingkar', 'Satu garis, satu nyawa.', 'Gambar satu lingkaran dengan satu tarikan dan lihat seberapa dekat kamu dengan bentuk sempurna.', 'refleks', 'studio', 'B', 5, 'quick', [{ action: 'Gambar', keys: ['Seret', 'Sentuh'] }]),
+  entry('sequence-echo', 'Gema', 'Ulangi pola cahaya.', 'Simon says dengan empat warna: ikuti urutan cahaya yang semakin panjang.', 'refleks', 'studio', 'B', 5, 'quick', [{ action: 'Pilih warna', keys: ['1-4', 'Klik'] }]),
+  entry('stroop-color-clash', 'Warna', 'Baca kata, bukan warnanya.', 'Pilih warna tinta, bukan kata yang tertulis, secepat mungkin dan tanpa salah.', 'refleks', 'studio', 'B', 5, 'quick', [{ action: 'Pilih warna', keys: ['1-4', 'Klik'] }]),
+  entry('speed-typing-terminal', 'Ketik', 'Ukur kecepatan jari.', 'Ketik kalimat Indonesia yang muncul di terminal dan lihat kata per menit serta akurasimu.', 'kata', 'studio', 'B', 5, 'quick', [{ action: 'Ketik', keys: ['A-Z'] }]),
+  entry('mental-math-blitz', 'Hitung', 'Aritmetika cepat, tanpa kalkulator.', 'Operasi hitung cepat dengan pilihan jawaban; jawab benar berturut-turut mempercepat tempo.', 'kata', 'studio', 'B', 5, 'quick', [{ action: 'Pilih jawaban', keys: ['1-4', 'Klik'] }]),
+  entry('the-password-game', 'Sandi', 'Aturan yang makin lama makin aneh.', 'Buat sandi yang lolos serangkaian aturan mulai dari wajar sampai benar-benar tidak masuk akal.', 'kata', 'reader', 'B', 5, 'medium', [{ action: 'Ketik', keys: ['A-Z'] }]),
+  entry('netrunner-cyber-campaign', 'Jaringan', 'Masuk, curi data, keluar tanpa jejak.', 'Pilih node jaringan, curi data, dan kelola panas sistem agar tidak dilacak.', 'cerita', 'studio', 'B', 6, 'long', [{ action: 'Pilih node', keys: ['Klik', '1-6'] }]),
+  entry('micro-civilization-era', 'Peradaban', 'Dari api ke listrik dalam 10 menit.', 'Pimpin suku kecil melewati era dengan pilihan riset, panen, dan pertahanan singkat.', 'cerita', 'studio', 'B', 6, 'medium', [{ action: 'Pilih', keys: ['Klik', '1-4'] }]),
+  entry('abyssal-rogue-crawler', 'Palung', 'Turun terus, tidak ada jalan kembali.', 'Roguelike satu arah: turuni palung, pilih jalur, dan kelola nyawa sampai dasar.', 'cerita', 'immersive', 'B', 6, 'medium', [{ action: 'Gerak', keys: ['Panah', 'WASD'] }]),
+  entry('arcane-deckbuilder-spire', 'Kartu', 'Susun dek, panjat menara.', 'Deckbuilder kartu: tambah kartu, kelola energi, dan kalahkan penjaga tiap lantai.', 'cerita', 'studio', 'B', 6, 'long', [{ action: 'Mainkan kartu', keys: ['Klik', '1-5'] }]),
+  entry('bastion-tower-defense', 'Benteng', 'Tahan gelombang, satu per satu.', 'Bangun menara di sepanjang jalur, kelola emas, dan tahan gelombang musuh yang makin kuat.', 'cerita', 'immersive', 'B', 6, 'medium', [{ action: 'Bangun', keys: ['Klik', '1-4'] }]),
+  entry('mini-market-panic', 'Warung', 'Layani pelanggan sebelum tutup.', 'Kelola warung: catat pesanan, atur stok, dan layani pelanggan sebelum kesabaran mereka habis.', 'cerita', 'studio', 'B', 6, 'medium', [{ action: 'Layani', keys: ['Klik', '1-4'] }]),
+  entry('pixel-canvas-animator', 'Animasi', 'Gambar di 16×16, lihat bergerak.', 'Editor piksel 16 kali 16 dengan beberapa bingkai dan pratinjau animasi langsung.', 'kreasi', 'studio', 'B', 6, 'medium', [{ action: 'Gambar', keys: ['Klik', 'Seret'] }]),
+  entry('static-alchemy-lab', 'Alkimia', 'Campur dua unsur, temukan yang baru.', 'Laboratorium alkimia: gabungkan unsur dasar untuk membuka resep baru yang semuanya bisa diraih.', 'kreasi', 'studio', 'B', 6, 'medium', [{ action: 'Pilih unsur', keys: ['Klik', 'Ketuk'] }]),
+  entry('where-does-the-day-go', 'Ke Mana Hari Ini', '24 jam, dibagi jadi potongan.', 'Bagi 24 jam harimu ke dalam aktivitas dan lihat berapa banyak waktu yang tersisa untuk dirimu.', 'refleksi', 'studio', 'B', 6, 'quick', [{ action: 'Ubah durasi', keys: ['Panah', 'Seret'] }], { audio: false }),
+  entry('absurd-trolley-problems', 'Troli', 'Pilihan mustahil, satu per satu.', 'Kumpulan dilema troli yang sengaja konyol, dengan pilihan yang sama-sama sulit dibenarkan.', 'refleksi', 'reader', 'B', 6, 'quick', [{ action: 'Pilih', keys: ['Klik', '1-2'] }], { audio: false }),
+  entry('design-next-phone', 'Ponsel Berikutnya', 'Rancang ponsel yang tidak akan pernah ada.', 'Rakit spesifikasi ponsel impian dan lihat bagaimana bentuk, harga, dan fiturnya saling bertabrakan.', 'refleksi', 'studio', 'B', 6, 'quick', [{ action: 'Pilih opsi', keys: ['Klik', '1-4'] }], { audio: false }),
+  entry('im-not-a-robot', 'Bukan Robot', 'Uji manusia yang makin tidak masuk akal.', 'Lewati lima belas tes captcha yang makin aneh dan lihat apakah kamu masih dianggap manusia.', 'refleksi', 'studio', 'B', 6, 'medium', [{ action: 'Pilih', keys: ['Klik', 'Ketuk'] }]),
+  entry('life-in-weeks', 'Minggu', 'Hidup dalam 4.000 kotak.', 'Masukkan tanggal lahirmu dan lihat hidup sebagai kotak minggu yang perlahan terisi.', 'refleksi', 'reader', 'B', 6, 'quick', [{ action: 'Isi tanggal', keys: ['Ketik'] }], { audio: false }),
+  entry('orbital-factory-idle', 'Pabrik Orbit', 'Bikin barang di luar angkasa, otomatis.', 'Bangun lini produksi di orbit, otomatiskan pengiriman, dan perluas pabrik selagi kamu menunggu.', 'ruang', 'studio', 'C', 7, 'long', [{ action: 'Beli bangunan', keys: ['Klik', 'Ketuk'] }]),
+  entry('pendulum-stacker', 'Tumpuk', 'Jaga bandul tetap tenang.', 'Tumpuk balok di atas bandul yang berayun tanpa membuat menara jatuh.', 'alam', 'studio', 'C', 7, 'quick', [{ action: 'Jatuhkan', keys: ['Spasi', 'Klik'] }]),
+  entry('blind-ten-seconds', 'Sepuluh Detik', 'Hitung tanpa melihat.', 'Mulai hitungan, pejamkan mata, dan tekan berhenti saat kamu yakin sepuluh detik telah lewat.', 'refleks', 'studio', 'C', 7, 'quick', [{ action: 'Mulai dan berhenti', keys: ['Spasi', 'Klik'] }]),
+  entry('odd-hue-spotter', 'Beda', 'Satu kotak berbeda. Temukan.', 'Temukan satu kotak yang warnanya sedikit berbeda di antara puluhan kotak lain sebelum waktu habis.', 'refleks', 'studio', 'C', 7, 'quick', [{ action: 'Pilih kotak', keys: ['Klik', 'Ketuk'] }]),
+  entry('auction-bluff-duel', 'Lelang', 'Tawar, bohong, menang.', 'Lelang barang dengan nilai tersembunyi: tawar, gertak lawan, dan jangan menyesal.', 'cerita', 'studio', 'C', 7, 'quick', [{ action: 'Tawar', keys: ['Klik', '1-3'] }]),
+  entry('synthmon-league', 'Makhluk', 'Latih, adu, menangkan liga.', 'Latih makhluk sintetis, susun tim, dan kalahkan liga dengan kelemahan elemen yang masuk akal.', 'cerita', 'studio', 'C', 7, 'long', [{ action: 'Pilih aksi', keys: ['Klik', '1-4'] }]),
+  entry('stimulation-clicker', 'Klik', 'Satu klik, satu angka naik.', 'Clicker sederhana dengan pembelian otomatis yang lucu dan progres yang terasa cepat.', 'kreasi', 'studio', 'C', 7, 'medium', [{ action: 'Klik', keys: ['Spasi', 'Klik'] }]),
+  entry('spend-one-trillion', 'Sejuta Miliar', 'Habiskan uang yang tidak nyata.', 'Belanjakan satu triliun dolar pada barang dan proyek absurd, satu klik demi satu klik.', 'kreasi', 'studio', 'C', 7, 'quick', [{ action: 'Beli', keys: ['Klik', 'Ketuk'] }]),
+  entry('progress-bars', 'Bar', 'Muat pelan-pelan, sampai absurd.', 'Kumpulan bilah progres yang makin pelan dan makin konyol, sampai semuanya entah bagaimana selesai.', 'kreasi', 'studio', 'C', 7, 'quick', [{ action: 'Mulai', keys: ['Spasi', 'Klik'] }]),
+  entry('ambient-chaos', 'Bising', 'Suara latar yang tidak pernah sama.', 'Pencampur suara latar generatif dengan beberapa lapisan yang bisa dinyalakan dan diatur.', 'kreasi', 'studio', 'C', 7, 'medium', [{ action: 'Ubah lapisan', keys: ['Klik', 'Panah'] }]),
+  entry('life-checklist', 'Daftar', 'Hal-hal yang katanya harus dilakukan.', 'Daftar hal yang dianggap wajib dilakukan seumur hidup, dengan centang yang terasa ringan.', 'refleksi', 'reader', 'C', 7, 'quick', [{ action: 'Centang', keys: ['Klik', 'Spasi'] }], { audio: false }),
+  entry('life-stats', 'Ukur', 'Angka-angka tentang dirimu.', 'Masukkan beberapa angka kecil tentang dirimu dan lihat statistik hidup yang jenaka.', 'refleksi', 'reader', 'C', 7, 'quick', [{ action: 'Isi dan jelajah', keys: ['Ketik', 'Gulir'] }], { audio: false }),
+];
+
+export const GAME_COUNT = GAMES.length;
+
+export function getGame(slug: string): GameModule | undefined {
+  return GAMES.find((game) => game.meta.slug === slug);
+}
+
+export function assetUrl(path: string): string {
+  const base = import.meta.env.BASE_URL ?? '/';
+  return `${base.replace(/\/$/, '')}/${path.replace(/^\//, '')}`;
+}
+
+export function isGameReady(slug: string): boolean {
+  return Boolean(getGame(slug)?.load);
 }

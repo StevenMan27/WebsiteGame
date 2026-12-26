@@ -1,84 +1,46 @@
 import type { ComponentType } from 'react';
 
-export type GameCategory =
-  | 'exploration'
-  | 'experiment'
-  | 'reflex'
-  | 'puzzle'
-  | 'physics'
-  | 'sandbox'
-  | 'marathon';
+export type Category = 'ruang' | 'alam' | 'pikiran' | 'refleks' | 'kata' | 'cerita' | 'kreasi' | 'refleksi';
 
-export type GameDuration = 'quick' | 'medium' | 'endless' | 'marathon';
+export type ShellKind = 'studio' | 'immersive' | 'reader';
 
-export type ThemeMode = 'light' | 'dark';
+export type Priority = 'A' | 'B' | 'C';
 
-export type SortOption = 'featured' | 'id-asc' | 'id-desc' | 'title-asc';
+export type Duration = 'quick' | 'medium' | 'long';
 
-export interface GameControls {
-  desktop: readonly string[];
-  mobile: readonly string[];
+export interface ControlHint {
+  action: string;
+  keys: string[];
 }
 
 export interface GameMeta {
-  id: number;
   slug: string;
-  title: string;
+  name: string;
   tagline: string;
-  category: GameCategory;
-  duration: GameDuration;
-  immersive: boolean;
-  supportsSaveExport: boolean;
-  featuredOrder?: number;
-  keywords: readonly string[];
-  controls: GameControls;
-  bestScoreLabel?: string;
+  description: string;
+  category: Category;
+  shell: ShellKind;
+  priority: Priority;
+  batch: number;
+  cover: string;
+  hero?: string;
+  controls: ControlHint[];
+  duration: Duration;
+  hasAudio: boolean;
+  supportsKeyboard: boolean;
+  supportsTouch: boolean;
+  addedAt: string;
+  version: string;
 }
 
-export interface GameRegistryEntry {
+export interface GameModule {
   meta: GameMeta;
-  bannerUrl: string;
-  load: () => Promise<{ default: ComponentType }>;
+  Component: ComponentType;
+  load?: () => Promise<{ default: ComponentType }>;
 }
 
-export interface SaveEnvelope<T> {
-  gameSlug: string;
-  schemaVersion: number;
-  savedAt: number;
-  checksum: string;
-  data: T;
+export interface CategoryInfo {
+  id: Category;
+  label: string;
+  blurb: string;
 }
-
-export const CATEGORY_LABELS: Record<GameCategory, string> = {
-  exploration: 'Eksplorasi',
-  experiment: 'Eksperimen',
-  reflex: 'Refleks',
-  puzzle: 'Puzzle',
-  physics: 'Fisika',
-  sandbox: 'Sandbox',
-  marathon: 'Marathon',
-};
-
-export const DURATION_LABELS: Record<GameDuration, string> = {
-  quick: 'Quick',
-  medium: 'Medium',
-  endless: 'Endless',
-  marathon: 'Marathon',
-};
-
-export const GAME_CATEGORIES: readonly GameCategory[] = [
-  'exploration',
-  'experiment',
-  'reflex',
-  'puzzle',
-  'physics',
-  'sandbox',
-  'marathon',
-];
-
-export const GAME_DURATIONS: readonly GameDuration[] = [
-  'quick',
-  'medium',
-  'endless',
-  'marathon',
-];
