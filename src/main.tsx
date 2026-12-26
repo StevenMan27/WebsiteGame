@@ -1,18 +1,23 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { HashRouter } from 'react-router-dom';
-import './index.css';
+import './styles/fonts';
+import { readStorageRaw } from './engine/storage';
 import { App } from './app/App';
 
-const rootEl = document.getElementById('root');
-if (!rootEl) {
-  throw new Error('Root container #root tidak ditemukan di index.html');
+const container = document.getElementById('root');
+if (!container) throw new Error('Elemen #root tidak ditemukan');
+
+// Theme is applied before first paint to avoid a flash of the wrong palette.
+function initialTheme(): 'light' | 'dark' {
+  const stored = readStorageRaw('theme');
+  if (stored === 'light' || stored === 'dark') return stored;
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
-createRoot(rootEl).render(
+document.documentElement.dataset.theme = initialTheme();
+
+createRoot(container).render(
   <StrictMode>
-    <HashRouter>
-      <App />
-    </HashRouter>
-  </StrictMode>
+    <App />
+  </StrictMode>,
 );
