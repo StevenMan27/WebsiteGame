@@ -64,7 +64,7 @@ export const SCALE = [
   { id: 'beras', name: 'Sebutir beras', sizeM: 6e-3, sizeLabel: '6 milimeter', fact: 'Makanan pokok bagi separuh dunia.', category: 'makhluk', art: 'rice', color: '#E8DDB5' },
   { id: 'koin', name: 'Koin', sizeM: 2.4e-2, sizeLabel: '24 milimeter', fact: 'Alat tukar logam berusia ribuan tahun.', category: 'teknologi', art: 'coin', color: '#F5C451' },
   { id: 'bola', name: 'Bola sepak', sizeM: 2.2e-1, sizeLabel: '22 sentimeter', fact: 'Ringan, bulat, ditendang jutaan orang.', category: 'teknologi', art: 'ball', color: '#F5F1EA' },
-  { id: 'manusia', name: 'Manusia', sizeM: 1.7, sizeLabel: '1,7 meter', fact: 'Kira kira di tengah penggaris ini.', category: 'makhluk', art: 'human', color: '#7DB4D8' },
+  { id: 'manusia', name: 'Manusia', sizeM: 1.7, sizeLabel: '1,7 meter', fact: 'Kira-kira di tengah penggaris ini.', category: 'makhluk', art: 'human', color: '#7DB4D8' },
   { id: 'pohon', name: 'Pohon', sizeM: 30, sizeLabel: '30 meter', fact: 'Satu pohon menyerap karbon sepanjang hidup.', category: 'makhluk', art: 'tree', color: '#5FA777' },
   { id: 'iss', name: 'Stasiun luar angkasa', sizeM: 109, sizeLabel: '109 meter', fact: 'Mengelilingi Bumi tiap 90 menit.', category: 'teknologi', art: 'iss', color: '#CBD5E1' },
   { id: 'stadion', name: 'Stadion', sizeM: 300, sizeLabel: '300 meter', fact: 'Puluhan ribu orang, satu suara.', category: 'teknologi', art: 'stadium', color: '#7CC79A' },
@@ -73,7 +73,7 @@ export const SCALE = [
   { id: 'jakarta', name: 'Jakarta', sizeM: 3e4, sizeLabel: '30 kilometer', fact: 'Jutaan orang berbagi jalan yang sama.', category: 'teknologi', art: 'city', color: '#CBD5E1' },
   { id: 'jawa', name: 'Pulau Jawa', sizeM: 1.06e6, sizeLabel: '1.060 kilometer', fact: 'Pulau terpadat di dunia.', category: 'bumi', art: 'island', color: '#3F7A58' },
   { id: 'indonesia', name: 'Indonesia', sizeM: 5.1e6, sizeLabel: '5.100 kilometer', fact: 'Lebih dari tujuh belas ribu pulau.', category: 'bumi', art: 'map', color: '#7CC79A' },
-  { id: 'bumi', name: 'Bumi', sizeM: 1.27e7, sizeLabel: '12.742 kilometer', fact: 'Satu satunya rumah yang terbukti.', category: 'bumi', art: 'earth', color: '#3B82F6' },
+  { id: 'bumi', name: 'Bumi', sizeM: 1.27e7, sizeLabel: '12.742 kilometer', fact: 'Satu-satunya rumah yang terbukti.', category: 'bumi', art: 'earth', color: '#3B82F6' },
   { id: 'jupiter', name: 'Jupiter', sizeM: 1.43e8, sizeLabel: '142.984 kilometer', fact: 'Badainya lebih lebar dari Bumi.', category: 'antariksa', art: 'jupiter', color: '#D9A066' },
   { id: 'saturnus', name: 'Saturnus', sizeM: 2.74e8, sizeLabel: '274.000 kilometer', fact: 'Cincinnya bongkahan es sebesar rumah.', category: 'antariksa', art: 'saturn', color: '#E8C88A' },
   { id: 'bulan', name: 'Jarak Bumi ke Bulan', sizeM: 3.84e8, sizeLabel: '384.400 kilometer', fact: 'Semua planet tata surya muat di sini.', category: 'antariksa', art: 'moon', color: '#C7C9D1' },
@@ -85,7 +85,7 @@ export const SCALE = [
   { id: 'orion', name: 'Nebula Orion', sizeM: 4.7e17, sizeLabel: '50 tahun cahaya', fact: 'Tempat bintang baru menyala.', category: 'antariksa', art: 'nebula', color: '#F472B6' },
   { id: 'bimasakti', name: 'Bima Sakti', sizeM: 9.5e20, sizeLabel: '100.000 tahun cahaya', fact: 'Rumah bagi ratusan miliar bintang.', category: 'antariksa', art: 'galaxy', color: '#A5B4FC' },
   { id: 'andromeda', name: 'Galaksi Andromeda', sizeM: 2.2e21, sizeLabel: '2,2 juta tahun cahaya', fact: 'Bisa dilihat mata tanpa teleskop.', category: 'antariksa', art: 'spiral', color: '#818CF8' },
-  { id: 'virgo', name: 'Gugus Virgo', sizeM: 1.1e24, sizeLabel: '110 juta tahun cahaya', fact: 'Ribuan galaksi saling tarik menarik.', category: 'antariksa', art: 'cluster', color: '#A78BFA' },
+  { id: 'virgo', name: 'Gugus Virgo', sizeM: 1.1e24, sizeLabel: '110 juta tahun cahaya', fact: 'Ribuan galaksi saling tarik-menarik.', category: 'antariksa', art: 'cluster', color: '#A78BFA' },
   { id: 'semesta', name: 'Alam semesta teramati', sizeM: 8.8e26, sizeLabel: '93 miliar tahun cahaya', fact: 'Batas cahaya yang berhasil sampai.', category: 'antariksa', art: 'universe', color: '#6366F1' },
 ] as const satisfies readonly ScaleObject[];
 

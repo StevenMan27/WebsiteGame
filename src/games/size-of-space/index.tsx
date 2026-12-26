@@ -45,6 +45,7 @@ export default function SizeOfSpace() {
     <div
       ref={rootRef}
       className="scale-root"
+      role="region"
       data-reduced={game.reduced ? 'true' : 'false'}
       aria-label="Penggaris skala alam semesta"
       {...game.pointerHandlers}

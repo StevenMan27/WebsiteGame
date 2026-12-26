@@ -8,7 +8,7 @@
   touch-action: pan-y; isolation: isolate;
 }
 
-.scale-canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: ns-resize; }
+.scale-canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: ns-resize; touch-action: none; }
 
 .scale-readout-block {
   position: absolute; top: var(--space-4); left: var(--space-5); z-index: 2;
