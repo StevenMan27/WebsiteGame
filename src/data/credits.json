@@ -1,0 +1,3007 @@
+{
+  "generatedAt": "2026-12-26T06:08:01.363Z",
+  "license": {
+    "unsplash": "Unsplash License",
+    "commons": "CC0, Public domain, CC BY, atau CC BY-SA",
+    "nasa": "Public domain (NASA)",
+    "procedural": "Dibuat dengan kode di repo ini"
+  },
+  "summary": {
+    "unsplashImages": 78,
+    "unsplashPhotographers": 73,
+    "commonsFiles": 32,
+    "commonsLicenses": {
+      "CC BY 2.0": 5,
+      "CC BY 3.0": 1,
+      "CC BY 4.0": 3,
+      "CC BY-SA 2.0": 2,
+      "CC BY-SA 2.5": 1,
+      "CC BY-SA 3.0": 4,
+      "CC BY-SA 4.0": 3,
+      "CC0": 1,
+      "Public domain (NASA)": 10,
+      "Public domain": 2
+    }
+  },
+  "photographers": [
+    "Aaron Lefler",
+    "Alessandro Ferrari",
+    "Alev Takil",
+    "Alexander Grey",
+    "Amélie Mourichon",
+    "Anirudh",
+    "Appic",
+    "Aron Visuals",
+    "Artem Bryzgalov",
+    "Benjamin Cheng",
+    "Benjamin Esteves",
+    "Brecht Corbeel",
+    "camilo jimenez",
+    "Carolina Garcia Tavizon",
+    "Cederic Vandenberghe",
+    "cheng feng",
+    "CHUTTERSNAP",
+    "Compagnons",
+    "Cooper Hofmann",
+    "COSMOH",
+    "Đào Hiếu",
+    "Dimitris Loukeris",
+    "Donny Jiang",
+    "Emilipothèse",
+    "Gervelemae",
+    "Glenn Carstens-Peters",
+    "Greg Willson",
+    "Imagine Buddy",
+    "James Kovin",
+    "James Wainscoat",
+    "Jayesh Sharma",
+    "Jeremy Thomas",
+    "jim gade",
+    "Jingming Pan",
+    "Joel Moysuh",
+    "Jordyn St. John",
+    "Marjolijn van Raaij",
+    "Markus Spiske",
+    "Markus Winkler",
+    "Mathias Konrath",
+    "Mehdi Sepehri",
+    "Mick Haupt",
+    "Mika Baumeister",
+    "Mohamed Marey",
+    "nader saremi",
+    "Nagy Arnold",
+    "NASA",
+    "National Cancer Institute",
+    "Nick Fewings",
+    "Nik Korba",
+    "Ocean Ng",
+    "olga safronova",
+    "Patrick Fore",
+    "Pawel Czerwinski",
+    "Pete Walls",
+    "Raph Howald",
+    "RephiLe water",
+    "Robin Pierre",
+    "Ross Sneddon",
+    "Sam Knight",
+    "Sid Balachandran",
+    "Skye Studios",
+    "Stanislav",
+    "Surendran MP",
+    "Thomas T",
+    "Tingey Injury Law Firm",
+    "Ulrike R. Donohue",
+    "v2osk",
+    "Vadim Bogulov",
+    "Waldemar Brandt",
+    "Wolfgang Hasselmann",
+    "You Le",
+    "Zaqy Al Fattah"
+  ],
+  "unsplashGames": [
+    {
+      "slug": "absurd-trolley-problems",
+      "name": "Troli",
+      "category": "refleksi",
+      "cover": {
+        "id": "PJUbLL5g9BY",
+        "alt": "Rel kereta",
+        "credit": {
+          "name": "Anirudh",
+          "username": "underroot",
+          "profile": "https://unsplash.com/@underroot?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/yellow-and-black-train-on-rail-tracks-during-daytime-PJUbLL5g9BY?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/PJUbLL5g9BY/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8cmFpbHdheSUyMHRyYWNrc3xlbnwxfDB8fHwxNzk4MjY1MjE3fDA"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "yellow and black train on rail tracks during daytime",
+          "alt": "Rel kereta",
+          "credit": {
+            "name": "Anirudh",
+            "username": "underroot",
+            "profile": "https://unsplash.com/@underroot?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/yellow-and-black-train-on-rail-tracks-during-daytime-PJUbLL5g9BY?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/PJUbLL5g9BY/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8cmFpbHdheSUyMHRyYWNrc3xlbnwxfDB8fHwxNzk4MjY1MjE3fDA"
+          },
+          "url": "https://images.unsplash.com/photo-1592844002373-a55ecd7af140?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8cmFpbHdheSUyMHRyYWNrc3xlbnwxfDB8fHwxNzk4MjY1MjE3fDA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "PJUbLL5g9BY"
+        }
+      ]
+    },
+    {
+      "slug": "abyssal-rogue-crawler",
+      "name": "Palung",
+      "category": "cerita",
+      "cover": {
+        "id": "45sDm4wCOWc",
+        "alt": "Gua bawah laut",
+        "credit": {
+          "name": "Alev Takil",
+          "username": "alevtakil",
+          "profile": "https://unsplash.com/@alevtakil?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/water-in-the-cave-45sDm4wCOWc?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/45sDm4wCOWc/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8ZGVlcCUyMHNlYSUyMGNhdmV8ZW58MXwwfHx8MTc5ODI2NTIxMXww"
+        }
+      },
+      "hero": {
+        "id": "bHlXke_c4oQ",
+        "alt": "Kegelapan laut dalam",
+        "credit": {
+          "name": "Dimitris Loukeris",
+          "username": "jimbolouk21",
+          "profile": "https://unsplash.com/@jimbolouk21?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/underwater-photography-of-person-diving-bHlXke_c4oQ?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/bHlXke_c4oQ/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8dW5kZXJ3YXRlciUyMGFieXNzfGVufDF8MHx8fDE3OTgyNjUyMTJ8MA"
+        }
+      },
+      "images": [
+        {
+          "slot": "cover",
+          "title": "water in the cave",
+          "alt": "Gua bawah laut",
+          "credit": {
+            "name": "Alev Takil",
+            "username": "alevtakil",
+            "profile": "https://unsplash.com/@alevtakil?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/water-in-the-cave-45sDm4wCOWc?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/45sDm4wCOWc/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8ZGVlcCUyMHNlYSUyMGNhdmV8ZW58MXwwfHx8MTc5ODI2NTIxMXww"
+          },
+          "url": "https://images.unsplash.com/photo-1572249955867-42637a662836?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8ZGVlcCUyMHNlYSUyMGNhdmV8ZW58MXwwfHx8MTc5ODI2NTIxMXww&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "45sDm4wCOWc"
+        },
+        {
+          "slot": "hero",
+          "title": "underwater photography of person diving",
+          "alt": "Kegelapan laut dalam",
+          "credit": {
+            "name": "Dimitris Loukeris",
+            "username": "jimbolouk21",
+            "profile": "https://unsplash.com/@jimbolouk21?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/underwater-photography-of-person-diving-bHlXke_c4oQ?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/bHlXke_c4oQ/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8dW5kZXJ3YXRlciUyMGFieXNzfGVufDF8MHx8fDE3OTgyNjUyMTJ8MA"
+          },
+          "url": "https://images.unsplash.com/photo-1571862827667-b8dec6e2418f?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8dW5kZXJ3YXRlciUyMGFieXNzfGVufDF8MHx8fDE3OTgyNjUyMTJ8MA&ixlib=rb-4.1.0&w=1920&h=823&fit=crop&crop=entropy&auto=format&q=70&fm=webp",
+          "id": "bHlXke_c4oQ"
+        }
+      ]
+    },
+    {
+      "slug": "aim-trainer-micro",
+      "name": "Bidik",
+      "category": "refleks",
+      "cover": {
+        "id": "-VRtZv7SUbU",
+        "alt": "Papan sasaran tembak",
+        "credit": {
+          "name": "Joel Moysuh",
+          "username": "pope_moisa",
+          "profile": "https://unsplash.com/@pope_moisa?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/man-in-brown-t-shirt-and-red-knit-cap-holding-black-smartphone--VRtZv7SUbU?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/-VRtZv7SUbU/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8dGFyZ2V0JTIwc2hvb3RpbmclMjByYW5nZXxlbnwxfDB8fHwxNzk4MjYzMjU1fDA"
+        }
+      },
+      "hero": {
+        "id": "VEvF_eRoDsM",
+        "alt": "Bidikan senapan",
+        "credit": {
+          "name": "Đào Hiếu",
+          "username": "hieu101193",
+          "profile": "https://unsplash.com/@hieu101193?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/a-white-computer-motherboard-with-rog-logo-VEvF_eRoDsM?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/VEvF_eRoDsM/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y3Jvc3NoYWlyfGVufDF8MHx8fDE3OTgyNjUyMDB8MA"
+        }
+      },
+      "images": [
+        {
+          "slot": "cover",
+          "title": "man in brown t-shirt and red knit cap holding black smartphone",
+          "alt": "Papan sasaran tembak",
+          "credit": {
+            "name": "Joel Moysuh",
+            "username": "pope_moisa",
+            "profile": "https://unsplash.com/@pope_moisa?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/man-in-brown-t-shirt-and-red-knit-cap-holding-black-smartphone--VRtZv7SUbU?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/-VRtZv7SUbU/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8dGFyZ2V0JTIwc2hvb3RpbmclMjByYW5nZXxlbnwxfDB8fHwxNzk4MjYzMjU1fDA"
+          },
+          "url": "https://images.unsplash.com/photo-1533091917107-98f819e4cb54?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8dGFyZ2V0JTIwc2hvb3RpbmclMjByYW5nZXxlbnwxfDB8fHwxNzk4MjYzMjU1fDA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "-VRtZv7SUbU"
+        },
+        {
+          "slot": "hero",
+          "title": "A white computer motherboard with rog logo",
+          "alt": "Bidikan senapan",
+          "credit": {
+            "name": "Đào Hiếu",
+            "username": "hieu101193",
+            "profile": "https://unsplash.com/@hieu101193?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/a-white-computer-motherboard-with-rog-logo-VEvF_eRoDsM?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/VEvF_eRoDsM/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y3Jvc3NoYWlyfGVufDF8MHx8fDE3OTgyNjUyMDB8MA"
+          },
+          "url": "https://images.unsplash.com/photo-1769334175282-9c47d7bc4ea2?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y3Jvc3NoYWlyfGVufDF8MHx8fDE3OTgyNjUyMDB8MA&ixlib=rb-4.1.0&w=1920&h=823&fit=crop&crop=entropy&auto=format&q=70&fm=webp",
+          "id": "VEvF_eRoDsM"
+        }
+      ]
+    },
+    {
+      "slug": "ambient-chaos",
+      "name": "Bising",
+      "category": "kreasi",
+      "cover": {
+        "id": "F2h_WbKnX4o",
+        "alt": "Panel mixer audio",
+        "credit": {
+          "name": "James Kovin",
+          "username": "james2k",
+          "profile": "https://unsplash.com/@james2k?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/black-and-green-audio-mixer-F2h_WbKnX4o?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/F2h_WbKnX4o/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8YXVkaW8lMjBtaXhlcnxlbnwxfDB8fHwxNzk4MjY1MjI2fDA"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "black and green audio mixer",
+          "alt": "Panel mixer audio",
+          "credit": {
+            "name": "James Kovin",
+            "username": "james2k",
+            "profile": "https://unsplash.com/@james2k?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/black-and-green-audio-mixer-F2h_WbKnX4o?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/F2h_WbKnX4o/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8YXVkaW8lMjBtaXhlcnxlbnwxfDB8fHwxNzk4MjY1MjI2fDA"
+          },
+          "url": "https://images.unsplash.com/photo-1618609377864-68609b857e90?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8YXVkaW8lMjBtaXhlcnxlbnwxfDB8fHwxNzk4MjY1MjI2fDA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "F2h_WbKnX4o"
+        }
+      ]
+    },
+    {
+      "slug": "arcane-deckbuilder-spire",
+      "name": "Kartu",
+      "category": "cerita",
+      "cover": {
+        "id": "FGg8Ay7uPZs",
+        "alt": "Menara kastil fantasi",
+        "credit": {
+          "name": "Benjamin Cheng",
+          "username": "benjamin_photography",
+          "profile": "https://unsplash.com/@benjamin_photography?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/a-clock-tower-with-a-bell-on-top-of-a-building-FGg8Ay7uPZs?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/FGg8Ay7uPZs/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8ZmFudGFzeSUyMGNhc3RsZSUyMHRvd2VyfGVufDF8MHx8fDE3OTgyNjUyMTN8MA"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "a clock tower with a bell on top of a building",
+          "alt": "Menara kastil fantasi",
+          "credit": {
+            "name": "Benjamin Cheng",
+            "username": "benjamin_photography",
+            "profile": "https://unsplash.com/@benjamin_photography?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/a-clock-tower-with-a-bell-on-top-of-a-building-FGg8Ay7uPZs?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/FGg8Ay7uPZs/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8ZmFudGFzeSUyMGNhc3RsZSUyMHRvd2VyfGVufDF8MHx8fDE3OTgyNjUyMTN8MA"
+          },
+          "url": "https://images.unsplash.com/photo-1692897403193-a7573be09779?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8ZmFudGFzeSUyMGNhc3RsZSUyMHRvd2VyfGVufDF8MHx8fDE3OTgyNjUyMTN8MA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "FGg8Ay7uPZs"
+        }
+      ]
+    },
+    {
+      "slug": "asteroid-impact-lab",
+      "name": "Hantaman",
+      "category": "ruang",
+      "cover": {
+        "id": "PPOwY2Cok-k",
+        "alt": "Kawah bekas hantaman meteor",
+        "credit": {
+          "name": "Benjamin Esteves",
+          "username": "ben_esteves",
+          "profile": "https://unsplash.com/@ben_esteves?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/a-large-impact-crater-in-a-desert-landscape-PPOwY2Cok-k?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/PPOwY2Cok-k/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8bWV0ZW9yJTIwY3JhdGVyfGVufDF8MHx8fDE3OTgyNjMyNDF8MA"
+        }
+      },
+      "hero": {
+        "id": "Z3Y_T6nI2t0",
+        "alt": "Kawah raksasa dari udara",
+        "credit": {
+          "name": "Marjolijn van Raaij",
+          "username": "marjolijnvanraaij",
+          "profile": "https://unsplash.com/@marjolijnvanraaij?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/brown-rocky-mountain-under-blue-sky-during-daytime-Z3Y_T6nI2t0?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/Z3Y_T6nI2t0/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8aW1wYWN0JTIwY3JhdGVyJTIwYWVyaWFsfGVufDF8MHx8fDE3OTgyNjMyNDJ8MA"
+        }
+      },
+      "images": [
+        {
+          "slot": "cover",
+          "title": "A large impact crater in a desert landscape",
+          "alt": "Kawah bekas hantaman meteor",
+          "credit": {
+            "name": "Benjamin Esteves",
+            "username": "ben_esteves",
+            "profile": "https://unsplash.com/@ben_esteves?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/a-large-impact-crater-in-a-desert-landscape-PPOwY2Cok-k?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/PPOwY2Cok-k/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8bWV0ZW9yJTIwY3JhdGVyfGVufDF8MHx8fDE3OTgyNjMyNDF8MA"
+          },
+          "url": "https://images.unsplash.com/photo-1758049901371-4f232be0aa6d?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8bWV0ZW9yJTIwY3JhdGVyfGVufDF8MHx8fDE3OTgyNjMyNDF8MA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "PPOwY2Cok-k"
+        },
+        {
+          "slot": "hero",
+          "title": "brown rocky mountain under blue sky during daytime",
+          "alt": "Kawah raksasa dari udara",
+          "credit": {
+            "name": "Marjolijn van Raaij",
+            "username": "marjolijnvanraaij",
+            "profile": "https://unsplash.com/@marjolijnvanraaij?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/brown-rocky-mountain-under-blue-sky-during-daytime-Z3Y_T6nI2t0?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/Z3Y_T6nI2t0/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8aW1wYWN0JTIwY3JhdGVyJTIwYWVyaWFsfGVufDF8MHx8fDE3OTgyNjMyNDJ8MA"
+          },
+          "url": "https://images.unsplash.com/photo-1617742760787-6384fd3d13c9?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8aW1wYWN0JTIwY3JhdGVyJTIwYWVyaWFsfGVufDF8MHx8fDE3OTgyNjMyNDJ8MA&ixlib=rb-4.1.0&w=1920&h=823&fit=crop&crop=entropy&auto=format&q=70&fm=webp",
+          "id": "Z3Y_T6nI2t0"
+        }
+      ]
+    },
+    {
+      "slug": "auction-bluff-duel",
+      "name": "Lelang",
+      "category": "cerita",
+      "cover": {
+        "id": "veNb0DDegzE",
+        "alt": "Palu lelang",
+        "credit": {
+          "name": "Tingey Injury Law Firm",
+          "username": "tingeyinjurylawfirm",
+          "profile": "https://unsplash.com/@tingeyinjurylawfirm?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/brown-wooden-tool-on-white-surface-veNb0DDegzE?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/veNb0DDegzE/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8YXVjdGlvbiUyMGdhdmVsfGVufDF8MHx8fDE3OTgyNjUyMjJ8MA"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "brown wooden tool on white surface",
+          "alt": "Palu lelang",
+          "credit": {
+            "name": "Tingey Injury Law Firm",
+            "username": "tingeyinjurylawfirm",
+            "profile": "https://unsplash.com/@tingeyinjurylawfirm?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/brown-wooden-tool-on-white-surface-veNb0DDegzE?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/veNb0DDegzE/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8YXVjdGlvbiUyMGdhdmVsfGVufDF8MHx8fDE3OTgyNjUyMjJ8MA"
+          },
+          "url": "https://images.unsplash.com/photo-1593115057322-e94b77572f20?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8YXVjdGlvbiUyMGdhdmVsfGVufDF8MHx8fDE3OTgyNjUyMjJ8MA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "veNb0DDegzE"
+        }
+      ]
+    },
+    {
+      "slug": "bastion-tower-defense",
+      "name": "Benteng",
+      "category": "cerita",
+      "cover": {
+        "id": "mTf-Wtma93M",
+        "alt": "Dinding kastil",
+        "credit": {
+          "name": "Greg Willson",
+          "username": "gregwillson",
+          "profile": "https://unsplash.com/@gregwillson?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/gray-bricks-wall-mTf-Wtma93M?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/mTf-Wtma93M/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y2FzdGxlJTIwd2FsbHxlbnwxfDB8fHwxNzk4MjY1MjEzfDA"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "gray bricks wall",
+          "alt": "Dinding kastil",
+          "credit": {
+            "name": "Greg Willson",
+            "username": "gregwillson",
+            "profile": "https://unsplash.com/@gregwillson?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/gray-bricks-wall-mTf-Wtma93M?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/mTf-Wtma93M/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y2FzdGxlJTIwd2FsbHxlbnwxfDB8fHwxNzk4MjY1MjEzfDA"
+          },
+          "url": "https://images.unsplash.com/photo-1568131285503-7fb4bfc21765?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y2FzdGxlJTIwd2FsbHxlbnwxfDB8fHwxNzk4MjY1MjEzfDA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "mTf-Wtma93M"
+        }
+      ]
+    },
+    {
+      "slug": "blind-ten-seconds",
+      "name": "Sepuluh Detik",
+      "category": "refleks",
+      "cover": {
+        "id": "BXOXnQ26B7o",
+        "alt": "Jam pasir",
+        "credit": {
+          "name": "Aron Visuals",
+          "username": "aronvisuals",
+          "profile": "https://unsplash.com/@aronvisuals?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/selective-focus-photo-of-brown-and-blue-hourglass-on-stones-BXOXnQ26B7o?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/BXOXnQ26B7o/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8aG91cmdsYXNzfGVufDF8MHx8fDE3OTgyNjUyMDN8MA"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "selective focus photo of brown and blue hourglass on stones",
+          "alt": "Jam pasir",
+          "credit": {
+            "name": "Aron Visuals",
+            "username": "aronvisuals",
+            "profile": "https://unsplash.com/@aronvisuals?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/selective-focus-photo-of-brown-and-blue-hourglass-on-stones-BXOXnQ26B7o?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/BXOXnQ26B7o/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8aG91cmdsYXNzfGVufDF8MHx8fDE3OTgyNjUyMDN8MA"
+          },
+          "url": "https://images.unsplash.com/photo-1501139083538-0139583c060f?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8aG91cmdsYXNzfGVufDF8MHx8fDE3OTgyNjUyMDN8MA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "BXOXnQ26B7o"
+        }
+      ]
+    },
+    {
+      "slug": "boids-flock-simulator",
+      "name": "Kawanan",
+      "category": "alam",
+      "cover": {
+        "id": "cX0Yxw38cx8",
+        "alt": "Kawanan burung terbang",
+        "credit": {
+          "name": "Mehdi Sepehri",
+          "username": "mehdisepehri",
+          "profile": "https://unsplash.com/@mehdisepehri?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/low-angle-photography-of-flock-of-silhouette-of-bird-illustration-cX0Yxw38cx8?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/cX0Yxw38cx8/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8ZmxvY2slMjBvZiUyMGJpcmRzfGVufDF8MHx8fDE3OTgyNjMyMzN8MA"
+        }
+      },
+      "hero": {
+        "id": "b7MZ6iGIoSI",
+        "alt": "Burung jalak membentuk pola",
+        "credit": {
+          "name": "James Wainscoat",
+          "username": "tumbao1949",
+          "profile": "https://unsplash.com/@tumbao1949?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/a-large-flock-of-birds-flying-over-a-field-b7MZ6iGIoSI?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/b7MZ6iGIoSI/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8c3RhcmxpbmdzJTIwbXVybXVyYXRpb258ZW58MXwwfHx8MTc5ODI2MzIzNHww"
+        }
+      },
+      "images": [
+        {
+          "slot": "cover",
+          "title": "low angle photography of flock of silhouette of bird illustration",
+          "alt": "Kawanan burung terbang",
+          "credit": {
+            "name": "Mehdi Sepehri",
+            "username": "mehdisepehri",
+            "profile": "https://unsplash.com/@mehdisepehri?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/low-angle-photography-of-flock-of-silhouette-of-bird-illustration-cX0Yxw38cx8?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/cX0Yxw38cx8/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8ZmxvY2slMjBvZiUyMGJpcmRzfGVufDF8MHx8fDE3OTgyNjMyMzN8MA"
+          },
+          "url": "https://images.unsplash.com/photo-1542382156909-9ae37b3f56fd?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8ZmxvY2slMjBvZiUyMGJpcmRzfGVufDF8MHx8fDE3OTgyNjMyMzN8MA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "cX0Yxw38cx8"
+        },
+        {
+          "slot": "hero",
+          "title": "a large flock of birds flying over a field",
+          "alt": "Burung jalak membentuk pola",
+          "credit": {
+            "name": "James Wainscoat",
+            "username": "tumbao1949",
+            "profile": "https://unsplash.com/@tumbao1949?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/a-large-flock-of-birds-flying-over-a-field-b7MZ6iGIoSI?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/b7MZ6iGIoSI/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8c3RhcmxpbmdzJTIwbXVybXVyYXRpb258ZW58MXwwfHx8MTc5ODI2MzIzNHww"
+          },
+          "url": "https://images.unsplash.com/photo-1516434233442-0c69c369b66d?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8c3RhcmxpbmdzJTIwbXVybXVyYXRpb258ZW58MXwwfHx8MTc5ODI2MzIzNHww&ixlib=rb-4.1.0&w=1920&h=823&fit=crop&crop=entropy&auto=format&q=70&fm=webp",
+          "id": "b7MZ6iGIoSI"
+        }
+      ]
+    },
+    {
+      "slug": "brick-breaker-overdrive",
+      "name": "Pecah",
+      "category": "refleks",
+      "cover": {
+        "id": "RsfV3xeVwKU",
+        "alt": "Lampu neon ruang arcade",
+        "credit": {
+          "name": "Gervelemae",
+          "username": "flowersandfilms",
+          "profile": "https://unsplash.com/@flowersandfilms?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/arcade-led-signage-RsfV3xeVwKU?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/RsfV3xeVwKU/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8YXJjYWRlJTIwbmVvbnxlbnwxfDB8fHwxNzk4MjYzMjM2fDA"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "Arcade LED signage",
+          "alt": "Lampu neon ruang arcade",
+          "credit": {
+            "name": "Gervelemae",
+            "username": "flowersandfilms",
+            "profile": "https://unsplash.com/@flowersandfilms?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/arcade-led-signage-RsfV3xeVwKU?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/RsfV3xeVwKU/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8YXJjYWRlJTIwbmVvbnxlbnwxfDB8fHwxNzk4MjYzMjM2fDA"
+          },
+          "url": "https://images.unsplash.com/photo-1574661569551-8374cd0465e2?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8YXJjYWRlJTIwbmVvbnxlbnwxfDB8fHwxNzk4MjYzMjM2fDA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "RsfV3xeVwKU"
+        }
+      ]
+    },
+    {
+      "slug": "campur",
+      "name": "Campur",
+      "category": "kreasi",
+      "cover": {
+        "id": "mIsi2l0p9jA",
+        "alt": "Perlengkapan alkimia di atas meja",
+        "credit": {
+          "name": "Jayesh Sharma",
+          "username": "blurrryyyface",
+          "profile": "https://unsplash.com/@blurrryyyface?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/a-room-with-a-bunch-of-bottles-on-a-table-mIsi2l0p9jA?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/mIsi2l0p9jA/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8YWxjaGVteXxlbnwxfDB8fHwxNzk4MjYzMjI3fDA"
+        }
+      },
+      "hero": {
+        "id": "cuqp2Jzz_lY",
+        "alt": "Gelas laboratorium bening",
+        "credit": {
+          "name": "RephiLe water",
+          "username": "revolution_in_filtration",
+          "profile": "https://unsplash.com/@revolution_in_filtration?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/gloved-hand-holding-laboratory-beaker-cuqp2Jzz_lY?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/cuqp2Jzz_lY/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8bGFib3JhdG9yeSUyMGdsYXNzd2FyZXxlbnwxfDB8fHwxNzk4MjYzMjI3fDA"
+        }
+      },
+      "images": [
+        {
+          "slot": "cover",
+          "title": "a room with a bunch of bottles on a table",
+          "alt": "Perlengkapan alkimia di atas meja",
+          "credit": {
+            "name": "Jayesh Sharma",
+            "username": "blurrryyyface",
+            "profile": "https://unsplash.com/@blurrryyyface?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/a-room-with-a-bunch-of-bottles-on-a-table-mIsi2l0p9jA?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/mIsi2l0p9jA/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8YWxjaGVteXxlbnwxfDB8fHwxNzk4MjYzMjI3fDA"
+          },
+          "url": "https://images.unsplash.com/photo-1717532973334-0484d7a3bcad?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8YWxjaGVteXxlbnwxfDB8fHwxNzk4MjYzMjI3fDA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "mIsi2l0p9jA"
+        },
+        {
+          "slot": "hero",
+          "title": "A gloved hand holding a glass beaker filled with clear liquid in a laboratory",
+          "alt": "Gelas laboratorium bening",
+          "credit": {
+            "name": "RephiLe water",
+            "username": "revolution_in_filtration",
+            "profile": "https://unsplash.com/@revolution_in_filtration?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/gloved-hand-holding-laboratory-beaker-cuqp2Jzz_lY?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/cuqp2Jzz_lY/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8bGFib3JhdG9yeSUyMGdsYXNzd2FyZXxlbnwxfDB8fHwxNzk4MjYzMjI3fDA"
+          },
+          "url": "https://images.unsplash.com/photo-1617155093730-a8bf47be792d?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8bGFib3JhdG9yeSUyMGdsYXNzd2FyZXxlbnwxfDB8fHwxNzk4MjYzMjI3fDA&ixlib=rb-4.1.0&w=1920&h=823&fit=crop&crop=entropy&auto=format&q=70&fm=webp",
+          "id": "cuqp2Jzz_lY"
+        }
+      ]
+    },
+    {
+      "slug": "chimp-memory-grid",
+      "name": "Ingat",
+      "category": "refleks",
+      "cover": {
+        "id": "cV9-hOgoaok",
+        "alt": "Kartu memori",
+        "credit": {
+          "name": "Markus Winkler",
+          "username": "markuswinkler",
+          "profile": "https://unsplash.com/@markuswinkler?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/black-and-white-plastic-containers-cV9-hOgoaok?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/cV9-hOgoaok/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8bWVtb3J5JTIwY2FyZHN8ZW58MXwwfHx8MTc5ODI2NTIwMnww"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "black and white plastic containers",
+          "alt": "Kartu memori",
+          "credit": {
+            "name": "Markus Winkler",
+            "username": "markuswinkler",
+            "profile": "https://unsplash.com/@markuswinkler?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/black-and-white-plastic-containers-cV9-hOgoaok?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/cV9-hOgoaok/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8bWVtb3J5JTIwY2FyZHN8ZW58MXwwfHx8MTc5ODI2NTIwMnww"
+          },
+          "url": "https://images.unsplash.com/photo-1589532768434-a92c95dad7cb?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8bWVtb3J5JTIwY2FyZHN8ZW58MXwwfHx8MTc5ODI2NTIwMnww&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "cV9-hOgoaok"
+        }
+      ]
+    },
+    {
+      "slug": "circuit-flow-connect",
+      "name": "Sirkuit",
+      "category": "pikiran",
+      "cover": {
+        "id": "4CNNH2KEjhc",
+        "alt": "Pipa logam",
+        "credit": {
+          "name": "Compagnons",
+          "username": "sigmund",
+          "profile": "https://unsplash.com/@sigmund?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/black-and-gray-metal-pipe-4CNNH2KEjhc?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/4CNNH2KEjhc/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8cGlwZXMlMjBwbHVtYmluZ3xlbnwxfDB8fHwxNzk4MjYzMjUyfDA"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "black and gray metal pipe",
+          "alt": "Pipa logam",
+          "credit": {
+            "name": "Compagnons",
+            "username": "sigmund",
+            "profile": "https://unsplash.com/@sigmund?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/black-and-gray-metal-pipe-4CNNH2KEjhc?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/4CNNH2KEjhc/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8cGlwZXMlMjBwbHVtYmluZ3xlbnwxfDB8fHwxNzk4MjYzMjUyfDA"
+          },
+          "url": "https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8cGlwZXMlMjBwbHVtYmluZ3xlbnwxfDB8fHwxNzk4MjYzMjUyfDA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "4CNNH2KEjhc"
+        }
+      ]
+    },
+    {
+      "slug": "dark-patterns-museum",
+      "name": "Museum Gelap",
+      "category": "refleksi",
+      "cover": {
+        "id": "R1E0uHaAMW8",
+        "alt": "Ruang galeri museum",
+        "credit": {
+          "name": "You Le",
+          "username": "le_y0u",
+          "profile": "https://unsplash.com/@le_y0u?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/collection-of-landscape-paintings-displayed-on-a-wall-R1E0uHaAMW8?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/R1E0uHaAMW8/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8bXVzZXVtJTIwaW50ZXJpb3IlMjBnYWxsZXJ5fGVufDF8MHx8fDE3OTgyNjMyMzJ8MA"
+        }
+      },
+      "hero": {
+        "id": "R1E0uHaAMW8",
+        "alt": "Dinding lukisan galeri",
+        "credit": {
+          "name": "You Le",
+          "username": "le_y0u",
+          "profile": "https://unsplash.com/@le_y0u?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/collection-of-landscape-paintings-displayed-on-a-wall-R1E0uHaAMW8?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/R1E0uHaAMW8/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8YXJ0JTIwZ2FsbGVyeSUyMHdhbGx8ZW58MXwwfHx8MTc5ODI2MzIzM3ww"
+        }
+      },
+      "images": [
+        {
+          "slot": "cover",
+          "title": "Collection of landscape paintings displayed on a wall",
+          "alt": "Ruang galeri museum",
+          "credit": {
+            "name": "You Le",
+            "username": "le_y0u",
+            "profile": "https://unsplash.com/@le_y0u?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/collection-of-landscape-paintings-displayed-on-a-wall-R1E0uHaAMW8?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/R1E0uHaAMW8/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8bXVzZXVtJTIwaW50ZXJpb3IlMjBnYWxsZXJ5fGVufDF8MHx8fDE3OTgyNjMyMzJ8MA"
+          },
+          "url": "https://images.unsplash.com/photo-1767243304026-219d0acb7c6b?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8bXVzZXVtJTIwaW50ZXJpb3IlMjBnYWxsZXJ5fGVufDF8MHx8fDE3OTgyNjMyMzJ8MA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "R1E0uHaAMW8"
+        },
+        {
+          "slot": "hero",
+          "title": "Collection of landscape paintings displayed on a wall",
+          "alt": "Dinding lukisan galeri",
+          "credit": {
+            "name": "You Le",
+            "username": "le_y0u",
+            "profile": "https://unsplash.com/@le_y0u?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/collection-of-landscape-paintings-displayed-on-a-wall-R1E0uHaAMW8?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/R1E0uHaAMW8/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8YXJ0JTIwZ2FsbGVyeSUyMHdhbGx8ZW58MXwwfHx8MTc5ODI2MzIzM3ww"
+          },
+          "url": "https://images.unsplash.com/photo-1767243304026-219d0acb7c6b?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8YXJ0JTIwZ2FsbGVyeSUyMHdhbGx8ZW58MXwwfHx8MTc5ODI2MzIzM3ww&ixlib=rb-4.1.0&w=1920&h=823&fit=crop&crop=entropy&auto=format&q=70&fm=webp",
+          "id": "R1E0uHaAMW8"
+        }
+      ]
+    },
+    {
+      "slug": "design-next-phone",
+      "name": "Ponsel Berikutnya",
+      "category": "refleksi",
+      "cover": {
+        "id": "sv8oOQaUb-o",
+        "alt": "Sketsa ponsel",
+        "credit": {
+          "name": "Amélie Mourichon",
+          "username": "amayli",
+          "profile": "https://unsplash.com/@amayli?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/person-holding-pen-near-paper-sv8oOQaUb-o?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/sv8oOQaUb-o/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8c21hcnRwaG9uZSUyMHNrZXRjaHxlbnwxfDB8fHwxNzk4MjY1MjE4fDA"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "person holding pen near paper",
+          "alt": "Sketsa ponsel",
+          "credit": {
+            "name": "Amélie Mourichon",
+            "username": "amayli",
+            "profile": "https://unsplash.com/@amayli?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/person-holding-pen-near-paper-sv8oOQaUb-o?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/sv8oOQaUb-o/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8c21hcnRwaG9uZSUyMHNrZXRjaHxlbnwxfDB8fHwxNzk4MjY1MjE4fDA"
+          },
+          "url": "https://images.unsplash.com/photo-1576153192396-180ecef2a715?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8c21hcnRwaG9uZSUyMHNrZXRjaHxlbnwxfDB8fHwxNzk4MjY1MjE4fDA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "sv8oOQaUb-o"
+        }
+      ]
+    },
+    {
+      "slug": "double-pendulum-chaos",
+      "name": "Ayun",
+      "category": "alam",
+      "cover": {
+        "id": "Cb1bLUz2oio",
+        "alt": "Bandul jam tua",
+        "credit": {
+          "name": "Pawel Czerwinski",
+          "username": "pawel_czerwinski",
+          "profile": "https://unsplash.com/@pawel_czerwinski?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/brown-pendulum-clock-Cb1bLUz2oio?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/Cb1bLUz2oio/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8cGVuZHVsdW0lMjBjbG9ja3xlbnwxfDB8fHwxNzk4MjYzMjQ1fDA"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "brown pendulum clock",
+          "alt": "Bandul jam tua",
+          "credit": {
+            "name": "Pawel Czerwinski",
+            "username": "pawel_czerwinski",
+            "profile": "https://unsplash.com/@pawel_czerwinski?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/brown-pendulum-clock-Cb1bLUz2oio?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/Cb1bLUz2oio/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8cGVuZHVsdW0lMjBjbG9ja3xlbnwxfDB8fHwxNzk4MjYzMjQ1fDA"
+          },
+          "url": "https://images.unsplash.com/photo-1530049080396-450947c04fcd?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8cGVuZHVsdW0lMjBjbG9ja3xlbnwxfDB8fHwxNzk4MjYzMjQ1fDA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "Cb1bLUz2oio"
+        }
+      ]
+    },
+    {
+      "slug": "draw-a-perfect-circle",
+      "name": "Lingkar",
+      "category": "refleks",
+      "cover": {
+        "id": "tJefy_Vu7Po",
+        "alt": "Jangka menggambar lingkaran",
+        "credit": {
+          "name": "Mick Haupt",
+          "username": "rocinante_11",
+          "profile": "https://unsplash.com/@rocinante_11?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/silver-and-black-round-analog-watch-tJefy_Vu7Po?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/tJefy_Vu7Po/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y29tcGFzcyUyMGRyYXdpbmd8ZW58MXwwfHx8MTc5ODI2NTIwNXww"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "silver and black round analog watch",
+          "alt": "Jangka menggambar lingkaran",
+          "credit": {
+            "name": "Mick Haupt",
+            "username": "rocinante_11",
+            "profile": "https://unsplash.com/@rocinante_11?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/silver-and-black-round-analog-watch-tJefy_Vu7Po?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/tJefy_Vu7Po/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y29tcGFzcyUyMGRyYXdpbmd8ZW58MXwwfHx8MTc5ODI2NTIwNXww"
+          },
+          "url": "https://images.unsplash.com/photo-1597945161640-9366e6d4253b?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y29tcGFzcyUyMGRyYXdpbmd8ZW58MXwwfHx8MTc5ODI2NTIwNXww&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "tJefy_Vu7Po"
+        }
+      ]
+    },
+    {
+      "slug": "galactic-merchant-odyssey",
+      "name": "Kapal Dagang",
+      "category": "ruang",
+      "cover": {
+        "id": "-hI5dX2ObAs",
+        "alt": "Nebula di ruang angkasa",
+        "credit": {
+          "name": "NASA",
+          "username": "nasa",
+          "profile": "https://unsplash.com/@nasa?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/nebula--hI5dX2ObAs?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/-hI5dX2ObAs/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8c3BhY2UlMjBuZWJ1bGF8ZW58MXwwfHx8MTc5ODI2MzI0M3ww"
+        }
+      },
+      "hero": {
+        "id": "o6VKrOogZpw",
+        "alt": "Kapal antariksa",
+        "credit": {
+          "name": "nader saremi",
+          "username": "nssaremi",
+          "profile": "https://unsplash.com/@nssaremi?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/a-rocket-is-flying-through-the-air-on-a-foggy-day-o6VKrOogZpw?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/o6VKrOogZpw/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8c3RhcnNoaXB8ZW58MXwwfHx8MTc5ODI2MzI0NHww"
+        }
+      },
+      "images": [
+        {
+          "slot": "cover",
+          "title": "Nebula",
+          "alt": "Nebula di ruang angkasa",
+          "credit": {
+            "name": "NASA",
+            "username": "nasa",
+            "profile": "https://unsplash.com/@nasa?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/nebula--hI5dX2ObAs?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/-hI5dX2ObAs/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8c3BhY2UlMjBuZWJ1bGF8ZW58MXwwfHx8MTc5ODI2MzI0M3ww"
+          },
+          "url": "https://images.unsplash.com/photo-1462332420958-a05d1e002413?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8c3BhY2UlMjBuZWJ1bGF8ZW58MXwwfHx8MTc5ODI2MzI0M3ww&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "-hI5dX2ObAs"
+        },
+        {
+          "slot": "hero",
+          "title": "a rocket is flying through the air on a foggy day",
+          "alt": "Kapal antariksa",
+          "credit": {
+            "name": "nader saremi",
+            "username": "nssaremi",
+            "profile": "https://unsplash.com/@nssaremi?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/a-rocket-is-flying-through-the-air-on-a-foggy-day-o6VKrOogZpw?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/o6VKrOogZpw/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8c3RhcnNoaXB8ZW58MXwwfHx8MTc5ODI2MzI0NHww"
+          },
+          "url": "https://images.unsplash.com/photo-1700508317396-e343a69ac72f?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8c3RhcnNoaXB8ZW58MXwwfHx8MTc5ODI2MzI0NHww&ixlib=rb-4.1.0&w=1920&h=823&fit=crop&crop=entropy&auto=format&q=70&fm=webp",
+          "id": "o6VKrOogZpw"
+        }
+      ]
+    },
+    {
+      "slug": "game-of-life-studio",
+      "name": "Sel",
+      "category": "alam",
+      "cover": {
+        "id": "1PpyUZceg_I",
+        "alt": "Sel di bawah mikroskop",
+        "credit": {
+          "name": "National Cancer Institute",
+          "username": "nci",
+          "profile": "https://unsplash.com/@nci?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/fluorescent-blue-cells-in-dark-background-1PpyUZceg_I?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/1PpyUZceg_I/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y2VsbHMlMjBtaWNyb3Njb3BlfGVufDF8MHx8fDE3OTgyNjMyNDV8MA"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "Fluorescent blue cells with irregular shapes against a dark background",
+          "alt": "Sel di bawah mikroskop",
+          "credit": {
+            "name": "National Cancer Institute",
+            "username": "nci",
+            "profile": "https://unsplash.com/@nci?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/fluorescent-blue-cells-in-dark-background-1PpyUZceg_I?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/1PpyUZceg_I/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y2VsbHMlMjBtaWNyb3Njb3BlfGVufDF8MHx8fDE3OTgyNjMyNDV8MA"
+          },
+          "url": "https://images.unsplash.com/photo-1631556097152-c39479bbff93?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y2VsbHMlMjBtaWNyb3Njb3BlfGVufDF8MHx8fDE3OTgyNjMyNDV8MA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "1PpyUZceg_I"
+        }
+      ]
+    },
+    {
+      "slug": "hex-territory-capture",
+      "name": "Wilayah",
+      "category": "pikiran",
+      "cover": {
+        "id": "Uj_g1ZSzPoY",
+        "alt": "Ubin heksagon",
+        "credit": {
+          "name": "Donny Jiang",
+          "username": "dotnny",
+          "profile": "https://unsplash.com/@dotnny?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/a-close-up-of-a-wall-made-of-hexagonal-tiles-Uj_g1ZSzPoY?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/Uj_g1ZSzPoY/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8aGV4YWdvbiUyMHRpbGVzfGVufDF8MHx8fDE3OTgyNjMyNTJ8MA"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "a close up of a wall made of hexagonal tiles",
+          "alt": "Ubin heksagon",
+          "credit": {
+            "name": "Donny Jiang",
+            "username": "dotnny",
+            "profile": "https://unsplash.com/@dotnny?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/a-close-up-of-a-wall-made-of-hexagonal-tiles-Uj_g1ZSzPoY?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/Uj_g1ZSzPoY/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8aGV4YWdvbiUyMHRpbGVzfGVufDF8MHx8fDE3OTgyNjMyNTJ8MA"
+          },
+          "url": "https://images.unsplash.com/photo-1582135739786-3bceafcaea85?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8aGV4YWdvbiUyMHRpbGVzfGVufDF8MHx8fDE3OTgyNjMyNTJ8MA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "Uj_g1ZSzPoY"
+        }
+      ]
+    },
+    {
+      "slug": "im-not-a-robot",
+      "name": "Bukan Robot",
+      "category": "refleksi",
+      "cover": {
+        "id": "R4WCbazrD1g",
+        "alt": "Mainan robot",
+        "credit": {
+          "name": "Emilipothèse",
+          "username": "emilipothese",
+          "profile": "https://unsplash.com/@emilipothese?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/blue-plastic-robot-toy-R4WCbazrD1g?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/R4WCbazrD1g/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8cm9ib3QlMjB0b3l8ZW58MXwwfHx8MTc5ODI2NTIxOXww"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "blue plastic robot toy",
+          "alt": "Mainan robot",
+          "credit": {
+            "name": "Emilipothèse",
+            "username": "emilipothese",
+            "profile": "https://unsplash.com/@emilipothese?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/blue-plastic-robot-toy-R4WCbazrD1g?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/R4WCbazrD1g/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8cm9ib3QlMjB0b3l8ZW58MXwwfHx8MTc5ODI2NTIxOXww"
+          },
+          "url": "https://images.unsplash.com/photo-1527430253228-e93688616381?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8cm9ib3QlMjB0b3l8ZW58MXwwfHx8MTc5ODI2NTIxOXww&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "R4WCbazrD1g"
+        }
+      ]
+    },
+    {
+      "slug": "kata-lima-huruf",
+      "name": "Kata",
+      "category": "kata",
+      "cover": {
+        "id": "IhWYiwSxm8g",
+        "alt": "Huruf kayu berserakan",
+        "credit": {
+          "name": "Surendran MP",
+          "username": "sure_mp",
+          "profile": "https://unsplash.com/@sure_mp?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/red-blue-yellow-and-white-letter-m-IhWYiwSxm8g?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/IhWYiwSxm8g/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8d29vZGVuJTIwbGV0dGVycyUyMHNjcmFiYmxlfGVufDF8MHx8fDE3OTgyNjMyMjh8MA"
+        }
+      },
+      "hero": {
+        "id": "Pll7AP6NFpY",
+        "alt": "Tombol mesin tik",
+        "credit": {
+          "name": "camilo jimenez",
+          "username": "camstejim",
+          "profile": "https://unsplash.com/@camstejim?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/black-typewriter-Pll7AP6NFpY?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/Pll7AP6NFpY/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8dHlwZXdyaXRlciUyMGtleXN8ZW58MXwwfHx8MTc5ODI2MzIyOXww"
+        }
+      },
+      "images": [
+        {
+          "slot": "cover",
+          "title": "red blue yellow and white letter m",
+          "alt": "Huruf kayu berserakan",
+          "credit": {
+            "name": "Surendran MP",
+            "username": "sure_mp",
+            "profile": "https://unsplash.com/@sure_mp?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/red-blue-yellow-and-white-letter-m-IhWYiwSxm8g?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/IhWYiwSxm8g/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8d29vZGVuJTIwbGV0dGVycyUyMHNjcmFiYmxlfGVufDF8MHx8fDE3OTgyNjMyMjh8MA"
+          },
+          "url": "https://images.unsplash.com/photo-1581544291234-31340be4b1b8?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8d29vZGVuJTIwbGV0dGVycyUyMHNjcmFiYmxlfGVufDF8MHx8fDE3OTgyNjMyMjh8MA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "IhWYiwSxm8g"
+        },
+        {
+          "slot": "hero",
+          "title": "black typewriter",
+          "alt": "Tombol mesin tik",
+          "credit": {
+            "name": "camilo jimenez",
+            "username": "camstejim",
+            "profile": "https://unsplash.com/@camstejim?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/black-typewriter-Pll7AP6NFpY?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/Pll7AP6NFpY/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8dHlwZXdyaXRlciUyMGtleXN8ZW58MXwwfHx8MTc5ODI2MzIyOXww"
+          },
+          "url": "https://images.unsplash.com/photo-1556968262-9014ddf533c4?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8dHlwZXdyaXRlciUyMGtleXN8ZW58MXwwfHx8MTc5ODI2MzIyOXww&ixlib=rb-4.1.0&w=1920&h=823&fit=crop&crop=entropy&auto=format&q=70&fm=webp",
+          "id": "Pll7AP6NFpY"
+        }
+      ]
+    },
+    {
+      "slug": "kinetic-sand-sandbox",
+      "name": "Pasir",
+      "category": "alam",
+      "cover": {
+        "id": "eYWNaMffWHI",
+        "alt": "Butir pasir yang diperbesar",
+        "credit": {
+          "name": "jim gade",
+          "username": "jimgade",
+          "profile": "https://unsplash.com/@jimgade?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/focus-photo-of-brown-sand-eYWNaMffWHI?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/eYWNaMffWHI/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8c2FuZCUyMG1hY3JvJTIwdGV4dHVyZXxlbnwxfDB8fHwxNzk4MjYzMjI1fDA"
+        }
+      },
+      "hero": {
+        "id": "ANICl9V7BUA",
+        "alt": "Bukit pasir gurun",
+        "credit": {
+          "name": "Wolfgang Hasselmann",
+          "username": "wolfgang_hasselmann",
+          "profile": "https://unsplash.com/@wolfgang_hasselmann?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/brown-sand-in-closeup-photography-ANICl9V7BUA?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/ANICl9V7BUA/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8ZGVzZXJ0JTIwc2FuZCUyMGNsb3NldXB8ZW58MXwwfHx8MTc5ODI2MzIyNnww"
+        }
+      },
+      "images": [
+        {
+          "slot": "cover",
+          "title": "focus photo of brown sand",
+          "alt": "Butir pasir yang diperbesar",
+          "credit": {
+            "name": "jim gade",
+            "username": "jimgade",
+            "profile": "https://unsplash.com/@jimgade?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/focus-photo-of-brown-sand-eYWNaMffWHI?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/eYWNaMffWHI/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8c2FuZCUyMG1hY3JvJTIwdGV4dHVyZXxlbnwxfDB8fHwxNzk4MjYzMjI1fDA"
+          },
+          "url": "https://images.unsplash.com/photo-1534171472159-edb6d1e0b63c?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8c2FuZCUyMG1hY3JvJTIwdGV4dHVyZXxlbnwxfDB8fHwxNzk4MjYzMjI1fDA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "eYWNaMffWHI"
+        },
+        {
+          "slot": "hero",
+          "title": "brown sand in closeup photography",
+          "alt": "Bukit pasir gurun",
+          "credit": {
+            "name": "Wolfgang Hasselmann",
+            "username": "wolfgang_hasselmann",
+            "profile": "https://unsplash.com/@wolfgang_hasselmann?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/brown-sand-in-closeup-photography-ANICl9V7BUA?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/ANICl9V7BUA/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8ZGVzZXJ0JTIwc2FuZCUyMGNsb3NldXB8ZW58MXwwfHx8MTc5ODI2MzIyNnww"
+          },
+          "url": "https://images.unsplash.com/photo-1543604502-9baac28067ad?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8ZGVzZXJ0JTIwc2FuZCUyMGNsb3NldXB8ZW58MXwwfHx8MTc5ODI2MzIyNnww&ixlib=rb-4.1.0&w=1920&h=823&fit=crop&crop=entropy&auto=format&q=70&fm=webp",
+          "id": "ANICl9V7BUA"
+        }
+      ]
+    },
+    {
+      "slug": "kingdom-chronicles-rpg",
+      "name": "Kerajaan",
+      "category": "cerita",
+      "cover": {
+        "id": "Y7BG6yO9Q9o",
+        "alt": "Kastil abad pertengahan",
+        "credit": {
+          "name": "Mathias Konrath",
+          "username": "konni",
+          "profile": "https://unsplash.com/@konni?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/neuschwanstein-castle-germany-Y7BG6yO9Q9o?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/Y7BG6yO9Q9o/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8bWVkaWV2YWwlMjBjYXN0bGV8ZW58MXwwfHx8MTc5ODI2MzIzNnww"
+        }
+      },
+      "hero": {
+        "id": "21DP3hytVHw",
+        "alt": "Kastil saat matahari terbit",
+        "credit": {
+          "name": "Cederic Vandenberghe",
+          "username": "cedericvandenberghe",
+          "profile": "https://unsplash.com/@cedericvandenberghe?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/burg-eltz-castle-in-wierschem-21DP3hytVHw?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/21DP3hytVHw/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y2FzdGxlJTIwc3VucmlzZXxlbnwxfDB8fHwxNzk4MjYzMjM3fDA"
+        }
+      },
+      "images": [
+        {
+          "slot": "cover",
+          "title": "Neuschwanstein castle, Germany",
+          "alt": "Kastil abad pertengahan",
+          "credit": {
+            "name": "Mathias Konrath",
+            "username": "konni",
+            "profile": "https://unsplash.com/@konni?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/neuschwanstein-castle-germany-Y7BG6yO9Q9o?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/Y7BG6yO9Q9o/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8bWVkaWV2YWwlMjBjYXN0bGV8ZW58MXwwfHx8MTc5ODI2MzIzNnww"
+          },
+          "url": "https://images.unsplash.com/photo-1485465053475-dd55ed3894b9?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8bWVkaWV2YWwlMjBjYXN0bGV8ZW58MXwwfHx8MTc5ODI2MzIzNnww&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "Y7BG6yO9Q9o"
+        },
+        {
+          "slot": "hero",
+          "title": "Burg Eltz castle in Wierschem, Germany, surrounded by thick morning fog",
+          "alt": "Kastil saat matahari terbit",
+          "credit": {
+            "name": "Cederic Vandenberghe",
+            "username": "cedericvandenberghe",
+            "profile": "https://unsplash.com/@cedericvandenberghe?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/burg-eltz-castle-in-wierschem-21DP3hytVHw?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/21DP3hytVHw/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y2FzdGxlJTIwc3VucmlzZXxlbnwxfDB8fHwxNzk4MjYzMjM3fDA"
+          },
+          "url": "https://images.unsplash.com/photo-1514539079130-25950c84af65?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y2FzdGxlJTIwc3VucmlzZXxlbnwxfDB8fHwxNzk4MjYzMjM3fDA&ixlib=rb-4.1.0&w=1920&h=823&fit=crop&crop=entropy&auto=format&q=70&fm=webp",
+          "id": "21DP3hytVHw"
+        }
+      ]
+    },
+    {
+      "slug": "laser-mirror-labyrinth",
+      "name": "Pantul",
+      "category": "pikiran",
+      "cover": {
+        "id": "r4qdM8iD5WY",
+        "alt": "Berkas laser",
+        "credit": {
+          "name": "Artem Bryzgalov",
+          "username": "abrizgalov",
+          "profile": "https://unsplash.com/@abrizgalov?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/white-and-black-line-illustration-r4qdM8iD5WY?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/r4qdM8iD5WY/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8bGFzZXIlMjBiZWFtfGVufDF8MHx8fDE3OTgyNjMyNTF8MA"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "white and black line illustration",
+          "alt": "Berkas laser",
+          "credit": {
+            "name": "Artem Bryzgalov",
+            "username": "abrizgalov",
+            "profile": "https://unsplash.com/@abrizgalov?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/white-and-black-line-illustration-r4qdM8iD5WY?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/r4qdM8iD5WY/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8bGFzZXIlMjBiZWFtfGVufDF8MHx8fDE3OTgyNjMyNTF8MA"
+          },
+          "url": "https://images.unsplash.com/photo-1610332262984-c4b37b09bf8f?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8bGFzZXIlMjBiZWFtfGVufDF8MHx8fDE3OTgyNjMyNTF8MA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "r4qdM8iD5WY"
+        }
+      ]
+    },
+    {
+      "slug": "life-checklist",
+      "name": "Daftar",
+      "category": "refleksi",
+      "cover": {
+        "id": "RLw-UC03Gwc",
+        "alt": "Buku catatan",
+        "credit": {
+          "name": "Glenn Carstens-Peters",
+          "username": "glenncarstenspeters",
+          "profile": "https://unsplash.com/@glenncarstenspeters?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/person-writing-bucket-list-on-book-RLw-UC03Gwc?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/RLw-UC03Gwc/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8bm90ZWJvb2slMjBjaGVja2xpc3R8ZW58MXwwfHx8MTc5ODI2NTIyN3ww"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "person writing bucket list on book",
+          "alt": "Buku catatan",
+          "credit": {
+            "name": "Glenn Carstens-Peters",
+            "username": "glenncarstenspeters",
+            "profile": "https://unsplash.com/@glenncarstenspeters?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/person-writing-bucket-list-on-book-RLw-UC03Gwc?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/RLw-UC03Gwc/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8bm90ZWJvb2slMjBjaGVja2xpc3R8ZW58MXwwfHx8MTc5ODI2NTIyN3ww"
+          },
+          "url": "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8bm90ZWJvb2slMjBjaGVja2xpc3R8ZW58MXwwfHx8MTc5ODI2NTIyN3ww&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "RLw-UC03Gwc"
+        }
+      ]
+    },
+    {
+      "slug": "life-in-weeks",
+      "name": "Minggu",
+      "category": "refleksi",
+      "cover": {
+        "id": "GjAKNK4ocRc",
+        "alt": "Kalender dinding",
+        "credit": {
+          "name": "Waldemar Brandt",
+          "username": "waldemarbrandt67w",
+          "profile": "https://unsplash.com/@waldemarbrandt67w?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/black-flat-screen-computer-monitor-GjAKNK4ocRc?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/GjAKNK4ocRc/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y2FsZW5kYXIlMjB3YWxsfGVufDF8MHx8fDE3OTgyNjUyMTl8MA"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "black flat screen computer monitor",
+          "alt": "Kalender dinding",
+          "credit": {
+            "name": "Waldemar Brandt",
+            "username": "waldemarbrandt67w",
+            "profile": "https://unsplash.com/@waldemarbrandt67w?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/black-flat-screen-computer-monitor-GjAKNK4ocRc?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/GjAKNK4ocRc/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y2FsZW5kYXIlMjB3YWxsfGVufDF8MHx8fDE3OTgyNjUyMTl8MA"
+          },
+          "url": "https://images.unsplash.com/photo-1603123656383-56d6fca2f506?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y2FsZW5kYXIlMjB3YWxsfGVufDF8MHx8fDE3OTgyNjUyMTl8MA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "GjAKNK4ocRc"
+        }
+      ]
+    },
+    {
+      "slug": "life-stats",
+      "name": "Ukur",
+      "category": "refleksi",
+      "cover": {
+        "id": "Vs6ip7fsld8",
+        "alt": "Kalkulator di meja",
+        "credit": {
+          "name": "Aaron Lefler",
+          "username": "alefler",
+          "profile": "https://unsplash.com/@alefler?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/a-calculator-and-a-pen-sitting-on-top-of-a-piece-of-paper-Vs6ip7fsld8?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/Vs6ip7fsld8/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y2FsY3VsYXRvciUyMGRlc2t8ZW58MXwwfHx8MTc5ODI2NTIyOHww"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "a calculator and a pen sitting on top of a piece of paper",
+          "alt": "Kalkulator di meja",
+          "credit": {
+            "name": "Aaron Lefler",
+            "username": "alefler",
+            "profile": "https://unsplash.com/@alefler?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/a-calculator-and-a-pen-sitting-on-top-of-a-piece-of-paper-Vs6ip7fsld8?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/Vs6ip7fsld8/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y2FsY3VsYXRvciUyMGRlc2t8ZW58MXwwfHx8MTc5ODI2NTIyOHww"
+          },
+          "url": "https://images.unsplash.com/photo-1648201637025-1c77b9be3013?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y2FsY3VsYXRvciUyMGRlc2t8ZW58MXwwfHx8MTc5ODI2NTIyOHww&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "Vs6ip7fsld8"
+        }
+      ]
+    },
+    {
+      "slug": "lights-out-grid",
+      "name": "Padam",
+      "category": "pikiran",
+      "cover": {
+        "id": "NDLLFxTELrU",
+        "alt": "Deretan bola lampu",
+        "credit": {
+          "name": "Skye Studios",
+          "username": "skyestudios",
+          "profile": "https://unsplash.com/@skyestudios?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/low-angle-photography-of-drop-lights-NDLLFxTELrU?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/NDLLFxTELrU/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8bGlnaHQlMjBidWxicyUyMGdyaWR8ZW58MXwwfHx8MTc5ODI2MzI0OXww"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "low angle photography of drop lights",
+          "alt": "Deretan bola lampu",
+          "credit": {
+            "name": "Skye Studios",
+            "username": "skyestudios",
+            "profile": "https://unsplash.com/@skyestudios?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/low-angle-photography-of-drop-lights-NDLLFxTELrU?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/NDLLFxTELrU/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8bGlnaHQlMjBidWxicyUyMGdyaWR8ZW58MXwwfHx8MTc5ODI2MzI0OXww"
+          },
+          "url": "https://images.unsplash.com/photo-1529854140025-25995121f16f?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8bGlnaHQlMjBidWxicyUyMGdyaWR8ZW58MXwwfHx8MTc5ODI2MzI0OXww&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "NDLLFxTELrU"
+        }
+      ]
+    },
+    {
+      "slug": "lofi-beat-sequencer",
+      "name": "Irama",
+      "category": "kreasi",
+      "cover": {
+        "id": "ui79XsmHTos",
+        "alt": "Piringan hitam",
+        "credit": {
+          "name": "Markus Spiske",
+          "username": "markusspiske",
+          "profile": "https://unsplash.com/@markusspiske?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/vinyl-record-on-white-surface-ui79XsmHTos?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/ui79XsmHTos/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8dmlueWwlMjByZWNvcmRzfGVufDF8MHx8fDE3OTgyNjMyMzl8MA"
+        }
+      },
+      "hero": {
+        "id": "ecj22UajIlA",
+        "alt": "Studio musik kecil",
+        "credit": {
+          "name": "COSMOH",
+          "username": "cosmoh",
+          "profile": "https://unsplash.com/@cosmoh?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/a-toy-figure-on-a-table-ecj22UajIlA?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/ecj22UajIlA/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8bG9maSUyMG11c2ljJTIwc3R1ZGlvfGVufDF8MHx8fDE3OTgyNjMyNDB8MA"
+        }
+      },
+      "images": [
+        {
+          "slot": "cover",
+          "title": "A black vinyl record with a central label on a white surface",
+          "alt": "Piringan hitam",
+          "credit": {
+            "name": "Markus Spiske",
+            "username": "markusspiske",
+            "profile": "https://unsplash.com/@markusspiske?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/vinyl-record-on-white-surface-ui79XsmHTos?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/ui79XsmHTos/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8dmlueWwlMjByZWNvcmRzfGVufDF8MHx8fDE3OTgyNjMyMzl8MA"
+          },
+          "url": "https://images.unsplash.com/photo-1669801158950-f663cf15298c?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8dmlueWwlMjByZWNvcmRzfGVufDF8MHx8fDE3OTgyNjMyMzl8MA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "ui79XsmHTos"
+        },
+        {
+          "slot": "hero",
+          "title": "a toy figure on a table",
+          "alt": "Studio musik kecil",
+          "credit": {
+            "name": "COSMOH",
+            "username": "cosmoh",
+            "profile": "https://unsplash.com/@cosmoh?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/a-toy-figure-on-a-table-ecj22UajIlA?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/ecj22UajIlA/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8bG9maSUyMG11c2ljJTIwc3R1ZGlvfGVufDF8MHx8fDE3OTgyNjMyNDB8MA"
+          },
+          "url": "https://images.unsplash.com/photo-1663331010792-071c2a0caeb8?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8bG9maSUyMG11c2ljJTIwc3R1ZGlvfGVufDF8MHx8fDE3OTgyNjMyNDB8MA&ixlib=rb-4.1.0&w=1920&h=823&fit=crop&crop=entropy&auto=format&q=70&fm=webp",
+          "id": "ecj22UajIlA"
+        }
+      ]
+    },
+    {
+      "slug": "mastermind-codebreaker",
+      "name": "Kode",
+      "category": "pikiran",
+      "cover": {
+        "id": "3WceTBlUoMs",
+        "alt": "Papan permainan di meja",
+        "credit": {
+          "name": "Nik Korba",
+          "username": "goodfindsvolusia",
+          "profile": "https://unsplash.com/@goodfindsvolusia?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/game-pieces-and-dice-on-board-3WceTBlUoMs?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/3WceTBlUoMs/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Ym9hcmQlMjBnYW1lfGVufDF8MHx8fDE3OTgyNjMyNDd8MA"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "Colorful plastic game pieces and two white dice on a board game",
+          "alt": "Papan permainan di meja",
+          "credit": {
+            "name": "Nik Korba",
+            "username": "goodfindsvolusia",
+            "profile": "https://unsplash.com/@goodfindsvolusia?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/game-pieces-and-dice-on-board-3WceTBlUoMs?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/3WceTBlUoMs/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Ym9hcmQlMjBnYW1lfGVufDF8MHx8fDE3OTgyNjMyNDd8MA"
+          },
+          "url": "https://images.unsplash.com/photo-1629760946220-5693ee4c46ac?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Ym9hcmQlMjBnYW1lfGVufDF8MHx8fDE3OTgyNjMyNDd8MA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "3WceTBlUoMs"
+        }
+      ]
+    },
+    {
+      "slug": "mental-math-blitz",
+      "name": "Hitung",
+      "category": "kata",
+      "cover": {
+        "id": "OPpCbAAKWv8",
+        "alt": "Papan tulis hitungan",
+        "credit": {
+          "name": "Thomas T",
+          "username": "pyssling240",
+          "profile": "https://unsplash.com/@pyssling240?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/a-blackboard-with-a-lot-of-writing-on-it-OPpCbAAKWv8?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/OPpCbAAKWv8/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y2hhbGtib2FyZCUyMG1hdGh8ZW58MXwwfHx8MTc5ODI2NTIwN3ww"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "a blackboard with a lot of writing on it",
+          "alt": "Papan tulis hitungan",
+          "credit": {
+            "name": "Thomas T",
+            "username": "pyssling240",
+            "profile": "https://unsplash.com/@pyssling240?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/a-blackboard-with-a-lot-of-writing-on-it-OPpCbAAKWv8?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/OPpCbAAKWv8/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y2hhbGtib2FyZCUyMG1hdGh8ZW58MXwwfHx8MTc5ODI2NTIwN3ww"
+          },
+          "url": "https://images.unsplash.com/photo-1635372722656-389f87a941b7?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y2hhbGtib2FyZCUyMG1hdGh8ZW58MXwwfHx8MTc5ODI2NTIwN3ww&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "OPpCbAAKWv8"
+        }
+      ]
+    },
+    {
+      "slug": "micro-civilization-era",
+      "name": "Peradaban",
+      "category": "cerita",
+      "cover": {
+        "id": "GSCtoEEqntQ",
+        "alt": "Reruntuhan kuno",
+        "credit": {
+          "name": "Raph Howald",
+          "username": "raphhowald",
+          "profile": "https://unsplash.com/@raphhowald?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/brown-concrete-ruins-during-daytime-GSCtoEEqntQ?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/GSCtoEEqntQ/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8YW5jaWVudCUyMHJ1aW5zfGVufDF8MHx8fDE3OTgyNjUyMTB8MA"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "brown concrete ruins during daytime",
+          "alt": "Reruntuhan kuno",
+          "credit": {
+            "name": "Raph Howald",
+            "username": "raphhowald",
+            "profile": "https://unsplash.com/@raphhowald?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/brown-concrete-ruins-during-daytime-GSCtoEEqntQ?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/GSCtoEEqntQ/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8YW5jaWVudCUyMHJ1aW5zfGVufDF8MHx8fDE3OTgyNjUyMTB8MA"
+          },
+          "url": "https://images.unsplash.com/photo-1513733582371-0adb4dac50f6?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8YW5jaWVudCUyMHJ1aW5zfGVufDF8MHx8fDE3OTgyNjUyMTB8MA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "GSCtoEEqntQ"
+        }
+      ]
+    },
+    {
+      "slug": "micro-drift-circuit",
+      "name": "Drift",
+      "category": "refleks",
+      "cover": {
+        "id": "nCrQ8sMa0c8",
+        "alt": "Sirkuit gokart",
+        "credit": {
+          "name": "Appic",
+          "username": "appic_cc",
+          "profile": "https://unsplash.com/@appic_cc?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/a-person-riding-a-go-kart-on-a-race-track-nCrQ8sMa0c8?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/nCrQ8sMa0c8/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Z28lMjBrYXJ0JTIwdHJhY2t8ZW58MXwwfHx8MTc5ODI2NTIwNHww"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "a person riding a go kart on a race track",
+          "alt": "Sirkuit gokart",
+          "credit": {
+            "name": "Appic",
+            "username": "appic_cc",
+            "profile": "https://unsplash.com/@appic_cc?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/a-person-riding-a-go-kart-on-a-race-track-nCrQ8sMa0c8?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/nCrQ8sMa0c8/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Z28lMjBrYXJ0JTIwdHJhY2t8ZW58MXwwfHx8MTc5ODI2NTIwNHww"
+          },
+          "url": "https://images.unsplash.com/photo-1640084347692-e8f6b84caa7c?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Z28lMjBrYXJ0JTIwdHJhY2t8ZW58MXwwfHx8MTc5ODI2NTIwNHww&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "nCrQ8sMa0c8"
+        }
+      ]
+    },
+    {
+      "slug": "millisecond-reflex",
+      "name": "Milidetik",
+      "category": "refleks",
+      "cover": {
+        "id": "2Yj6MBvJ0sg",
+        "alt": "Stopwatch makro",
+        "credit": {
+          "name": "Stanislav",
+          "username": "venmer",
+          "profile": "https://unsplash.com/@venmer?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/silver-and-white-round-analog-watch-2Yj6MBvJ0sg?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/2Yj6MBvJ0sg/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8c3RvcHdhdGNoJTIwbWFjcm98ZW58MXwwfHx8MTc5ODI2NTIwMHww"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "silver and white round analog watch",
+          "alt": "Stopwatch makro",
+          "credit": {
+            "name": "Stanislav",
+            "username": "venmer",
+            "profile": "https://unsplash.com/@venmer?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/silver-and-white-round-analog-watch-2Yj6MBvJ0sg?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/2Yj6MBvJ0sg/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8c3RvcHdhdGNoJTIwbWFjcm98ZW58MXwwfHx8MTc5ODI2NTIwMHww"
+          },
+          "url": "https://images.unsplash.com/photo-1628678172909-13a7209c7d62?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8c3RvcHdhdGNoJTIwbWFjcm98ZW58MXwwfHx8MTc5ODI2NTIwMHww&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "2Yj6MBvJ0sg"
+        }
+      ]
+    },
+    {
+      "slug": "minesweeper-tactical",
+      "name": "Ranah",
+      "category": "pikiran",
+      "cover": {
+        "id": "dRCQJZoTYCc",
+        "alt": "Kisi logam",
+        "credit": {
+          "name": "Nick Fewings",
+          "username": "jannerboy62",
+          "profile": "https://unsplash.com/@jannerboy62?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/white-and-black-polka-dot-textile-dRCQJZoTYCc?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/dRCQJZoTYCc/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8bWV0YWwlMjBncmlkfGVufDF8MHx8fDE3OTgyNjMyNTR8MA"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "white and black polka dot textile",
+          "alt": "Kisi logam",
+          "credit": {
+            "name": "Nick Fewings",
+            "username": "jannerboy62",
+            "profile": "https://unsplash.com/@jannerboy62?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/white-and-black-polka-dot-textile-dRCQJZoTYCc?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/dRCQJZoTYCc/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8bWV0YWwlMjBncmlkfGVufDF8MHx8fDE3OTgyNjMyNTR8MA"
+          },
+          "url": "https://images.unsplash.com/photo-1620931275765-b8bfa51ddad0?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8bWV0YWwlMjBncmlkfGVufDF8MHx8fDE3OTgyNjMyNTR8MA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "dRCQJZoTYCc"
+        }
+      ]
+    },
+    {
+      "slug": "mini-market-panic",
+      "name": "Warung",
+      "category": "cerita",
+      "cover": {
+        "id": "hlGEFwpjor4",
+        "alt": "Meja warung kecil",
+        "credit": {
+          "name": "Pete Walls",
+          "username": "pjwphoto",
+          "profile": "https://unsplash.com/@pjwphoto?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/a-cluttered-storefront-with-goods-and-signs-visible-signage-hlGEFwpjor4?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/hlGEFwpjor4/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8c21hbGwlMjBzaG9wJTIwY291bnRlcnxlbnwxfDB8fHwxNzk4MjY1MjE0fDA"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "A cluttered storefront with goods and signs visible signage",
+          "alt": "Meja warung kecil",
+          "credit": {
+            "name": "Pete Walls",
+            "username": "pjwphoto",
+            "profile": "https://unsplash.com/@pjwphoto?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/a-cluttered-storefront-with-goods-and-signs-visible-signage-hlGEFwpjor4?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/hlGEFwpjor4/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8c21hbGwlMjBzaG9wJTIwY291bnRlcnxlbnwxfDB8fHwxNzk4MjY1MjE0fDA"
+          },
+          "url": "https://images.unsplash.com/photo-1775795692942-a68c61520652?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8c21hbGwlMjBzaG9wJTIwY291bnRlcnxlbnwxfDB8fHwxNzk4MjY1MjE0fDA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "hlGEFwpjor4"
+        }
+      ]
+    },
+    {
+      "slug": "netrunner-cyber-campaign",
+      "name": "Jaringan",
+      "category": "cerita",
+      "cover": {
+        "id": "4pTY4ty7jXM",
+        "alt": "Neon kota futuristik",
+        "credit": {
+          "name": "cheng feng",
+          "username": "chengfengrecord",
+          "profile": "https://unsplash.com/@chengfengrecord?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/neon-street-reflection-in-night-puddle-4pTY4ty7jXM?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/4pTY4ty7jXM/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y3liZXJwdW5rJTIwbmVvbnxlbnwxfDB8fHwxNzk4MjY1MjA5fDA"
+        }
+      },
+      "hero": {
+        "id": "iar-afB0QQw",
+        "alt": "Layar kode hijau",
+        "credit": {
+          "name": "Markus Spiske",
+          "username": "markusspiske",
+          "profile": "https://unsplash.com/@markusspiske?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/matrix-movie-still-iar-afB0QQw?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/iar-afB0QQw/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8aGFja2VyJTIwbWF0cml4fGVufDF8MHx8fDE3OTgyNjUyMTB8MA"
+        }
+      },
+      "images": [
+        {
+          "slot": "cover",
+          "title": "A narrow street at night with red neon signs reflecting in a large puddle",
+          "alt": "Neon kota futuristik",
+          "credit": {
+            "name": "cheng feng",
+            "username": "chengfengrecord",
+            "profile": "https://unsplash.com/@chengfengrecord?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/neon-street-reflection-in-night-puddle-4pTY4ty7jXM?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/4pTY4ty7jXM/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y3liZXJwdW5rJTIwbmVvbnxlbnwxfDB8fHwxNzk4MjY1MjA5fDA"
+          },
+          "url": "https://images.unsplash.com/photo-1563863251222-11d3e3bd3b62?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y3liZXJwdW5rJTIwbmVvbnxlbnwxfDB8fHwxNzk4MjY1MjA5fDA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "4pTY4ty7jXM"
+        },
+        {
+          "slot": "hero",
+          "title": "Matrix movie still",
+          "alt": "Layar kode hijau",
+          "credit": {
+            "name": "Markus Spiske",
+            "username": "markusspiske",
+            "profile": "https://unsplash.com/@markusspiske?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/matrix-movie-still-iar-afB0QQw?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/iar-afB0QQw/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8aGFja2VyJTIwbWF0cml4fGVufDF8MHx8fDE3OTgyNjUyMTB8MA"
+          },
+          "url": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8aGFja2VyJTIwbWF0cml4fGVufDF8MHx8fDE3OTgyNjUyMTB8MA&ixlib=rb-4.1.0&w=1920&h=823&fit=crop&crop=entropy&auto=format&q=70&fm=webp",
+          "id": "iar-afB0QQw"
+        }
+      ]
+    },
+    {
+      "slug": "nonogram-matrix",
+      "name": "Pola",
+      "category": "pikiran",
+      "cover": {
+        "id": "sWlDOWk0Jp8",
+        "alt": "Papan teka-teki piksel",
+        "credit": {
+          "name": "Ross Sneddon",
+          "username": "rosssneddon",
+          "profile": "https://unsplash.com/@rosssneddon?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/person-holding-jigsaw-puzzle-piece-sWlDOWk0Jp8?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/sWlDOWk0Jp8/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8cGl4ZWwlMjBhcnQlMjBwdXp6bGV8ZW58MXwwfHx8MTc5ODI2MzI0OHww"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "person holding jigsaw puzzle piece",
+          "alt": "Papan teka-teki piksel",
+          "credit": {
+            "name": "Ross Sneddon",
+            "username": "rosssneddon",
+            "profile": "https://unsplash.com/@rosssneddon?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/person-holding-jigsaw-puzzle-piece-sWlDOWk0Jp8?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/sWlDOWk0Jp8/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8cGl4ZWwlMjBhcnQlMjBwdXp6bGV8ZW58MXwwfHx8MTc5ODI2MzI0OHww"
+          },
+          "url": "https://images.unsplash.com/photo-1588591795084-1770cb3be374?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8cGl4ZWwlMjBhcnQlMjBwdXp6bGV8ZW58MXwwfHx8MTc5ODI2MzI0OHww&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "sWlDOWk0Jp8"
+        }
+      ]
+    },
+    {
+      "slug": "odd-hue-spotter",
+      "name": "Beda",
+      "category": "refleks",
+      "cover": {
+        "id": "fxv5qihaqGE",
+        "alt": "Contoh warna",
+        "credit": {
+          "name": "Mika Baumeister",
+          "username": "kommumikation",
+          "profile": "https://unsplash.com/@kommumikation?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/orange-and-black-checkered-illustration-fxv5qihaqGE?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/fxv5qihaqGE/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y29sb3IlMjBzd2F0Y2hlc3xlbnwxfDB8fHwxNzk4MjY1MjIyfDA"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "orange and black checkered illustration",
+          "alt": "Contoh warna",
+          "credit": {
+            "name": "Mika Baumeister",
+            "username": "kommumikation",
+            "profile": "https://unsplash.com/@kommumikation?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/orange-and-black-checkered-illustration-fxv5qihaqGE?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/fxv5qihaqGE/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y29sb3IlMjBzd2F0Y2hlc3xlbnwxfDB8fHwxNzk4MjY1MjIyfDA"
+          },
+          "url": "https://images.unsplash.com/photo-1581079948988-537795b40f5f?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y29sb3IlMjBzd2F0Y2hlc3xlbnwxfDB8fHwxNzk4MjY1MjIyfDA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "fxv5qihaqGE"
+        }
+      ]
+    },
+    {
+      "slug": "orbital-factory-idle",
+      "name": "Pabrik Orbit",
+      "category": "ruang",
+      "cover": {
+        "id": "8yhswHHePZQ",
+        "alt": "Stasiun luar angkasa di orbit",
+        "credit": {
+          "name": "Alessandro Ferrari",
+          "username": "f3rrari09",
+          "profile": "https://unsplash.com/@f3rrari09?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/an-artists-rendering-of-a-space-station-in-orbit-8yhswHHePZQ?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/8yhswHHePZQ/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8c3BhY2UlMjBzdGF0aW9uJTIwb3JiaXR8ZW58MXwwfHx8MTc5ODI2NTIyMHww"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "an artist's rendering of a space station in orbit",
+          "alt": "Stasiun luar angkasa di orbit",
+          "credit": {
+            "name": "Alessandro Ferrari",
+            "username": "f3rrari09",
+            "profile": "https://unsplash.com/@f3rrari09?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/an-artists-rendering-of-a-space-station-in-orbit-8yhswHHePZQ?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/8yhswHHePZQ/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8c3BhY2UlMjBzdGF0aW9uJTIwb3JiaXR8ZW58MXwwfHx8MTc5ODI2NTIyMHww"
+          },
+          "url": "https://images.unsplash.com/photo-1654280983312-110b5b422397?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8c3BhY2UlMjBzdGF0aW9uJTIwb3JiaXR8ZW58MXwwfHx8MTc5ODI2NTIyMHww&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "8yhswHHePZQ"
+        }
+      ]
+    },
+    {
+      "slug": "paper-fold-to-moon",
+      "name": "Lipat ke Bulan",
+      "category": "ruang",
+      "cover": {
+        "id": "Ay7Nkvc49ag",
+        "alt": "Kertas origami berwarna",
+        "credit": {
+          "name": "Carolina Garcia Tavizon",
+          "username": "karock12",
+          "profile": "https://unsplash.com/@karock12?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/two-yellow-red-blue-papers-Ay7Nkvc49ag?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/Ay7Nkvc49ag/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8b3JpZ2FtaSUyMHBhcGVyfGVufDF8MHx8fDE3OTgyNjMyNDN8MA"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "two yellow-red-blue papers",
+          "alt": "Kertas origami berwarna",
+          "credit": {
+            "name": "Carolina Garcia Tavizon",
+            "username": "karock12",
+            "profile": "https://unsplash.com/@karock12?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/two-yellow-red-blue-papers-Ay7Nkvc49ag?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/Ay7Nkvc49ag/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8b3JpZ2FtaSUyMHBhcGVyfGVufDF8MHx8fDE3OTgyNjMyNDN8MA"
+          },
+          "url": "https://images.unsplash.com/photo-1563260797-cb5cd70254c8?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8b3JpZ2FtaSUyMHBhcGVyfGVufDF8MHx8fDE3OTgyNjMyNDN8MA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "Ay7Nkvc49ag"
+        }
+      ]
+    },
+    {
+      "slug": "pendulum-stacker",
+      "name": "Tumpuk",
+      "category": "alam",
+      "cover": {
+        "id": "FO7bKvgETgQ",
+        "alt": "Batu bertumpuk",
+        "credit": {
+          "name": "Jeremy Thomas",
+          "username": "jeremythomasphoto",
+          "profile": "https://unsplash.com/@jeremythomasphoto?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/stack-rock-on-seashore-FO7bKvgETgQ?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/FO7bKvgETgQ/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8YmFsYW5jZSUyMHN0b25lc3xlbnwxfDB8fHwxNzk4MjY1MjIxfDA"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "stack rock on seashore",
+          "alt": "Batu bertumpuk",
+          "credit": {
+            "name": "Jeremy Thomas",
+            "username": "jeremythomasphoto",
+            "profile": "https://unsplash.com/@jeremythomasphoto?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/stack-rock-on-seashore-FO7bKvgETgQ?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/FO7bKvgETgQ/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8YmFsYW5jZSUyMHN0b25lc3xlbnwxfDB8fHwxNzk4MjY1MjIxfDA"
+          },
+          "url": "https://images.unsplash.com/photo-1458501534264-7d326fa0ca04?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8YmFsYW5jZSUyMHN0b25lc3xlbnwxfDB8fHwxNzk4MjY1MjIxfDA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "FO7bKvgETgQ"
+        }
+      ]
+    },
+    {
+      "slug": "peripheral-vision-radar",
+      "name": "Pinggir",
+      "category": "refleks",
+      "cover": {
+        "id": "In4XVKhYaiI",
+        "alt": "Mata manusia makro",
+        "credit": {
+          "name": "v2osk",
+          "username": "v2osk",
+          "profile": "https://unsplash.com/@v2osk?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/macro-photography-of-human-eye-In4XVKhYaiI?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/In4XVKhYaiI/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8ZXllJTIwbWFjcm98ZW58MXwwfHx8MTc5ODI2NTIwMXww"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "macro photography of human eye",
+          "alt": "Mata manusia makro",
+          "credit": {
+            "name": "v2osk",
+            "username": "v2osk",
+            "profile": "https://unsplash.com/@v2osk?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/macro-photography-of-human-eye-In4XVKhYaiI?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/In4XVKhYaiI/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8ZXllJTIwbWFjcm98ZW58MXwwfHx8MTc5ODI2NTIwMXww"
+          },
+          "url": "https://images.unsplash.com/photo-1483519173755-be893fab1f46?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8ZXllJTIwbWFjcm98ZW58MXwwfHx8MTc5ODI2NTIwMXww&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "In4XVKhYaiI"
+        }
+      ]
+    },
+    {
+      "slug": "pixel-canvas-animator",
+      "name": "Animasi",
+      "category": "kreasi",
+      "cover": {
+        "id": "rP_pS1VMd7c",
+        "alt": "Seni piksel berwarna",
+        "credit": {
+          "name": "Vadim Bogulov",
+          "username": "franku84",
+          "profile": "https://unsplash.com/@franku84?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/a-group-of-pink-and-white-squares-rP_pS1VMd7c?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/rP_pS1VMd7c/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8cGl4ZWwlMjBhcnR8ZW58MXwwfHx8MTc5ODI2NTIxNXww"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "a group of pink and white squares",
+          "alt": "Seni piksel berwarna",
+          "credit": {
+            "name": "Vadim Bogulov",
+            "username": "franku84",
+            "profile": "https://unsplash.com/@franku84?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/a-group-of-pink-and-white-squares-rP_pS1VMd7c?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/rP_pS1VMd7c/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8cGl4ZWwlMjBhcnR8ZW58MXwwfHx8MTc5ODI2NTIxNXww"
+          },
+          "url": "https://images.unsplash.com/photo-1650963310446-011fc6a28367?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8cGl4ZWwlMjBhcnR8ZW58MXwwfHx8MTc5ODI2NTIxNXww&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "rP_pS1VMd7c"
+        }
+      ]
+    },
+    {
+      "slug": "pixel-valley-sim",
+      "name": "Lembah",
+      "category": "cerita",
+      "cover": {
+        "id": "JN8yHig26sM",
+        "alt": "Baris kebun sayur",
+        "credit": {
+          "name": "Ulrike R. Donohue",
+          "username": "urdonohue",
+          "profile": "https://unsplash.com/@urdonohue?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/a-lush-green-field-filled-with-lots-of-plants-JN8yHig26sM?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/JN8yHig26sM/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8dmVnZXRhYmxlJTIwZ2FyZGVuJTIwcm93c3xlbnwxfDB8fHwxNzk4MjYzMjMwfDA"
+        }
+      },
+      "hero": {
+        "id": "jhpL88kP7Y8",
+        "alt": "Ladang saat matahari terbit",
+        "credit": {
+          "name": "Sam Knight",
+          "username": "samknight",
+          "profile": "https://unsplash.com/@samknight?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/green-grass-field-jhpL88kP7Y8?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/jhpL88kP7Y8/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y291bnRyeXNpZGUlMjBmYXJtJTIwc3VucmlzZXxlbnwxfDB8fHwxNzk4MjYzMjMxfDA"
+        }
+      },
+      "images": [
+        {
+          "slot": "cover",
+          "title": "a lush green field filled with lots of plants",
+          "alt": "Baris kebun sayur",
+          "credit": {
+            "name": "Ulrike R. Donohue",
+            "username": "urdonohue",
+            "profile": "https://unsplash.com/@urdonohue?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/a-lush-green-field-filled-with-lots-of-plants-JN8yHig26sM?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/JN8yHig26sM/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8dmVnZXRhYmxlJTIwZ2FyZGVuJTIwcm93c3xlbnwxfDB8fHwxNzk4MjYzMjMwfDA"
+          },
+          "url": "https://images.unsplash.com/photo-1702995878564-17fef6fa4e57?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8dmVnZXRhYmxlJTIwZ2FyZGVuJTIwcm93c3xlbnwxfDB8fHwxNzk4MjYzMjMwfDA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "JN8yHig26sM"
+        },
+        {
+          "slot": "hero",
+          "title": "green grass field",
+          "alt": "Ladang saat matahari terbit",
+          "credit": {
+            "name": "Sam Knight",
+            "username": "samknight",
+            "profile": "https://unsplash.com/@samknight?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/green-grass-field-jhpL88kP7Y8?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/jhpL88kP7Y8/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y291bnRyeXNpZGUlMjBmYXJtJTIwc3VucmlzZXxlbnwxfDB8fHwxNzk4MjYzMjMxfDA"
+          },
+          "url": "https://images.unsplash.com/photo-1545350089-47b3d117a92c?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y291bnRyeXNpZGUlMjBmYXJtJTIwc3VucmlzZXxlbnwxfDB8fHwxNzk4MjYzMjMxfDA&ixlib=rb-4.1.0&w=1920&h=823&fit=crop&crop=entropy&auto=format&q=70&fm=webp",
+          "id": "jhpL88kP7Y8"
+        }
+      ]
+    },
+    {
+      "slug": "printing-money",
+      "name": "Cetak Uang",
+      "category": "kreasi",
+      "cover": {
+        "id": "8lnbXtxFGZw",
+        "alt": "Lembar uang kertas",
+        "credit": {
+          "name": "Alexander Grey",
+          "username": "sharonmccutcheon",
+          "profile": "https://unsplash.com/@sharonmccutcheon?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/1-usa-dollar-banknotes-8lnbXtxFGZw?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/8lnbXtxFGZw/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y3VycmVuY3klMjBiaWxsc3xlbnwxfDB8fHwxNzk4MjYzMjM4fDA"
+        }
+      },
+      "hero": {
+        "id": "7v5zShEawtY",
+        "alt": "Mesin cetak uang",
+        "credit": {
+          "name": "Brecht Corbeel",
+          "username": "brechtcorbeel",
+          "profile": "https://unsplash.com/@brechtcorbeel?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/currency-notes-in-industrial-printing-press-7v5zShEawtY?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/7v5zShEawtY/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8bW9uZXklMjBwcmludGluZyUyMHByZXNzfGVufDF8MHx8fDE3OTgyNjMyMzl8MA"
+        }
+      },
+      "images": [
+        {
+          "slot": "cover",
+          "title": "1 U.S.A dollar banknotes",
+          "alt": "Lembar uang kertas",
+          "credit": {
+            "name": "Alexander Grey",
+            "username": "sharonmccutcheon",
+            "profile": "https://unsplash.com/@sharonmccutcheon?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/1-usa-dollar-banknotes-8lnbXtxFGZw?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/8lnbXtxFGZw/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y3VycmVuY3klMjBiaWxsc3xlbnwxfDB8fHwxNzk4MjYzMjM4fDA"
+          },
+          "url": "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y3VycmVuY3klMjBiaWxsc3xlbnwxfDB8fHwxNzk4MjYzMjM4fDA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "8lnbXtxFGZw"
+        },
+        {
+          "slot": "hero",
+          "title": "A sheet of fifty currency notes moving through an industrial printing press",
+          "alt": "Mesin cetak uang",
+          "credit": {
+            "name": "Brecht Corbeel",
+            "username": "brechtcorbeel",
+            "profile": "https://unsplash.com/@brechtcorbeel?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/currency-notes-in-industrial-printing-press-7v5zShEawtY?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/7v5zShEawtY/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8bW9uZXklMjBwcmludGluZyUyMHByZXNzfGVufDF8MHx8fDE3OTgyNjMyMzl8MA"
+          },
+          "url": "https://images.unsplash.com/photo-1791220154642-aeddbc273852?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8bW9uZXklMjBwcmludGluZyUyMHByZXNzfGVufDF8MHx8fDE3OTgyNjMyMzl8MA&ixlib=rb-4.1.0&w=1920&h=823&fit=crop&crop=entropy&auto=format&q=70&fm=webp",
+          "id": "7v5zShEawtY"
+        }
+      ]
+    },
+    {
+      "slug": "progress-bars",
+      "name": "Bar",
+      "category": "kreasi",
+      "cover": {
+        "id": "dPgPoiUIiXk",
+        "alt": "Jejak cahaya abstrak",
+        "credit": {
+          "name": "Robin Pierre",
+          "username": "robinpierre",
+          "profile": "https://unsplash.com/@robinpierre?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/high-angle-photography-of-road-at-nighttime-dPgPoiUIiXk?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/dPgPoiUIiXk/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8YWJzdHJhY3QlMjBsaWdodCUyMHRyYWlsc3xlbnwxfDB8fHwxNzk4MjY1MjI1fDA"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "high-angle photography of road at nighttime",
+          "alt": "Jejak cahaya abstrak",
+          "credit": {
+            "name": "Robin Pierre",
+            "username": "robinpierre",
+            "profile": "https://unsplash.com/@robinpierre?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/high-angle-photography-of-road-at-nighttime-dPgPoiUIiXk?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/dPgPoiUIiXk/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8YWJzdHJhY3QlMjBsaWdodCUyMHRyYWlsc3xlbnwxfDB8fHwxNzk4MjY1MjI1fDA"
+          },
+          "url": "https://images.unsplash.com/photo-1501290301209-7a0323622985?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8YWJzdHJhY3QlMjBsaWdodCUyMHRyYWlsc3xlbnwxfDB8fHwxNzk4MjY1MjI1fDA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "dPgPoiUIiXk"
+        }
+      ]
+    },
+    {
+      "slug": "rhythm-pulse-tapper",
+      "name": "Denyut",
+      "category": "refleks",
+      "cover": {
+        "id": "eybM9n4yrpE",
+        "alt": "Gelombang suara abstrak",
+        "credit": {
+          "name": "Pawel Czerwinski",
+          "username": "pawel_czerwinski",
+          "profile": "https://unsplash.com/@pawel_czerwinski?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/a-black-background-with-a-blue-wave-of-light-eybM9n4yrpE?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/eybM9n4yrpE/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8c291bmQlMjB3YXZlJTIwYWJzdHJhY3R8ZW58MXwwfHx8MTc5ODI2MzIyOXww"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "a black background with a blue wave of light",
+          "alt": "Gelombang suara abstrak",
+          "credit": {
+            "name": "Pawel Czerwinski",
+            "username": "pawel_czerwinski",
+            "profile": "https://unsplash.com/@pawel_czerwinski?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/a-black-background-with-a-blue-wave-of-light-eybM9n4yrpE?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/eybM9n4yrpE/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8c291bmQlMjB3YXZlJTIwYWJzdHJhY3R8ZW58MXwwfHx8MTc5ODI2MzIyOXww"
+          },
+          "url": "https://images.unsplash.com/photo-1617994452722-4145e196248b?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8c291bmQlMjB3YXZlJTIwYWJzdHJhY3R8ZW58MXwwfHx8MTc5ODI2MzIyOXww&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "eybM9n4yrpE"
+        }
+      ]
+    },
+    {
+      "slug": "sequence-echo",
+      "name": "Gema",
+      "category": "refleks",
+      "cover": {
+        "id": "JExGIWryHUs",
+        "alt": "Tombol warna-warni",
+        "credit": {
+          "name": "olga safronova",
+          "username": "safolka",
+          "profile": "https://unsplash.com/@safolka?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/a-collection-of-colorful-buttons-of-various-sizes-JExGIWryHUs?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/JExGIWryHUs/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y29sb3JmdWwlMjBidXR0b25zfGVufDF8MHx8fDE3OTgyNjUyMDV8MA"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "A collection of colorful buttons of various sizes",
+          "alt": "Tombol warna-warni",
+          "credit": {
+            "name": "olga safronova",
+            "username": "safolka",
+            "profile": "https://unsplash.com/@safolka?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/a-collection-of-colorful-buttons-of-various-sizes-JExGIWryHUs?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/JExGIWryHUs/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y29sb3JmdWwlMjBidXR0b25zfGVufDF8MHx8fDE3OTgyNjUyMDV8MA"
+          },
+          "url": "https://images.unsplash.com/photo-1762960137224-8b1eab363075?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y29sb3JmdWwlMjBidXR0b25zfGVufDF8MHx8fDE3OTgyNjUyMDV8MA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "JExGIWryHUs"
+        }
+      ]
+    },
+    {
+      "slug": "sliding-2048-plus",
+      "name": "Geser",
+      "category": "pikiran",
+      "cover": {
+        "id": "OBgh6h_2yL0",
+        "alt": "Ubin angka",
+        "credit": {
+          "name": "Cooper Hofmann",
+          "username": "cooperhofmann",
+          "profile": "https://unsplash.com/@cooperhofmann?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/scattered-black-numbers-on-white-paper-background-OBgh6h_2yL0?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/OBgh6h_2yL0/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8bnVtYmVyJTIwdGlsZXN8ZW58MXwwfHx8MTc5ODI2MzI1M3ww"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "Scattered black numbers on white paper background",
+          "alt": "Ubin angka",
+          "credit": {
+            "name": "Cooper Hofmann",
+            "username": "cooperhofmann",
+            "profile": "https://unsplash.com/@cooperhofmann?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/scattered-black-numbers-on-white-paper-background-OBgh6h_2yL0?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/OBgh6h_2yL0/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8bnVtYmVyJTIwdGlsZXN8ZW58MXwwfHx8MTc5ODI2MzI1M3ww"
+          },
+          "url": "https://images.unsplash.com/photo-1772663042999-f2d61d02b7be?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8bnVtYmVyJTIwdGlsZXN8ZW58MXwwfHx8MTc5ODI2MzI1M3ww&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "OBgh6h_2yL0"
+        }
+      ]
+    },
+    {
+      "slug": "sokoban-warehouse",
+      "name": "Gudang",
+      "category": "pikiran",
+      "cover": {
+        "id": "BNBA1h-NgdY",
+        "alt": "Kardus di gudang",
+        "credit": {
+          "name": "CHUTTERSNAP",
+          "username": "chuttersnap",
+          "profile": "https://unsplash.com/@chuttersnap?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/brown-cardboard-boxes-on-white-metal-rack-BNBA1h-NgdY?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/BNBA1h-NgdY/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8d2FyZWhvdXNlJTIwYm94ZXN8ZW58MXwwfHx8MTc5ODI2MzI0OXww"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "brown cardboard boxes on white metal rack",
+          "alt": "Kardus di gudang",
+          "credit": {
+            "name": "CHUTTERSNAP",
+            "username": "chuttersnap",
+            "profile": "https://unsplash.com/@chuttersnap?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/brown-cardboard-boxes-on-white-metal-rack-BNBA1h-NgdY?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/BNBA1h-NgdY/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8d2FyZWhvdXNlJTIwYm94ZXN8ZW58MXwwfHx8MTc5ODI2MzI0OXww"
+          },
+          "url": "https://images.unsplash.com/photo-1587293852726-70cdb56c2866?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8d2FyZWhvdXNlJTIwYm94ZXN8ZW58MXwwfHx8MTc5ODI2MzI0OXww&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "BNBA1h-NgdY"
+        }
+      ]
+    },
+    {
+      "slug": "sound-wave-lab",
+      "name": "Getar",
+      "category": "alam",
+      "cover": {
+        "id": "eybM9n4yrpE",
+        "alt": "Gelombang suara",
+        "credit": {
+          "name": "Pawel Czerwinski",
+          "username": "pawel_czerwinski",
+          "profile": "https://unsplash.com/@pawel_czerwinski?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/a-black-background-with-a-blue-wave-of-light-eybM9n4yrpE?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/eybM9n4yrpE/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8c291bmQlMjB3YXZlcyUyMHZpc3VhbGl6YXRpb258ZW58MXwwfHx8MTc5ODI2MzI0Nnww"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "a black background with a blue wave of light",
+          "alt": "Gelombang suara",
+          "credit": {
+            "name": "Pawel Czerwinski",
+            "username": "pawel_czerwinski",
+            "profile": "https://unsplash.com/@pawel_czerwinski?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/a-black-background-with-a-blue-wave-of-light-eybM9n4yrpE?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/eybM9n4yrpE/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8c291bmQlMjB3YXZlcyUyMHZpc3VhbGl6YXRpb258ZW58MXwwfHx8MTc5ODI2MzI0Nnww"
+          },
+          "url": "https://images.unsplash.com/photo-1617994452722-4145e196248b?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8c291bmQlMjB3YXZlcyUyMHZpc3VhbGl6YXRpb258ZW58MXwwfHx8MTc5ODI2MzI0Nnww&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "eybM9n4yrpE"
+        }
+      ]
+    },
+    {
+      "slug": "speed-typing-terminal",
+      "name": "Ketik",
+      "category": "kata",
+      "cover": {
+        "id": "0gkw_9fy0eQ",
+        "alt": "Mesin tik",
+        "credit": {
+          "name": "Patrick Fore",
+          "username": "patrickian4",
+          "profile": "https://unsplash.com/@patrickian4?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/black-corona-typewriter-on-brown-wood-planks-0gkw_9fy0eQ?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/0gkw_9fy0eQ/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8dHlwZXdyaXRlcnxlbnwxfDB8fHwxNzk4MjY1MjA3fDA"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "black Corona typewriter on brown wood planks",
+          "alt": "Mesin tik",
+          "credit": {
+            "name": "Patrick Fore",
+            "username": "patrickian4",
+            "profile": "https://unsplash.com/@patrickian4?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/black-corona-typewriter-on-brown-wood-planks-0gkw_9fy0eQ?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/0gkw_9fy0eQ/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8dHlwZXdyaXRlcnxlbnwxfDB8fHwxNzk4MjY1MjA3fDA"
+          },
+          "url": "https://images.unsplash.com/photo-1505682634904-d7c8d95cdc50?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8dHlwZXdyaXRlcnxlbnwxfDB8fHwxNzk4MjY1MjA3fDA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "0gkw_9fy0eQ"
+        }
+      ]
+    },
+    {
+      "slug": "spend-one-trillion",
+      "name": "Sejuta Miliar",
+      "category": "kreasi",
+      "cover": {
+        "id": "iYsrkq5qq0Q",
+        "alt": "Batangan emas",
+        "credit": {
+          "name": "Jingming Pan",
+          "username": "pokmer",
+          "profile": "https://unsplash.com/@pokmer?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/stacked-gold-bullion-bars-iYsrkq5qq0Q?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/iYsrkq5qq0Q/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Z29sZCUyMGJhcnN8ZW58MXwwfHx8MTc5ODI2NTIyNXww"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "stacked gold bullion bars",
+          "alt": "Batangan emas",
+          "credit": {
+            "name": "Jingming Pan",
+            "username": "pokmer",
+            "profile": "https://unsplash.com/@pokmer?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/stacked-gold-bullion-bars-iYsrkq5qq0Q?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/iYsrkq5qq0Q/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Z29sZCUyMGJhcnN8ZW58MXwwfHx8MTc5ODI2NTIyNXww"
+          },
+          "url": "https://images.unsplash.com/photo-1610375461246-83df859d849d?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Z29sZCUyMGJhcnN8ZW58MXwwfHx8MTc5ODI2NTIyNXww&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "iYsrkq5qq0Q"
+        }
+      ]
+    },
+    {
+      "slug": "static-alchemy-lab",
+      "name": "Alkimia",
+      "category": "kreasi",
+      "cover": {
+        "id": "m85a9BtKJOg",
+        "alt": "Ramu-ramuan dalam botol",
+        "credit": {
+          "name": "Jordyn St. John",
+          "username": "jordynstjohn",
+          "profile": "https://unsplash.com/@jordynstjohn?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/a-table-topped-with-lots-of-glass-bottles-m85a9BtKJOg?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/m85a9BtKJOg/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8YWxjaGVteSUyMHBvdGlvbnxlbnwxfDB8fHwxNzk4MjY1MjE2fDA"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "a table topped with lots of glass bottles",
+          "alt": "Ramu-ramuan dalam botol",
+          "credit": {
+            "name": "Jordyn St. John",
+            "username": "jordynstjohn",
+            "profile": "https://unsplash.com/@jordynstjohn?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/a-table-topped-with-lots-of-glass-bottles-m85a9BtKJOg?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/m85a9BtKJOg/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8YWxjaGVteSUyMHBvdGlvbnxlbnwxfDB8fHwxNzk4MjY1MjE2fDA"
+          },
+          "url": "https://images.unsplash.com/photo-1710549149023-6854304d4dbf?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8YWxjaGVteSUyMHBvdGlvbnxlbnwxfDB8fHwxNzk4MjY1MjE2fDA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "m85a9BtKJOg"
+        }
+      ]
+    },
+    {
+      "slug": "stimulation-clicker",
+      "name": "Klik",
+      "category": "kreasi",
+      "cover": {
+        "id": "cPIP9PcaqkA",
+        "alt": "Titik abstrak",
+        "credit": {
+          "name": "Nagy Arnold",
+          "username": "arnold_nagy",
+          "profile": "https://unsplash.com/@arnold_nagy?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/black-and-white-polka-dot-textile-cPIP9PcaqkA?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/cPIP9PcaqkA/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8YWJzdHJhY3QlMjBkb3RzfGVufDF8MHx8fDE3OTgyNjUyMjR8MA"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "black and white polka dot textile",
+          "alt": "Titik abstrak",
+          "credit": {
+            "name": "Nagy Arnold",
+            "username": "arnold_nagy",
+            "profile": "https://unsplash.com/@arnold_nagy?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/black-and-white-polka-dot-textile-cPIP9PcaqkA?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/cPIP9PcaqkA/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8YWJzdHJhY3QlMjBkb3RzfGVufDF8MHx8fDE3OTgyNjUyMjR8MA"
+          },
+          "url": "https://images.unsplash.com/photo-1522151656182-013606406818?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8YWJzdHJhY3QlMjBkb3RzfGVufDF8MHx8fDE3OTgyNjUyMjR8MA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "cPIP9PcaqkA"
+        }
+      ]
+    },
+    {
+      "slug": "stroop-color-clash",
+      "name": "Warna",
+      "category": "refleks",
+      "cover": {
+        "id": "p203ekCK4Ac",
+        "alt": "Cat warna-warni",
+        "credit": {
+          "name": "Alexander Grey",
+          "username": "sharonmccutcheon",
+          "profile": "https://unsplash.com/@sharonmccutcheon?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/green-purple-and-orange-abstract-painting-p203ekCK4Ac?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/p203ekCK4Ac/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y29sb3JmdWwlMjBwYWludHxlbnwxfDB8fHwxNzk4MjY1MjA2fDA"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "green purple and orange abstract painting",
+          "alt": "Cat warna-warni",
+          "credit": {
+            "name": "Alexander Grey",
+            "username": "sharonmccutcheon",
+            "profile": "https://unsplash.com/@sharonmccutcheon?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/green-purple-and-orange-abstract-painting-p203ekCK4Ac?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/p203ekCK4Ac/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y29sb3JmdWwlMjBwYWludHxlbnwxfDB8fHwxNzk4MjY1MjA2fDA"
+          },
+          "url": "https://images.unsplash.com/photo-1580566176138-daa588058b59?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y29sb3JmdWwlMjBwYWludHxlbnwxfDB8fHwxNzk4MjY1MjA2fDA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "p203ekCK4Ac"
+        }
+      ]
+    },
+    {
+      "slug": "sudoku-smart-grid",
+      "name": "Sembilan",
+      "category": "pikiran",
+      "cover": {
+        "id": "Z2wO6-_c1wA",
+        "alt": "Papan sudoku",
+        "credit": {
+          "name": "Mohamed Marey",
+          "username": "abushihabmarey",
+          "profile": "https://unsplash.com/@abushihabmarey?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/a-pencil-sitting-on-top-of-a-piece-of-paper-next-to-a-ruler-Z2wO6-_c1wA?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/Z2wO6-_c1wA/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8c3Vkb2t1JTIwcHV6emxlfGVufDF8MHx8fDE3OTgyNjMyMzV8MA"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "A pencil sitting on top of a piece of paper next to a ruler",
+          "alt": "Papan sudoku",
+          "credit": {
+            "name": "Mohamed Marey",
+            "username": "abushihabmarey",
+            "profile": "https://unsplash.com/@abushihabmarey?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/a-pencil-sitting-on-top-of-a-piece-of-paper-next-to-a-ruler-Z2wO6-_c1wA?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/Z2wO6-_c1wA/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8c3Vkb2t1JTIwcHV6emxlfGVufDF8MHx8fDE3OTgyNjMyMzV8MA"
+          },
+          "url": "https://images.unsplash.com/photo-1731320965510-0c48cf81bd56?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8c3Vkb2t1JTIwcHV6emxlfGVufDF8MHx8fDE3OTgyNjMyMzV8MA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "Z2wO6-_c1wA"
+        }
+      ]
+    },
+    {
+      "slug": "synthmon-league",
+      "name": "Makhluk",
+      "category": "cerita",
+      "cover": {
+        "id": "hXttDVCwyRA",
+        "alt": "Burung warna-warni",
+        "credit": {
+          "name": "Sid Balachandran",
+          "username": "sid_balachandran",
+          "profile": "https://unsplash.com/@sid_balachandran?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/three-blue-and-yellow-parrots-on-tree-branch-hXttDVCwyRA?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/hXttDVCwyRA/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y29sb3JmdWwlMjBiaXJkc3xlbnwxfDB8fHwxNzk4MjY1MjIzfDA"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "three blue-and-yellow parrots on tree branch",
+          "alt": "Burung warna-warni",
+          "credit": {
+            "name": "Sid Balachandran",
+            "username": "sid_balachandran",
+            "profile": "https://unsplash.com/@sid_balachandran?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/three-blue-and-yellow-parrots-on-tree-branch-hXttDVCwyRA?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/hXttDVCwyRA/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y29sb3JmdWwlMjBiaXJkc3xlbnwxfDB8fHwxNzk4MjY1MjIzfDA"
+          },
+          "url": "https://images.unsplash.com/photo-1549608276-5786777e6587?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y29sb3JmdWwlMjBiaXJkc3xlbnwxfDB8fHwxNzk4MjY1MjIzfDA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "hXttDVCwyRA"
+        }
+      ]
+    },
+    {
+      "slug": "the-password-game",
+      "name": "Sandi",
+      "category": "kata",
+      "cover": {
+        "id": "Lexcm-6FHRU",
+        "alt": "Gembok logam",
+        "credit": {
+          "name": "Zaqy Al Fattah",
+          "username": "dizzydizz",
+          "profile": "https://unsplash.com/@dizzydizz?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/silver-padlock-Lexcm-6FHRU?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/Lexcm-6FHRU/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8cGFkbG9ja3xlbnwxfDB8fHwxNzk4MjY1MjA4fDA"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "silver padlock",
+          "alt": "Gembok logam",
+          "credit": {
+            "name": "Zaqy Al Fattah",
+            "username": "dizzydizz",
+            "profile": "https://unsplash.com/@dizzydizz?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/silver-padlock-Lexcm-6FHRU?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/Lexcm-6FHRU/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8cGFkbG9ja3xlbnwxfDB8fHwxNzk4MjY1MjA4fDA"
+          },
+          "url": "https://images.unsplash.com/photo-1555529902-5261145633bf?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8cGFkbG9ja3xlbnwxfDB8fHwxNzk4MjY1MjA4fDA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "Lexcm-6FHRU"
+        }
+      ]
+    },
+    {
+      "slug": "tower-of-hanoi-speedrun",
+      "name": "Menara",
+      "category": "pikiran",
+      "cover": {
+        "id": "bTMTggEt5s4",
+        "alt": "Menara balok kayu",
+        "credit": {
+          "name": "Imagine Buddy",
+          "username": "imaginebuddy",
+          "profile": "https://unsplash.com/@imaginebuddy?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/a-person-placing-a-block-into-a-pile-of-wooden-blocks-bTMTggEt5s4?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/bTMTggEt5s4/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8d29vZGVuJTIwYmxvY2tzJTIwdG93ZXJ8ZW58MXwwfHx8MTc5ODI2MzI1MHww"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "A person placing a block into a pile of wooden blocks",
+          "alt": "Menara balok kayu",
+          "credit": {
+            "name": "Imagine Buddy",
+            "username": "imaginebuddy",
+            "profile": "https://unsplash.com/@imaginebuddy?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/a-person-placing-a-block-into-a-pile-of-wooden-blocks-bTMTggEt5s4?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/bTMTggEt5s4/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8d29vZGVuJTIwYmxvY2tzJTIwdG93ZXJ8ZW58MXwwfHx8MTc5ODI2MzI1MHww"
+          },
+          "url": "https://images.unsplash.com/photo-1730382625230-3756013c515c?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8d29vZGVuJTIwYmxvY2tzJTIwdG93ZXJ8ZW58MXwwfHx8MTc5ODI2MzI1MHww&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "bTMTggEt5s4"
+        }
+      ]
+    },
+    {
+      "slug": "where-does-the-day-go",
+      "name": "Ke Mana Hari Ini",
+      "category": "refleksi",
+      "cover": {
+        "id": "L0xOtAnv94Y",
+        "alt": "Jam dinding",
+        "credit": {
+          "name": "Ocean Ng",
+          "username": "oceanng",
+          "profile": "https://unsplash.com/@oceanng?utm_source=fragmen&utm_medium=referral",
+          "photo": "https://unsplash.com/photos/round-analog-wall-clock-pointing-at-1009-L0xOtAnv94Y?utm_source=fragmen&utm_medium=referral",
+          "downloadLocation": "https://api.unsplash.com/photos/L0xOtAnv94Y/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y2xvY2slMjB3YWxsfGVufDF8MHx8fDE3OTgyNjUyMTZ8MA"
+        }
+      },
+      "hero": null,
+      "images": [
+        {
+          "slot": "cover",
+          "title": "round analog wall clock pointing at 10:09",
+          "alt": "Jam dinding",
+          "credit": {
+            "name": "Ocean Ng",
+            "username": "oceanng",
+            "profile": "https://unsplash.com/@oceanng?utm_source=fragmen&utm_medium=referral",
+            "photo": "https://unsplash.com/photos/round-analog-wall-clock-pointing-at-1009-L0xOtAnv94Y?utm_source=fragmen&utm_medium=referral",
+            "downloadLocation": "https://api.unsplash.com/photos/L0xOtAnv94Y/download?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y2xvY2slMjB3YWxsfGVufDF8MHx8fDE3OTgyNjUyMTZ8MA"
+          },
+          "url": "https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?ixid=M3wxMTc0NjE4fDB8MXxzZWFyY2h8MXx8Y2xvY2slMjB3YWxsfGVufDF8MHx8fDE3OTgyNjUyMTZ8MA&ixlib=rb-4.1.0&w=1200&h=675&fit=crop&crop=entropy&auto=format&q=72&fm=webp",
+          "id": "L0xOtAnv94Y"
+        }
+      ]
+    }
+  ],
+  "commonsGames": [
+    {
+      "slug": "asteroid-impact-lab",
+      "name": "Hantaman",
+      "category": "ruang",
+      "files": [
+        {
+          "slot": "detail-jakarta-aerial",
+          "file": "images/details/asteroid-impact-lab-detail-jakarta-aerial.webp",
+          "title": "Jakarta skyline",
+          "artist": "Netaholic13 at English Wikipedia",
+          "license": "CC BY 3.0",
+          "source": "commons",
+          "page": "https://commons.wikimedia.org/wiki/File:Jakarta_skyline.jpg",
+          "alt": "Jakarta dari udara",
+          "width": 1200,
+          "height": 675
+        },
+        {
+          "slot": "detail-tokyo-aerial",
+          "file": "images/details/asteroid-impact-lab-detail-tokyo-aerial.webp",
+          "title": "Tokyo skyline 2017",
+          "artist": "kallerna",
+          "license": "CC BY-SA 3.0",
+          "source": "commons",
+          "page": "https://commons.wikimedia.org/wiki/File:Tokyo_skyline_2017.jpg",
+          "alt": "Tokyo dari udara",
+          "width": 1200,
+          "height": 675
+        },
+        {
+          "slot": "detail-new-york-aerial",
+          "file": "images/details/asteroid-impact-lab-detail-new-york-aerial.webp",
+          "title": "New York City skyline",
+          "artist": "William Warby",
+          "license": "CC BY 2.0",
+          "source": "commons",
+          "page": "https://commons.wikimedia.org/wiki/File:New_York_City_skyline.jpg",
+          "alt": "New York dari udara",
+          "width": 1200,
+          "height": 675
+        },
+        {
+          "slot": "detail-paris-aerial",
+          "file": "images/details/asteroid-impact-lab-detail-paris-aerial.webp",
+          "title": "Paris skyline",
+          "artist": "Jose Huwaidi",
+          "license": "CC BY-SA 4.0",
+          "source": "commons",
+          "page": "https://commons.wikimedia.org/wiki/File:Paris_skyline.jpg",
+          "alt": "Paris dari udara",
+          "width": 1200,
+          "height": 675
+        },
+        {
+          "slot": "detail-cairo-aerial",
+          "file": "images/details/asteroid-impact-lab-detail-cairo-aerial.webp",
+          "title": "Cairo skyline, Nile River, Egypt",
+          "artist": "Vyacheslav Argenberg",
+          "license": "CC BY 4.0",
+          "source": "commons",
+          "page": "https://commons.wikimedia.org/wiki/File:Cairo_skyline,_Nile_River,_Egypt.jpg",
+          "alt": "Kairo dari udara",
+          "width": 1200,
+          "height": 675
+        },
+        {
+          "slot": "detail-sydney-aerial",
+          "file": "images/details/asteroid-impact-lab-detail-sydney-aerial.webp",
+          "title": "Sydney skyline",
+          "artist": "en:User:Witty lama",
+          "license": "CC BY-SA 2.5",
+          "source": "commons",
+          "page": "https://commons.wikimedia.org/wiki/File:Sydney_skyline.jpg",
+          "alt": "Sydney dari udara",
+          "width": 1200,
+          "height": 675
+        },
+        {
+          "slot": "detail-rio-de-janeiro-aerial",
+          "file": "images/details/asteroid-impact-lab-detail-rio-de-janeiro-aerial.webp",
+          "title": "Rio de Janeiro skyline and mountains, Brazil",
+          "artist": "Wilfredo Rodríguez (Wilfredor)",
+          "license": "CC0",
+          "source": "commons",
+          "page": "https://commons.wikimedia.org/wiki/File:Rio_de_Janeiro_skyline_and_mountains,_Brazil.jpg",
+          "alt": "Rio de Janeiro dari udara",
+          "width": 1200,
+          "height": 675
+        },
+        {
+          "slot": "detail-london-aerial",
+          "file": "images/details/asteroid-impact-lab-detail-london-aerial.webp",
+          "title": "London skyline",
+          "artist": "No machine-readable author provided. Marcus news assumed (based on copyright claims).",
+          "license": "CC BY-SA 3.0",
+          "source": "commons",
+          "page": "https://commons.wikimedia.org/wiki/File:London_skyline.jpg",
+          "alt": "London dari udara",
+          "width": 1200,
+          "height": 675
+        },
+        {
+          "slot": "detail-dubai-aerial",
+          "file": "images/details/asteroid-impact-lab-detail-dubai-aerial.webp",
+          "title": "Dubai skyline",
+          "artist": "Arejay",
+          "license": "Public domain",
+          "source": "commons",
+          "page": "https://commons.wikimedia.org/wiki/File:Dubai_skyline.jpg",
+          "alt": "Dubai dari udara",
+          "width": 1200,
+          "height": 675
+        },
+        {
+          "slot": "detail-moscow-aerial",
+          "file": "images/details/asteroid-impact-lab-detail-moscow-aerial.webp",
+          "title": "Moscow skyline",
+          "artist": "Quintin Soloviev",
+          "license": "CC BY 4.0",
+          "source": "commons",
+          "page": "https://commons.wikimedia.org/wiki/File:Moscow_skyline.jpg",
+          "alt": "Moscow dari udara",
+          "width": 1200,
+          "height": 675
+        },
+        {
+          "slot": "detail-mumbai-aerial",
+          "file": "images/details/asteroid-impact-lab-detail-mumbai-aerial.webp",
+          "title": "Mumbai from the air",
+          "artist": "Priyaflorenceshah",
+          "license": "CC BY-SA 4.0",
+          "source": "commons",
+          "page": "https://commons.wikimedia.org/wiki/File:Mumbai_from_the_air.jpg",
+          "alt": "Mumbai dari udara",
+          "width": 1200,
+          "height": 675
+        },
+        {
+          "slot": "detail-cape-town-aerial",
+          "file": "images/details/asteroid-impact-lab-detail-cape-town-aerial.webp",
+          "title": "Cape Town skyline",
+          "artist": "warrenski from Cape Town, South Africa",
+          "license": "CC BY-SA 2.0",
+          "source": "commons",
+          "page": "https://commons.wikimedia.org/wiki/File:Cape_Town_skyline.jpg",
+          "alt": "Cape Town dari udara",
+          "width": 1200,
+          "height": 675
+        }
+      ]
+    },
+    {
+      "slug": "earth-speed",
+      "name": "Seberapa Cepat Kita",
+      "category": "ruang",
+      "files": [
+        {
+          "slot": "cover",
+          "file": "images/covers/earth-speed.webp",
+          "title": "CloudSat in Orbit Around Earth Artist Concept",
+          "artist": "NASA JPL",
+          "license": "Public domain (NASA)",
+          "source": "nasa",
+          "page": "https://images.nasa.gov/details/PIA03015",
+          "alt": "Bumi mengorbit",
+          "width": 1200,
+          "height": 675
+        },
+        {
+          "slot": "hero",
+          "file": "images/heroes/earth-speed.webp",
+          "title": "Solar System Montage with Eight Planets Artist Concept",
+          "artist": "NASA JPL",
+          "license": "Public domain (NASA)",
+          "source": "nasa",
+          "page": "https://images.nasa.gov/details/PIA10969",
+          "alt": "Susunan planet tata surya",
+          "width": 1920,
+          "height": 823
+        }
+      ]
+    },
+    {
+      "slug": "gravity-slingshot",
+      "name": "Ketapel Gravitasi",
+      "category": "ruang",
+      "files": [
+        {
+          "slot": "cover",
+          "file": "images/covers/gravity-slingshot.webp",
+          "title": "Saturn A-ring",
+          "artist": "NASA JPL",
+          "license": "Public domain (NASA)",
+          "source": "nasa",
+          "page": "https://images.nasa.gov/details/PIA01952",
+          "alt": "Cincin Saturnus",
+          "width": 1200,
+          "height": 675
+        }
+      ]
+    },
+    {
+      "slug": "kingdom-chronicles-rpg",
+      "name": "Kerajaan",
+      "category": "cerita",
+      "files": [
+        {
+          "slot": "detail-medieval-village-spring",
+          "file": "images/details/kingdom-chronicles-rpg-detail-medieval-village-spring.webp",
+          "title": "Trellech archaeological dig - medieval foundations",
+          "artist": "RobinLeicester",
+          "license": "CC BY-SA 3.0",
+          "source": "commons",
+          "page": "https://commons.wikimedia.org/wiki/File:Trellech_archaeological_dig_-_medieval_foundations.JPG",
+          "alt": "Desa abad pertengahan musim semi",
+          "width": 1200,
+          "height": 675
+        },
+        {
+          "slot": "detail-medieval-village-summer",
+          "file": "images/details/kingdom-chronicles-rpg-detail-medieval-village-summer.webp",
+          "title": "Dunnottar Castle",
+          "artist": "Pamela Adam",
+          "license": "CC BY 2.0",
+          "source": "commons",
+          "page": "https://commons.wikimedia.org/wiki/File:Dunnottar_Castle.jpg",
+          "alt": "Desa abad pertengahan musim panas",
+          "width": 1200,
+          "height": 675
+        },
+        {
+          "slot": "detail-medieval-village-autumn",
+          "file": "images/details/kingdom-chronicles-rpg-detail-medieval-village-autumn.webp",
+          "title": "Bodiam Castle, 2012 (1)",
+          "artist": "Elisa.rolle",
+          "license": "CC BY-SA 3.0",
+          "source": "commons",
+          "page": "https://commons.wikimedia.org/wiki/File:Bodiam_Castle,_2012_(1).JPG",
+          "alt": "Desa abad pertengahan musim gugur",
+          "width": 1200,
+          "height": 675
+        },
+        {
+          "slot": "detail-medieval-village-winter",
+          "file": "images/details/kingdom-chronicles-rpg-detail-medieval-village-winter.webp",
+          "title": "Snow castle",
+          "artist": "Gabush~ruwiki",
+          "license": "CC BY-SA 4.0",
+          "source": "commons",
+          "page": "https://commons.wikimedia.org/wiki/File:Snow_castle.jpg",
+          "alt": "Desa abad pertengahan musim dingin",
+          "width": 1200,
+          "height": 675
+        }
+      ]
+    },
+    {
+      "slug": "micro-civilization-era",
+      "name": "Peradaban",
+      "category": "cerita",
+      "files": [
+        {
+          "slot": "detail-stone-age-cave-painting",
+          "file": "images/details/micro-civilization-era-detail-stone-age-cave-painting.webp",
+          "title": "Lascaux painting",
+          "artist": "EU",
+          "license": "Public domain",
+          "source": "commons",
+          "page": "https://commons.wikimedia.org/wiki/File:Lascaux_painting.jpg",
+          "alt": "Lukisan gua zaman batu",
+          "width": 1200,
+          "height": 675
+        },
+        {
+          "slot": "detail-ancient-egypt-pyramid",
+          "file": "images/details/micro-civilization-era-detail-ancient-egypt-pyramid.webp",
+          "title": "All Gizah Pyramids",
+          "artist": "Ricardo Liberato",
+          "license": "CC BY-SA 2.0",
+          "source": "commons",
+          "page": "https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids.jpg",
+          "alt": "Piramida Mesir kuno",
+          "width": 1200,
+          "height": 675
+        },
+        {
+          "slot": "detail-roman-aqueduct",
+          "file": "images/details/micro-civilization-era-detail-roman-aqueduct.webp",
+          "title": "Ancient Roman aqueduct (Alba Fucens)",
+          "artist": "PaestumPaestum",
+          "license": "CC BY 4.0",
+          "source": "commons",
+          "page": "https://commons.wikimedia.org/wiki/File:Ancient_Roman_aqueduct_(Alba_Fucens).jpg",
+          "alt": "Akuaduk Romawi",
+          "width": 1200,
+          "height": 675
+        },
+        {
+          "slot": "detail-medieval-castle",
+          "file": "images/details/micro-civilization-era-detail-medieval-castle.webp",
+          "title": "Dunnottar Castle",
+          "artist": "Pamela Adam",
+          "license": "CC BY 2.0",
+          "source": "commons",
+          "page": "https://commons.wikimedia.org/wiki/File:Dunnottar_Castle.jpg",
+          "alt": "Kastil abad pertengahan",
+          "width": 1200,
+          "height": 675
+        }
+      ]
+    },
+    {
+      "slug": "size-of-space",
+      "name": "Skala",
+      "category": "ruang",
+      "files": [
+        {
+          "slot": "cover",
+          "file": "images/covers/size-of-space.webp",
+          "title": "Most Amazing High Definition Image of Earth - Blue Marble 2012",
+          "artist": "NASA GSFC",
+          "license": "Public domain (NASA)",
+          "source": "nasa",
+          "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001386",
+          "alt": "Bumi dilihat dari antariksa",
+          "width": 1200,
+          "height": 1200
+        },
+        {
+          "slot": "hero",
+          "file": "images/heroes/size-of-space.webp",
+          "title": "Milky Way Untangled",
+          "artist": "NASA JPL",
+          "license": "Public domain (NASA)",
+          "source": "nasa",
+          "page": "https://images.nasa.gov/details/PIA18913",
+          "alt": "Pita Bima Sakti di langit malam",
+          "width": 1920,
+          "height": 1080
+        }
+      ]
+    },
+    {
+      "slug": "space-elevator",
+      "name": "Lift ke Langit",
+      "category": "ruang",
+      "files": [
+        {
+          "slot": "cover",
+          "file": "images/covers/space-elevator.webp",
+          "title": "View of Skylab space station cluster in Earth orbit from CSM",
+          "artist": "NASA JSC",
+          "license": "Public domain (NASA)",
+          "source": "nasa",
+          "page": "https://images.nasa.gov/details/sl4-143-4706",
+          "alt": "Bumi dari luar angkasa",
+          "width": 1200,
+          "height": 675
+        },
+        {
+          "slot": "hero",
+          "file": "images/heroes/space-elevator.webp",
+          "title": "Sunrise, Earth Limb",
+          "artist": "NASA JSC",
+          "license": "Public domain (NASA)",
+          "source": "nasa",
+          "page": "https://images.nasa.gov/details/STS052-23-022",
+          "alt": "Lengkung atmosfer Bumi",
+          "width": 1920,
+          "height": 823
+        }
+      ]
+    },
+    {
+      "slug": "the-deep-sea",
+      "name": "Kedalaman",
+      "category": "ruang",
+      "files": [
+        {
+          "slot": "detail-mariana-trench",
+          "file": "images/details/the-deep-sea-detail-mariana-trench.webp",
+          "title": "Earth Observations taken by the Expedition 14 crew",
+          "artist": "NASA JSC",
+          "license": "Public domain (NASA)",
+          "source": "nasa",
+          "page": "https://images.nasa.gov/details/iss014e11872",
+          "alt": "Palung Mariana",
+          "width": 1600,
+          "height": 900
+        },
+        {
+          "slot": "cover",
+          "file": "images/covers/the-deep-sea.webp",
+          "title": "Humpback whale, Broken Group Islands (5946390428)",
+          "artist": "Roy Luck",
+          "license": "CC BY 2.0",
+          "source": "commons",
+          "page": "https://commons.wikimedia.org/wiki/File:Humpback_whale,_Broken_Group_Islands_(5946390428).jpg",
+          "alt": "Paus biru",
+          "width": 1200,
+          "height": 600
+        },
+        {
+          "slot": "hero",
+          "file": "images/heroes/the-deep-sea.webp",
+          "title": "Kjempeblekksprut - Giant Squid (5375411028)",
+          "artist": "NTNU Vitenskapsmuseet",
+          "license": "CC BY 2.0",
+          "source": "commons",
+          "page": "https://commons.wikimedia.org/wiki/File:Kjempeblekksprut_-_Giant_Squid_(5375411028).jpg",
+          "alt": "Ubur-ubur laut dalam",
+          "width": 1920,
+          "height": 823
+        }
+      ]
+    },
+    {
+      "slug": "universe-forecast",
+      "name": "Prakiraan Semesta",
+      "category": "ruang",
+      "files": [
+        {
+          "slot": "cover",
+          "file": "images/covers/universe-forecast.webp",
+          "title": "Monster in the Middle: Brightest Cluster Galaxy",
+          "artist": "NASA JPL",
+          "license": "Public domain (NASA)",
+          "source": "nasa",
+          "page": "https://images.nasa.gov/details/PIA17253",
+          "alt": "Gugus galaksi",
+          "width": 1200,
+          "height": 675
+        }
+      ]
+    },
+    {
+      "slug": "zero-g-lander",
+      "name": "Pendarat",
+      "category": "ruang",
+      "files": [
+        {
+          "slot": "cover",
+          "file": "images/covers/zero-g-lander.webp",
+          "title": "High-oblique view of Moon's surface showing earth rising above horizon",
+          "artist": "NASA JSC",
+          "license": "Public domain (NASA)",
+          "source": "nasa",
+          "page": "https://images.nasa.gov/details/as8-14-2392",
+          "alt": "Permukaan Bulan",
+          "width": 1200,
+          "height": 675
+        }
+      ]
+    }
+  ]
+}

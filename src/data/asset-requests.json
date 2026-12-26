@@ -1,0 +1,782 @@
+[
+  {
+    "slug": "kinetic-sand-sandbox",
+    "slot": "cover",
+    "query": "sand macro texture",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Butir pasir yang diperbesar"
+  },
+  {
+    "slug": "kinetic-sand-sandbox",
+    "slot": "hero",
+    "query": "desert sand closeup",
+    "orientation": "landscape",
+    "w": 1920,
+    "h": 823,
+    "q": 70,
+    "alt": "Bukit pasir gurun"
+  },
+  {
+    "slug": "campur",
+    "slot": "cover",
+    "query": "alchemy",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Perlengkapan alkimia di atas meja"
+  },
+  {
+    "slug": "campur",
+    "slot": "hero",
+    "query": "laboratory glassware",
+    "orientation": "landscape",
+    "w": 1920,
+    "h": 823,
+    "q": 70,
+    "alt": "Gelas laboratorium bening"
+  },
+  {
+    "slug": "kata-lima-huruf",
+    "slot": "cover",
+    "query": "wooden letters scrabble",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Huruf kayu berserakan"
+  },
+  {
+    "slug": "kata-lima-huruf",
+    "slot": "hero",
+    "query": "typewriter keys",
+    "orientation": "landscape",
+    "w": 1920,
+    "h": 823,
+    "q": 70,
+    "alt": "Tombol mesin tik"
+  },
+  {
+    "slug": "rhythm-pulse-tapper",
+    "slot": "cover",
+    "query": "sound wave abstract",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Gelombang suara abstrak"
+  },
+  {
+    "slug": "pixel-valley-sim",
+    "slot": "cover",
+    "query": "vegetable garden rows",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Baris kebun sayur"
+  },
+  {
+    "slug": "pixel-valley-sim",
+    "slot": "hero",
+    "query": "countryside farm sunrise",
+    "orientation": "landscape",
+    "w": 1920,
+    "h": 823,
+    "q": 70,
+    "alt": "Ladang saat matahari terbit"
+  },
+  {
+    "slug": "dark-patterns-museum",
+    "slot": "cover",
+    "query": "museum interior gallery",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Ruang galeri museum"
+  },
+  {
+    "slug": "dark-patterns-museum",
+    "slot": "hero",
+    "query": "art gallery wall",
+    "orientation": "landscape",
+    "w": 1920,
+    "h": 823,
+    "q": 70,
+    "alt": "Dinding lukisan galeri"
+  },
+  {
+    "slug": "boids-flock-simulator",
+    "slot": "cover",
+    "query": "flock of birds",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Kawanan burung terbang"
+  },
+  {
+    "slug": "boids-flock-simulator",
+    "slot": "hero",
+    "query": "starlings murmuration",
+    "orientation": "landscape",
+    "w": 1920,
+    "h": 823,
+    "q": 70,
+    "alt": "Burung jalak membentuk pola"
+  },
+  {
+    "slug": "sudoku-smart-grid",
+    "slot": "cover",
+    "query": "sudoku puzzle",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Papan sudoku"
+  },
+  {
+    "slug": "brick-breaker-overdrive",
+    "slot": "cover",
+    "query": "arcade neon",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Lampu neon ruang arcade"
+  },
+  {
+    "slug": "kingdom-chronicles-rpg",
+    "slot": "cover",
+    "query": "medieval castle",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Kastil abad pertengahan"
+  },
+  {
+    "slug": "kingdom-chronicles-rpg",
+    "slot": "hero",
+    "query": "castle sunrise",
+    "orientation": "landscape",
+    "w": 1920,
+    "h": 823,
+    "q": 70,
+    "alt": "Kastil saat matahari terbit"
+  },
+  {
+    "slug": "printing-money",
+    "slot": "cover",
+    "query": "currency bills",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Lembar uang kertas"
+  },
+  {
+    "slug": "printing-money",
+    "slot": "hero",
+    "query": "money printing press",
+    "orientation": "landscape",
+    "w": 1920,
+    "h": 823,
+    "q": 70,
+    "alt": "Mesin cetak uang"
+  },
+  {
+    "slug": "lofi-beat-sequencer",
+    "slot": "cover",
+    "query": "vinyl records",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Piringan hitam"
+  },
+  {
+    "slug": "lofi-beat-sequencer",
+    "slot": "hero",
+    "query": "lofi music studio",
+    "orientation": "landscape",
+    "w": 1920,
+    "h": 823,
+    "q": 70,
+    "alt": "Studio musik kecil"
+  },
+  {
+    "slug": "asteroid-impact-lab",
+    "slot": "cover",
+    "query": "meteor crater",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Kawah bekas hantaman meteor"
+  },
+  {
+    "slug": "asteroid-impact-lab",
+    "slot": "hero",
+    "query": "impact crater aerial",
+    "orientation": "landscape",
+    "w": 1920,
+    "h": 823,
+    "q": 70,
+    "alt": "Kawah raksasa dari udara"
+  },
+  {
+    "slug": "paper-fold-to-moon",
+    "slot": "cover",
+    "query": "origami paper",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Kertas origami berwarna"
+  },
+  {
+    "slug": "galactic-merchant-odyssey",
+    "slot": "cover",
+    "query": "space nebula",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Nebula di ruang angkasa"
+  },
+  {
+    "slug": "galactic-merchant-odyssey",
+    "slot": "hero",
+    "query": "starship",
+    "orientation": "landscape",
+    "w": 1920,
+    "h": 823,
+    "q": 70,
+    "alt": "Kapal antariksa"
+  },
+  {
+    "slug": "game-of-life-studio",
+    "slot": "cover",
+    "query": "cells microscope",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Sel di bawah mikroskop"
+  },
+  {
+    "slug": "double-pendulum-chaos",
+    "slot": "cover",
+    "query": "pendulum clock",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Bandul jam tua"
+  },
+  {
+    "slug": "sound-wave-lab",
+    "slot": "cover",
+    "query": "sound waves visualization",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Gelombang suara"
+  },
+  {
+    "slug": "mastermind-codebreaker",
+    "slot": "cover",
+    "query": "board game",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Papan permainan di meja"
+  },
+  {
+    "slug": "nonogram-matrix",
+    "slot": "cover",
+    "query": "pixel art puzzle",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Papan teka-teki piksel"
+  },
+  {
+    "slug": "lights-out-grid",
+    "slot": "cover",
+    "query": "light bulbs grid",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Deretan bola lampu"
+  },
+  {
+    "slug": "sokoban-warehouse",
+    "slot": "cover",
+    "query": "warehouse boxes",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Kardus di gudang"
+  },
+  {
+    "slug": "tower-of-hanoi-speedrun",
+    "slot": "cover",
+    "query": "wooden blocks tower",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Menara balok kayu"
+  },
+  {
+    "slug": "laser-mirror-labyrinth",
+    "slot": "cover",
+    "query": "laser beam",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Berkas laser"
+  },
+  {
+    "slug": "circuit-flow-connect",
+    "slot": "cover",
+    "query": "pipes plumbing",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Pipa logam"
+  },
+  {
+    "slug": "hex-territory-capture",
+    "slot": "cover",
+    "query": "hexagon tiles",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Ubin heksagon"
+  },
+  {
+    "slug": "sliding-2048-plus",
+    "slot": "cover",
+    "query": "number tiles",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Ubin angka"
+  },
+  {
+    "slug": "minesweeper-tactical",
+    "slot": "cover",
+    "query": "metal grid",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Kisi logam"
+  },
+  {
+    "slug": "aim-trainer-micro",
+    "slot": "cover",
+    "query": "target shooting range",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Papan sasaran tembak"
+  },
+  {
+    "slug": "aim-trainer-micro",
+    "slot": "hero",
+    "query": "crosshair",
+    "orientation": "landscape",
+    "w": 1920,
+    "h": 823,
+    "q": 70,
+    "alt": "Bidikan senapan"
+  },
+  {
+    "slug": "millisecond-reflex",
+    "slot": "cover",
+    "query": "stopwatch macro",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Stopwatch makro"
+  },
+  {
+    "slug": "peripheral-vision-radar",
+    "slot": "cover",
+    "query": "eye macro",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Mata manusia makro"
+  },
+  {
+    "slug": "chimp-memory-grid",
+    "slot": "cover",
+    "query": "memory cards",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Kartu memori"
+  },
+  {
+    "slug": "blind-ten-seconds",
+    "slot": "cover",
+    "query": "hourglass",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Jam pasir"
+  },
+  {
+    "slug": "micro-drift-circuit",
+    "slot": "cover",
+    "query": "go kart track",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Sirkuit gokart"
+  },
+  {
+    "slug": "draw-a-perfect-circle",
+    "slot": "cover",
+    "query": "compass drawing",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Jangka menggambar lingkaran"
+  },
+  {
+    "slug": "sequence-echo",
+    "slot": "cover",
+    "query": "colorful buttons",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Tombol warna-warni"
+  },
+  {
+    "slug": "stroop-color-clash",
+    "slot": "cover",
+    "query": "colorful paint",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Cat warna-warni"
+  },
+  {
+    "slug": "speed-typing-terminal",
+    "slot": "cover",
+    "query": "typewriter",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Mesin tik"
+  },
+  {
+    "slug": "mental-math-blitz",
+    "slot": "cover",
+    "query": "chalkboard math",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Papan tulis hitungan"
+  },
+  {
+    "slug": "the-password-game",
+    "slot": "cover",
+    "query": "padlock",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Gembok logam"
+  },
+  {
+    "slug": "netrunner-cyber-campaign",
+    "slot": "cover",
+    "query": "cyberpunk neon",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Neon kota futuristik"
+  },
+  {
+    "slug": "netrunner-cyber-campaign",
+    "slot": "hero",
+    "query": "hacker matrix",
+    "orientation": "landscape",
+    "w": 1920,
+    "h": 823,
+    "q": 70,
+    "alt": "Layar kode hijau"
+  },
+  {
+    "slug": "micro-civilization-era",
+    "slot": "cover",
+    "query": "ancient ruins",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Reruntuhan kuno"
+  },
+  {
+    "slug": "abyssal-rogue-crawler",
+    "slot": "cover",
+    "query": "deep sea cave",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Gua bawah laut"
+  },
+  {
+    "slug": "abyssal-rogue-crawler",
+    "slot": "hero",
+    "query": "underwater abyss",
+    "orientation": "landscape",
+    "w": 1920,
+    "h": 823,
+    "q": 70,
+    "alt": "Kegelapan laut dalam"
+  },
+  {
+    "slug": "arcane-deckbuilder-spire",
+    "slot": "cover",
+    "query": "fantasy castle tower",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Menara kastil fantasi"
+  },
+  {
+    "slug": "bastion-tower-defense",
+    "slot": "cover",
+    "query": "castle wall",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Dinding kastil"
+  },
+  {
+    "slug": "mini-market-panic",
+    "slot": "cover",
+    "query": "small shop counter",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Meja warung kecil"
+  },
+  {
+    "slug": "pixel-canvas-animator",
+    "slot": "cover",
+    "query": "pixel art",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Seni piksel berwarna"
+  },
+  {
+    "slug": "static-alchemy-lab",
+    "slot": "cover",
+    "query": "alchemy potion",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Ramu-ramuan dalam botol"
+  },
+  {
+    "slug": "where-does-the-day-go",
+    "slot": "cover",
+    "query": "clock wall",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Jam dinding"
+  },
+  {
+    "slug": "absurd-trolley-problems",
+    "slot": "cover",
+    "query": "railway tracks",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Rel kereta"
+  },
+  {
+    "slug": "design-next-phone",
+    "slot": "cover",
+    "query": "smartphone sketch",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Sketsa ponsel"
+  },
+  {
+    "slug": "im-not-a-robot",
+    "slot": "cover",
+    "query": "robot toy",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Mainan robot"
+  },
+  {
+    "slug": "life-in-weeks",
+    "slot": "cover",
+    "query": "calendar wall",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Kalender dinding"
+  },
+  {
+    "slug": "orbital-factory-idle",
+    "slot": "cover",
+    "query": "space station orbit",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Stasiun luar angkasa di orbit"
+  },
+  {
+    "slug": "pendulum-stacker",
+    "slot": "cover",
+    "query": "balance stones",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Batu bertumpuk"
+  },
+  {
+    "slug": "odd-hue-spotter",
+    "slot": "cover",
+    "query": "color swatches",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Contoh warna"
+  },
+  {
+    "slug": "auction-bluff-duel",
+    "slot": "cover",
+    "query": "auction gavel",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Palu lelang"
+  },
+  {
+    "slug": "synthmon-league",
+    "slot": "cover",
+    "query": "colorful birds",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Burung warna-warni"
+  },
+  {
+    "slug": "stimulation-clicker",
+    "slot": "cover",
+    "query": "abstract dots",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Titik abstrak"
+  },
+  {
+    "slug": "spend-one-trillion",
+    "slot": "cover",
+    "query": "gold bars",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Batangan emas"
+  },
+  {
+    "slug": "progress-bars",
+    "slot": "cover",
+    "query": "abstract light trails",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Jejak cahaya abstrak"
+  },
+  {
+    "slug": "ambient-chaos",
+    "slot": "cover",
+    "query": "audio mixer",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Panel mixer audio"
+  },
+  {
+    "slug": "life-checklist",
+    "slot": "cover",
+    "query": "notebook checklist",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Buku catatan"
+  },
+  {
+    "slug": "life-stats",
+    "slot": "cover",
+    "query": "calculator desk",
+    "orientation": "landscape",
+    "w": 1200,
+    "h": 675,
+    "q": 72,
+    "alt": "Kalkulator di meja"
+  }
+]
