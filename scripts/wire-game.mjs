@@ -52,7 +52,7 @@ if (index === -1) {
 }
 
 const line = lines[index];
-if (line.includes(`../games/${slug}/index.tsx`)) {
+if (line.includes(`../games/${slug}/index`)) {
   console.log(`wire-game: ${slug} sudah terpasang`);
   process.exit(0);
 }
@@ -68,8 +68,8 @@ const inner = line.slice(open + 1, close);
 const args = splitArgs(inner).map((arg) => arg.trim());
 // args: 0..9 fixed, 10 options, 11 load.
 while (args.length < 11) args.push(args.length === 10 ? '{}' : '');
-if (args.length === 11) args.push(`() => import('../games/${slug}/index.tsx')`);
-else args[11] = `() => import('../games/${slug}/index.tsx')`;
+if (args.length === 11) args.push(`() => import('../games/${slug}/index')`);
+else args[11] = `() => import('../games/${slug}/index')`;
 
 lines[index] = `${line.slice(0, open + 1)}${args.join(', ')}${line.slice(close)}`;
 await writeFile(file, lines.join('\n'), 'utf8');

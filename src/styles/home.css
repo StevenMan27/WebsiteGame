@@ -102,7 +102,7 @@
 
 .game-hero img {
   width: 100%;
-  max-height: 42dvh;
+  height: clamp(96px, 18dvh, 160px);
   object-fit: cover;
 }
 

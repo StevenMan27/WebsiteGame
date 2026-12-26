@@ -18,7 +18,7 @@ export function GameHero({ meta }: GameHeroProps) {
     <figure className="game-hero" data-cat={meta.category}>
       <img
         src={assetSrc(asset, 'hero')}
-        alt={asset.alt}
+        alt=""
         width={1920}
         height={823}
         loading="lazy"
