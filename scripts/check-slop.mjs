@@ -8,7 +8,14 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const target = path.resolve(root, process.argv[2] ?? 'src');
 const MAX_LINES = 300;
-const ALLOW_LONG = new Set(['src/registry/gamesRegistry.ts']);
+const ALLOW_LONG = new Set([
+  'src/registry/gamesRegistry.ts',
+  'src/data/asset-requests.json',
+  'src/data/commons-requests.json',
+  'src/data/assets.manifest.json',
+  'src/data/assetMap.json',
+  'src/data/credits.json',
+]);
 
 const RULES = [
   { id: 'no-any', test: /:\s*any\b|as\s+any\b|<any>/, hint: 'gunakan tipe konkret, bukan any' },
@@ -51,6 +58,8 @@ for (const file of files) {
   if (!ALLOW_LONG.has(rel) && lines.length > MAX_LINES) {
     findings.push(`${rel}: ${lines.length} baris (maks ${MAX_LINES})`);
   }
+  // The linter itself stores every banned pattern as a literal; do not scan it.
+  if (rel === 'scripts/check-slop.mjs') continue;
   lines.forEach((line, index) => {
     for (const rule of RULES) {
       if (rule.test.test(line)) {
