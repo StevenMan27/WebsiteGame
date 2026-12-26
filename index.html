@@ -2,28 +2,51 @@
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://images.unsplash.com; font-src 'self'; connect-src 'self' https://abacus.jasoncameron.dev; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
     />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#FAF7F2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#17150F" media="(prefers-color-scheme: dark)" />
+    <title>Fragmen: Potongan kecil, rasa besar</title>
     <meta
       name="description"
-      content="Koleksi game dan eksperimen web interaktif yang berjalan langsung di browser tanpa server eksternal."
+      content="Fragmen adalah koleksi 71 permainan dan eksperimen web. Tanpa iklan, tanpa akun, tanpa unduhan. Pilih satu, mainkan sebentar, tutup kalau sudah."
     />
-    <meta name="theme-color" content="#F8FAFC" />
-    <meta name="color-scheme" content="light dark" />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
-      rel="stylesheet"
+    <meta name="author" content="StevenMan27" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://stevenman27.github.io/Fragmen/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Fragmen" />
+    <meta property="og:title" content="Fragmen: Potongan kecil, rasa besar" />
+    <meta
+      property="og:description"
+      content="71 permainan dan eksperimen web dalam satu meja kerja. Tanpa iklan, tanpa akun, tanpa unduhan."
     />
-    <title>Playground 70: Koleksi Game &amp; Eksperimen Web</title>
+    <meta property="og:url" content="https://stevenman27.github.io/Fragmen/" />
+    <meta property="og:image" content="/brand/og-fragmen.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Fragmen, potongan kecil, rasa besar." />
+    <meta property="og:locale" content="id_ID" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Fragmen: Potongan kecil, rasa besar" />
+    <meta name="twitter:description" content="71 permainan dan eksperimen web. Tanpa iklan, tanpa akun." />
+    <meta name="twitter:image" content="/brand/og-fragmen.png" />
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <p style="font-family: system-ui; padding: 2rem; color: #1c1917; background: #faf7f2">
+        Fragmen membutuhkan JavaScript untuk dimainkan. Aktifkan JavaScript di peramban lalu muat ulang halaman.
+      </p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
