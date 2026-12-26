@@ -1,7 +1,14 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "entry": ["src/main.tsx"],
-  "project": ["src/**/*.{ts,tsx,css}"],
+  "entry": [
+    "src/main.tsx",
+    "src/app/shells/*.tsx",
+    "src/components/game/*.tsx",
+    "src/components/ui/*.tsx",
+    "src/engine/*.ts",
+    "tests/**/*.ts"
+  ],
+  "project": ["src/**/*.{ts,tsx,css}", "tests/**/*.ts"],
   "ignoreBinaries": ["trivy", "gitleaks", "semgrep", "repomix"],
-  "ignoreDependencies": ["@knip/mcp"]
+  "ignoreDependencies": ["@knip/mcp", "gsap", "three"]
 }
