@@ -1,0 +1,10 @@
+@import 'tailwindcss';
+
+@import './tokens.css';
+@import './base.css';
+@import './utilities.css';
+@import './layout.css';
+@import './home.css';
+@import './shell.css';
+@import './ui.css';
+@import './misc.css';

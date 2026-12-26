@@ -1,0 +1,26 @@
+/* Fragmen - secondary page primitives */
+
+.not-found {
+  display: grid;
+  gap: var(--space-5);
+  align-content: center;
+  max-width: 680px;
+  min-height: 60dvh;
+  padding-top: var(--space-12);
+}
+
+.soon {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 640px;
+  padding: var(--space-16) 0;
+}
+
+.soon-title {
+  font: 600 var(--text-3xl) / var(--leading-tight) var(--font-display);
+}
+
+.soon-text {
+  font: 400 var(--text-md) / var(--leading-loose) var(--font-ui);
+  color: var(--ink-2);
+}

@@ -1,0 +1,129 @@
+/* Fragmen - Meja Kerja design tokens */
+:root {
+  color-scheme: light;
+  --paper-0: #fdfbf7;
+  --paper-1: #faf7f2;
+  --paper-2: #f3eee6;
+  --paper-3: #eae3d7;
+  --paper-4: #ded5c5;
+  --ink-1: #1c1917;
+  --ink-2: #44403c;
+  --ink-3: #766f6a; /* #78716c di plan, digelapkan tipis agar lulus AA 4.5:1 di --paper-1 */
+  --ink-4: #a8a29e;
+  --line-1: #e7e0d4;
+  --line-2: #d6ccbb;
+  --line-3: #b8ac97;
+  --accent: #c2410c;
+  --accent-soft: #fed7aa;
+  --accent-ink: #7c2d12;
+  --ok: #15803d;
+  --warn: #b45309;
+  --danger: #b91c1c;
+  --info: #0369a1;
+
+  --font-display: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-ui: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, monospace;
+
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+  --text-4xl: 3rem;
+  --text-5xl: 4rem;
+  --text-6xl: 5.5rem;
+
+  --leading-tight: 1.08;
+  --leading-snug: 1.25;
+  --leading-normal: 1.5;
+  --leading-loose: 1.65;
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.06em;
+  --tracking-caps: 0.12em;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --border-hair: 1px solid var(--line-1);
+  --border-soft: 1px solid var(--line-2);
+  --border-strong: 1.5px solid var(--line-3);
+  --border-accent: 1.5px solid var(--accent);
+
+  --shadow-lift: 0 1px 0 var(--line-1), 0 2px 8px rgb(28 25 23 / 0.04);
+  --shadow-float: 0 8px 24px rgb(28 25 23 / 0.08), 0 2px 4px rgb(28 25 23 / 0.04);
+
+  --backdrop: rgb(250 247 242 / 0.72);
+  --blur: 12px;
+
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-1: 120ms;
+  --dur-2: 180ms;
+  --dur-3: 240ms;
+  --dur-4: 320ms;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --paper-0: #1f1d1a;
+  --paper-1: #17150f;
+  --paper-2: #24211c;
+  --paper-3: #2e2a24;
+  --paper-4: #3b362e;
+  --ink-1: #f5f1ea;
+  --ink-2: #d6cfc2;
+  --ink-3: #a8a093;
+  --ink-4: #7c7468;
+  --line-1: #2e2a24;
+  --line-2: #3b362e;
+  --line-3: #524a3f;
+  --accent: #f97316;
+  --accent-soft: #431407;
+  --accent-ink: #fdba74;
+  --ok: #4ade80;
+  --warn: #fbbf24;
+  --danger: #f87171;
+  --info: #60a5fa;
+  --backdrop: rgb(23 21 15 / 0.78);
+  --shadow-lift: 0 1px 0 var(--line-1);
+  --shadow-float: 0 12px 32px rgb(0 0 0 / 0.45);
+}
+
+[data-cat='ruang'] { --cat: #4f46e5; --cat-soft: #e0e7ff; }
+[data-cat='alam'] { --cat: #15803d; --cat-soft: #dcfce7; }
+[data-cat='pikiran'] { --cat: #7e22ce; --cat-soft: #f3e8ff; }
+/* refleks: #ea580c di plan, digelapkan agar lulus AA 4.5:1 di --paper-1 */
+[data-cat='refleks'] { --cat: #c74308; --cat-soft: #ffedd5; }
+[data-cat='kata'] { --cat: #0369a1; --cat-soft: #e0f2fe; }
+[data-cat='cerita'] { --cat: #b91c1c; --cat-soft: #fee2e2; }
+[data-cat='kreasi'] { --cat: #b45309; --cat-soft: #fef3c7; }
+[data-cat='refleksi'] { --cat: #57534e; --cat-soft: #f5f5f4; }
+
+[data-theme='dark'][data-cat='ruang'] { --cat: #a5b4fc; --cat-soft: #1e1b4b; }
+[data-theme='dark'][data-cat='alam'] { --cat: #86efac; --cat-soft: #052e16; }
+[data-theme='dark'][data-cat='pikiran'] { --cat: #d8b4fe; --cat-soft: #3b0764; }
+[data-theme='dark'][data-cat='refleks'] { --cat: #fdba74; --cat-soft: #431407; }
+[data-theme='dark'][data-cat='kata'] { --cat: #7dd3fc; --cat-soft: #082f49; }
+[data-theme='dark'][data-cat='cerita'] { --cat: #fca5a5; --cat-soft: #450a0a; }
+[data-theme='dark'][data-cat='kreasi'] { --cat: #fcd34d; --cat-soft: #451a03; }
+[data-theme='dark'][data-cat='refleksi'] { --cat: #d6d3d1; --cat-soft: #1c1917; }

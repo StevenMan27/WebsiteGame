@@ -1,0 +1,228 @@
+/* Fragmen - game shells, top bar, stage, HUD, overlays, control hints */
+
+.shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.shell-studio {
+  background: var(--paper-1);
+}
+
+.game-topbar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 56px;
+  padding: 0 var(--space-2);
+  border-bottom: 1px solid var(--line-1);
+  background: var(--paper-1);
+}
+
+.game-topbar > :last-child {
+  justify-self: end;
+}
+
+.game-back {
+  justify-self: start;
+  padding: 0 var(--space-2);
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.game-back-label {
+  display: none;
+}
+
+.game-title {
+  font: 600 var(--text-md) / 1 var(--font-display);
+  letter-spacing: var(--tracking-tight);
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .game-back-label {
+    display: inline;
+  }
+}
+
+.studio-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 1180px);
+  margin: 0 auto;
+  padding: var(--space-4);
+}
+
+.shell-immersive {
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--paper-1);
+}
+
+.immersive-topbar {
+  flex: none;
+}
+
+.immersive-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.shell-reader {
+  background: var(--paper-1);
+}
+
+.reader-body {
+  width: min(100%, 720px);
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-4) var(--space-16);
+}
+
+.game-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.game-stage-padded {
+  padding: var(--space-4);
+}
+
+.game-canvas-host {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.game-loading,
+.game-coming {
+  display: grid;
+  gap: var(--space-4);
+  place-content: center;
+  justify-items: center;
+  flex: 1;
+  min-height: 50dvh;
+  padding: var(--space-8);
+  text-align: center;
+}
+
+.game-coming-title {
+  font: 600 var(--text-2xl) / var(--leading-snug) var(--font-display);
+  max-width: 24ch;
+}
+
+.game-coming-desc {
+  font: 400 var(--text-md) / var(--leading-normal) var(--font-ui);
+  color: var(--ink-2);
+}
+
+.game-coming-meta {
+  font: 500 var(--text-xs) / var(--leading-snug) var(--font-mono);
+  letter-spacing: var(--tracking-wide);
+  color: var(--ink-3);
+}
+
+.hud-slot {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.hud-center {
+  justify-content: center;
+}
+
+.hud-right {
+  justify-content: flex-end;
+}
+
+.hud-stat-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.hud-caption {
+  font: 600 var(--text-2xs) / 1 var(--font-ui);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.game-over {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: var(--space-6);
+}
+
+.game-over-card {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: center;
+  width: min(100%, 400px);
+  padding: var(--space-6);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-lg);
+  background: var(--paper-0);
+  box-shadow: var(--shadow-float);
+  text-align: center;
+}
+
+.game-over-title {
+  font: 600 var(--text-xl) / var(--leading-snug) var(--font-display);
+}
+
+.game-over-score {
+  font: 600 var(--text-3xl) / var(--leading-tight) var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-1);
+}
+
+.game-over-best {
+  font: 500 var(--text-xs) / var(--leading-snug) var(--font-ui);
+  letter-spacing: var(--tracking-wide);
+  color: var(--ink-3);
+}
+
+.game-over-msg {
+  font: 400 var(--text-sm) / var(--leading-normal) var(--font-ui);
+  color: var(--ink-2);
+}
+
+.control-hints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.control-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font: 500 var(--text-xs) / var(--leading-snug) var(--font-ui);
+  color: var(--ink-3);
+}
+
+.control-keys {
+  display: inline-flex;
+  gap: var(--space-1);
+}
+
+.kbd {
+  padding: 2px var(--space-2);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius-sm);
+  background: var(--paper-0);
+  font: 500 var(--text-2xs) / 1.4 var(--font-mono);
+  color: var(--ink-2);
+}
