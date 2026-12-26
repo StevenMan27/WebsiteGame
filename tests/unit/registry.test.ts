@@ -61,4 +61,12 @@ describe('registry 71 game', () => {
     expect(Object.keys(batches).map(Number).sort((a, b) => a - b)).toEqual([1, 2, 3, 4, 5, 6, 7]);
     expect(Object.values(batches).reduce((sum, value) => sum + value, 0)).toBe(71);
   });
+
+  it('game yang punya load bisa di-import dan default-nya komponen', async () => {
+    const ready = GAMES.filter((game) => game.load);
+    for (const game of ready) {
+      const module = await game.load?.();
+      expect(typeof module?.default).toBe('function');
+    }
+  });
 });
