@@ -1,6 +1,27 @@
 # Project Progress Tracker
 
-## Live Status Header
+## Fragmen v2 — Rewrite dari nol (aktif)
+
+- **Fase Aktif:** FASE 0 - Fondasi Fragmen (persiapan tooling selesai, rewrite `src/` belum dimulai)
+- **Total Game Target:** `0/71` (semua game lama akan dihapus dan ditulis ulang)
+- **File Terakhir Di-Push:** `docs/AUDIT_BASELINE.md` (baseline audit tool keamanan)
+- **Status Build & Security Audit:** tsc 0 error, build lulus, npm audit --omit=dev 0 vuln, gitleaks 0 leak (2 false positive di-whitelist), trivy 0 temuan, semgrep 0 temuan
+- **TUGAS PERSIS BERIKUTNYA:** tulis `src/styles/tokens.css` sebagai file pertama Fase 0.
+
+### Tooling terpasang (2026-12-26)
+
+- [x] Skill OpenCode: `caveman`, `ultracave`, `impeccable`, `cast`, `paint`, `kai`, `bunshin`, `unslop`, `fragmen-audit`, `semgrep`, `sarif-parsing`, `codeql`, `differential-review`, `fp-check`, `sharp-edges`, `semgrep-rule-creator`, `supply-chain-risk-auditor`, `react-best-practices`, `web-design-guidelines`, modul `_jutsu`
+- [x] MCP: `serena`, `semgrep`, `knip`, `image-search`, `context7` (di samping `browse`)
+- [x] CLI: `gitleaks` 8.30.1, `trivy` 0.77.0, `semgrep` 1.190.0, `gh` 2.108.0, `repomix`, `knip`, `serena` 2.1.0, `pr-agent`, `image-search-mcp`
+- [x] Python 3.13.15 di `C:\Users\Steven\AppData\Local\Programs\Python\Python313`
+- [x] Arsip sumber + LICENSE di `Skill/`
+- [x] `scripts/audit-all.mjs`, `knip.json`, `.gitleaksignore`, `docs/AUDIT_BASELINE.md`
+- [ ] CodeQL CLI (dijadwalkan akhir Fase 8)
+- [ ] `gh auth login` (butuh interaksi user, hanya untuk PR/issue)
+
+---
+
+## Live Status Header (arsip v1)
 
 - **Fase Aktif:** FASE 4 - Multi-Agent Fix-All + Migrasi Console Shelf x Soft Modern (Tahap 0 & 1 SELESAI) -> Tahap 2 Re-Audit READ-ONLY
 - **Total Game Selesai:** `70/70` (Tahap 1 migrasi per game berjalan)
