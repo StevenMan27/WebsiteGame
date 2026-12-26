@@ -1,0 +1,28 @@
+{
+  "name": "Fragmen",
+  "short_name": "Fragmen",
+  "description": "71 permainan dan eksperimen web. Tanpa iklan, tanpa akun, tanpa unduhan.",
+  "lang": "id",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FAF7F2",
+  "theme_color": "#FAF7F2",
+  "categories": ["games", "entertainment", "education"],
+  "icons": [
+    {
+      "src": "brand/fragmen-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

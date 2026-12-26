@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Fragmen">
+  <title>Fragmen</title>
+  <rect width="128" height="128" rx="16" fill="#17150F"/>
+  <rect x="14" y="14" width="38" height="38" fill="#F5F1EA"/>
+  <rect x="45" y="45" width="38" height="38" fill="#F97316"/>
+  <rect x="76" y="76" width="38" height="38" fill="none" stroke="#F5F1EA" stroke-width="3" stroke-dasharray="6 5"/>
+</svg>
