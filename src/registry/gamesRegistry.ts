@@ -125,11 +125,6 @@ export function getGame(slug: string): GameModule | undefined {
   return GAMES.find((game) => game.meta.slug === slug);
 }
 
-export function assetUrl(path: string): string {
-  const base = import.meta.env.BASE_URL ?? '/';
-  return `${base.replace(/\/$/, '')}/${path.replace(/^\//, '')}`;
-}
-
 export function isGameReady(slug: string): boolean {
   return Boolean(getGame(slug)?.load);
 }

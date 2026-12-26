@@ -24,3 +24,103 @@
   font: 400 var(--text-md) / var(--leading-loose) var(--font-ui);
   color: var(--ink-2);
 }
+
+.credits {
+  display: grid;
+  gap: var(--space-10);
+  max-width: 860px;
+  padding-top: var(--space-12);
+  padding-bottom: var(--space-16);
+}
+
+.credits-header {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.credits-title {
+  font-size: clamp(var(--text-4xl), 7vw, var(--text-5xl));
+  line-height: var(--leading-tight);
+}
+
+.credits-lede {
+  max-width: 62ch;
+  font: 400 var(--text-md) / var(--leading-loose) var(--font-ui);
+  color: var(--ink-2);
+}
+
+.credits-block {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.credits-heading {
+  font: 600 var(--text-xl) / var(--leading-snug) var(--font-display);
+}
+
+.credits-note {
+  max-width: 70ch;
+  font: 400 var(--text-sm) / var(--leading-normal) var(--font-ui);
+  color: var(--ink-2);
+}
+
+.credits-list {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.credits-row {
+  display: grid;
+  gap: var(--space-1);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--line-1);
+}
+
+.credits-game {
+  font: 600 var(--text-md) / var(--leading-snug) var(--font-display);
+  color: var(--ink-1);
+  text-decoration: none;
+}
+
+.credits-game:hover {
+  text-decoration: underline;
+}
+
+.credits-shots {
+  display: grid;
+  gap: var(--space-1);
+  font: 400 var(--text-sm) / var(--leading-normal) var(--font-ui);
+}
+
+.credits-meta {
+  color: var(--ink-3);
+}
+
+.credits-licenses {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.credits-licenses div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--line-1);
+  font: 400 var(--text-sm) / var(--leading-normal) var(--font-ui);
+}
+
+.credits-licenses dt {
+  color: var(--ink-2);
+}
+
+.credits-licenses dd {
+  margin: 0;
+  color: var(--ink-1);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.credits-back {
+  justify-self: start;
+}
